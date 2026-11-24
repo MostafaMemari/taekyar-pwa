@@ -1,3 +1,4 @@
+import { federationImportStatusPath } from "@/features/admin/lib/federation-import-status";
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
 import type { Gender } from "@/features/coach/lib/coach-data";
 
@@ -97,9 +98,36 @@ export type FederationImportResult = {
   fetched: number;
   accepted: number;
   skipped: number;
-  skippedReasons: Record<string, number>;
+  skippedReasons: Partial<Record<"INVALID_ROW" | "MISSING_BELT_OR_DATES" | "UNKNOWN_BELT" | "INVALID_DATE" | "FUTURE_DATE", number>>;
   pagination: { totalRecords: number; totalPages: number } | null;
-  import: { message: string; count: number; created: number; updated: number; duplicates: { fullName: string }[] };
+  import: {
+    message: string;
+    count: number;
+    created: number;
+    updated: number;
+    duplicates: { rowNumber: number; nationalCode: string; fullName: string }[];
+  };
+};
+
+export type FederationImportAccepted = {
+  jobId: string;
+  status: "running";
+  totalPages: number;
+  totalRecords: number;
+  statusUrl: string;
+};
+
+export type FederationImportStatus = {
+  jobId: string;
+  status: "running" | "completed" | "failed" | "interrupted";
+  phase: "search" | "walk" | "select" | "pages" | "finalizing";
+  coach: { rowNumber: number; nationalCode: string; fullName: string } | null;
+  pagesFetched: number;
+  totalPages: number | null;
+  totalRecords: number | null;
+  itemsCollected: number;
+  result: FederationImportResult | null;
+  error: string | null;
 };
 
 export type FederationSyncResult = {
@@ -110,8 +138,12 @@ export type FederationSyncResult = {
 // calls legitimately run for minutes — the ky default timeout must not apply to them.
 const FEDERATION_CALL_OPTIONS = { timeout: false } as const;
 
-export function importCoachStudents(input: FederationImportInput): Promise<FederationImportResult> {
+export function importCoachStudents(input: FederationImportInput): Promise<FederationImportResult | FederationImportAccepted> {
   return authRequest("federation/coach-students/import", { method: "post", json: input, ...FEDERATION_CALL_OPTIONS });
+}
+
+export function fetchFederationImportStatus(jobId: string): Promise<FederationImportStatus> {
+  return authRequest(federationImportStatusPath(jobId));
 }
 
 export function syncCoachStudents(coachId: string): Promise<FederationSyncResult> {

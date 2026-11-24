@@ -14,7 +14,7 @@ import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { CoachSelectField } from "@/features/admin/components/coach-select-field";
-import { useImportCoachStudents } from "@/features/admin/hooks/use-federation-mutations";
+import type { useImportCoachStudents } from "@/features/admin/hooks/use-federation-mutations";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
@@ -79,9 +79,16 @@ type ImportFormValues = z.infer<typeof importSchema>;
 
 const emptyImportForm: ImportFormValues = { coachId: "", coachSessionId: "", coachingDegree: "", province: "" };
 
-export function FederationImportSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function FederationImportSheet({
+  open,
+  onOpenChange,
+  importAction,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  importAction: ReturnType<typeof useImportCoachStudents>;
+}) {
   const router = useRouter();
-  const importAction = useImportCoachStudents();
   const filled = useRef(false);
 
   const {
@@ -107,6 +114,12 @@ export function FederationImportSheet({ open, onOpenChange }: { open: boolean; o
         coachingDegree: values.coachingDegree,
         ...(values.province.trim() ? { province: values.province.trim() } : {}),
       });
+      if ("jobId" in result) {
+        toast.success("کار ورود از فدراسیون با موفقیت ایجاد شد");
+        onOpenChange(false);
+        return;
+      }
+
       toast.success(
         `از ${toPersianDigits(String(result.fetched))} ردیف فدراسیون، ${toPersianDigits(String(result.accepted))} هنرجو ثبت شد`,
       );
@@ -192,16 +205,17 @@ export function FederationImportSheet({ open, onOpenChange }: { open: boolean; o
         <AuthFormError message={error} />
       </div>
 
-      <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={pending}>
+      <SheetActions className="mt-3" secondaryLabel="انصراف" onSecondary={() => onOpenChange(false)} secondaryDisabled={pending}>
         <Button
           type="button"
           variant="brand"
           className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
           disabled={pending}
+          aria-busy={pending}
           onClick={() => void submit()}
         >
           {pending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-          دریافت و ثبت هنرجویان
+          {pending ? "در حال پردازش فدراسیون" : "دریافت و ثبت هنرجویان"}
         </Button>
       </SheetActions>
     </SheetFrame>

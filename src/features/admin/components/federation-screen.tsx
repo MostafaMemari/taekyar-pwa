@@ -4,11 +4,14 @@ import { ChevronLeft, Download, Globe, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { AdminBand } from "@/features/admin/components/admin-band";
+import { FederationImportJobStatus } from "@/features/admin/components/federation-import-job-status";
 import { FederationImportSheet } from "@/features/admin/components/federation-import-sheet";
 import { FederationSyncSheet } from "@/features/admin/components/federation-sync-sheet";
+import { useImportCoachStudents } from "@/features/admin/hooks/use-federation-mutations";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { SectionHeading } from "@/features/coach/components/section-heading";
 import { cn } from "@/lib/utils";
 
 const ACTIONS = [
@@ -30,6 +33,7 @@ const ACTIONS = [
 
 export function FederationScreen() {
   const [openAction, setOpenAction] = useState<"import" | "sync" | null>(null);
+  const importAction = useImportCoachStudents();
 
   return (
     <main>
@@ -38,6 +42,17 @@ export function FederationScreen() {
       </CoachBand>
 
       <CoachSheet className={cn("flex flex-col gap-2.5 pb-10", PAGE_ENTER)}>
+        {importAction.storageReady && importAction.jobs.length > 0 ? (
+          <section className="mb-1">
+            <SectionHeading title="وضعیت job های فدراسیون" />
+            <div className="flex flex-col gap-2.5">
+              {importAction.jobs.map((job) => (
+                <FederationImportJobStatus key={job.jobId} jobId={job.jobId} />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {ACTIONS.map((action) => {
           const Icon = action.icon;
 
@@ -65,7 +80,11 @@ export function FederationScreen() {
         })}
       </CoachSheet>
 
-      <FederationImportSheet open={openAction === "import"} onOpenChange={(open) => setOpenAction(open ? "import" : null)} />
+      <FederationImportSheet
+        open={openAction === "import"}
+        onOpenChange={(open) => setOpenAction(open ? "import" : null)}
+        importAction={importAction}
+      />
       <FederationSyncSheet open={openAction === "sync"} onOpenChange={(open) => setOpenAction(open ? "sync" : null)} />
     </main>
   );
