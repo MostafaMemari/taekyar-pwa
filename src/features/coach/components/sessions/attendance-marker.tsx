@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { parseAsString, useQueryState } from "nuqs";
 import { useEffect, useState } from "react";
+import { toast } from "@/components/ding-toaster";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -63,6 +64,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
 
     try {
       await save.trigger({ sessionDate, items });
+      toast.success(`حضور و غیاب جلسه ${toJalaliDate(sessionDate)} ثبت شد`);
       router.push(`/coach/sessions/${sessionId}/report?date=${sessionDate}`);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) router.replace("/login");
