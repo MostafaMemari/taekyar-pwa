@@ -1,16 +1,20 @@
 "use client";
 
-import { Camera, Check, Info, Loader2, type LucideIcon, Medal, ShieldCheck, Trophy } from "lucide-react";
+import { Bell, Camera, Check, Info, Loader2, type LucideIcon, Medal, ShieldCheck, Trophy } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "@/components/ding-toaster";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { useMarkAllNotificationsRead, useMarkNotificationRead } from "@/features/coach/hooks/use-notification-mutations";
 import { useNotifications } from "@/features/coach/hooks/use-notifications";
 import type { NotificationRecord, NotificationType } from "@/features/coach/lib/notification-api";
-import { apiErrorMessage } from "@/lib/api/client";
+import { ApiError, apiErrorMessage } from "@/lib/api/client";
+import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
 
@@ -85,6 +89,7 @@ function NotificationCard({ notification, onMarkRead }: { notification: Notifica
 }
 
 export function NotificationsScreen() {
+  const router = useRouter();
   const { data, error, isLoading, mutate } = useNotifications();
   const markAll = useMarkAllNotificationsRead();
   const markRead = useMarkNotificationRead();
@@ -98,6 +103,15 @@ export function NotificationsScreen() {
     return notification.type === filter;
   });
 
+  const markAllRead = async () => {
+    try {
+      await markAll.trigger();
+      toast.success("همه اعلان ها خوانده شدند");
+    } catch (requestError) {
+      if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
+    }
+  };
+
   return (
     <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
       <CoachPageHeader
@@ -110,7 +124,7 @@ export function NotificationsScreen() {
             aria-label="علامت گذاری همه به عنوان خوانده شده"
             title="علامت گذاری همه به عنوان خوانده شده"
             className="size-10 rounded-xl text-ink-body"
-            onClick={() => void markAll.trigger()}
+            onClick={() => void markAllRead()}
             disabled={!unreadCount || markAll.isMutating}
           >
             {markAll.isMutating ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
@@ -126,13 +140,23 @@ export function NotificationsScreen() {
             aria-pressed={filter === option.value}
             onClick={() => setFilter(option.value)}
             className={cn(
-              "rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors",
+              "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors",
               filter === option.value
                 ? "border-transparent bg-brand-600 text-white"
                 : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
             )}
           >
             {option.label}
+            {option.value === "unread" && unreadCount > 0 ? (
+              <span
+                className={cn(
+                  "grid min-w-[18px] place-items-center rounded-full px-1 text-[10px] font-bold leading-[18px] tabular-nums",
+                  filter === "unread" ? "bg-white/25 text-white" : "bg-brand-50 text-accent-ink",
+                )}
+              >
+                {toPersianDigits(String(unreadCount))}
+              </span>
+            ) : null}
           </button>
         ))}
       </div>
@@ -149,11 +173,34 @@ export function NotificationsScreen() {
           ))}
         </div>
       ) : visible.length === 0 ? (
-        <Card className="mt-4 rounded-2xl px-4 py-6 text-center text-[12px] font-semibold text-ink-muted">اعلانی برای نمایش نیست</Card>
+        <Empty role="status" className="mt-4 min-h-[45dvh] border-none bg-transparent p-4">
+          <EmptyHeader>
+            <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+              <Bell aria-hidden="true" />
+            </EmptyMedia>
+            <EmptyTitle className="text-[14px] font-extrabold text-ink">
+              {filter === "all"
+                ? "هنوز اعلانی دریافت نشده"
+                : filter === "unread"
+                  ? "همه اعلان ها خوانده شده اند"
+                  : "اعلانی در این دسته نیست"}
+            </EmptyTitle>
+            <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
+              {filter === "all" ? "اعلان های بیمه، عکس پرونده و کمربند اینجا می آیند" : "فیلتر دیگری را امتحان کنید"}
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : (
         <div className="mt-4 flex flex-col gap-2.5">
           {visible.map((notification) => (
-            <NotificationCard key={notification.id} notification={notification} onMarkRead={(id) => void markRead.trigger(id)} />
+            <NotificationCard
+              key={notification.id}
+              notification={notification}
+              // One in-flight PATCH at a time; a double tap must not send the same mark twice.
+              onMarkRead={(id) => {
+                if (!markRead.isMutating) void markRead.trigger(id);
+              }}
+            />
           ))}
         </div>
       )}
