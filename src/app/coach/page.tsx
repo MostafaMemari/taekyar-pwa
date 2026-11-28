@@ -1,10 +1,8 @@
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
-import { DashboardAttendance } from "@/features/coach/components/dashboard/dashboard-attendance";
-import { DashboardExams } from "@/features/coach/components/dashboard/dashboard-exams";
 import { DashboardHero } from "@/features/coach/components/dashboard/dashboard-hero";
-import { DashboardInvitations } from "@/features/coach/components/dashboard/dashboard-invitations";
-import { DashboardOverview } from "@/features/coach/components/dashboard/dashboard-overview";
-import { DashboardSessions } from "@/features/coach/components/dashboard/dashboard-sessions";
+import { DashboardNextClass } from "@/features/coach/components/dashboard/dashboard-next-class";
+import { DashboardQuickGrid } from "@/features/coach/components/dashboard/dashboard-quick-grid";
+import { DashboardTools } from "@/features/coach/components/dashboard/dashboard-tools";
 
 export const metadata = { title: "داشبورد مربی" };
 
@@ -14,11 +12,9 @@ export default function CoachDashboardPage() {
       <DashboardHero />
 
       <CoachSheet className="flex flex-col gap-6">
-        <DashboardOverview />
-        <DashboardSessions />
-        <DashboardAttendance />
-        <DashboardInvitations />
-        <DashboardExams />
+        <DashboardNextClass />
+        <DashboardQuickGrid />
+        <DashboardTools />
       </CoachSheet>
     </main>
   );

@@ -18,6 +18,8 @@ export function digitsOnly(value: string, maxLength?: number): string {
 
 export function decimalOnly(value: string, maxWhole = 3, maxFraction = 1): string {
   const [whole, ...fractionParts] = toLatinDigits(value)
+    // The Persian decimal separator «٫» must become a dot before stripping, or ۴۵٫۵ collapses to 455.
+    .replace(/٫/g, ".")
     .replace(/[^\d.]/g, "")
     .split(".");
   const fraction = fractionParts.join("").slice(0, maxFraction);

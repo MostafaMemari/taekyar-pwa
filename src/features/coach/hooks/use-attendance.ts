@@ -6,7 +6,6 @@ import {
   fetchAbsentStudents,
   fetchClassAttendance,
   fetchClassAttendanceDates,
-  fetchCoachWeeklySummary,
   fetchStudentAttendance,
   fetchStudentAttendancePage,
   fetchStudentAttendanceSummary,
@@ -58,10 +57,6 @@ export function useStudentAttendanceFeed(studentId: string) {
     ...feed,
     hasMore,
   };
-}
-
-export function useCoachWeeklyAttendance() {
-  return useSWR(["attendance", "coach", "summary"] as const, fetchCoachWeeklySummary, swrReadOptions);
 }
 
 export function useAbsentStudents(query: AbsentStudentsQuery) {

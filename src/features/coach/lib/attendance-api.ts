@@ -47,12 +47,6 @@ export type StudentAttendanceEntry = {
 
 export type StudentAttendance = { counts: StudentAttendanceSummaryRecord; records: StudentAttendanceEntry[] };
 
-export type CoachWeeklyAttendanceSummary = {
-  thisWeek: { present: number; total: number };
-  lastWeek: { present: number; total: number };
-  days: Array<{ weekDay: string; present: number; total: number; previousPresent: number; previousTotal: number }>;
-};
-
 export type AbsentStudentsQuery = { minAbsences: number; clubId?: string | null };
 
 export type AbsentStudentRecord = {
@@ -69,10 +63,6 @@ export function fetchClassAttendance(classSessionId: string, date: string): Prom
 
 export function fetchClassAttendanceDates(classSessionId: string): Promise<string[]> {
   return authRequest<string[]>(`attendance/class/${classSessionId}/dates`);
-}
-
-export function fetchCoachWeeklySummary(): Promise<CoachWeeklyAttendanceSummary> {
-  return authRequest<CoachWeeklyAttendanceSummary>("attendance/coach/summary");
 }
 
 // The backend window is fixed at the last 30 days and counts ABSENT only; the fee filter is client-side.
