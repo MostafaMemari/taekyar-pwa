@@ -44,6 +44,7 @@ export function ClubCard({
           <b className="block truncate text-[14px] font-extrabold text-ink">{club.name}</b>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <StatusBadge>{GENDER_META[club.gender].clubLabel}</StatusBadge>
+            {club.isActive ? null : <StatusBadge tone="warning">غیرفعال</StatusBadge>}
           </div>
         </div>
         <span className="text-[44px] font-extrabold leading-none text-brand-600/10" aria-hidden="true">

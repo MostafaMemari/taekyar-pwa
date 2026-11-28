@@ -5,6 +5,7 @@ import {
   type ClubInput,
   type ClubRecord,
   changeClubMemberStatus,
+  changeClubStatus,
   createClub,
   deleteClub,
   removeStudentFromClub,
@@ -67,6 +68,13 @@ export function useChangeClubMemberStatus(clubId: string) {
       await revalidateResource("club");
     },
   );
+}
+
+export function useChangeClubStatus() {
+  return useSWRMutation(["club", "status"] as const, async (_key: unknown, { arg }: { arg: { id: string; isActive: boolean } }) => {
+    await changeClubStatus(arg.id, arg.isActive);
+    await revalidateResource("club");
+  });
 }
 
 export function useDeleteClub() {

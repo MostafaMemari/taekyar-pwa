@@ -67,6 +67,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
     if (!statusTarget) return;
     try {
       await changeStatus.trigger({ studentId: statusTarget.studentId, isActive: !statusTarget.isActive });
+      toast.success(statusTarget.isActive ? "عضویت هنرجو غیرفعال شد" : "عضویت هنرجو فعال شد");
       setStatusTarget(null);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");

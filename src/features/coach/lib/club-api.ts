@@ -103,6 +103,10 @@ export function changeClubMemberStatus(id: string, studentId: string, isActive: 
   return authRequest<unknown>(`club/${id}/students/${studentId}/status`, { method: "patch", json: { isActive } }).then(() => undefined);
 }
 
+export function changeClubStatus(id: string, isActive: boolean): Promise<void> {
+  return authRequest<unknown>(`club/${id}/status`, { method: "patch", json: { isActive } }).then(() => undefined);
+}
+
 export function removeStudentFromClub(clubId: string, studentId: string): Promise<void> {
   return authRequest<unknown>(`club/${clubId}/students/${studentId}`, { method: "delete" }).then(() => undefined);
 }
