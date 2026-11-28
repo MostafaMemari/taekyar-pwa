@@ -12,8 +12,8 @@ export default function CoachDashboardPage() {
       <DashboardHero />
 
       <CoachSheet className="flex flex-col gap-6">
-        <DashboardNextClass />
         <DashboardQuickGrid />
+        <DashboardNextClass />
         <DashboardTools />
       </CoachSheet>
     </main>

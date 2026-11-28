@@ -183,6 +183,11 @@
   --ak-soft-2: color-mix(in srgb, var(--ak-600) 15%, var(--surface));
   --ak-tint-line: color-mix(in srgb, var(--ak-600) 20%, transparent);
 
+  /* The coach band is the app's one rich surface: a fixed navy hall beneath the accent wash. */
+  --band-top: #18233f;
+  --band-mid: #0e1526;
+  --band-deep: #0a101f;
+
   --background: var(--canvas);
   --foreground: var(--ink-1);
   --card: var(--surface);
@@ -694,11 +699,11 @@ html[data-font="iranyekan"] {
   padding-block: max(1rem, env(safe-area-inset-top)) 2.75rem;
   padding-inline: 1rem;
   color: #ffffff;
-  /* Deep navy hall with the competition-red brush sweeping in from the start corner. */
+  /* Deep navy hall (band tokens) with the competition-red brush sweeping in from the start corner. */
   background:
     radial-gradient(130% 135% at 0% 0%, color-mix(in srgb, var(--ak-600) 40%, transparent), transparent 52%),
     linear-gradient(245deg, transparent 42%, color-mix(in srgb, var(--ak-600) 22%, transparent) 60%, transparent 76%),
-    linear-gradient(200deg, #18233f 0%, #0e1526 55%, #0a101f 100%);
+    linear-gradient(200deg, var(--band-top) 0%, var(--band-mid) 55%, var(--band-deep) 100%);
 }
 
 @utility page-title {
