@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronRight, ClipboardCheck, Info, Users } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Info, Users } from "lucide-react";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -151,24 +151,23 @@ export function SessionReport({
           <p className="mt-2 text-center text-[12px] font-bold text-ink-subtle">نمایش {toPersianDigits(String(entries.length))} هنرجو</p>
         </section>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="flex items-center gap-2">
           <Button
             variant="outline"
-            className="h-12 rounded-xl text-[12px] font-semibold"
+            className="h-11 flex-1 rounded-xl"
             render={<Link href={`/coach/sessions/${session.id}`} />}
             nativeButton={false}
           >
-            <ChevronRight data-icon="inline-start" aria-hidden="true" />
-            بازگشت به کلاس
+            بازگشت
           </Button>
           <Button
             variant="brand"
-            className="h-12 rounded-xl text-[12px] font-semibold"
+            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
             nativeButton={false}
           >
             <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
-            ثبت جلسه جدید
+            {marked > 0 ? "ویرایش حضور و غیاب" : "ثبت حضور و غیاب"}
           </Button>
         </div>
       </CoachSheet>

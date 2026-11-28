@@ -1,3 +1,4 @@
+import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
 import {
   type AssignBeltInput,
@@ -80,6 +81,10 @@ export function useAssignStudentBelt() {
 export function useDeleteStudent() {
   return useSWRMutation(["student", "delete"] as const, async (_key: unknown, { arg }: { arg: string }) => {
     await deleteStudent(arg);
+
+    // Same hard-delete rule as useDeleteSession: drop the profile's own caches (its attendance,
+    // membership and class cross-links share the id) before the refetch lands, so no stale row 404s.
+    await mutate((key) => Array.isArray(key) && key.includes(arg), undefined, { revalidate: false });
     await revalidateStudents();
   });
 }

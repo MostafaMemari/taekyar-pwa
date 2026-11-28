@@ -4,6 +4,7 @@ import { ChevronLeft, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState } from "react";
+import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,7 @@ export function StudentDetailActions({
   const confirmDelete = async () => {
     try {
       await remove.trigger(studentId);
+      toast.success("پروفایل هنرجو حذف شد");
       setDeleteOpen(false);
       router.push("/coach/students");
     } catch (error) {

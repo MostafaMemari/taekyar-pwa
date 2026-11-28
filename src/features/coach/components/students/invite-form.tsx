@@ -4,6 +4,7 @@ import { CircleAlert, ClipboardList, IdCard, Send, ShieldCheck, UserPlus } from 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { Button } from "@/components/ui/button";
@@ -64,6 +65,7 @@ export function InviteForm() {
 
     try {
       await send.trigger(nationalCode);
+      toast.success("دعوت نامه ارسال شد");
       router.push("/coach/invitations");
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) router.replace("/login");

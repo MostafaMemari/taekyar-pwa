@@ -55,11 +55,13 @@ export function StudentForm({
     try {
       if (mode === "edit" && student) {
         await update.trigger({ id: student.id, input: studentFormToUpdateInput(values) });
+        toast.success("اطلاعات هنرجو به روز شد");
         router.push(`/coach/students/${student.id}`);
         return;
       }
 
       const studentId = await create.trigger(studentFormToInput(values));
+      toast.success("هنرجو ثبت شد");
 
       // The student already exists, so an enrollment failure only toasts; blocking here would
       // invite a resubmit that the backend rejects as a duplicate national code.
