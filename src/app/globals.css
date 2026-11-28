@@ -267,17 +267,17 @@ html[data-font="iranyekan"] {
 
 :root,
 [data-accent="crimson"] {
-  --ak-50: #fff1f5;
-  --ak-100: #ffe4ec;
-  --ak-200: #ffc7d8;
-  --ak-300: #fb9bbb;
-  --ak-400: #f66595;
-  --ak-500: #e92e6f;
-  --ak-600: #ce004f;
-  --ak-700: #ac0143;
-  --ak-800: #8b0639;
-  --ak-900: #740a34;
-  --ak-950: #4a021d;
+  --ak-50: #fff1f2;
+  --ak-100: #ffe4e6;
+  --ak-200: #fecdd3;
+  --ak-300: #fda4af;
+  --ak-400: #fb7185;
+  --ak-500: #f43f5e;
+  --ak-600: #e11d48;
+  --ak-700: #be123c;
+  --ak-800: #9f1239;
+  --ak-900: #881337;
+  --ak-950: #4c0519;
 }
 
 [data-accent="orange"] {
@@ -694,7 +694,11 @@ html[data-font="iranyekan"] {
   padding-block: max(1rem, env(safe-area-inset-top)) 2.75rem;
   padding-inline: 1rem;
   color: #ffffff;
-  background: radial-gradient(140% 120% at 100% 0%, color-mix(in srgb, var(--ak-600) 34%, transparent), transparent 55%), #0e1113;
+  /* Deep navy hall with the competition-red brush sweeping in from the start corner. */
+  background:
+    radial-gradient(130% 135% at 0% 0%, color-mix(in srgb, var(--ak-600) 40%, transparent), transparent 52%),
+    linear-gradient(245deg, transparent 42%, color-mix(in srgb, var(--ak-600) 22%, transparent) 60%, transparent 76%),
+    linear-gradient(200deg, #18233f 0%, #0e1526 55%, #0a101f 100%);
 }
 
 @utility page-title {

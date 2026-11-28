@@ -11,7 +11,18 @@ import { currentFeeMonth } from "@/features/coach/lib/fee-api";
 import { pickNextSession } from "@/features/coach/lib/next-session";
 import { cn } from "@/lib/utils";
 
-const TILE = "flex w-full flex-col items-center gap-1.5 rounded-2xl py-2 transition-colors active:bg-muted/60";
+type TileTone = "danger" | "warning" | "info" | "success" | "brand";
+
+const TILE_TONES: Record<TileTone, string> = {
+  danger: "bg-danger-soft text-danger",
+  warning: "bg-warning-soft text-warning",
+  info: "bg-info-soft text-info",
+  success: "bg-success-soft text-success",
+  brand: "bg-brand-50 text-accent-ink",
+};
+
+const TILE =
+  "flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl border border-[var(--card-line)] bg-card py-3.5 shadow-[var(--card-shadow)] transition-transform active:scale-[0.98]";
 
 export function DashboardQuickGrid() {
   const [now] = useState(() => new Date());
@@ -26,25 +37,25 @@ export function DashboardQuickGrid() {
   );
   const attendanceHref = next ? `/coach/sessions/${next.session.id}/attendance` : "/coach/sessions";
 
-  const tiles: { label: string; icon: typeof Users; href?: string; fee?: true }[] = [
-    { label: "هنرجویان", icon: Users, href: "/coach/students" },
-    { label: "کلاس ها", icon: CalendarDays, href: "/coach/sessions" },
-    { label: "حضور و غیاب", icon: ClipboardCheck, href: attendanceHref },
-    { label: "شهریه", icon: Wallet, fee: true },
-    { label: "گزارش ها", icon: ChartColumn, href: "/coach/students/absences" },
-    { label: "آزمون فدراسیون", icon: Medal, href: "/coach/exams" },
+  const tiles: { label: string; icon: typeof Users; tone: TileTone; href?: string; fee?: true }[] = [
+    { label: "هنرجویان", icon: Users, tone: "danger", href: "/coach/students" },
+    { label: "کلاس ها", icon: CalendarDays, tone: "warning", href: "/coach/sessions" },
+    { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: attendanceHref },
+    { label: "شهریه", icon: Wallet, tone: "success", fee: true },
+    { label: "گزارش ها", icon: ChartColumn, tone: "info", href: "/coach/students/absences" },
+    { label: "آزمون فدراسیون", icon: Medal, tone: "brand", href: "/coach/exams" },
   ];
 
   return (
     <>
-      <ul className="grid grid-cols-3">
+      <ul className="grid grid-cols-3 gap-2.5">
         {tiles.map((tile) => {
           const tileBody = (
             <>
-              <span className="grid size-11 place-items-center rounded-full bg-muted text-ink-body">
-                <tile.icon className="size-[18px]" aria-hidden="true" />
+              <span className={cn("grid size-12 place-items-center rounded-2xl", TILE_TONES[tile.tone])}>
+                <tile.icon className="size-[22px]" aria-hidden="true" />
               </span>
-              <span className="text-[12px] font-medium text-ink-muted">{tile.label}</span>
+              <span className="text-[12px] leading-4 font-bold text-ink">{tile.label}</span>
             </>
           );
 
@@ -55,7 +66,7 @@ export function DashboardQuickGrid() {
                   {tileBody}
                 </Link>
               ) : (
-                <button type="button" className={cn(TILE, "cursor-pointer")} onClick={() => setPayOpen(true)}>
+                <button type="button" className={TILE} onClick={() => setPayOpen(true)}>
                   {tileBody}
                 </button>
               )}

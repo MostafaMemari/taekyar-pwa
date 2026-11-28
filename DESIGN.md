@@ -12,12 +12,12 @@ Disciplined, exact, quietly ceremonial.
 
 ## World
 
-The dojang — the training hall: mats, the evening dark of practice hours, the rank ceremony. Surfaces stay neutral (grey ramps in `globals.css`); the world shows in the accent, the dark coach band and the belt motif, not in tinted backgrounds.
+The dojang at contest hour: the deep navy hall, the white sheet, the red of the fight. Surfaces stay neutral (grey ramps in `globals.css`); the world shows in the navy coach band with its red brush wash, the competition-red accent and the belt motif, not in tinted backgrounds.
 
 ## Identity anchors
 
-- **Accent.** One crimson (`--ak-*` ramp / `brand-*`). It marks the primary action, selection and the one number that matters. No second accent.
-- **The dark coach band.** The evening-hall moment: a dark band with one corner accent wash (`coach-band` in `globals.css`). It is the single rich surface of the app; everything else stays quiet.
+- **Accent.** One competition red (`--ak-*` ramp / `brand-*`, the default preset). It marks the primary action, selection and the one number that matters. It is switchable from settings, and the navy band stays fixed beneath whatever accent the user picks. The quick-access tiles reuse the semantic status tints (`danger`/`warning`/`info`/`success`) already in the token set for their icon chips; no new hue is invented for them.
+- **The dark coach band.** The evening-hall moment: a deep navy band (fixed, never accent-dependent) with one competition-red brush wash sweeping in from the start corner (`coach-band` in `globals.css`). It is the single rich surface of the app; everything else stays quiet.
 - **The belt motif.** `BeltStrip`, `BeltGlyph`, `BeltWatermark`, `BeltMotif` (in `src/components/shared/taekyar-mark.tsx`) appear only where rank is the subject — belt pickers, belt states, rank lines, the welcome watermark. Nowhere decorative.
 - **Type.** Vazirmatn only (`public/fonts`), 400/500 with 700 for emphasis. Heavy weights (extrabold) belong to titles and tile labels; small running text stays 400/500. Persian digits via `toPersianDigits`, Latin digits in the model, `tabular-nums` on figures.
 - **Radius.** Three-step preset (`کم/معمولی/گرد`) written to `--radius`; components use the shadcn semantic radii. Nested radius math: inner = outer − padding.

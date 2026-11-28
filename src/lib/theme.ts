@@ -1,5 +1,5 @@
 export const ACCENTS = [
-  { id: "crimson", label: "سرخابی" },
+  { id: "crimson", label: "قرمز" },
   { id: "orange", label: "نارنجی" },
   { id: "gold", label: "طلایی" },
   { id: "emerald", label: "زمردی" },
@@ -9,7 +9,7 @@ export const ACCENTS = [
 export type AccentId = (typeof ACCENTS)[number]["id"];
 
 export const ACCENT_SWATCH: Record<AccentId, string> = {
-  crimson: "linear-gradient(135deg, #f66595, #ce004f)",
+  crimson: "linear-gradient(135deg, #fb7185, #e11d48)",
   orange: "linear-gradient(135deg, #fb923c, #ea580c)",
   gold: "linear-gradient(135deg, #fbbf24, #d97706)",
   emerald: "linear-gradient(135deg, #34d399, #059669)",
@@ -40,7 +40,7 @@ export const STORAGE_KEYS = {
   font: "ty-font",
 } as const;
 
-export const META_THEME_COLORS = { dark: "#11151d", light: "#ce004f" } as const;
+export const META_THEME_COLORS = { dark: "#11151d", light: "#e11d48" } as const;
 
 export const THEME_INIT_SOURCE = `!function(){try{var d=document.documentElement,t=localStorage.getItem("${STORAGE_KEYS.theme}"),m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(!t&&m))d.classList.add("dark");var a=localStorage.getItem("${STORAGE_KEYS.accent}");if(a)d.setAttribute("data-accent",a);var r=localStorage.getItem("${STORAGE_KEYS.radius}");if(r)d.style.setProperty("--radius",r);var f=localStorage.getItem("${STORAGE_KEYS.font}");if(f)d.setAttribute("data-font",f)}catch(e){}}();`;
 

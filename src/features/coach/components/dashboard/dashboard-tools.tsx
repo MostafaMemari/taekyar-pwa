@@ -10,7 +10,24 @@ import { cn } from "@/lib/utils";
 
 type ToolKey = "age" | "weight";
 
-function ToolRow({ icon: Icon, label, open, onToggle }: { icon: LucideIcon; label: string; open: boolean; onToggle: () => void }) {
+const TOOL_TILES: Record<ToolKey, string> = {
+  age: "bg-info-soft text-info",
+  weight: "bg-brand-50 text-accent-ink",
+};
+
+function ToolRow({
+  icon: Icon,
+  label,
+  tone,
+  open,
+  onToggle,
+}: {
+  icon: LucideIcon;
+  label: string;
+  tone: ToolKey;
+  open: boolean;
+  onToggle: () => void;
+}) {
   return (
     <button
       type="button"
@@ -18,10 +35,10 @@ function ToolRow({ icon: Icon, label, open, onToggle }: { icon: LucideIcon; labe
       aria-expanded={open}
       className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start transition-colors active:bg-muted/60"
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted text-ink-body">
+      <span className={cn("grid size-9 shrink-0 place-items-center rounded-full", TOOL_TILES[tone])}>
         <Icon className="size-4" aria-hidden="true" />
       </span>
-      <span className="min-w-0 flex-1 text-[13px] font-semibold text-ink">{label}</span>
+      <span className="min-w-0 flex-1 text-[13px] font-bold text-ink">{label}</span>
       <ChevronDown className={cn("size-4 shrink-0 text-ink-subtle transition-transform", open && "rotate-180")} aria-hidden="true" />
     </button>
   );
@@ -37,6 +54,7 @@ export function DashboardTools() {
         <ToolRow
           icon={Cake}
           label="رده سنی هنرجو"
+          tone="age"
           open={openTool === "age"}
           onToggle={() => setOpenTool(openTool === "age" ? null : "age")}
         />
@@ -49,6 +67,7 @@ export function DashboardTools() {
         <ToolRow
           icon={Scale}
           label="رده وزنی مسابقه"
+          tone="weight"
           open={openTool === "weight"}
           onToggle={() => setOpenTool(openTool === "weight" ? null : "weight")}
         />
