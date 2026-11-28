@@ -4,7 +4,9 @@ import { ChevronLeft, Landmark } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
+import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
+import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -13,12 +15,18 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { SessionTime } from "@/features/coach/components/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { StudentSessionEnrollForm } from "@/features/coach/components/students/student-session-enroll-form";
-import { useAddClubStudent, useRemoveClubStudent, useSetClubMemberStatus } from "@/features/coach/hooks/use-club-mutations";
+import {
+  useAddClubStudent,
+  useRemoveClubStudent,
+  useSetClubBillingStart,
+  useSetClubMemberStatus,
+} from "@/features/coach/hooks/use-club-mutations";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentSessions } from "@/features/coach/hooks/use-sessions";
-import type { ClubMembershipRecord } from "@/features/coach/lib/club-api";
+import type { ClubMembershipRecord, ClubRecord } from "@/features/coach/lib/club-api";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
+import { feeMonthOfDate, feeMonthOfValue, feeMonthOptions } from "@/features/coach/lib/fee-api";
 import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliMonth } from "@/lib/jalali";
@@ -34,6 +42,7 @@ function MembershipCard({
   onRemoveClub,
   onRemoveSession,
   onReactivate,
+  onBillingEdit,
 }: {
   membership: ClubMembershipRecord;
   clubClasses: ClassSessionRecord[];
@@ -43,6 +52,7 @@ function MembershipCard({
   onRemoveClub: () => void;
   onRemoveSession: (session: ClassSessionRecord) => void;
   onReactivate: () => void;
+  onBillingEdit: () => void;
 }) {
   return (
     <Card className="gap-0 p-4">
@@ -61,6 +71,7 @@ function MembershipCard({
             {membership.isActive
               ? `عضویت از ${toJalaliMonth(membership.joinedAt)}`
               : `عضویت از ${toJalaliMonth(membership.joinedAt)} · خروج ${toJalaliMonth(membership.removedAt ?? membership.joinedAt)}`}
+            {membership.billingStart ? ` · شروع محاسبه ${toJalaliMonth(membership.billingStart)}` : ""}
           </p>
         </div>
         <StatusBadge tone={membership.isActive ? "success" : "neutral"}>{membership.isActive ? "فعال" : "غیرفعال"}</StatusBadge>
@@ -114,6 +125,14 @@ function MembershipCard({
             >
               حذف از باشگاه
             </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="col-span-2 h-10 w-full rounded-xl text-[12px] font-bold"
+              onClick={onBillingEdit}
+            >
+              اصلاح ماه شروع محاسبه شهریه
+            </Button>
           </>
         ) : (
           <Button
@@ -145,17 +164,22 @@ export function StudentMembershipsPanel({
   const { data: clubs } = useClubs();
 
   const [addOpen, setAddOpen] = useState(false);
+  const [addClubTarget, setAddClubTarget] = useState<ClubRecord | null>(null);
+  const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
   const [removeSessionOpen, setRemoveSessionOpen] = useState(false);
   const [removeSession, setRemoveSession] = useState<ClassSessionRecord | null>(null);
   const [removeClubOpen, setRemoveClubOpen] = useState(false);
   const [removeClubTarget, setRemoveClubTarget] = useState<ClubMembershipRecord | null>(null);
+  const [reactivateTarget, setReactivateTarget] = useState<ClubMembershipRecord | null>(null);
+  const [billingEditTarget, setBillingEditTarget] = useState<ClubMembershipRecord | null>(null);
 
   const joinClub = useAddClubStudent();
   const leaveSession = useRemoveSessionStudent(removeSession?.id ?? "");
   const removeClub = useRemoveClubStudent();
   const setMemberStatus = useSetClubMemberStatus();
+  const setBillingStart = useSetClubBillingStart();
 
   const sessionList = sessions.data ?? [];
   const activeMemberships = memberships.filter((membership) => membership.isActive);
@@ -168,11 +192,42 @@ export function StudentMembershipsPanel({
 
   const joinClubNow = async (clubId: string) => {
     try {
-      await joinClub.trigger({ clubId, studentId });
+      await joinClub.trigger({ clubId, studentId, billing: feeMonthOfValue(billingChoice) ?? undefined });
       toast.success("هنرجو به باشگاه اضافه شد");
       setAddOpen(false);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) router.replace("/login");
+    }
+  };
+
+  const reactivateNow = async () => {
+    if (!reactivateTarget) return;
+    try {
+      await setMemberStatus.trigger({
+        clubId: reactivateTarget.club.id,
+        studentId,
+        isActive: true,
+        billing: feeMonthOfValue(billingChoice) ?? undefined,
+      });
+      toast.success("عضویت باشگاه دوباره فعال شد");
+      setReactivateTarget(null);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) router.replace("/login");
+      toast.error(apiErrorMessage(error));
+    }
+  };
+
+  const billingEditNow = async () => {
+    if (!billingEditTarget) return;
+    const billing = feeMonthOfValue(billingChoice);
+    if (!billing) return;
+    try {
+      await setBillingStart.trigger({ clubId: billingEditTarget.club.id, studentId, billing });
+      toast.success("ماه شروع محاسبه شهریه به روز شد");
+      setBillingEditTarget(null);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) router.replace("/login");
+      toast.error(apiErrorMessage(error));
     }
   };
 
@@ -209,16 +264,6 @@ export function StudentMembershipsPanel({
     }
   };
 
-  const reactivateNow = async (membership: ClubMembershipRecord) => {
-    try {
-      await setMemberStatus.trigger({ clubId: membership.club.id, studentId, isActive: true });
-      toast.success("عضویت باشگاه دوباره فعال شد");
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) router.replace("/login");
-      toast.error(apiErrorMessage(error));
-    }
-  };
-
   if (isLoading) {
     return (
       <output className="flex flex-col gap-2.5" aria-busy="true" aria-label="در حال بارگذاری عضویت ها">
@@ -248,7 +293,18 @@ export function StudentMembershipsPanel({
         setRemoveSession(session);
         setRemoveSessionOpen(true);
       }}
-      onReactivate={() => void reactivateNow(membership)}
+      onReactivate={() => {
+        setReactivateTarget(membership);
+        setBillingChoice(null);
+      }}
+      onBillingEdit={() => {
+        setBillingEditTarget(membership);
+        setBillingChoice(
+          membership.billingStart
+            ? `${feeMonthOfDate(membership.billingStart)?.year}-${feeMonthOfDate(membership.billingStart)?.month}`
+            : null,
+        );
+      }}
     />
   );
 
@@ -278,22 +334,64 @@ export function StudentMembershipsPanel({
         افزودن به باشگاه
       </Button>
 
-      <SheetFrame open={addOpen} onOpenChange={setAddOpen} title="افزودن به باشگاه" description="یک باشگاه فعال برای عضویت انتخاب کنید">
-        <div className="mt-3 flex flex-col gap-2">
-          {clubs === undefined ? (
-            [0, 1, 2].map((row) => <Skeleton key={row} className="h-12 w-full rounded-xl" />)
-          ) : joinableClubs.length === 0 ? (
-            <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
-              باشگاه فعالی برای افزودن وجود ندارد
+      <SheetFrame
+        open={addOpen}
+        onOpenChange={(open) => {
+          setAddOpen(open);
+          if (!open) return;
+          // A fresh open starts at the club list; the exit animation keeps the last view.
+          setAddClubTarget(null);
+          setBillingChoice(null);
+        }}
+        title="افزودن به باشگاه"
+        description={addClubTarget ? "ماه شروع محاسبه شهریه این عضویت را تعیین کنید" : "یک باشگاه فعال برای عضویت انتخاب کنید"}
+      >
+        {clubs === undefined ? (
+          <div className="mt-3 flex flex-col gap-2">
+            {[0, 1, 2].map((row) => (
+              <Skeleton key={row} className="h-12 w-full rounded-xl" />
+            ))}
+          </div>
+        ) : addClubTarget ? (
+          <div className="mt-3 flex flex-col gap-3">
+            <AuthField label="شروع محاسبه شهریه از" hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود">
+              <AuthSelect
+                value={billingChoice}
+                onValueChange={setBillingChoice}
+                placeholder="ماه جاری (پیش فرض)"
+                options={feeMonthOptions(24)}
+                itemGap
+              />
+            </AuthField>
+            <p className="rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+              عضویت {addClubTarget.name} از ماه انتخاب شده در محاسبات شهریه لحاظ می شود؛ ماه های قبل از آن بدهی نیستند
             </p>
-          ) : (
-            joinableClubs.map((club) => (
+            <AuthFormError message={joinClub.error ? apiErrorMessage(joinClub.error) : ""} />
+            <Button
+              type="button"
+              variant="brand"
+              className="h-11 w-full rounded-xl text-[12px] font-bold"
+              disabled={joinClub.isMutating}
+              onClick={() => void joinClubNow(addClubTarget.id)}
+            >
+              افزودن به باشگاه
+            </Button>
+          </div>
+        ) : joinableClubs.length === 0 ? (
+          <p className="mt-3 rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+            باشگاه فعالی برای افزودن وجود ندارد
+          </p>
+        ) : (
+          <div className="mt-3 flex flex-col gap-2">
+            {joinableClubs.map((club) => (
               <button
                 key={club.id}
                 type="button"
-                disabled={joinClub.isMutating}
-                className="flex w-full items-center gap-2.5 rounded-xl border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50 disabled:pointer-events-none disabled:opacity-50"
-                onClick={() => void joinClubNow(club.id)}
+                className="flex w-full items-center gap-2.5 rounded-xl border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
+                onClick={() => {
+                  setAddClubTarget(club);
+                  setBillingChoice(null);
+                }}
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-info-soft text-info">
                   <Landmark className="size-4" aria-hidden="true" />
@@ -301,10 +399,9 @@ export function StudentMembershipsPanel({
                 <span className="min-w-0 flex-1 truncate text-[13px] font-extrabold text-ink-body">{club.name}</span>
                 <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
               </button>
-            ))
-          )}
-        </div>
-        <AuthFormError message={joinClub.error ? apiErrorMessage(joinClub.error) : ""} />
+            ))}
+          </div>
+        )}
       </SheetFrame>
 
       <SheetFrame
@@ -336,6 +433,73 @@ export function StudentMembershipsPanel({
             onClick={() => void removeSessionNow()}
           >
             {leaveSession.isMutating ? "در حال حذف..." : "حذف از کلاس"}
+          </Button>
+        </SheetActions>
+      </SheetFrame>
+
+      <SheetFrame
+        open={reactivateTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setReactivateTarget(null);
+        }}
+        title="فعال سازی مجدد عضویت"
+        description={reactivateTarget?.club.name ?? ""}
+      >
+        <p className="mt-3 rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+          بازگشت، یک دوره عضویت تازه است؛ ماه های فاصله تا امروز بدهی محسوب نمی شوند و سوابق مالی دوره قبل باقی می ماند
+        </p>
+        <AuthField label="شروع محاسبه شهریه از" hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود" className="mt-3">
+          <AuthSelect
+            value={billingChoice}
+            onValueChange={setBillingChoice}
+            placeholder="ماه جاری (پیش فرض)"
+            options={feeMonthOptions(24)}
+            itemGap
+          />
+        </AuthField>
+        <AuthFormError message={setMemberStatus.error ? apiErrorMessage(setMemberStatus.error) : ""} />
+        <SheetActions onSecondary={() => setReactivateTarget(null)} secondaryDisabled={setMemberStatus.isMutating}>
+          <Button
+            variant="brand"
+            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            disabled={setMemberStatus.isMutating}
+            onClick={() => void reactivateNow()}
+          >
+            {setMemberStatus.isMutating ? "در حال فعال سازی..." : "فعال سازی عضویت"}
+          </Button>
+        </SheetActions>
+      </SheetFrame>
+
+      <SheetFrame
+        open={billingEditTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setBillingEditTarget(null);
+        }}
+        title="اصلاح ماه شروع محاسبه"
+        description={billingEditTarget?.club.name ?? ""}
+      >
+        <AuthField
+          label="شروع محاسبه شهریه از"
+          hint="دوره های پرداخت نشده قبل از این ماه حذف می شوند؛ دوره های دارای پرداخت و سوابق مالی حفظ می شوند"
+          className="mt-3"
+        >
+          <AuthSelect
+            value={billingChoice}
+            onValueChange={setBillingChoice}
+            placeholder="انتخاب ماه و سال"
+            options={feeMonthOptions(24)}
+            itemGap
+          />
+        </AuthField>
+        <AuthFormError message={setBillingStart.error ? apiErrorMessage(setBillingStart.error) : ""} />
+        <SheetActions onSecondary={() => setBillingEditTarget(null)} secondaryDisabled={setBillingStart.isMutating}>
+          <Button
+            variant="brand"
+            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            disabled={setBillingStart.isMutating || !billingChoice}
+            onClick={() => void billingEditNow()}
+          >
+            {setBillingStart.isMutating ? "در حال ذخیره..." : "ذخیره ماه شروع"}
           </Button>
         </SheetActions>
       </SheetFrame>

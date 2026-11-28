@@ -9,8 +9,10 @@ import {
   createClub,
   deleteClub,
   removeStudentFromClub,
+  setClubBillingStart,
   updateClub,
 } from "@/features/coach/lib/club-api";
+import type { FeeMonth } from "@/features/coach/lib/fee-api";
 import { revalidateResource } from "@/lib/api/swr";
 
 // Any club write can change the list, a detail record and the member counts, so the whole club branch is revalidated.
@@ -19,9 +21,11 @@ const revalidateClubs = () => mutate((key) => Array.isArray(key) && key[0] === "
 export function useAddClubStudent() {
   return useSWRMutation(
     ["club", "members", "add"] as const,
-    async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string } }) => {
-      await addStudentToClub(arg.clubId, arg.studentId);
+    async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string; billing?: FeeMonth } }) => {
+      await addStudentToClub(arg.clubId, arg.studentId, arg.billing);
       await revalidateResource("club");
+      // A new member changes the debtor math of that club right away.
+      await revalidateResource("fee");
     },
   );
 }
@@ -30,9 +34,11 @@ export function useAddClubStudent() {
 export function useSetClubMemberStatus() {
   return useSWRMutation(
     ["club", "members", "status-set"] as const,
-    async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string; isActive: boolean } }) => {
-      await changeClubMemberStatus(arg.clubId, arg.studentId, arg.isActive);
+    async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string; isActive: boolean; billing?: FeeMonth } }) => {
+      await changeClubMemberStatus(arg.clubId, arg.studentId, arg.isActive, arg.billing);
       await revalidateResource("club");
+      // Reactivation opens a new billing window, so the debtor math of the club moves too.
+      await revalidateResource("fee");
     },
   );
 }
@@ -75,6 +81,18 @@ export function useChangeClubStatus() {
     await changeClubStatus(arg.id, arg.isActive);
     await revalidateResource("club");
   });
+}
+
+export function useSetClubBillingStart() {
+  return useSWRMutation(
+    ["club", "members", "billing-start"] as const,
+    async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string; billing: FeeMonth } }) => {
+      await setClubBillingStart(arg.clubId, arg.studentId, arg.billing);
+      // Periods before the new start are dropped and later ones re-priced, so all fee views move.
+      await revalidateResource("fee");
+      await revalidateResource("student");
+    },
+  );
 }
 
 export function useDeleteClub() {

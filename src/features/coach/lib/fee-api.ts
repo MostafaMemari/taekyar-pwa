@@ -132,8 +132,37 @@ export function fetchClubFeeRates(clubId: string): Promise<ClubFeeRateRecord[]> 
   return authRequest<ClubFeeRateRecord[]>(`club/${clubId}/fee/rates`);
 }
 
-export function saveClubFee(clubId: string, monthlyAmount: number): Promise<void> {
-  return authRequest<unknown>(`club/${clubId}/fee`, { method: "put", json: { monthlyAmount } }).then(() => undefined);
+export function saveClubFee(clubId: string, monthlyAmount: number, effective?: FeeMonth): Promise<void> {
+  return authRequest<unknown>(`club/${clubId}/fee`, {
+    method: "put",
+    json: { monthlyAmount, ...(effective && { effectiveYear: effective.year, effectiveMonth: effective.month }) },
+  }).then(() => undefined);
+}
+
+// Month choices for «شروع محاسبه شهریه» / «شروع اعتبار نرخ»: the months behind today. The current
+// month is the default and never appears as a pick.
+export function feeMonthOptions(monthsBack = 24): Array<{ value: string; label: string; month: FeeMonth }> {
+  const now = currentFeeMonth();
+  const options: Array<{ value: string; label: string; month: FeeMonth }> = [];
+
+  for (let back = monthsBack; back >= 1; back--) {
+    const index = now.year * 12 + (now.month - 1) - back;
+    const year = Math.floor(index / 12);
+    const month = (index % 12) + 1;
+    options.push({
+      value: `${year}-${month}`,
+      label: `${JALALI_MONTHS[month - 1]} ${toPersianDigits(String(year))}`,
+      month: { year, month },
+    });
+  }
+
+  return options;
+}
+
+export function feeMonthOfValue(value: string | null | undefined): FeeMonth | null {
+  if (!value) return null;
+  const [year, month] = value.split("-").map(Number);
+  return Number.isFinite(year) && Number.isFinite(month) ? { year, month } : null;
 }
 
 export function fetchFeePayments(

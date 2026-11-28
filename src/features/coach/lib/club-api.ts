@@ -1,5 +1,6 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
 import type { Gender } from "@/features/coach/lib/coach-data";
+import type { FeeMonth } from "@/features/coach/lib/fee-api";
 
 export type ClubRecord = {
   id: string;
@@ -40,6 +41,8 @@ export type ClubMembershipRecord = {
   joinedAt: string;
   isActive: boolean;
   removedAt: string | null;
+  // First day of the month this membership bills from; null falls back to the join month.
+  billingStart?: string | null;
   club: ClubRecord;
 };
 
@@ -66,8 +69,11 @@ export function updateClub(id: string, input: ClubInput): Promise<ClubRecord> {
   return authRequest<ClubResponse>(`club/${id}`, { method: "patch", json: input }).then((result) => result.club);
 }
 
-export function addStudentToClub(id: string, studentId: string): Promise<void> {
-  return authRequest<unknown>(`club/${id}/students`, { method: "post", json: { studentId } }).then(() => undefined);
+export function addStudentToClub(id: string, studentId: string, billing?: FeeMonth): Promise<void> {
+  return authRequest<unknown>(`club/${id}/students`, {
+    method: "post",
+    json: { studentId, ...(billing && { billingYear: billing.year, billingMonth: billing.month }) },
+  }).then(() => undefined);
 }
 
 export type ClubMemberRecord = {
@@ -99,8 +105,18 @@ export function fetchClubMembersPage(id: string, page: number, isActive: boolean
   }));
 }
 
-export function changeClubMemberStatus(id: string, studentId: string, isActive: boolean): Promise<void> {
-  return authRequest<unknown>(`club/${id}/students/${studentId}/status`, { method: "patch", json: { isActive } }).then(() => undefined);
+export function changeClubMemberStatus(id: string, studentId: string, isActive: boolean, billing?: FeeMonth): Promise<void> {
+  return authRequest<unknown>(`club/${id}/students/${studentId}/status`, {
+    method: "patch",
+    json: { isActive, ...(isActive && billing && { billingYear: billing.year, billingMonth: billing.month }) },
+  }).then(() => undefined);
+}
+
+export function setClubBillingStart(clubId: string, studentId: string, billing: FeeMonth): Promise<void> {
+  return authRequest<unknown>(`club/${clubId}/fee/students/${studentId}/billing-start`, {
+    method: "patch",
+    json: { year: billing.year, month: billing.month },
+  }).then(() => undefined);
 }
 
 export function changeClubStatus(id: string, isActive: boolean): Promise<void> {

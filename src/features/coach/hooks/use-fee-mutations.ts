@@ -1,6 +1,7 @@
 import useSWRMutation from "swr/mutation";
 import {
   cancelFeePayment,
+  type FeeMonth,
   type RecordFeePaymentInput,
   recordFeePayment,
   refundFeePayment,
@@ -13,11 +14,14 @@ const revalidateFees = () => revalidateResource("fee");
 const revalidateStudents = () => revalidateResource("student");
 
 export function useSaveClubFee() {
-  return useSWRMutation(["fee", "save"] as const, async (_key: unknown, { arg }: { arg: { clubId: string; monthlyAmount: number } }) => {
-    await saveClubFee(arg.clubId, arg.monthlyAmount);
-    await revalidateFees();
-    await revalidateStudents();
-  });
+  return useSWRMutation(
+    ["fee", "save"] as const,
+    async (_key: unknown, { arg }: { arg: { clubId: string; monthlyAmount: number; effective?: FeeMonth } }) => {
+      await saveClubFee(arg.clubId, arg.monthlyAmount, arg.effective);
+      await revalidateFees();
+      await revalidateStudents();
+    },
+  );
 }
 
 export function useRecordFeePayment() {

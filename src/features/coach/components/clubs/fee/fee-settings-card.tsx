@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
+import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
+import { AuthSelect } from "@/components/shared/auth-select";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,7 +15,7 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useClubFee } from "@/features/coach/hooks/use-fee";
 import { useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
-import { currentFeeMonth, feeMonthLabel, feeRateState, nextFeeMonth } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthLabel, feeMonthOfValue, feeMonthOptions, feeRateState, nextFeeMonth } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
@@ -24,18 +26,25 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
   const save = useSaveClubFee();
   // Stays null until the coach types, so the stored amount shows through untouched.
   const [amount, setAmount] = useState<string | null>(null);
+  // null keeps the API default: a first rate lands in the current month, later ones in the next.
+  const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
+  const effective = feeMonthOfValue(effectiveChoice);
 
   const value = amount ?? (fee ? String(Math.trunc(Number(fee.monthlyAmount))) : "");
   const parsed = Number(value);
   const canSave = value !== "" && Number.isFinite(parsed) && parsed > 0;
 
   const submit = async () => {
-    // A stale rate is charged as a new row from next month; the toast says so.
-    const staleRate = fee ? feeRateState(fee) === "stale" : false;
     try {
-      await save.trigger({ clubId, monthlyAmount: parsed });
+      await save.trigger({ clubId, monthlyAmount: parsed, effective: effective ?? undefined });
       setAmount(null);
-      toast.success(staleRate ? `نرخ جدید از ${feeMonthLabel(nextFeeMonth(currentFeeMonth()))} اعمال می شود` : "شهریه ذخیره شد");
+      toast.success(
+        effective
+          ? `نرخ جدید از ${feeMonthLabel(effective)} اعمال می شود`
+          : fee && feeRateState(fee) === "stale"
+            ? `نرخ جدید از ${feeMonthLabel(nextFeeMonth(currentFeeMonth()))} اعمال می شود`
+            : "شهریه ذخیره شد",
+      );
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -75,6 +84,15 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
                 </Button>
               </div>
             </AuthField>
+            <AuthField label="شروع اعتبار این نرخ از" hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند">
+              <AuthSelect
+                value={effectiveChoice}
+                onValueChange={setEffectiveChoice}
+                placeholder={fee ? `ماه بعد (${feeMonthLabel(nextFeeMonth(currentFeeMonth()))})` : "ماه جاری (پیش فرض)"}
+                options={feeMonthOptions(12)}
+                itemGap
+              />
+            </AuthField>
             {fee ? null : (
               <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
                 شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود
@@ -89,11 +107,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
                     : `نرخ فعلی از ${toJalaliDate(fee.effectiveFrom)} فعال است`}
               </p>
             ) : null}
-            {save.error ? (
-              <p role="alert" className="rounded-xl bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger">
-                {apiErrorMessage(save.error)}
-              </p>
-            ) : null}
+            <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
           </>
         )}
       </Card>
