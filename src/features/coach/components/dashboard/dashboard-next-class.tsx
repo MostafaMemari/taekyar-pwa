@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarX2, ClipboardCheck, Clock, MapPin } from "lucide-react";
+import { CalendarX2, ChevronLeft, Clock, MapPin } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -46,7 +46,7 @@ export function DashboardNextClass() {
         }
       />
       <Card className={cn("relative gap-0 overflow-hidden p-0", live && "bg-success-soft/40")}>
-        {/* The competition-red corner wedge: the card's signature mark from the reference design. */}
+        {/* The accent corner wedge: the card's signature mark from the reference design. */}
         <span className="absolute -top-8 -start-8 size-16 rounded-full bg-gradient-to-bl from-brand-400 to-brand-700" aria-hidden="true" />
 
         {isLoading && !data ? (
@@ -70,12 +70,16 @@ export function DashboardNextClass() {
             <p className="text-center text-[12px] font-medium text-ink-subtle">امروز کلاسی ندارید</p>
           </div>
         ) : (
-          <div className="relative flex items-center gap-3 px-4 py-3.5">
+          /* One tappable card to the class itself; attendance stays on the quick tile and the class page. */
+          <Link
+            href={`/coach/sessions/${next.session.id}`}
+            className="relative flex items-center gap-3 px-4 py-3.5 transition-colors active:bg-muted/50"
+          >
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-50 text-accent-ink">
               <Clock className="size-5" aria-hidden="true" />
             </span>
 
-            <Link href={`/coach/sessions/${next.session.id}`} className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1">
               <b className="block truncate text-[14px] font-extrabold text-ink">{next.session.name}</b>
               <span className="mt-1 flex items-center gap-2 text-[12px] font-medium text-ink-subtle tabular-nums">
                 <span className="shrink-0">
@@ -93,19 +97,10 @@ export function DashboardNextClass() {
                   </span>
                 ) : null}
               </span>
-            </Link>
+            </span>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={`ثبت حضور و غیاب ${next.session.name}`}
-              className="size-11 shrink-0 rounded-full bg-brand-50 text-accent-ink hover:bg-brand-100 hover:text-accent-ink"
-              render={<Link href={`/coach/sessions/${next.session.id}/attendance`} />}
-              nativeButton={false}
-            >
-              <ClipboardCheck />
-            </Button>
-          </div>
+            <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+          </Link>
         )}
       </Card>
     </section>
