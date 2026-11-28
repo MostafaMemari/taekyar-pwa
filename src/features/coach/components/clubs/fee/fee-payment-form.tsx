@@ -43,7 +43,11 @@ export function FeePaymentForm({
 }) {
   const router = useRouter();
   const [pickedClubId, setPickedClubId] = useState<string | null>(null);
-  const activeClubId = pickedClubId ?? clubId;
+  // An inactive preset (the dashboard hands over clubs[0]) must not host the payment form; the first
+  // active club takes over until the coach picks one. Derived, so late-arriving clubs still land.
+  const presetClub = (clubs ?? []).find((club) => club.id === clubId);
+  const activeClubId =
+    pickedClubId ?? (presetClub && !presetClub.isActive ? ((clubs ?? []).find((club) => club.isActive)?.id ?? clubId) : clubId);
   const fixedStudent = initialStudentId !== undefined;
   const [search, setSearch] = useState("");
   const [term, setTerm] = useState("");

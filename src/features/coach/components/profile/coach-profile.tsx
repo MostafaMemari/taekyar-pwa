@@ -143,7 +143,7 @@ export function CoachProfile() {
                     {row.belt ? (
                       belt && beltKey ? (
                         <>
-                          <BeltStrip color={belt.color} knotColor="#111827" stripes={belt.stripeCount} className="size-auto w-9" />
+                          <BeltStrip color={belt.color} stripes={belt.stripeCount} className="size-auto w-9" />
                           <span>{coachBeltLabel(beltKey)}</span>
                         </>
                       ) : (
