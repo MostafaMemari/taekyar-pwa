@@ -111,7 +111,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-info-soft hover:text-info"
+                        className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-info-soft hover:text-info after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
                         aria-label={`برگشت وجه پرداخت ${payment.student.fullName}`}
                         onClick={() => {
                           setRefundReason("");
@@ -124,7 +124,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger"
+                        className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
                         aria-label={`لغو پرداخت ${payment.student.fullName}`}
                         onClick={() => {
                           setCancelReason("");

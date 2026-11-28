@@ -3,6 +3,7 @@
 import { EllipsisVertical, Plus, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
@@ -13,7 +14,7 @@ import { SessionSaveSheet } from "@/features/coach/components/sessions/session-s
 import { useClub, useClubStudentCount } from "@/features/coach/hooks/use-clubs";
 import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
 import type { ClubRecord } from "@/features/coach/lib/club-api";
-import { apiErrorMessage } from "@/lib/api/client";
+import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 import { ClubBand } from "./club-band";
 import { ClubClasses } from "./club-classes";
@@ -30,19 +31,30 @@ export function ClubDetail({ clubId }: { clubId: string }) {
   const readError = error ?? countError;
 
   if (readError) {
+    const missing = readError instanceof ApiError && readError.status === 404;
+
     return (
       <main className="px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <CoachPageHeader title="مشخصات باشگاه" backHref="/coach/clubs" />
-
-        <ErrorState
-          className="mt-4"
-          title="خواندن باشگاه انجام نشد"
-          message={apiErrorMessage(readError)}
-          onRetry={() => {
-            void mutate();
-            void mutateCount();
-          }}
-        />
+        {missing ? (
+          <NotFoundScreen
+            className="mt-4"
+            title="این باشگاه پیدا نشد"
+            description="باشگاهی با این نشانی در فهرست شما نیست. ممکن است حذف شده باشد"
+            backHref="/coach/clubs"
+            backLabel="بازگشت به باشگاه ها"
+          />
+        ) : (
+          <ErrorState
+            className="mt-4"
+            title="خواندن باشگاه انجام نشد"
+            message={apiErrorMessage(readError)}
+            onRetry={() => {
+              void mutate();
+              void mutateCount();
+            }}
+          />
+        )}
       </main>
     );
   }

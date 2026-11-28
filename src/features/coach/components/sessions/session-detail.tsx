@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { toast } from "@/components/ding-toaster";
+import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -44,10 +45,22 @@ export function SessionDetailView({ sessionId }: { sessionId: string }) {
   const { data: session, error, mutate } = useSession(sessionId);
 
   if (error) {
+    const missing = error instanceof ApiError && error.status === 404;
+
     return (
       <main className="px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <CoachPageHeader title="مشخصات کلاس" backHref="/coach/sessions" />
-        <ErrorState className="mt-4" title="خواندن کلاس انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
+        {missing ? (
+          <NotFoundScreen
+            className="mt-4"
+            title="این کلاس پیدا نشد"
+            description="کلاسی با این نشانی در فهرست شما نیست. ممکن است حذف شده باشد"
+            backHref="/coach/sessions"
+            backLabel="بازگشت به کلاس ها"
+          />
+        ) : (
+          <ErrorState className="mt-4" title="خواندن کلاس انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
+        )}
       </main>
     );
   }

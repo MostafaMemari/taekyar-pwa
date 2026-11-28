@@ -169,7 +169,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger"
+                    className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
                     aria-label={
                       member.isActive ? `غیرفعال کردن عضویت ${member.student.fullName}` : `فعال کردن عضویت ${member.student.fullName}`
                     }
@@ -186,7 +186,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger"
+                      className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
                       aria-label={`حذف ${member.student.fullName} از باشگاه`}
                       onClick={() => openRemoveConfirm(member)}
                     >
