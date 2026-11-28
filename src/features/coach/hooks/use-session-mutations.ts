@@ -65,6 +65,8 @@ export function useRemoveSessionStudent(sessionId: string) {
   return useSWRMutation(["session", "students", "remove", sessionId] as const, async (_key: unknown, { arg }: { arg: string }) => {
     await removeStudentFromSession(sessionId, arg);
     await revalidateResource("session");
+    // Mirrors the add hook: cached rosters of this class must not show the removed student again.
+    await mutate((key) => Array.isArray(key) && key[0] === "attendance");
   });
 }
 
