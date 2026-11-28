@@ -5,6 +5,7 @@ import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
@@ -41,6 +42,9 @@ export function ClubsDirectory() {
   const [clubSheetId, setClubSheetId] = useState<string | null>(null);
   const [sessionSheetOpen, setSessionSheetOpen] = useState(false);
   const [sessionSheetClubId, setSessionSheetClubId] = useState<string | null>(null);
+  // «همه» is the default: an inactive club never disappears, the filter only narrows.
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("all");
+  const visibleClubs = clubs.filter((club) => (statusFilter === "all" ? true : statusFilter === "active" ? club.isActive : !club.isActive));
 
   const retry = () => {
     void mutate();
@@ -87,7 +91,33 @@ export function ClubsDirectory() {
 
           {isReady ? (
             <div className="mt-4 flex flex-col gap-3.5">
-              {clubs.map((club) => (
+              <ToggleGroup
+                aria-label="فیلتر وضعیت باشگاه"
+                value={[statusFilter]}
+                onValueChange={(next) => {
+                  const selected = next[0];
+                  if (selected) setStatusFilter(selected as "all" | "active" | "inactive");
+                }}
+                variant="segmented"
+                spacing={1}
+                className="w-full rounded-full bg-muted p-1"
+              >
+                {[
+                  { value: "all", label: "همه" },
+                  { value: "active", label: "فعال" },
+                  { value: "inactive", label: "غیرفعال" },
+                ].map((option) => (
+                  <ToggleGroupItem
+                    key={option.value}
+                    value={option.value}
+                    className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
+                  >
+                    {option.label}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+
+              {visibleClubs.map((club) => (
                 <ClubCard
                   key={club.id}
                   club={club}
@@ -102,6 +132,11 @@ export function ClubsDirectory() {
                   }}
                 />
               ))}
+              {clubs.length > 0 && visibleClubs.length === 0 ? (
+                <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold text-ink-subtle">
+                  {statusFilter === "active" ? "باشگاه فعالی وجود ندارد" : "باشگاه غیرفعالی وجود ندارد"}
+                </p>
+              ) : null}
             </div>
           ) : null}
         </div>

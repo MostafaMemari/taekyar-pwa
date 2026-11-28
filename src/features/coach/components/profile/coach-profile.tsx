@@ -4,7 +4,7 @@ import { Bell, ChevronLeft, type LucideIcon, Palette, Pencil, Settings, ShieldCh
 import Link from "next/link";
 import { Fragment } from "react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -22,6 +22,7 @@ import { coachBeltLabel, GENDER_META } from "@/features/coach/lib/coach-data";
 import { beltKeyOf } from "@/features/coach/lib/students-options";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
+import { imageUrlOf } from "@/lib/images";
 import { toJalaliDate } from "@/lib/jalali";
 import { PROVINCES } from "@/lib/provinces";
 import { getStudentBeltMeta } from "@/lib/student-belts";
@@ -97,6 +98,7 @@ export function CoachProfile() {
 
         <div className="mt-4 flex items-center gap-3.5">
           <Avatar className="size-16 shrink-0 ring-1 ring-white/20">
+            {imageUrlOf(profile.imageKey) ? <AvatarImage src={imageUrlOf(profile.imageKey) ?? undefined} alt="عکس مربی" /> : null}
             <AvatarFallback className="bg-white/15 text-xl font-extrabold text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
           </Avatar>
 
@@ -108,7 +110,15 @@ export function CoachProfile() {
             <div className="mt-2 flex flex-wrap gap-1.5">
               {beltKey ? (
                 <span className="meta-glass">
-                  <span className="size-2.5 rounded-full bg-ink ring-2 ring-white/30" aria-hidden="true" />
+                  {belt ? (
+                    <BeltStrip
+                      color={belt.color}
+                      bottomColor={belt.bottomColor}
+                      outline="rgba(255,255,255,0.32)"
+                      stripes={belt.stripeCount}
+                      className="w-9 shrink-0"
+                    />
+                  ) : null}
                   {coachBeltLabel(beltKey)}
                 </span>
               ) : null}

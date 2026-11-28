@@ -5,6 +5,7 @@ import { Fingerprint, MapPin, Medal, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
@@ -73,6 +74,7 @@ export function CoachProfileForm() {
   const submit = handleSubmit(async (values) => {
     try {
       await save.trigger(coachProfileFormToInput(values));
+      toast.success("پروفایل ذخیره شد");
       router.push("/coach/profile");
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");

@@ -154,6 +154,7 @@ export function SecurityScreen() {
 
     try {
       await revoke.trigger(revokeTarget.id);
+      toast.success("نشست بسته شد");
       setRevokeTarget(null);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");

@@ -176,7 +176,7 @@ export function SettingsScreen() {
         <LogoutButton />
       </Card>
 
-      <p className="mt-5 text-center text-[12px] font-semibold text-ink-subtle">تک یار، نسخه نمایشی رابط کاربری</p>
+      <p className="mt-5 text-center text-[12px] font-semibold text-ink-subtle">تک یار · همیار تمرین تکواندو</p>
 
       <SheetFrame open={aboutOpen} onOpenChange={setAboutOpen} title="درباره تک یار" description="معرفی برنامه">
         <div className="flex flex-col items-center gap-3 py-2 text-center">
@@ -186,11 +186,11 @@ export function SettingsScreen() {
             <span className="mt-0.5 block text-[12px] font-semibold text-ink-subtle">همیار تمرین تکواندو: هنرجو، مربی، باشگاه</span>
           </div>
           <div className="flex flex-wrap justify-center gap-1.5">
-            <StatusBadge tone="neutral">نمونه رابط کاربری</StatusBadge>
-            <StatusBadge tone="brand">فارسی و راست به چپ</StatusBadge>
+            <StatusBadge tone="brand">متصل به سرور</StatusBadge>
+            <StatusBadge tone="neutral">فارسی و راست به چپ</StatusBadge>
           </div>
           <p className="text-[12px] leading-6 text-ink-muted">
-            این نسخه برای بررسی جریان های مربی ساخته شده است؛ اطلاعات از حساب شما در سرور خوانده می شود
+            این برنامه با حساب شما در سرور کار می کند؛ اطلاعات باشگاه، هنرجویان و جلسات از API خوانده می شود
           </p>
         </div>
       </SheetFrame>
