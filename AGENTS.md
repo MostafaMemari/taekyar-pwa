@@ -142,7 +142,7 @@ npx next typegen                 # generate route types without a full build
 
 ## Skills
 
-Installed under `.agents/skills/`, which is **gitignored** — they may be missing in a fresh clone or another environment. Don't depend on them being present or cite their internals in code. Read the skill that covers the task at hand; don't apply one to unrelated work.
+Installed under `.agents/skills/` (tracked in the repo, but excluded from Biome — see Gotchas). Don't depend on them being present or cite their internals in code. Read the skill that covers the task at hand; don't apply one to unrelated work.
 
 - `shadcn` — shadcn/ui and component work.
 - `vercel-react-best-practices` — React/Next.js implementation and review; apply the rules that fit, not all of them.
@@ -161,7 +161,7 @@ Installed under `.agents/skills/`, which is **gitignored** — they may be missi
 
 **Typecheck needs generated route types.** `LayoutProps<"/">` / `PageProps<"/path">` come from `.next/types/routes.d.ts` (referenced by `tsconfig.json`, never imported). On a clean clone `npx tsc --noEmit` fails with `Cannot find name 'LayoutProps'` until `npx next typegen` runs. Don't inline `{ children: React.ReactNode }` to work around it — typed routes are on by default in Next 16.
 
-**`design/` is excluded from Biome** (`biome.json` → `files.includes`). Those HTML files are read-only references with inline bootstrap scripts; never lint, format, or “fix” them. `npm run lint` should pass on the app code — if it fails, the failure is yours to fix, not to suppress.
+**`design/` and `.agents/` are excluded from Biome** (`biome.json` → `files.includes`). The design HTML files are read-only references with inline bootstrap scripts, and `.agents/` holds skill tooling (e.g. CommonJS scripts) that must not shape app-code lint rules. Never lint, format, or “fix” them. `npm run lint` should pass on the app code — if it fails, the failure is yours to fix, not to suppress.
 
 **Tailwind is NOT wired through PostCSS.** It runs as a Turbopack loader rule in `next.config.ts` (`@tailwindcss/turbopack`); there is no `postcss.config.*` and none should be added. The bundled docs (`01-app/01-getting-started/11-css.md`) recommend `@tailwindcss/postcss` — ignore that section here; it would conflict with the working pipeline.
 
