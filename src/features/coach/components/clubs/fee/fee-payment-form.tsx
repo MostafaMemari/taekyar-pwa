@@ -12,10 +12,19 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useClubFeeRates, useFeeMonthStates } from "@/features/coach/hooks/use-fee";
 import { useRecordFeePayment, useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
 import type { ClubRecord } from "@/features/coach/lib/club-api";
-import { currentFeeMonth, type FeeMonth, rateAmountForMonth } from "@/features/coach/lib/fee-api";
+import {
+  clampFeeMonth,
+  currentFeeMonth,
+  type FeeMonth,
+  feeMonthIndex,
+  feeMonthOfDate,
+  feeMonthsOfYear,
+  rateAmountForMonth,
+} from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { cn } from "@/lib/utils";
@@ -57,13 +66,30 @@ export function FeePaymentForm({
 
   const { data: fee, isLoading: feeLoading } = useClubFee(activeClubId);
   const { data: rates, isLoading: ratesLoading } = useClubFeeRates(activeClubId);
+  // The membership carries the billing window: no start means no payable month, and an exited member
+  // stops at the exit month. The backend checks the same bounds; this only keeps the picker honest.
+  const { data: memberships } = useStudentClubs(studentId ?? "");
+  const membership = memberships?.find((row) => row.clubId === activeClubId) ?? null;
+  const billingMonth = membership?.billingStart ? feeMonthOfDate(membership.billingStart) : null;
+  const exitMonth = membership && !membership.isActive ? feeMonthOfDate(membership.removedAt ?? membership.updatedAt) : null;
+  const billingMissing = membership !== null && !membership.billingStart;
+  // An exit month before the billing start is a broken window: there is no month to bill at all.
+  const windowInvalid = billingMonth !== null && exitMonth !== null && feeMonthIndex(exitMonth) < feeMonthIndex(billingMonth);
+  const blocked = billingMissing || windowInvalid;
   const record = useRecordFeePayment();
   const saveFee = useSaveClubFee();
 
   // The picker normally starts at the current month, but a preset owed month (debtor list) may reach into the past.
   const now = currentFeeMonth();
-  const start = month.year < now.year || (month.year === now.year && month.month < now.month) ? month : now;
+  const base = feeMonthIndex(month) < feeMonthIndex(now) ? month : now;
+  // An exited member whose exit month is already behind us defaults to that last payable month.
+  const floorMonth = billingMonth && feeMonthIndex(billingMonth) > feeMonthIndex(base) ? billingMonth : base;
+  const start = exitMonth && feeMonthIndex(exitMonth) < feeMonthIndex(floorMonth) ? (billingMonth ?? exitMonth) : floorMonth;
   const [picked, setPicked] = useState<FeeMonth>(start);
+  const pickedMonth = clampFeeMonth(picked, start, exitMonth ?? undefined);
+  // The picker lists one year at a time and offers months up to December of next year (or the exit month),
+  // so the settled hints come from the year on screen and stay clipped to the membership window.
+  const stateMonths = feeMonthsOfYear(pickedMonth.year, start, exitMonth ?? { year: now.year + 1, month: 12 });
   // The inline first-rate input keeps its own draft.
   const [feeAmount, setFeeAmount] = useState<string | null>(null);
   // The amount draft stays null until the coach types, so the month's remaining balance is the live default.
@@ -71,11 +97,7 @@ export function FeePaymentForm({
   const [settleMode, setSettleMode] = useState<"settled" | "partial">("settled");
   const [note, setNote] = useState("");
 
-  const monthStates = useFeeMonthStates(
-    studentId !== null ? activeClubId : null,
-    studentId,
-    Array.from({ length: 12 - start.month + 1 }, (_, index) => ({ year: start.year, month: start.month + index })),
-  );
+  const monthStates = useFeeMonthStates(blocked ? null : activeClubId, studentId, stateMonths);
 
   const clubOptions = (clubs ?? [])
     .filter((club) => club.isActive || club.id === activeClubId)
@@ -83,15 +105,17 @@ export function FeePaymentForm({
   const clubInactive = (clubs ?? []).find((club) => club.id === activeClubId)?.isActive === false;
   const clubMissing = fixedStudent && clubOptions.length === 0;
   const feeValue = feeAmount ?? "";
-  const pickedState = monthStates.data?.find((state) => state.year === picked.year && state.month === picked.month);
+  const pickedState = monthStates.data?.find((state) => state.year === pickedMonth.year && state.month === pickedMonth.month);
   const monthSettled = pickedState?.settled ?? false;
   // The rate that covers the picked month — a scheduled rate must not prefill earlier months.
-  const monthRate = rates ? rateAmountForMonth(rates, picked) : null;
-  const remaining = Math.max((monthRate ?? Number(fee?.monthlyAmount ?? 0)) - (pickedState?.paidAmount ?? 0), 0);
+  const monthRate = rates ? rateAmountForMonth(rates, pickedMonth) : null;
+  // A month without its own rate has no amount: never prefill it from another month's rate.
+  const remaining = Math.max((monthRate ?? 0) - (pickedState?.paidAmount ?? 0), 0);
   const amountValue = amount ?? (remaining > 0 ? String(remaining) : "");
   const canSubmit =
     activeClubId !== "" &&
     !clubInactive &&
+    !blocked &&
     studentId !== null &&
     fee !== null &&
     monthStates.data !== undefined &&
@@ -139,8 +163,8 @@ export function FeePaymentForm({
       await record.trigger({
         clubId: activeClubId,
         studentId,
-        year: picked.year,
-        month: picked.month,
+        year: pickedMonth.year,
+        month: pickedMonth.month,
         amount: Number(amountValue),
         ...(note.trim() && { note: note.trim() }),
       });
@@ -179,6 +203,13 @@ export function FeePaymentForm({
           {clubInactive ? (
             <p className="rounded-xl bg-muted/60 p-3 text-[12px] font-bold leading-5 text-ink-muted">
               این باشگاه غیرفعال است و امکان ثبت شهریه وجود ندارد
+            </p>
+          ) : null}
+          {blocked ? (
+            <p className="rounded-xl bg-muted/60 p-3 text-[12px] font-bold leading-5 text-ink-muted">
+              {billingMissing
+                ? "ماه شروع محاسبه شهریه این عضویت تعیین نشده است · ابتدا از پروفایل هنرجو آن را تنظیم کنید"
+                : "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · تاریخ خروج یا ماه شروع را از پروفایل هنرجو اصلاح کنید"}
             </p>
           ) : null}
           {/* The first-rate setup only shows once the fee query settled, so it never flashes while loading. */}
@@ -229,77 +260,81 @@ export function FeePaymentForm({
               </button>
             </AuthField>
           ) : null}
-          <AuthField label="ماه پرداخت" htmlFor="feePaymentMonth">
-            <FeeMonthSelect
-              value={picked}
-              onChange={(month) => {
-                setPicked(month);
-                resetDraft();
-              }}
-              fromMonth={start.month}
-              upToMonth={picked.year === now.year ? now.month : undefined}
-              disabledMonths={monthStates.data?.filter((state) => state.settled).map((state) => state.month)}
-            />
-          </AuthField>
-          {/* The rate line holds its own spot with a same-size skeleton while the rates load, so the amount
-              and the action row never shift when it lands. */}
-          {rates ? (
-            <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
-              {monthRate !== null
-                ? `شهریه ماهانه: ${formatMoney(monthRate)} تومان`
-                : "مبلغ این ماه بر اساس نرخ پیشین این باشگاه محاسبه می شود"}
-            </p>
-          ) : ratesLoading ? (
-            <Skeleton className="h-5 w-3/4" />
-          ) : null}
-          <AuthField label="مبلغ پرداخت (تومان)" htmlFor="feePaymentAmount" required>
-            <AuthInput
-              id="feePaymentAmount"
-              inputMode="numeric"
-              dir="ltr"
-              maxLength={15}
-              value={amountValue === "" ? "" : formatMoney(amountValue)}
-              onChange={(event) => changeAmount(event.target.value)}
-            />
-          </AuthField>
-          <ToggleGroup
-            aria-label="نوع پرداخت"
-            value={[settleMode]}
-            onValueChange={(next) => {
-              const selected = next[0];
-              if (!selected) return;
-              setSettleMode(selected as "settled" | "partial");
-              // Settling pins the amount to the remaining balance; a partial intent with the full
-              // amount left in would settle on the backend anyway, so the field asks for a figure.
-              if (selected === "settled" && remaining > 0) setAmount(String(remaining));
-              if (selected === "partial" && Number(amountValue) >= remaining) setAmount("");
-            }}
-            variant="segmented"
-            spacing={1}
-            className="w-full rounded-full bg-muted p-1"
-          >
-            {[
-              { value: "settled", label: "تسویه شده" },
-              { value: "partial", label: "پرداخت ناقص" },
-            ].map((option) => (
-              <ToggleGroupItem
-                key={option.value}
-                value={option.value}
-                className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
+          {blocked ? null : (
+            <>
+              <AuthField label="ماه پرداخت" htmlFor="feePaymentMonth">
+                <FeeMonthSelect
+                  value={pickedMonth}
+                  onChange={(month) => {
+                    setPicked(month);
+                    resetDraft();
+                  }}
+                  minMonth={start}
+                  maxMonth={exitMonth ?? undefined}
+                  disabledMonths={monthStates.data
+                    ?.filter((state) => state.settled)
+                    .map((state) => ({ year: state.year, month: state.month }))}
+                />
+              </AuthField>
+              {/* The rate line holds its own spot with a same-size skeleton while the rates load, so the amount
+                  and the action row never shift when it lands. */}
+              {rates ? (
+                <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
+                  {monthRate !== null ? `شهریه ماهانه: ${formatMoney(monthRate)} تومان` : "برای این ماه نرخ شهریه ثبت نشده است"}
+                </p>
+              ) : ratesLoading ? (
+                <Skeleton className="h-5 w-3/4" />
+              ) : null}
+              <AuthField label="مبلغ پرداخت (تومان)" htmlFor="feePaymentAmount" required>
+                <AuthInput
+                  id="feePaymentAmount"
+                  inputMode="numeric"
+                  dir="ltr"
+                  maxLength={15}
+                  value={amountValue === "" ? "" : formatMoney(amountValue)}
+                  onChange={(event) => changeAmount(event.target.value)}
+                />
+              </AuthField>
+              <ToggleGroup
+                aria-label="نوع پرداخت"
+                value={[settleMode]}
+                onValueChange={(next) => {
+                  const selected = next[0];
+                  if (!selected) return;
+                  setSettleMode(selected as "settled" | "partial");
+                  // Settling pins the amount to the remaining balance; a partial intent with the full
+                  // amount left in would settle on the backend anyway, so the field asks for a figure.
+                  if (selected === "settled" && remaining > 0) setAmount(String(remaining));
+                  if (selected === "partial" && Number(amountValue) >= remaining) setAmount("");
+                }}
+                variant="segmented"
+                spacing={1}
+                className="w-full rounded-full bg-muted p-1"
               >
-                {option.label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-          <AuthField label="توضیح" htmlFor="feePaymentNote" optional>
-            <AuthInput
-              id="feePaymentNote"
-              maxLength={200}
-              value={note}
-              onChange={(event) => setNote(event.target.value)}
-              placeholder="مثلا پرداخت نقدی"
-            />
-          </AuthField>
+                {[
+                  { value: "settled", label: "تسویه شده" },
+                  { value: "partial", label: "پرداخت ناقص" },
+                ].map((option) => (
+                  <ToggleGroupItem
+                    key={option.value}
+                    value={option.value}
+                    className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
+                  >
+                    {option.label}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+              <AuthField label="توضیح" htmlFor="feePaymentNote" optional>
+                <AuthInput
+                  id="feePaymentNote"
+                  maxLength={200}
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                  placeholder="مثلا پرداخت نقدی"
+                />
+              </AuthField>
+            </>
+          )}
         </>
       )}
 

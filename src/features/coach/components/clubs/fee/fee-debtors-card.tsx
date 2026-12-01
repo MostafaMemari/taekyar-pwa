@@ -116,7 +116,10 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
         ) : summary ? (
           <>
             <div className="grid grid-cols-3 gap-2">
-              <DebtorStat label="شهریه ماهانه" value={`${formatMoney(summary.monthlyAmount)} تومان`} />
+              <DebtorStat
+                label="شهریه ماهانه"
+                value={summary.monthlyAmount === null ? "—" : `${formatMoney(summary.monthlyAmount)} تومان`}
+              />
               <DebtorStat label="بدهکار" value={`${toPersianDigits(String(summary.debtorCount))} نفر`} />
               <DebtorStat label="بدهی کل" value={`${formatMoney(summary.totalDebt)} تومان`} />
             </div>
@@ -171,25 +174,19 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                         <span className="min-w-0 flex-1 truncate text-[12px] font-medium tabular-nums text-ink-subtle">
                           اولین ماه بدهی {toPersianDigits(debtor.firstUnpaidMonth)} · {toPersianDigits(String(debtor.monthsOwed))} ماه
                         </span>
-                        {debtor.membershipActive ? (
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            className="h-7 shrink-0 gap-1 rounded-lg px-2.5 text-[11px] font-bold"
-                            onClick={() => {
-                              setPayTarget(debtor);
-                              setPayOpen(true);
-                            }}
-                          >
-                            <Banknote data-icon="inline-start" aria-hidden="true" />
-                            ثبت پرداخت
-                          </Button>
-                        ) : (
-                          <span className="flex h-7 shrink-0 items-center text-[11px] font-semibold text-ink-subtle">
-                            نیازمند فعال سازی
-                          </span>
-                        )}
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          className="h-7 shrink-0 gap-1 rounded-lg px-2.5 text-[11px] font-bold"
+                          onClick={() => {
+                            setPayTarget(debtor);
+                            setPayOpen(true);
+                          }}
+                        >
+                          <Banknote data-icon="inline-start" aria-hidden="true" />
+                          ثبت پرداخت
+                        </Button>
                       </div>
                       <span className="mt-1 block truncate text-[11px] font-medium text-ink-subtle">
                         سانس: {debtor.sessionNames.length > 0 ? debtor.sessionNames.join(" · ") : "بدون سانس"}

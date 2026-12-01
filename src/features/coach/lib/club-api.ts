@@ -41,7 +41,8 @@ export type ClubMembershipRecord = {
   joinedAt: string;
   isActive: boolean;
   removedAt: string | null;
-  // First day of the month this membership bills from; null falls back to the join month.
+  updatedAt: string;
+  // First day of the month this membership bills from; null means no billing window at all.
   billingStart?: string | null;
   club: ClubRecord;
 };

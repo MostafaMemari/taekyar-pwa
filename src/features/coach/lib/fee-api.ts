@@ -46,7 +46,8 @@ export type FeeDebtorFilters = {
 };
 
 export type FeeDebtors = {
-  summary: { monthlyAmount: string; debtorCount: number; totalDebt: string };
+  // Null when the viewed month starts before the club's first valid rate, so no amount is invented.
+  summary: { monthlyAmount: string | null; debtorCount: number; totalDebt: string };
   debtors: Array<{
     studentId: string;
     fullName: string;
@@ -78,6 +79,23 @@ export function currentFeeMonth(): FeeMonth {
 
 export function nextFeeMonth(month: FeeMonth): FeeMonth {
   return month.month === 12 ? { year: month.year + 1, month: 1 } : { year: month.year, month: month.month + 1 };
+}
+
+export function feeMonthIndex(month: FeeMonth): number {
+  return month.year * 12 + month.month;
+}
+
+export function clampFeeMonth(month: FeeMonth, min?: FeeMonth, max?: FeeMonth): FeeMonth {
+  if (min && feeMonthIndex(month) < feeMonthIndex(min)) return min;
+  if (max && feeMonthIndex(month) > feeMonthIndex(max)) return max;
+  return month;
+}
+
+// The months of one Jalali year a picker can show, clipped to the membership window.
+export function feeMonthsOfYear(year: number, min?: FeeMonth, max?: FeeMonth): FeeMonth[] {
+  return Array.from({ length: 12 }, (_, index) => ({ year, month: index + 1 })).filter(
+    (month) => (!min || feeMonthIndex(month) >= feeMonthIndex(min)) && (!max || feeMonthIndex(month) <= feeMonthIndex(max)),
+  );
 }
 
 export function feeMonthLabel(month: FeeMonth): string {

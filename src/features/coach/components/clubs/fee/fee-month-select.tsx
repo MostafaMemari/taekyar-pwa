@@ -2,7 +2,7 @@
 
 import { CalendarDays, CalendarRange } from "lucide-react";
 import { AuthSelect } from "@/components/shared/auth-select";
-import { currentFeeMonth, type FeeMonth } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, type FeeMonth, feeMonthIndex } from "@/features/coach/lib/fee-api";
 import { toPersianDigits } from "@/lib/digits";
 import { JALALI_MONTHS } from "@/lib/jalali";
 
@@ -12,32 +12,36 @@ const FIRST_YEAR = 1400;
 export function FeeMonthSelect({
   value,
   onChange,
-  fromMonth,
-  upToMonth,
+  minMonth,
+  maxMonth,
   disabledMonths,
 }: {
   value: FeeMonth;
   onChange: (month: FeeMonth) => void;
-  // Payment picker: restricts the months to fromMonth..12 of value.year and hides the year select.
-  fromMonth?: number;
-  // The backend rejects future months, so the picker caps them out of the list entirely.
-  upToMonth?: number;
+  // Earliest selectable month: years before it disappear and earlier months of its year are hidden.
+  minMonth?: FeeMonth;
+  // Latest selectable month, for a membership whose window closed on exit.
+  maxMonth?: FeeMonth;
   // Months the student has fully settled; rendered as unselectable with a label.
-  disabledMonths?: number[];
+  disabledMonths?: FeeMonth[];
 }) {
-  const lastYear = currentFeeMonth().year + 1;
-  const years = Array.from({ length: lastYear - FIRST_YEAR + 1 }, (_, index) => String(FIRST_YEAR + index));
+  const lastYear = Math.min(currentFeeMonth().year + 1, maxMonth?.year ?? Number.POSITIVE_INFINITY);
+  const firstYear = Math.max(FIRST_YEAR, minMonth?.year ?? FIRST_YEAR);
+  const years = Array.from({ length: Math.max(lastYear - firstYear + 1, 0) }, (_, index) => String(firstYear + index));
 
   const months = JALALI_MONTHS.map((label, index) => {
     const month = index + 1;
-    if (fromMonth !== undefined && month < fromMonth) return null;
-    if (upToMonth !== undefined && month > upToMonth) return null;
-    if (disabledMonths?.includes(month)) return { value: String(month), label: `${label} (تسویه شده)`, disabled: true };
+    const valueMonth = { year: Number(value.year), month };
+    if (minMonth && feeMonthIndex(valueMonth) < feeMonthIndex(minMonth)) return null;
+    if (maxMonth && feeMonthIndex(valueMonth) > feeMonthIndex(maxMonth)) return null;
+    if (disabledMonths?.some((settled) => settled.year === value.year && settled.month === month)) {
+      return { value: String(month), label: `${label} (تسویه شده)`, disabled: true };
+    }
     return { value: String(month), label, disabled: false };
   }).filter((option) => option !== null);
 
   return (
-    <div className={fromMonth !== undefined ? "grid grid-cols-1 gap-2" : "grid grid-cols-2 gap-2"}>
+    <div className="grid grid-cols-2 gap-2">
       <AuthSelect
         icon={CalendarDays}
         placeholder="ماه"
@@ -48,18 +52,23 @@ export function FeeMonthSelect({
         options={months}
         placeholderAsOption={false}
       />
-      {fromMonth !== undefined ? null : (
-        <AuthSelect
-          icon={CalendarRange}
-          placeholder="سال"
-          value={String(value.year)}
-          onValueChange={(year) => {
-            if (year !== null) onChange({ ...value, year: Number(year) });
-          }}
-          options={years.map((year) => ({ value: year, label: toPersianDigits(year) }))}
-          placeholderAsOption={false}
-        />
-      )}
+      <AuthSelect
+        icon={CalendarRange}
+        placeholder="سال"
+        value={String(value.year)}
+        onValueChange={(year) => {
+          if (year === null) return;
+          const nextYear = Number(year);
+          // Switching years must not leave a month outside the selected window.
+          const month = Math.min(
+            Math.max(value.month, minMonth && nextYear === minMonth.year ? minMonth.month : 1),
+            maxMonth && nextYear === maxMonth.year ? maxMonth.month : 12,
+          );
+          onChange({ year: nextYear, month });
+        }}
+        options={years.map((year) => ({ value: year, label: toPersianDigits(year) }))}
+        placeholderAsOption={false}
+      />
     </div>
   );
 }
