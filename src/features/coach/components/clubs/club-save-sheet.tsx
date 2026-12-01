@@ -11,12 +11,14 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
+import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useSaveClub } from "@/features/coach/hooks/use-club-mutations";
 import { useClub } from "@/features/coach/hooks/use-clubs";
 import { useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
 import type { ClubInput } from "@/features/coach/lib/club-api";
 import { type ClubFormValues, clubFormSchema, clubToForm, emptyClubForm } from "@/features/coach/lib/club-form-model";
+import { feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { ClubFormFieldsSkeleton } from "./club-form-fields-skeleton";
@@ -44,6 +46,7 @@ function ClubSaveSheetForm({ open, onOpenChange, clubId }: { open: boolean; onOp
   const saveFee = useSaveClubFee();
   // The first fee rides the create flow; edits are handled on the fee page.
   const [fee, setFee] = useState("");
+  const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
 
   const {
     control,
@@ -66,6 +69,9 @@ function ClubSaveSheetForm({ open, onOpenChange, clubId }: { open: boolean; onOp
 
     filled.current = true;
     reset(club ? clubToForm(club) : emptyClubForm);
+    // The fee draft rides the form refill: a fresh create must not inherit the previous entries either.
+    setFee("");
+    setEffectiveChoice(null);
   }, [open, club, clubId, reset]);
 
   const feeInvalid = fee !== "" && Number(fee) <= 0;
@@ -76,7 +82,12 @@ function ClubSaveSheetForm({ open, onOpenChange, clubId }: { open: boolean; onOp
     try {
       const saved = await save.trigger(input);
       try {
-        if (fee !== "") await saveFee.trigger({ clubId: saved.id, monthlyAmount: Number(fee) });
+        if (fee !== "")
+          await saveFee.trigger({
+            clubId: saved.id,
+            monthlyAmount: Number(fee),
+            effective: feeMonthOfValue(effectiveChoice) ?? undefined,
+          });
       } catch (feeError) {
         if (feeError instanceof ApiError && feeError.status === 401) {
           router.replace("/login");
@@ -101,16 +112,25 @@ function ClubSaveSheetForm({ open, onOpenChange, clubId }: { open: boolean; onOp
           <ClubInfoFields control={control} nameError={errors.name?.message} addressError={errors.address?.message} />
         )}
         {clubId !== undefined ? null : (
-          <AuthField label="شهریه ماهانه (تومان)" htmlFor="clubSaveFee" optional>
-            <AuthInput
-              id="clubSaveFee"
-              inputMode="numeric"
-              dir="ltr"
-              maxLength={15}
-              value={fee === "" ? "" : formatMoney(fee)}
-              onChange={(event) => setFee(digitsOnly(event.target.value, 12))}
+          <>
+            <AuthField label="شهریه ماهانه (تومان)" htmlFor="clubSaveFee" optional>
+              <AuthInput
+                id="clubSaveFee"
+                inputMode="numeric"
+                dir="ltr"
+                maxLength={15}
+                value={fee === "" ? "" : formatMoney(fee)}
+                onChange={(event) => setFee(digitsOnly(event.target.value, 12))}
+              />
+            </AuthField>
+            <BillingMonthSelect
+              value={effectiveChoice}
+              onValueChange={setEffectiveChoice}
+              label="شروع اعتبار این نرخ از"
+              hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند"
+              monthsBack={12}
             />
-          </AuthField>
+          </>
         )}
         <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
       </div>

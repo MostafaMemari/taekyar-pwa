@@ -4,13 +4,12 @@ import { ChevronLeft, Landmark } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
-import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
-import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { SessionTime } from "@/features/coach/components/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
@@ -26,7 +25,7 @@ import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-muta
 import { useStudentSessions } from "@/features/coach/hooks/use-sessions";
 import type { ClubMembershipRecord, ClubRecord } from "@/features/coach/lib/club-api";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
-import { feeMonthOfDate, feeMonthOfValue, feeMonthOptions } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthOfDate, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliMonth } from "@/lib/jalali";
@@ -192,7 +191,8 @@ export function StudentMembershipsPanel({
 
   const joinClubNow = async (clubId: string) => {
     try {
-      await joinClub.trigger({ clubId, studentId, billing: feeMonthOfValue(billingChoice) ?? undefined });
+      // Untouched picker still sends the current month, so the request carries the default on its own.
+      await joinClub.trigger({ clubId, studentId, billing: feeMonthOfValue(billingChoice) ?? currentFeeMonth() });
       toast.success("هنرجو به باشگاه اضافه شد");
       setAddOpen(false);
     } catch (error) {
@@ -207,7 +207,7 @@ export function StudentMembershipsPanel({
         clubId: reactivateTarget.club.id,
         studentId,
         isActive: true,
-        billing: feeMonthOfValue(billingChoice) ?? undefined,
+        billing: feeMonthOfValue(billingChoice) ?? currentFeeMonth(),
       });
       toast.success("عضویت باشگاه دوباره فعال شد");
       setReactivateTarget(null);
@@ -354,15 +354,7 @@ export function StudentMembershipsPanel({
           </div>
         ) : addClubTarget ? (
           <div className="mt-3 flex flex-col gap-3">
-            <AuthField label="شروع محاسبه شهریه از" hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود">
-              <AuthSelect
-                value={billingChoice}
-                onValueChange={setBillingChoice}
-                placeholder="ماه جاری (پیش فرض)"
-                options={feeMonthOptions(24)}
-                itemGap
-              />
-            </AuthField>
+            <BillingMonthSelect value={billingChoice} onValueChange={setBillingChoice} hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود" />
             <p className="rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
               عضویت {addClubTarget.name} از ماه انتخاب شده در محاسبات شهریه لحاظ می شود؛ ماه های قبل از آن بدهی نیستند
             </p>
@@ -448,15 +440,12 @@ export function StudentMembershipsPanel({
         <p className="mt-3 rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
           بازگشت، یک دوره عضویت تازه است؛ ماه های فاصله تا امروز بدهی محسوب نمی شوند و سوابق مالی دوره قبل باقی می ماند
         </p>
-        <AuthField label="شروع محاسبه شهریه از" hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود" className="mt-3">
-          <AuthSelect
-            value={billingChoice}
-            onValueChange={setBillingChoice}
-            placeholder="ماه جاری (پیش فرض)"
-            options={feeMonthOptions(24)}
-            itemGap
-          />
-        </AuthField>
+        <BillingMonthSelect
+          value={billingChoice}
+          onValueChange={setBillingChoice}
+          hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود"
+          className="mt-3"
+        />
         <AuthFormError message={setMemberStatus.error ? apiErrorMessage(setMemberStatus.error) : ""} />
         <SheetActions onSecondary={() => setReactivateTarget(null)} secondaryDisabled={setMemberStatus.isMutating}>
           <Button
@@ -478,19 +467,13 @@ export function StudentMembershipsPanel({
         title="اصلاح ماه شروع محاسبه"
         description={billingEditTarget?.club.name ?? ""}
       >
-        <AuthField
-          label="شروع محاسبه شهریه از"
+        <BillingMonthSelect
+          value={billingChoice}
+          onValueChange={setBillingChoice}
           hint="دوره های پرداخت نشده قبل از این ماه حذف می شوند؛ دوره های دارای پرداخت و سوابق مالی حفظ می شوند"
+          placeholder="انتخاب ماه و سال"
           className="mt-3"
-        >
-          <AuthSelect
-            value={billingChoice}
-            onValueChange={setBillingChoice}
-            placeholder="انتخاب ماه و سال"
-            options={feeMonthOptions(24)}
-            itemGap
-          />
-        </AuthField>
+        />
         <AuthFormError message={setBillingStart.error ? apiErrorMessage(setBillingStart.error) : ""} />
         <SheetActions onSecondary={() => setBillingEditTarget(null)} secondaryDisabled={setBillingStart.isMutating}>
           <Button

@@ -11,7 +11,7 @@ import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
 import { activeClubIds } from "@/features/coach/lib/coach-data";
-import { pickNextSession } from "@/features/coach/lib/next-session";
+import { minutesOfDay, pickNextSession } from "@/features/coach/lib/next-session";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,7 @@ export function DashboardNextClass() {
     now,
   );
   const live = next ? !next.isUpcoming : false;
+  const startsIn = next && !live ? minutesOfDay(next.session.startTime) - (now.getHours() * 60 + now.getMinutes()) : 0;
   const clubNames = new Map((clubData?.clubs ?? []).map((club) => [club.id, club.name]));
 
   return (
@@ -45,25 +46,20 @@ export function DashboardNextClass() {
           </Button>
         }
       />
-      <Card className={cn("relative gap-0 overflow-hidden p-0", live && "bg-success-soft/40")}>
-        {/* The accent corner wedge: the card's signature mark from the reference design. */}
-        <span className="absolute -top-8 -start-8 size-16 rounded-full bg-gradient-to-bl from-brand-400 to-brand-700" aria-hidden="true" />
-
+      <Card className={cn("gap-0 p-0", live && "bg-success-soft/40")}>
         {isLoading && !data ? (
-          <div className="relative p-4">
+          <div className="p-4">
             <Skeleton className="h-12 w-full" />
           </div>
         ) : error ? (
-          <div className="relative">
-            <ErrorState
-              className="p-3"
-              title="خواندن کلاس های امروز انجام نشد"
-              message={apiErrorMessage(error)}
-              onRetry={() => void mutate()}
-            />
-          </div>
+          <ErrorState
+            className="p-3"
+            title="خواندن کلاس های امروز انجام نشد"
+            message={apiErrorMessage(error)}
+            onRetry={() => void mutate()}
+          />
         ) : !next ? (
-          <div className="relative flex flex-col items-center gap-2 px-4 py-5">
+          <div className="flex flex-col items-center gap-2 px-4 py-5">
             <span className="grid size-11 place-items-center rounded-full bg-muted text-ink-muted">
               <CalendarX2 className="size-5" aria-hidden="true" />
             </span>
@@ -71,35 +67,39 @@ export function DashboardNextClass() {
           </div>
         ) : (
           /* One tappable card to the class itself; attendance stays on the quick tile and the class page. */
-          <Link
-            href={`/coach/sessions/${next.session.id}`}
-            className="relative flex items-center gap-3 px-4 py-3.5 transition-colors active:bg-muted/50"
-          >
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-50 text-accent-ink">
-              <Clock className="size-5" aria-hidden="true" />
-            </span>
-
-            <span className="min-w-0 flex-1">
-              <b className="block truncate text-[14px] font-extrabold text-ink">{next.session.name}</b>
-              <span className="mt-1 flex items-center gap-2 text-[12px] font-medium text-ink-subtle tabular-nums">
-                <span className="shrink-0">
-                  {toPersianDigits(next.session.startTime)} تا {toPersianDigits(next.session.endTime)}
-                </span>
-                <span className="size-1 shrink-0 rounded-full bg-ink-faint" aria-hidden="true" />
-                <span className="flex min-w-0 items-center gap-1">
-                  <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{clubNames.get(next.session.clubId) ?? "باشگاه حذف شده"}</span>
-                </span>
-                {live ? (
-                  <span className="flex shrink-0 items-center gap-1 font-semibold text-success">
-                    <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-                    در حال برگزاری
-                  </span>
-                ) : null}
+          <Link href={`/coach/sessions/${next.session.id}`} className="block transition-colors active:bg-muted/50">
+            <span className="flex items-center gap-3 px-4 py-3.5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-50 text-accent-ink">
+                <Clock className="size-5" aria-hidden="true" />
               </span>
+
+              <span className="min-w-0 flex-1">
+                <b className="block truncate text-[14px] font-extrabold text-ink">{next.session.name}</b>
+                <span className="mt-1 flex items-center gap-2 text-[12px] font-medium text-ink-subtle tabular-nums">
+                  <span className="shrink-0">
+                    {toPersianDigits(next.session.startTime)} تا {toPersianDigits(next.session.endTime)}
+                  </span>
+                  <span className="size-1 shrink-0 rounded-full bg-ink-faint" aria-hidden="true" />
+                  <span className="flex min-w-0 items-center gap-1">
+                    <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{clubNames.get(next.session.clubId) ?? "باشگاه حذف شده"}</span>
+                  </span>
+                </span>
+              </span>
+
+              <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
             </span>
 
-            <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+            <span className="flex items-center gap-2 border-t border-[var(--line-2)] px-4 py-2.5 text-[11px] font-bold">
+              {live ? (
+                <span className="flex items-center gap-1.5 text-success">
+                  <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                  در حال برگزاری
+                </span>
+              ) : (
+                <span className="text-accent-ink">شروع در {toPersianDigits(String(startsIn))} دقیقه</span>
+              )}
+            </span>
           </Link>
         )}
       </Card>

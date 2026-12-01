@@ -8,6 +8,7 @@ import {
   fetchSessionStudentTotals,
   fetchSessions,
   fetchStudentSessions,
+  SESSION_STUDENTS_PAGE_SIZE,
   SESSIONS_PAGE_SIZE,
   type SessionStudentRow,
 } from "@/features/coach/lib/session-api";
@@ -46,7 +47,10 @@ export function useSessionStudentsFeed(id: string) {
   const pages = feed.data ?? [];
   const members = [...new Map(pages.flatMap((page) => page.members).map((member) => [member.studentId, member])).values()];
   const total = pages[0]?.total ?? 0;
-  const hasMore = members.length < total;
+  // Offset pagination drifts while rows shift, so the deduped count can never reach total; a short
+  // or empty last page is the only reliable end marker.
+  const lastPage = pages[pages.length - 1];
+  const hasMore = Boolean(lastPage && lastPage.members.length === SESSION_STUDENTS_PAGE_SIZE);
 
   useEffect(() => subscribeResource("session", () => feed.mutate()), [feed.mutate]);
 

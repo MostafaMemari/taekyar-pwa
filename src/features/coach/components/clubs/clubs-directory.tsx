@@ -103,9 +103,9 @@ export function ClubsDirectory() {
                 className="w-full rounded-full bg-muted p-1"
               >
                 {[
-                  { value: "all", label: "همه" },
                   { value: "active", label: "فعال" },
                   { value: "inactive", label: "غیرفعال" },
+                  { value: "all", label: "همه" },
                 ].map((option) => (
                   <ToggleGroupItem
                     key={option.value}

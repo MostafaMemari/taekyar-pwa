@@ -2,13 +2,16 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
+import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { FormDock } from "@/features/coach/components/form-dock";
 import { useAddClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useCreateStudent, useUpdateStudent } from "@/features/coach/hooks/use-student-mutations";
+import { currentFeeMonth, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import type { StudentDetailRecord } from "@/features/coach/lib/student-api";
 import {
   emptyStudentForm,
@@ -51,6 +54,10 @@ export function StudentForm({
     defaultValues: student ? studentDetailToForm(student) : emptyStudentForm,
   });
 
+  // The enrollment month rides the create flow's auto club membership; edit mode has no enrollment.
+  const [billingChoice, setBillingChoice] = useState<string | null>(null);
+  const enrollClubId = useWatch({ control, name: "clubId" });
+
   const submit = handleSubmit(async (values) => {
     try {
       if (mode === "edit" && student) {
@@ -66,11 +73,12 @@ export function StudentForm({
       // The student already exists, so an enrollment failure only toasts; blocking here would
       // invite a resubmit that the backend rejects as a duplicate national code.
       if (values.clubId) {
+        const billing = feeMonthOfValue(billingChoice) ?? currentFeeMonth();
         try {
           if (values.sessionId) {
-            await joinSession.trigger({ sessionId: values.sessionId, clubId: values.clubId, studentIds: [studentId] });
+            await joinSession.trigger({ sessionId: values.sessionId, clubId: values.clubId, studentIds: [studentId], billing });
           } else {
-            await joinClub.trigger({ clubId: values.clubId, studentId });
+            await joinClub.trigger({ clubId: values.clubId, studentId, billing });
           }
         } catch (enrollError) {
           toast.error(apiErrorMessage(enrollError));
@@ -94,6 +102,13 @@ export function StudentForm({
           <StudentSportsFields control={control} errors={errors} mode={mode} />
           <StudentMembershipField control={control} errors={errors} />
           <StudentEnrollFields control={control} setValue={setValue} />
+          {enrollClubId ? (
+            <BillingMonthSelect
+              value={billingChoice}
+              onValueChange={setBillingChoice}
+              hint="اگر هنرجو هنوز عضو این باشگاه نباشد، بدهی از این ماه حساب می شود"
+            />
+          ) : null}
         </>
       ) : (
         <>

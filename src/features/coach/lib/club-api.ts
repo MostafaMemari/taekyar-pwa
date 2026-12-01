@@ -95,8 +95,10 @@ export function fetchClubMembers(id: string, search?: string): Promise<ClubMembe
 export type ClubMembersPage = { members: ClubMemberRecord[]; total: number };
 
 // Paged member feed for the club screen; the backend filters by isActive natively.
+export const CLUB_MEMBERS_PAGE_SIZE = 10;
+
 export function fetchClubMembersPage(id: string, page: number, isActive: boolean | undefined): Promise<ClubMembersPage> {
-  const query = new URLSearchParams({ page: String(page), take: "10" });
+  const query = new URLSearchParams({ page: String(page), take: String(CLUB_MEMBERS_PAGE_SIZE) });
   if (isActive !== undefined) query.set("isActive", String(isActive));
 
   return authRequestWithMeta<ClubMemberRecord[]>(`club/${id}/students?${query.toString()}`).then(({ data, pager }) => ({

@@ -7,15 +7,15 @@ import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
-import { AuthSelect } from "@/components/shared/auth-select";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useClubFee } from "@/features/coach/hooks/use-fee";
 import { useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
-import { currentFeeMonth, feeMonthLabel, feeMonthOfValue, feeMonthOptions, feeRateState, nextFeeMonth } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthLabel, feeMonthOfValue, feeRateState, nextFeeMonth } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
@@ -84,15 +84,14 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
                 </Button>
               </div>
             </AuthField>
-            <AuthField label="شروع اعتبار این نرخ از" hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند">
-              <AuthSelect
-                value={effectiveChoice}
-                onValueChange={setEffectiveChoice}
-                placeholder={fee ? `ماه بعد (${feeMonthLabel(nextFeeMonth(currentFeeMonth()))})` : "ماه جاری (پیش فرض)"}
-                options={feeMonthOptions(12)}
-                itemGap
-              />
-            </AuthField>
+            <BillingMonthSelect
+              value={effectiveChoice}
+              onValueChange={setEffectiveChoice}
+              label="شروع اعتبار این نرخ از"
+              hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند"
+              placeholder={fee ? `ماه بعد (${feeMonthLabel(nextFeeMonth(currentFeeMonth()))})` : "ماه جاری (پیش فرض)"}
+              monthsBack={12}
+            />
             {fee ? null : (
               <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
                 شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود

@@ -48,9 +48,11 @@ export function fetchStudentSessions(studentId: string): Promise<ClassSessionRec
 export type SessionStudentRow = { studentId: string; name: string; joinedAt: string; clubActive: boolean };
 export type SessionStudentsPage = { members: SessionStudentRow[]; total: number };
 
+export const SESSION_STUDENTS_PAGE_SIZE = 10;
+
 // Paged class roster for the session screen.
 export function fetchSessionStudentsPage(id: string, page: number): Promise<SessionStudentsPage> {
-  const query = new URLSearchParams({ page: String(page), take: "10" });
+  const query = new URLSearchParams({ page: String(page), take: String(SESSION_STUDENTS_PAGE_SIZE) });
 
   return authRequestWithMeta<ClassSessionMember[]>(`class-session/${id}/students?${query.toString()}`).then(({ data, pager }) => ({
     members: data.map((row) => ({

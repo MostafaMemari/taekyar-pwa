@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import {
+  CLUB_MEMBERS_PAGE_SIZE,
   CLUBS_PAGE_SIZE,
   type ClubMemberRecord,
   fetchClub,
@@ -64,7 +65,9 @@ export function useClubMembersFeed(id: string, isActive: boolean | undefined) {
   const pages = feed.data ?? [];
   const members = [...new Map(pages.flatMap((page) => page.members).map((member) => [member.id, member])).values()];
   const total = pages[0]?.total ?? 0;
-  const hasMore = members.length < total;
+  // Same end-marker rule as the session feed: the deduped count can never reach a drifted total.
+  const lastPage = pages[pages.length - 1];
+  const hasMore = Boolean(lastPage && lastPage.members.length === CLUB_MEMBERS_PAGE_SIZE);
 
   // Filter mutates skip infinite keys, so the feed refreshes itself when the club resource is revalidated.
   useEffect(() => subscribeResource("club", () => feed.mutate()), [feed.mutate]);

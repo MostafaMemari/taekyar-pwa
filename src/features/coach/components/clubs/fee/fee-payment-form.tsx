@@ -1,8 +1,8 @@
 "use client";
 
-import { Check, Landmark, Loader2, Search, User } from "lucide-react";
+import { ChevronLeft, Landmark, Loader2, User } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
@@ -10,10 +10,8 @@ import { AuthInput } from "@/components/shared/auth-input";
 import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { useClubMembers } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useClubFeeRates, useFeeMonthStates } from "@/features/coach/hooks/use-fee";
 import { useRecordFeePayment, useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
 import type { ClubRecord } from "@/features/coach/lib/club-api";
@@ -23,22 +21,28 @@ import { digitsOnly, formatMoney } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 import { FeeMonthSelect } from "./fee-month-select";
 
-const SEARCH_DEBOUNCE_MS = 400;
-
 // Payment form without its own sheet: the fee sheet wraps it, the quick-info sheet swaps it in.
 export function FeePaymentForm({
   clubId,
   clubs,
   month,
   initialStudentId,
+  pickedStudent,
+  onPickStudent,
+  onOpenStudentPicker,
   onDone,
 }: {
   clubId: string;
   // Pass the coach's clubs so the form can offer a picker; a single club needs none.
   clubs?: ClubRecord[];
   month: FeeMonth;
-  // Pins the payment to one student: the picker disappears and a missing club shows a notice instead.
+  // Pins the payment to one student: the trigger disappears and a missing club shows a notice instead.
   initialStudentId?: string;
+  // Controlled pick owned by the wrapping sheet's student-picker view; the form never picks on its own.
+  pickedStudent?: { id: string; name: string } | null;
+  onPickStudent?: (student: { id: string; name: string } | null) => void;
+  // Present only when the sheet hosts a picker view; the trigger hands over the live club id.
+  onOpenStudentPicker?: (clubId: string) => void;
   onDone: () => void;
 }) {
   const router = useRouter();
@@ -49,22 +53,12 @@ export function FeePaymentForm({
   const activeClubId =
     pickedClubId ?? (presetClub && !presetClub.isActive ? ((clubs ?? []).find((club) => club.isActive)?.id ?? clubId) : clubId);
   const fixedStudent = initialStudentId !== undefined;
-  const [search, setSearch] = useState("");
-  const [term, setTerm] = useState("");
+  const studentId = pickedStudent?.id ?? initialStudentId ?? null;
 
-  // The API does the search; typing waits for a pause so the list does not refetch per character.
-  useEffect(() => {
-    const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [search]);
-
-  // A pinned student skips the member fetch entirely.
-  const { data: members, isLoading: membersLoading } = useClubMembers(fixedStudent ? "" : activeClubId, term || undefined);
   const { data: fee, isLoading: feeLoading } = useClubFee(activeClubId);
   const { data: rates, isLoading: ratesLoading } = useClubFeeRates(activeClubId);
   const record = useRecordFeePayment();
   const saveFee = useSaveClubFee();
-  const [studentId, setStudentId] = useState<string | null>(initialStudentId ?? null);
 
   // The picker normally starts at the current month, but a preset owed month (debtor list) may reach into the past.
   const now = currentFeeMonth();
@@ -88,7 +82,6 @@ export function FeePaymentForm({
     .map((club) => ({ value: club.id, label: club.name }));
   const clubInactive = (clubs ?? []).find((club) => club.id === activeClubId)?.isActive === false;
   const clubMissing = fixedStudent && clubOptions.length === 0;
-  const activeMembers = (members ?? []).filter((member) => member.isActive);
   const feeValue = feeAmount ?? "";
   const pickedState = monthStates.data?.find((state) => state.year === picked.year && state.month === picked.month);
   const monthSettled = pickedState?.settled ?? false;
@@ -101,7 +94,6 @@ export function FeePaymentForm({
     !clubInactive &&
     studentId !== null &&
     fee !== null &&
-    !membersLoading &&
     monthStates.data !== undefined &&
     !monthSettled &&
     amountValue !== "" &&
@@ -124,6 +116,15 @@ export function FeePaymentForm({
     setAmount(null);
     setSettleMode("settled");
   };
+
+  // A pick made in the sheet's student view lands here as a prop switch; React's render-time
+  // state reset keeps the stale figure from leaking into the newly picked student's math.
+  const [lastPickId, setLastPickId] = useState<string | null>(null);
+  if ((pickedStudent?.id ?? null) !== lastPickId) {
+    setLastPickId(pickedStudent?.id ?? null);
+    setAmount(null);
+    setSettleMode("settled");
+  }
 
   const changeAmount = (raw: string) => {
     const value = digitsOnly(raw, 12);
@@ -167,7 +168,7 @@ export function FeePaymentForm({
                 value={activeClubId}
                 onValueChange={(value) => {
                   setPickedClubId(value);
-                  setStudentId(null);
+                  onPickStudent?.(null);
                   resetDraft();
                 }}
                 options={clubOptions}
@@ -211,60 +212,23 @@ export function FeePaymentForm({
               </Button>
             </div>
           )}
-          {fixedStudent ? null : (
+          {onOpenStudentPicker ? (
             <AuthField label="هنرجو" htmlFor="feePaymentStudent" required>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle"
-                  aria-hidden="true"
-                />
-                <Input
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="جستجوی نام یا کد ملی"
-                  aria-label="جستجوی هنرجو"
-                  className="h-11 rounded-xl ps-10"
-                />
-              </div>
-              <div className="mt-2 h-44 overflow-y-auto no-scrollbar rounded-xl border border-[var(--line-2)]">
-                {membersLoading && activeMembers.length === 0 ? (
-                  <div className="flex flex-col gap-2 p-2.5">
-                    {[0, 1, 2].map((row) => (
-                      <Skeleton key={row} className="h-9 w-full rounded-lg" />
-                    ))}
-                  </div>
-                ) : activeMembers.length === 0 ? (
-                  <p className="p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
-                    {term ? "هنرجویی با این نام یا کد ملی پیدا نشد" : "هنرجوی فعالی در این باشگاه نیست"}
-                  </p>
-                ) : (
-                  activeMembers.map((member) => {
-                    const isSelected = studentId === member.studentId;
-
-                    return (
-                      <button
-                        key={member.studentId}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => {
-                          setStudentId(member.studentId);
-                          resetDraft();
-                        }}
-                        className={cn(
-                          "flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-start transition-colors hover:bg-muted/50",
-                          isSelected && "bg-brand-50 text-accent-ink",
-                        )}
-                      >
-                        <User className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
-                        <span className="min-w-0 flex-1 truncate text-[12px] font-bold text-ink-body">{member.student.fullName}</span>
-                        {isSelected ? <Check className="size-4 shrink-0 text-accent-ink" aria-hidden="true" /> : null}
-                      </button>
-                    );
-                  })
+              <button
+                id="feePaymentStudent"
+                type="button"
+                onClick={() => onOpenStudentPicker(activeClubId)}
+                className={cn(
+                  "relative flex h-12 w-full items-center rounded-xl border border-input bg-field ps-11 pe-3.5 text-start text-sm shadow-field transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                  pickedStudent?.name ? "text-ink-body" : "text-muted-foreground/70",
                 )}
-              </div>
+              >
+                <User className="pointer-events-none absolute start-4 size-4 text-ink-subtle" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate">{pickedStudent?.name ?? "انتخاب هنرجو"}</span>
+                <ChevronLeft className="pointer-events-none absolute end-3.5 size-4 text-ink-subtle" aria-hidden="true" />
+              </button>
             </AuthField>
-          )}
+          ) : null}
           <AuthField label="ماه پرداخت" htmlFor="feePaymentMonth">
             <FeeMonthSelect
               value={picked}
@@ -273,6 +237,7 @@ export function FeePaymentForm({
                 resetDraft();
               }}
               fromMonth={start.month}
+              upToMonth={picked.year === now.year ? now.month : undefined}
               disabledMonths={monthStates.data?.filter((state) => state.settled).map((state) => state.month)}
             />
           </AuthField>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { CalendarRange, Loader2 } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthInput } from "@/components/shared/auth-input";
@@ -64,7 +64,13 @@ export function WeightClassTool() {
       ) : (
         <form noValidate onSubmit={submit} className="flex flex-col gap-3">
           <AuthField label="رده سنی" error={formError !== null && !ageCategoryId ? formError : undefined}>
-            <AuthSelect value={ageCategoryId} onValueChange={setAgeCategoryId} placeholder="انتخاب رده سنی" options={categoryOptions} />
+            <AuthSelect
+              value={ageCategoryId}
+              onValueChange={setAgeCategoryId}
+              placeholder="انتخاب رده سنی"
+              options={categoryOptions}
+              icon={CalendarRange}
+            />
           </AuthField>
 
           <AuthField label="جنسیت">

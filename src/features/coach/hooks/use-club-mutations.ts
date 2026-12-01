@@ -24,8 +24,9 @@ export function useAddClubStudent() {
     async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string; billing?: FeeMonth } }) => {
       await addStudentToClub(arg.clubId, arg.studentId, arg.billing);
       await revalidateResource("club");
-      // A new member changes the debtor math of that club right away.
+      // A new member changes the debtor math of that club right away, and the student's fee chip.
       await revalidateResource("fee");
+      await revalidateResource("student");
     },
   );
 }
@@ -37,8 +38,9 @@ export function useSetClubMemberStatus() {
     async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string; isActive: boolean; billing?: FeeMonth } }) => {
       await changeClubMemberStatus(arg.clubId, arg.studentId, arg.isActive, arg.billing);
       await revalidateResource("club");
-      // Reactivation opens a new billing window, so the debtor math of the club moves too.
+      // Reactivation opens a new billing window: the debtor math moves and so does the fee chip.
       await revalidateResource("fee");
+      await revalidateResource("student");
     },
   );
 }
@@ -91,6 +93,8 @@ export function useSetClubBillingStart() {
       // Periods before the new start are dropped and later ones re-priced, so all fee views move.
       await revalidateResource("fee");
       await revalidateResource("student");
+      // The membership card's «شروع محاسبه» line reads the club-by-student key, not the student branch.
+      await revalidateResource("club");
     },
   );
 }

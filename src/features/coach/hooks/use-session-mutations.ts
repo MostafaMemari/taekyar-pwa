@@ -1,6 +1,7 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
 import { addStudentToClub } from "@/features/coach/lib/club-api";
+import type { FeeMonth } from "@/features/coach/lib/fee-api";
 import {
   addStudentsToSession,
   type ClassSessionRecord,
@@ -43,10 +44,11 @@ export function useChangeSessionStatus(sessionId: string) {
 export function useAddStudentsToSession() {
   return useSWRMutation(
     ["session", "students", "add"] as const,
-    async (_key: unknown, { arg }: { arg: { sessionId: string; clubId: string; studentIds: string[] } }) => {
+    async (_key: unknown, { arg }: { arg: { sessionId: string; clubId: string; studentIds: string[]; billing?: FeeMonth } }) => {
       for (const studentId of arg.studentIds) {
         try {
-          await addStudentToClub(arg.clubId, studentId);
+          // billing only lands on memberships created here; existing members answer 409 and keep theirs.
+          await addStudentToClub(arg.clubId, studentId, arg.billing);
         } catch (error) {
           // A class member must also be an active club member; 409 means that membership already exists.
           if (!(error instanceof ApiError && error.status === 409)) throw error;
@@ -57,6 +59,9 @@ export function useAddStudentsToSession() {
       await revalidateResource("session");
       await mutate((key) => Array.isArray(key) && key[0] === "attendance");
       await mutate((key) => Array.isArray(key) && key[0] === "club");
+      // The auto club membership above can open a billing window: fee views and the fee chips move.
+      await revalidateResource("fee");
+      await revalidateResource("student");
     },
   );
 }

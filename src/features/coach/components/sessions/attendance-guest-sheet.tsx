@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
@@ -9,11 +9,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
-import { PersonAvatar } from "@/features/coach/components/person-avatar";
+import { StudentPickerRow } from "@/features/coach/components/student-picker-row";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
-import { cn } from "@/lib/utils";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -44,10 +43,10 @@ export function AttendanceGuestSheet({
     excludeIds: [...excludeIds],
   });
 
+  // Closing keeps the picks, so reopening continues the same selection; a confirmed submit clears them.
   const close = () => {
     setSearch("");
     setTerm("");
-    setSelected([]);
     onOpenChange(false);
   };
 
@@ -95,24 +94,14 @@ export function AttendanceGuestSheet({
             </p>
           ) : (
             <div className="flex flex-col gap-2">
-              {students.map((student) => {
-                const isSelected = selected.includes(student.id);
-
-                return (
-                  <Button
-                    key={student.id}
-                    type="button"
-                    variant="field"
-                    aria-pressed={isSelected}
-                    onClick={() => toggle(student.id)}
-                    className={cn("h-auto w-full justify-start gap-3 rounded-xl px-3 py-2.5", isSelected && "border-primary bg-primary/5")}
-                  >
-                    <PersonAvatar name={student.fullName} className="size-9" fallbackClassName="text-[12px]" />
-                    <span className="min-w-0 flex-1 truncate text-start text-[13px] font-extrabold text-ink-body">{student.fullName}</span>
-                    {isSelected ? <Check className="text-primary" aria-hidden="true" /> : null}
-                  </Button>
-                );
-              })}
+              {students.map((student) => (
+                <StudentPickerRow
+                  key={student.id}
+                  name={student.fullName}
+                  selected={selected.includes(student.id)}
+                  onToggle={() => toggle(student.id)}
+                />
+              ))}
 
               {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-xl" /> : null}
               <LoadMoreSentinel
@@ -131,6 +120,7 @@ export function AttendanceGuestSheet({
             disabled={!selected.length}
             onClick={() => {
               onConfirm(students.filter((student) => selected.includes(student.id)).map(({ id, fullName }) => ({ id, fullName })));
+              setSelected([]);
               close();
             }}
           >
