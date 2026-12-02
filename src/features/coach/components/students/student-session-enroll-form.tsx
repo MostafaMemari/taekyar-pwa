@@ -28,19 +28,25 @@ const ROW_SELECTED_CLASS = "bg-brand-50 text-accent-ink";
 export function StudentSessionEnrollForm({
   studentId,
   clubId,
+  billingChoice,
+  onBillingChoiceChange,
+  onOpenMonthPicker,
   onPickClub,
   onDone,
 }: {
   studentId: string;
   // Null shows the club list; a club id shows its sessions.
   clubId: string | null;
+  // Applies only when the auto club membership is actually created; an existing member keeps their month.
+  billingChoice: string | null;
+  onBillingChoiceChange: (value: string | null) => void;
+  // Opens the embedded month view in the parent sheet instead of stacking a second sheet.
+  onOpenMonthPicker?: () => void;
   onPickClub: (clubId: string | null) => void;
   onDone: () => void;
 }) {
   const router = useRouter();
   const [sessionId, setSessionId] = useState<string | null>(null);
-  // Applies only when the auto club membership is actually created; an existing member keeps their month.
-  const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const { data } = useSessions();
   const { data: clubs } = useClubs();
   const { data: joined } = useStudentSessions(studentId);
@@ -91,7 +97,7 @@ export function StudentSessionEnrollForm({
                   className={ROW_CLASS}
                   onClick={() => {
                     setSessionId(null);
-                    setBillingChoice(null);
+                    onBillingChoiceChange(null);
                     onPickClub(club.id);
                   }}
                 >
@@ -158,7 +164,8 @@ export function StudentSessionEnrollForm({
 
       <BillingMonthSelect
         value={billingChoice}
-        onValueChange={setBillingChoice}
+        onValueChange={onBillingChoiceChange}
+        onOpenRequest={onOpenMonthPicker}
         hint="اگر هنرجو هنوز عضو این باشگاه نباشد، بدهی از این ماه حساب می شود"
       />
 

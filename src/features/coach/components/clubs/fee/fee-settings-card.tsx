@@ -89,7 +89,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
               onValueChange={setEffectiveChoice}
               label="شروع اعتبار این نرخ از"
               hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند"
-              placeholder={fee ? `ماه بعد (${feeMonthLabel(nextFeeMonth(currentFeeMonth()))})` : "ماه جاری (پیش فرض)"}
+              defaultMonth={fee ? nextFeeMonth(currentFeeMonth()) : currentFeeMonth()}
               monthsBack={12}
             />
             {fee ? null : (

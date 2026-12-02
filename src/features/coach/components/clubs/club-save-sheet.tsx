@@ -25,28 +25,82 @@ import { ClubFormFieldsSkeleton } from "./club-form-fields-skeleton";
 import { ClubInfoFields } from "./club-info-fields";
 
 export function ClubSaveSheet({ open, onOpenChange, clubId }: { open: boolean; onOpenChange: (open: boolean) => void; clubId?: string }) {
+  // The month wheels swap this sheet's view instead of stacking a second sheet on top of it.
+  const [picker, setPicker] = useState(false);
+  const lastViewRef = useRef(false);
+  if (picker) lastViewRef.current = true;
+  const view = open ? picker : lastViewRef.current;
+  const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (open) setEffectiveChoice(null);
+  }, [open]);
+
   return (
     <SheetFrame
       open={open}
-      onOpenChange={onOpenChange}
-      title={clubId ? "ویرایش باشگاه" : "ثبت باشگاه جدید"}
-      description={clubId ? "نام و آدرس باشگاه را ویرایش کنید" : "نام باشگاه را وارد کنید و در صورت نیاز شهریه ماهانه را ثبت کنید"}
+      onOpenChange={(next) => {
+        if (next) setPicker(false);
+        onOpenChange(next);
+      }}
+      onBack={view ? () => setPicker(false) : undefined}
+      title={view ? "انتخاب ماه و سال" : clubId ? "ویرایش باشگاه" : "ثبت باشگاه جدید"}
+      description={
+        view
+          ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
+          : clubId
+            ? "نام و آدرس باشگاه را ویرایش کنید"
+            : "نام باشگاه را وارد کنید و در صورت نیاز شهریه ماهانه را ثبت کنید"
+      }
     >
-      <ClubSaveSheetForm open={open} onOpenChange={onOpenChange} clubId={clubId} />
+      <div className={view ? "hidden" : ""}>
+        <ClubSaveSheetForm
+          open={open}
+          onOpenChange={onOpenChange}
+          clubId={clubId}
+          effectiveChoice={effectiveChoice}
+          onEffectiveChoiceChange={setEffectiveChoice}
+          onOpenMonthPicker={() => setPicker(true)}
+        />
+      </div>
+      {view ? (
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+          <BillingMonthSelect
+            embedded
+            value={effectiveChoice}
+            onValueChange={setEffectiveChoice}
+            onDone={() => setPicker(false)}
+            onCancel={() => setPicker(false)}
+          />
+        </div>
+      ) : null}
     </SheetFrame>
   );
 }
 
 // Stays mounted inside the always-mounted sheet; refills once per open so a fresh create never
 // inherits the previous entries and a revalidation while typing never clobbers them.
-function ClubSaveSheetForm({ open, onOpenChange, clubId }: { open: boolean; onOpenChange: (open: boolean) => void; clubId?: string }) {
+function ClubSaveSheetForm({
+  open,
+  onOpenChange,
+  clubId,
+  effectiveChoice,
+  onEffectiveChoiceChange,
+  onOpenMonthPicker,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  clubId?: string;
+  effectiveChoice: string | null;
+  onEffectiveChoiceChange: (value: string | null) => void;
+  onOpenMonthPicker: () => void;
+}) {
   const router = useRouter();
   const { data: club, isLoading } = useClub(clubId);
   const save = useSaveClub(clubId);
   const saveFee = useSaveClubFee();
   // The first fee rides the create flow; edits are handled on the fee page.
   const [fee, setFee] = useState("");
-  const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
 
   const {
     control,
@@ -71,7 +125,6 @@ function ClubSaveSheetForm({ open, onOpenChange, clubId }: { open: boolean; onOp
     reset(club ? clubToForm(club) : emptyClubForm);
     // The fee draft rides the form refill: a fresh create must not inherit the previous entries either.
     setFee("");
-    setEffectiveChoice(null);
   }, [open, club, clubId, reset]);
 
   const feeInvalid = fee !== "" && Number(fee) <= 0;
@@ -125,7 +178,8 @@ function ClubSaveSheetForm({ open, onOpenChange, clubId }: { open: boolean; onOp
             </AuthField>
             <BillingMonthSelect
               value={effectiveChoice}
-              onValueChange={setEffectiveChoice}
+              onValueChange={onEffectiveChoiceChange}
+              onOpenRequest={onOpenMonthPicker}
               label="شروع اعتبار این نرخ از"
               hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند"
               monthsBack={12}
