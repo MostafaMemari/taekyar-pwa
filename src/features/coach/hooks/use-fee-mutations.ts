@@ -6,6 +6,7 @@ import {
   recordFeePayment,
   refundFeePayment,
   saveClubFee,
+  setFeeSettlement,
 } from "@/features/coach/lib/fee-api";
 import { revalidateResource } from "@/lib/api/swr";
 
@@ -30,6 +31,18 @@ export function useRecordFeePayment() {
     await revalidateFees();
     await revalidateStudents();
   });
+}
+
+// The coach's settlement decision is a status write, so the same fee and student branches refresh.
+export function useSetFeeSettlement(clubId: string) {
+  return useSWRMutation(
+    ["fee", "settle"] as const,
+    async (_key: unknown, { arg }: { arg: { studentId: string; month: FeeMonth; settled: boolean } }) => {
+      await setFeeSettlement(clubId, arg.studentId, arg.month, arg.settled);
+      await revalidateFees();
+      await revalidateStudents();
+    },
+  );
 }
 
 export function useCancelFeePayment(clubId: string) {

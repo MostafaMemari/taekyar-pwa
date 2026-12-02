@@ -70,6 +70,8 @@ export type RecordFeePaymentInput = {
   month: number;
   amount: number;
   note?: string;
+  // Declares the month settled inside the payment's own transaction; only due months accept it.
+  settle?: boolean;
 };
 
 export function currentFeeMonth(): FeeMonth {
@@ -209,6 +211,8 @@ export type StudentFeePeriod = {
   expectedAmount: string | null;
   paidAmount: string;
   status: FeePeriodStatus;
+  // Set when the coach declared the month settled; the flag survives later payments, cancellations and refunds.
+  settledAt: string | null;
 };
 
 export type StudentFeePayment = {
@@ -228,24 +232,17 @@ export function fetchStudentFee(clubId: string, studentId: string): Promise<Stud
   return authRequest<StudentFeeView>(`club/${clubId}/fee/students/${studentId}`);
 }
 
-// shortcut: assumes at most 100 payments in one club-month (the API take cap); a payment beyond page 1 would be missed.
-export type FeeMonthStudentState = { settled: boolean; paidAmount: number };
-
-// Per-student payment state of one club-month: settled comes from the period status, paidAmount sums confirmed installments.
-export async function fetchFeeMonthStudentStates(clubId: string, year: number, month: number): Promise<Map<string, FeeMonthStudentState>> {
-  const { data } = await authRequestWithMeta<FeePaymentRecord[]>(`club/${clubId}/fee/payments?year=${year}&month=${month}&page=1&take=100`);
-  const states = new Map<string, FeeMonthStudentState>();
-  for (const payment of data) {
-    const state = states.get(payment.studentId) ?? { settled: false, paidAmount: 0 };
-    if (payment.period.status === "PAID") state.settled = true;
-    if (payment.status === "CONFIRMED") state.paidAmount += Number(payment.amount);
-    states.set(payment.studentId, state);
-  }
-  return states;
-}
-
 export function recordFeePayment(clubId: string, input: RecordFeePaymentInput): Promise<void> {
   return authRequest<unknown>(`club/${clubId}/fee/payments`, { method: "post", json: input }).then(() => undefined);
+}
+
+// Independently of the real payments, the coach can declare one due month settled or hand it back to
+// the automatic paid/partial math. No money row is written and the flag never touches the amounts.
+export function setFeeSettlement(clubId: string, studentId: string, month: FeeMonth, settled: boolean): Promise<void> {
+  return authRequest<unknown>(`club/${clubId}/fee/students/${studentId}/settlement`, {
+    method: "patch",
+    json: { year: month.year, month: month.month, settled },
+  }).then(() => undefined);
 }
 
 export function cancelFeePayment(clubId: string, paymentId: string, reason?: string): Promise<void> {

@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
-import { useClubFee, useClubFeeRates, useFeeMonthStates } from "@/features/coach/hooks/use-fee";
+import { useClubFee, useClubFeeRates, useStudentFee } from "@/features/coach/hooks/use-fee";
 import { useRecordFeePayment, useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
 import type { ClubRecord } from "@/features/coach/lib/club-api";
 import {
@@ -22,7 +22,6 @@ import {
   type FeeMonth,
   feeMonthIndex,
   feeMonthOfDate,
-  feeMonthsOfYear,
   rateAmountForMonth,
 } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
@@ -87,9 +86,6 @@ export function FeePaymentForm({
   const start = exitMonth && feeMonthIndex(exitMonth) < feeMonthIndex(floorMonth) ? (billingMonth ?? exitMonth) : floorMonth;
   const [picked, setPicked] = useState<FeeMonth>(start);
   const pickedMonth = clampFeeMonth(picked, start, exitMonth ?? undefined);
-  // The picker lists one year at a time and offers months up to December of next year (or the exit month),
-  // so the settled hints come from the year on screen and stay clipped to the membership window.
-  const stateMonths = feeMonthsOfYear(pickedMonth.year, start, exitMonth ?? { year: now.year + 1, month: 12 });
   // The inline first-rate input keeps its own draft.
   const [feeAmount, setFeeAmount] = useState<string | null>(null);
   // The amount draft stays null until the coach types, so the month's remaining balance is the live default.
@@ -97,7 +93,14 @@ export function FeePaymentForm({
   const [settleMode, setSettleMode] = useState<"settled" | "partial">("settled");
   const [note, setNote] = useState("");
 
-  const monthStates = useFeeMonthStates(blocked ? null : activeClubId, studentId, stateMonths);
+  // The student's own ledger is the month source: each stored period carries its snapshot, its real
+  // payments and the coach's settlement, so a settled month is visible even without any payment row.
+  const studentFee = useStudentFee(blocked ? null : activeClubId, studentId);
+  const periods = studentFee.data?.periods ?? [];
+  const pickedPeriod = periods.find((period) => {
+    const periodMonth = feeMonthOfDate(period.periodStart);
+    return periodMonth.year === pickedMonth.year && periodMonth.month === pickedMonth.month;
+  });
 
   const clubOptions = (clubs ?? [])
     .filter((club) => club.isActive || club.id === activeClubId)
@@ -105,12 +108,16 @@ export function FeePaymentForm({
   const clubInactive = (clubs ?? []).find((club) => club.id === activeClubId)?.isActive === false;
   const clubMissing = fixedStudent && clubOptions.length === 0;
   const feeValue = feeAmount ?? "";
-  const pickedState = monthStates.data?.find((state) => state.year === pickedMonth.year && state.month === pickedMonth.month);
-  const monthSettled = pickedState?.settled ?? false;
+  const monthSettled = pickedPeriod?.status === "PAID";
   // The rate that covers the picked month — a scheduled rate must not prefill earlier months.
   const monthRate = rates ? rateAmountForMonth(rates, pickedMonth) : null;
+  // A stored period keeps the amount it was opened with, a prepaid future month included; only a
+  // month that was never paid takes the rate of that month, so a later rate change never rewrites
+  // a historical amount.
+  const monthExpected = pickedPeriod ? (pickedPeriod.expectedAmount === null ? null : Number(pickedPeriod.expectedAmount)) : monthRate;
+  const monthPaid = pickedPeriod ? Number(pickedPeriod.paidAmount) : 0;
   // A month without its own rate has no amount: never prefill it from another month's rate.
-  const remaining = Math.max((monthRate ?? 0) - (pickedState?.paidAmount ?? 0), 0);
+  const remaining = Math.max((monthExpected ?? 0) - monthPaid, 0);
   const amountValue = amount ?? (remaining > 0 ? String(remaining) : "");
   const canSubmit =
     activeClubId !== "" &&
@@ -118,7 +125,7 @@ export function FeePaymentForm({
     !blocked &&
     studentId !== null &&
     fee !== null &&
-    monthStates.data !== undefined &&
+    studentFee.data !== undefined &&
     !monthSettled &&
     amountValue !== "" &&
     Number(amountValue) > 0 &&
@@ -166,6 +173,8 @@ export function FeePaymentForm({
         year: pickedMonth.year,
         month: pickedMonth.month,
         amount: Number(amountValue),
+        // Only a due month can be declared settled; a future month is a plain prepayment.
+        ...(settleMode === "settled" && feeMonthIndex(pickedMonth) <= feeMonthIndex(now) && { settle: true }),
         ...(note.trim() && { note: note.trim() }),
       });
       toast.success("پرداخت ثبت شد");
@@ -271,17 +280,15 @@ export function FeePaymentForm({
                   }}
                   minMonth={start}
                   maxMonth={exitMonth ?? undefined}
-                  disabledMonths={monthStates.data
-                    ?.filter((state) => state.settled)
-                    .map((state) => ({ year: state.year, month: state.month }))}
+                  disabledMonths={periods.filter((period) => period.status === "PAID").map((period) => feeMonthOfDate(period.periodStart))}
                 />
               </AuthField>
               {/* The rate line holds its own spot with a same-size skeleton while the rates load, so the amount
                   and the action row never shift when it lands. */}
-              {rates ? (
-                <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
-                  {monthRate !== null ? `شهریه ماهانه: ${formatMoney(monthRate)} تومان` : "برای این ماه نرخ شهریه ثبت نشده است"}
-                </p>
+              {monthExpected !== null ? (
+                <p className="text-[12px] font-semibold leading-5 text-ink-subtle">{`شهریه ماهانه: ${formatMoney(monthExpected)} تومان`}</p>
+              ) : rates ? (
+                <p className="text-[12px] font-semibold leading-5 text-ink-subtle">برای این ماه نرخ شهریه ثبت نشده است</p>
               ) : ratesLoading ? (
                 <Skeleton className="h-5 w-3/4" />
               ) : null}

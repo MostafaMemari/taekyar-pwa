@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment } from "react";
+import { toast } from "@/components/ding-toaster";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -8,8 +10,9 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useStudentFee } from "@/features/coach/hooks/use-fee";
+import { useSetFeeSettlement } from "@/features/coach/hooks/use-fee-mutations";
 import type { ClubMembershipRecord } from "@/features/coach/lib/club-api";
-import { feeMonthLabel, feeMonthOfDate } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthIndex, feeMonthLabel, feeMonthOfDate, type StudentFeePeriod } from "@/features/coach/lib/fee-api";
 import { FEE_PAYMENT_VOID_META, FEE_PERIOD_META } from "@/features/coach/lib/students-options";
 import { apiErrorMessage } from "@/lib/api/client";
 import { formatMoney, toPersianDigits } from "@/lib/digits";
@@ -64,6 +67,19 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
   const fee = useStudentFee(clubId, studentId);
   const periods = fee.data?.periods ?? [];
   const payments = fee.data?.payments ?? [];
+  const settlement = useSetFeeSettlement(clubId);
+  const now = currentFeeMonth();
+
+  // The coach's decision is separate from the money: settling writes no payment, reverting returns
+  // the month to the automatic paid/partial math of its real payments.
+  const changeSettlement = async (period: StudentFeePeriod, settled: boolean) => {
+    try {
+      await settlement.trigger({ studentId, month: feeMonthOfDate(period.periodStart), settled });
+      toast.success(settled ? "ماه تسویه شد" : "ماه به پرداخت ناقص برگشت");
+    } catch (requestError) {
+      toast.error(apiErrorMessage(requestError));
+    }
+  };
 
   return (
     <section>
@@ -81,6 +97,13 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
         <Card className="gap-0 px-4 py-1">
           {periods.map((period, index) => {
             const meta = FEE_PERIOD_META[period.status];
+            const manualSettled = period.settledAt !== null;
+            // A month paid in full needs no decision; an unpriced or future month has nothing to settle.
+            const settleable =
+              !manualSettled &&
+              period.status !== "PAID" &&
+              period.expectedAmount !== null &&
+              feeMonthIndex(feeMonthOfDate(period.periodStart)) <= feeMonthIndex(now);
 
             return (
               <Fragment key={period.periodStart}>
@@ -97,8 +120,20 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
                       {period.expectedAmount !== null
                         ? `شهریه ماهانه: ${formatMoney(period.expectedAmount)} · پرداخت شده: ${formatMoney(period.paidAmount)}`
                         : `پرداخت شده: ${formatMoney(period.paidAmount)}`}
+                      {manualSettled ? " · تسویه دستی" : ""}
                     </span>
                   </span>
+                  {manualSettled || settleable ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-8 shrink-0 rounded-lg px-2.5 text-[11px] font-bold"
+                      disabled={settlement.isMutating}
+                      onClick={() => void changeSettlement(period, !manualSettled)}
+                    >
+                      {manualSettled ? "برگشت" : "تسویه ماه"}
+                    </Button>
+                  ) : null}
                 </div>
               </Fragment>
             );

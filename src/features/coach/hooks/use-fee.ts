@@ -4,12 +4,10 @@ import useSWRInfinite from "swr/infinite";
 import {
   type FeeDebtorFilters,
   type FeeDebtors,
-  type FeeMonth,
   type FeePaymentRecord,
   fetchClubFee,
   fetchClubFeeRates,
   fetchFeeDebtors,
-  fetchFeeMonthStudentStates,
   fetchFeePayments,
   fetchStudentFee,
 } from "@/features/coach/lib/fee-api";
@@ -25,8 +23,12 @@ export function useClubFeeRates(clubId: string) {
 }
 
 // The student profile's fee view: month periods plus their payment history, one club at a time.
-export function useStudentFee(clubId: string, studentId: string) {
-  return useSWR(["fee", "student", clubId, studentId] as const, ([, , id, sid]) => fetchStudentFee(id, sid), swrReadOptions);
+export function useStudentFee(clubId: string | null, studentId: string | null) {
+  return useSWR(
+    clubId && studentId ? (["fee", "student", clubId, studentId] as const) : null,
+    ([, , id, sid]) => fetchStudentFee(id, sid),
+    swrReadOptions,
+  );
 }
 
 type FeePaymentsPage = { data: FeePaymentRecord[]; pager?: { page: number; totalPages: number } };
@@ -110,22 +112,4 @@ export function useFeeDebtors(clubId: string | null, filters: FeeDebtorFilters) 
     total: pages[0]?.pager?.total,
     hasMore,
   };
-}
-
-// Per-month payment state of one student (settled + money already paid); the payment picker
-// disables settled months and prefills the amount from what is still owed.
-export function useFeeMonthStates(clubId: string | null, studentId: string | null, months: FeeMonth[]) {
-  const monthsKey = months.map((month) => `${month.year}-${month.month}`).join(",");
-  return useSWR(
-    clubId && studentId && months.length > 0 ? (["fee", "month-states", clubId, studentId, monthsKey] as const) : null,
-    async ([, , id, sid]) => {
-      const states = await Promise.all(months.map((month) => fetchFeeMonthStudentStates(id, month.year, month.month)));
-      return months.map((month, index) => ({
-        ...month,
-        settled: states[index].get(sid)?.settled ?? false,
-        paidAmount: states[index].get(sid)?.paidAmount ?? 0,
-      }));
-    },
-    swrReadOptions,
-  );
 }
