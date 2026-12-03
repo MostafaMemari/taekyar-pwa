@@ -146,10 +146,6 @@
   color-scheme: light;
   --canvas: #f7f8fa;
   --app-max-width: 520px;
-  --coach-tabbar-gap: 0.875rem;
-  /* Chrome 135+ edge-to-edge: the max inset is static, so the bar can extend its
-     background into the gesture area while its content keeps the dynamic inset. */
-  --safe-area-max-inset-bottom: env(safe-area-max-inset-bottom, 0px);
   --surface: #ffffff;
   --surface-2: #f9fafb;
   --surface-3: #f3f4f6;
@@ -759,7 +755,7 @@ html[data-font="iranyekan"] {
 @utility coach-tabbar {
   position: fixed;
   inset-inline: 0;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--coach-tabbar-gap) - var(--safe-area-max-inset-bottom));
+  bottom: calc(0.875rem + env(safe-area-inset-bottom));
   z-index: 40;
   margin-inline: auto;
   display: grid;
@@ -769,7 +765,7 @@ html[data-font="iranyekan"] {
   border: 1px solid var(--line-2);
   border-radius: 28px;
   background: var(--surface);
-  padding: 0.4rem 0.4rem calc(0.4rem + var(--safe-area-max-inset-bottom));
+  padding: 0.4rem;
   box-shadow:
     0 16px 34px -18px rgba(16, 18, 26, 0.35),
     0 2px 6px rgba(16, 18, 26, 0.04);
