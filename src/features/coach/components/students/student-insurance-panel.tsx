@@ -125,7 +125,7 @@ export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: s
             <Button
               variant="destructive"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={remove.isMutating}
+              loading={remove.isMutating}
               onClick={() => void confirmRemove()}
             >
               {remove.isMutating ? "در حال حذف..." : "حذف بیمه"}

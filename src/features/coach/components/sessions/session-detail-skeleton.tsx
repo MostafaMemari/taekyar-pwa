@@ -12,16 +12,19 @@ export function SessionDetailSkeleton() {
     <main>
       <CoachBand>
         <div className="flex items-center justify-between gap-3">
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="بازگشت"
-            className="size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
-            render={<Link href="/coach/sessions" />}
-            nativeButton={false}
-          >
-            <ChevronRight aria-hidden="true" />
-          </Button>
+          <div className="flex items-center gap-2.5">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="بازگشت"
+              className="size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+              render={<Link href="/coach/sessions" />}
+              nativeButton={false}
+            >
+              <ChevronRight aria-hidden="true" />
+            </Button>
+            <Skeleton className="h-7 w-16 rounded-full bg-white/15" />
+          </div>
           <span className="size-11 rounded-full border border-white/20 bg-white/10" aria-hidden="true" />
         </div>
 
@@ -29,7 +32,7 @@ export function SessionDetailSkeleton() {
           <Skeleton className="size-16 shrink-0 rounded-2xl bg-white/20" />
           <div className="min-w-0 flex-1">
             <Skeleton className="h-5 w-1/2 bg-white/25" />
-            <Skeleton className="mt-1.5 h-3 w-3/4 bg-white/15" />
+            <Skeleton className="mt-1.5 h-3 w-1/3 bg-white/15" />
             <div className="mt-2 flex flex-wrap gap-1.5">
               <Skeleton className="h-6 w-16 rounded-full bg-white/15" />
               <Skeleton className="h-6 w-24 rounded-full bg-white/15" />
@@ -40,23 +43,6 @@ export function SessionDetailSkeleton() {
 
       <CoachSheet>
         <output className="flex flex-col gap-4" aria-label="در حال بارگذاری مشخصات کلاس">
-          <Card className="gap-0 p-4">
-            <div className="flex items-start gap-3">
-              <Skeleton className="size-11 shrink-0 rounded-xl" />
-              <div className="min-w-0 flex-1">
-                <Skeleton className="h-4 w-2/5" />
-                <Skeleton className="mt-1.5 h-3 w-1/3" />
-              </div>
-              <Skeleton className="h-5 w-14 rounded-full" />
-            </div>
-
-            <div className="mt-4 flex flex-col gap-3 border-t border-[var(--line-2)] pt-3">
-              <Skeleton className="h-5 w-full" />
-              <Skeleton className="h-5 w-3/5" />
-              <Skeleton className="h-5 w-2/5" />
-            </div>
-          </Card>
-
           <div className="grid grid-cols-2 gap-3">
             <Skeleton className="h-11 rounded-xl" />
             <Skeleton className="h-11 rounded-xl" />

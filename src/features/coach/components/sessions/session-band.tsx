@@ -1,4 +1,4 @@
-import { CalendarDays, Landmark } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import type { ReactNode } from "react";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
@@ -14,7 +14,6 @@ export function SessionBand({
   end,
   backHref,
   chip,
-  subtitle,
   meta,
   action,
 }: {
@@ -25,7 +24,6 @@ export function SessionBand({
   end: string;
   backHref: string;
   chip?: ReactNode;
-  subtitle?: ReactNode;
   meta?: ReactNode;
   action?: ReactNode;
 }) {
@@ -44,16 +42,10 @@ export function SessionBand({
 
         <div className="min-w-0 flex-1">
           <h1 className="page-title truncate">{name}</h1>
-          <p className="mt-1 truncate text-[12px] font-semibold text-white/65">
-            {subtitle ?? `${clubName} · ${weekDayLabels(weekDays).join(" و ")}`}
-          </p>
+          <p className="mt-1 truncate text-[12px] font-semibold text-white/65">{clubName}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {meta ?? (
               <>
-                <span className="meta-glass">
-                  <Landmark aria-hidden="true" />
-                  {clubName}
-                </span>
                 <span className="meta-glass">{weekDayLabels(weekDays).join(" و ")}</span>
                 <span className="meta-glass">
                   <SessionTime start={start} end={end} />

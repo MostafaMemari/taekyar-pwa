@@ -1,7 +1,5 @@
 "use client";
 
-import { ChevronLeft } from "lucide-react";
-import Link from "next/link";
 import type { Control } from "react-hook-form";
 import { StepOneFields } from "@/components/shared/step-one-fields";
 import { Button } from "@/components/ui/button";
@@ -11,9 +9,11 @@ import type { StepOneForm } from "@/features/auth/schemas";
 type StudentSignupStepOneProps = {
   form: StudentSignupFormHandle;
   onNext: () => void;
+  onBack: () => void;
+  checking: boolean;
 };
 
-export function StudentSignupStepOne({ form, onNext }: StudentSignupStepOneProps) {
+export function StudentSignupStepOne({ form, onNext, onBack, checking }: StudentSignupStepOneProps) {
   return (
     <StudentSignupStep
       current={0}
@@ -43,12 +43,11 @@ export function StudentSignupStepOne({ form, onNext }: StudentSignupStepOneProps
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button variant="outline" className="h-11 flex-1 rounded-xl" render={<Link href="/" />} nativeButton={false}>
+            <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={onBack}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold">
-              <span>مرحله بعد</span>
-              <ChevronLeft data-icon="inline-end" aria-hidden="true" />
+            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={checking}>
+              <span>{checking ? "در حال بررسی..." : "مرحله بعد"}</span>
             </Button>
           </div>
         </div>

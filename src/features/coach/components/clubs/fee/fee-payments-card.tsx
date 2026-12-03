@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, RotateCcw, Trash2 } from "lucide-react";
+import { RotateCcw, Trash2 } from "lucide-react";
 import { Fragment, useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
@@ -174,9 +174,8 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
             variant="destructive"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={() => void confirmCancel()}
-            disabled={cancel.isMutating}
+            loading={cancel.isMutating}
           >
-            {cancel.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {cancel.isMutating ? "در حال لغو..." : "لغو پرداخت"}
           </Button>
         </SheetActions>
@@ -208,9 +207,8 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
             variant="destructive"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={() => void confirmRefund()}
-            disabled={refund.isMutating}
+            loading={refund.isMutating}
           >
-            {refund.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {refund.isMutating ? "در حال برگشت..." : "برگشت وجه"}
           </Button>
         </SheetActions>

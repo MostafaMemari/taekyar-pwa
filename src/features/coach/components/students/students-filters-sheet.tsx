@@ -126,11 +126,7 @@ export function StudentsFiltersSheet({
           aria-label="دسته بندی فیلتر"
         >
           {tabs.map((item) => (
-            <ToggleGroupItem
-              key={item.id}
-              value={item.id}
-              className="group h-9 flex-1 gap-1 rounded-full px-1.5 text-[11px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-            >
+            <ToggleGroupItem key={item.id} value={item.id} className="group h-9 flex-1 gap-1 rounded-full px-1.5 text-[11px] font-bold">
               {item.label}
               {item.count > 0 ? (
                 <span className="rounded-full bg-brand-50 px-1 text-[9px] font-bold text-accent-ink group-aria-pressed:bg-white/90 tabular-nums">

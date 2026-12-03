@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Loader2, UserPlus, Users } from "lucide-react";
+import { Check, UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ActionDock } from "@/features/coach/components/action-dock";
@@ -181,13 +181,10 @@ export function AttendanceForm({
           variant="brand"
           className="h-12 w-full rounded-xl text-[13px] font-extrabold"
           onClick={save}
-          disabled={pending || total === 0}
+          disabled={total === 0}
+          loading={pending}
         >
-          {pending ? (
-            <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" />
-          ) : (
-            <Check data-icon="inline-start" aria-hidden="true" />
-          )}
+          <Check data-icon="inline-start" aria-hidden="true" />
           {pending ? "در حال ذخیره..." : `ذخیره حضور و غیاب (${toPersianDigits(String(total))})`}
         </Button>
       </ActionDock>

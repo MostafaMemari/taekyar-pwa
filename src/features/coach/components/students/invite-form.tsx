@@ -172,7 +172,7 @@ export function InviteForm() {
       <AuthFormError message={message} />
 
       <ActionDock>
-        <Button type="submit" variant="brand" className="h-12 w-full rounded-xl text-[12px] font-semibold" disabled={send.isMutating}>
+        <Button type="submit" variant="brand" className="h-12 w-full rounded-xl text-[12px] font-semibold" loading={send.isMutating}>
           <Send data-icon="inline-start" aria-hidden="true" />
           {send.isMutating ? "در حال ارسال..." : "ارسال دعوت نامه"}
         </Button>

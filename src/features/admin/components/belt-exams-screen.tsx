@@ -105,16 +105,10 @@ export function BeltExamsScreen() {
           spacing={1}
           className="w-full rounded-full bg-muted p-1"
         >
-          <ToggleGroupItem
-            value="upcoming"
-            className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-          >
+          <ToggleGroupItem value="upcoming" className="h-9 flex-1 rounded-full text-[12px] font-bold">
             برگزار نشده
           </ToggleGroupItem>
-          <ToggleGroupItem
-            value="held"
-            className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-          >
+          <ToggleGroupItem value="held" className="h-9 flex-1 rounded-full text-[12px] font-bold">
             برگزار شده
           </ToggleGroupItem>
         </ToggleGroup>

@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -128,11 +127,16 @@ export function SessionSaveSheet({
               type="button"
               variant="brand"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={isSubmitting}
+              loading={isSubmitting}
               onClick={() => void submit()}
             >
-              {isSubmitting ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-              {sessionId !== undefined ? "ذخیره تغییرات" : "ایجاد کلاس"}
+              {isSubmitting
+                ? sessionId !== undefined
+                  ? "در حال ذخیره..."
+                  : "در حال ایجاد..."
+                : sessionId !== undefined
+                  ? "ذخیره تغییرات"
+                  : "ایجاد کلاس"}
             </Button>
           </SheetActions>
         </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Scale, Trash2 } from "lucide-react";
+import { Scale, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -180,11 +180,10 @@ export function WeightClassSaveSheet({
               type="button"
               variant="destructive"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={deletePending}
+              loading={deletePending}
               onClick={() => void applyDelete()}
             >
-              {deletePending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-              حذف رده وزنی
+              {deletePending ? "در حال حذف..." : "حذف رده وزنی"}
             </Button>
           </SheetActions>
         </div>
@@ -225,11 +224,7 @@ export function WeightClassSaveSheet({
                     className="w-full rounded-full bg-muted p-1"
                   >
                     {GENDER_OPTIONS.map((option) => (
-                      <ToggleGroupItem
-                        key={option.value}
-                        value={option.value}
-                        className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-                      >
+                      <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -333,11 +328,7 @@ export function WeightClassSaveSheet({
                     className="w-full rounded-full bg-muted p-1"
                   >
                     {START_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem
-                        key={option.value}
-                        value={option.value}
-                        className="h-8 flex-1 rounded-full text-[11px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-                      >
+                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-full text-[11px] font-bold">
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -361,11 +352,7 @@ export function WeightClassSaveSheet({
                     className="w-full rounded-full bg-muted p-1"
                   >
                     {END_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem
-                        key={option.value}
-                        value={option.value}
-                        className="h-8 flex-1 rounded-full text-[11px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-                      >
+                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-full text-[11px] font-bold">
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -382,11 +369,10 @@ export function WeightClassSaveSheet({
               type="button"
               variant="brand"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={isSubmitting}
+              loading={isSubmitting}
               onClick={() => void submit()}
             >
-              {isSubmitting ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-              {weightClass ? "ذخیره تغییرات" : "ثبت رده وزنی"}
+              {isSubmitting ? "در حال ذخیره..." : weightClass ? "ذخیره تغییرات" : "ثبت رده وزنی"}
             </Button>
             {weightClass ? (
               <Button

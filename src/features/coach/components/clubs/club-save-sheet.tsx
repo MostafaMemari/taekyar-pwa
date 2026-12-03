@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -18,7 +17,7 @@ import { useClub } from "@/features/coach/hooks/use-clubs";
 import { useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
 import type { ClubInput } from "@/features/coach/lib/club-api";
 import { type ClubFormValues, clubFormSchema, clubToForm, emptyClubForm } from "@/features/coach/lib/club-form-model";
-import { feeMonthOfValue } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthOfValue, feeRateFloorMonth } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { ClubFormFieldsSkeleton } from "./club-form-fields-skeleton";
@@ -182,7 +181,8 @@ function ClubSaveSheetForm({
               onOpenRequest={onOpenMonthPicker}
               label="شروع اعتبار این نرخ از"
               hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند"
-              monthsBack={12}
+              minMonth={feeRateFloorMonth()}
+              maxMonth={currentFeeMonth()}
             />
           </>
         )}
@@ -194,11 +194,17 @@ function ClubSaveSheetForm({
           type="button"
           variant="brand"
           className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-          disabled={isSubmitting || feeInvalid}
+          disabled={feeInvalid}
+          loading={isSubmitting}
           onClick={() => void submit()}
         >
-          {isSubmitting ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-          {clubId !== undefined ? "ذخیره تغییرات" : "ایجاد باشگاه"}
+          {isSubmitting
+            ? clubId !== undefined
+              ? "در حال ذخیره..."
+              : "در حال ایجاد..."
+            : clubId !== undefined
+              ? "ذخیره تغییرات"
+              : "ایجاد باشگاه"}
         </Button>
       </SheetActions>
     </>

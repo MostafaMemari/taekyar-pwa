@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, MapPin, Medal } from "lucide-react";
+import { MapPin, Medal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -210,12 +210,10 @@ export function FederationImportSheet({
           type="button"
           variant="brand"
           className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-          disabled={pending}
-          aria-busy={pending}
+          loading={pending}
           onClick={() => void submit()}
         >
-          {pending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-          {pending ? "در حال پردازش فدراسیون" : "دریافت و ثبت هنرجویان"}
+          {pending ? "در حال پردازش فدراسیون..." : "دریافت و ثبت هنرجویان"}
         </Button>
       </SheetActions>
     </SheetFrame>

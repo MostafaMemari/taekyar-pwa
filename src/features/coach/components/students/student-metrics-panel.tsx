@@ -283,7 +283,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
           <Button
             variant="brand"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-            disabled={add.isMutating}
+            loading={add.isMutating}
             onClick={() => void submit()}
           >
             {add.isMutating ? "در حال ثبت..." : "ثبت اندازه گیری"}

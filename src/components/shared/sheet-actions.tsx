@@ -20,10 +20,10 @@ export function SheetActions({
 }) {
   return (
     <div className={cn("flex items-center gap-2 border-t border-[var(--line-2)] pt-3", className)}>
+      {children}
       <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={onSecondary} disabled={secondaryDisabled}>
         {secondaryLabel}
       </Button>
-      {children}
     </div>
   );
 }

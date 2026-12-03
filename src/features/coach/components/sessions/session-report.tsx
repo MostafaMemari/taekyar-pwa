@@ -12,7 +12,6 @@ import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
 import type { ClassAttendanceEntry } from "@/features/coach/lib/attendance-api";
 import { type AttendanceCounts, attendanceRate, attendanceTotal } from "@/features/coach/lib/attendance-summary";
-import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
 import { toPersianDigits } from "@/lib/digits";
 import { todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
@@ -60,7 +59,6 @@ export function SessionReport({
         end={session.endTime}
         backHref={`/coach/sessions/${session.id}`}
         chip="گزارش جلسه"
-        subtitle={`جلسه ${weekDayLabels(session.weekDays).join(" و ")}`}
         meta={
           <>
             <span className="meta-glass">
@@ -153,14 +151,6 @@ export function SessionReport({
 
         <div className="flex items-center gap-2">
           <Button
-            variant="outline"
-            className="h-11 flex-1 rounded-xl"
-            render={<Link href={`/coach/sessions/${session.id}`} />}
-            nativeButton={false}
-          >
-            بازگشت
-          </Button>
-          <Button
             variant="brand"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
@@ -168,6 +158,14 @@ export function SessionReport({
           >
             <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
             {marked > 0 ? "ویرایش حضور و غیاب" : "ثبت حضور و غیاب"}
+          </Button>
+          <Button
+            variant="outline"
+            className="h-11 flex-1 rounded-xl"
+            render={<Link href={`/coach/sessions/${session.id}`} />}
+            nativeButton={false}
+          >
+            بازگشت
           </Button>
         </div>
       </CoachSheet>

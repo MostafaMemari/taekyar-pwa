@@ -87,6 +87,11 @@ export function feeMonthIndex(month: FeeMonth): number {
   return month.year * 12 + month.month;
 }
 
+// A rate may start in Farvardin of the previous Jalali year at the earliest, never in the future.
+export function feeRateFloorMonth(now: FeeMonth = currentFeeMonth()): FeeMonth {
+  return { year: now.year - 1, month: 1 };
+}
+
 export function clampFeeMonth(month: FeeMonth, min?: FeeMonth, max?: FeeMonth): FeeMonth {
   if (min && feeMonthIndex(month) < feeMonthIndex(min)) return min;
   if (max && feeMonthIndex(month) > feeMonthIndex(max)) return max;
@@ -142,6 +147,19 @@ export function rateAmountForMonth(rates: ClubFeeRateRecord[], month: FeeMonth):
     else break;
   }
   return amount;
+}
+
+// A membership bills from the club's first rate up to the current month; a club without a rate has no
+// window at all, so no month is offered and no debt is invented.
+export function clubBillingWindow(rates: ClubFeeRateRecord[], now: FeeMonth = currentFeeMonth()): { min: FeeMonth; max: FeeMonth } | null {
+  const first = rates.reduce<FeeMonth | null>((earliest, rate) => {
+    const month = feeRateMonth(rate);
+    return !earliest || feeMonthIndex(month) < feeMonthIndex(earliest) ? month : earliest;
+  }, null);
+
+  if (!first || feeMonthIndex(first) > feeMonthIndex(now)) return null;
+
+  return { min: first, max: now };
 }
 
 export function fetchClubFee(clubId: string): Promise<ClubFeeRecord | null> {

@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toStudentSignupData } from "@/features/auth/api";
+import { ensureNationalCodeAvailable } from "@/features/auth/ensure-national-code-available";
 import { StudentSignupStepBelt } from "@/features/auth/forms/student-signup-step-belt";
 import { StudentSignupStepDocuments } from "@/features/auth/forms/student-signup-step-documents";
 import { StudentSignupStepOne } from "@/features/auth/forms/student-signup-step-one";
+import { backToPreviousPage } from "@/features/auth/leave-signup";
 import { readSignupDraft, savePendingSignup, saveSignupDraft } from "@/features/auth/pending-signup";
 import { type StudentSignupForm, studentSignupSchema } from "@/features/auth/schemas";
 
@@ -26,6 +28,7 @@ const defaultValues: StudentSignupForm = {
 export function StudentSignupFlow() {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [checking, setChecking] = useState(false);
   const form = useForm<StudentSignupForm>({
     resolver: zodResolver(studentSignupSchema),
     defaultValues,
@@ -35,6 +38,11 @@ export function StudentSignupFlow() {
     setStep(next);
     saveSignupDraft({ kind: "student", step: next, values: form.getValues() });
     window.scrollTo({ top: 0 });
+  };
+
+  const leaveSignup = () => {
+    saveSignupDraft({ kind: "student", step, values: form.getValues() });
+    backToPreviousPage(router, "/");
   };
 
   useEffect(() => {
@@ -48,7 +56,13 @@ export function StudentSignupFlow() {
     const valid = await form.trigger(["fullName", "nationalCode", "gender", "province", "birthDate"]);
     // zodResolver validates the whole object, so drop errors from the later steps.
     form.clearErrors(["belt", "beltDate", "weight", "height"]);
-    if (valid) goTo(1);
+    if (!valid) return;
+
+    setChecking(true);
+    const available = await ensureNationalCodeAvailable(form.getValues("nationalCode"), "STUDENT", () => router.push("/login"));
+    setChecking(false);
+
+    if (available) goTo(1);
   };
 
   const nextFromBelt = async () => {
@@ -73,5 +87,5 @@ export function StudentSignupFlow() {
     return <StudentSignupStepBelt form={form} onBack={() => goTo(0)} onNext={nextFromBelt} />;
   }
 
-  return <StudentSignupStepOne form={form} onNext={nextFromStepOne} />;
+  return <StudentSignupStepOne form={form} onNext={nextFromStepOne} onBack={leaveSignup} checking={checking} />;
 }

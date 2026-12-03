@@ -128,10 +128,10 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
                       type="button"
                       variant="outline"
                       className="h-8 shrink-0 rounded-lg px-2.5 text-[11px] font-bold"
-                      disabled={settlement.isMutating}
+                      loading={settlement.isMutating}
                       onClick={() => void changeSettlement(period, !manualSettled)}
                     >
-                      {manualSettled ? "برگشت" : "تسویه ماه"}
+                      {settlement.isMutating ? "در حال ثبت..." : manualSettled ? "برگشت" : "تسویه ماه"}
                     </Button>
                   ) : null}
                 </div>

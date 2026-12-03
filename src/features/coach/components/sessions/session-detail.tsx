@@ -1,9 +1,9 @@
 "use client";
 
-import { CalendarDays, Check, ClipboardCheck, ClipboardList, EllipsisVertical, Loader2, Minus, Plus, Users } from "lucide-react";
+import { ClipboardCheck, ClipboardList, EllipsisVertical, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { SheetActions } from "@/components/shared/sheet-actions";
@@ -15,13 +15,12 @@ import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SectionHeading } from "@/features/coach/components/section-heading";
-import { SessionTime } from "@/features/coach/components/session-time";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useSession, useSessionStudentsFeed } from "@/features/coach/hooks/use-sessions";
-import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
@@ -31,15 +30,6 @@ import { SessionBand } from "./session-band";
 import { SessionDetailActions } from "./session-detail-actions";
 import { SessionDetailSkeleton } from "./session-detail-skeleton";
 import { SessionRoster } from "./session-roster";
-
-function InfoRow({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-3 border-b border-[var(--line-2)] py-2.5 last:border-b-0">
-      <dt className="shrink-0 text-[12px] font-medium text-ink-subtle">{label}</dt>
-      <dd className="min-w-0 text-end text-[12px] font-semibold text-ink">{children}</dd>
-    </div>
-  );
-}
 
 export function SessionDetailView({ sessionId }: { sessionId: string }) {
   const { data: session, error, mutate } = useSession(sessionId);
@@ -97,7 +87,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   // Filtered views must not hide rows that sit on unloaded pages, so the feed drains to the end.
   useEffect(() => {
     if (rosterFilter !== "all" && studentsFeed.hasMore && !studentsFeed.isValidating) void studentsFeed.setSize(studentsFeed.size + 1);
-  }, [rosterFilter, studentsFeed.hasMore, studentsFeed.isValidating, studentsFeed.size]);
+  }, [rosterFilter, studentsFeed.hasMore, studentsFeed.isValidating, studentsFeed.size, studentsFeed.setSize]);
 
   const applyRemove = async () => {
     if (!removeTarget) return;
@@ -120,6 +110,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         start={session.startTime}
         end={session.endTime}
         backHref="/coach/sessions"
+        chip={session.isActive ? "فعال" : "غیرفعال"}
         action={
           <Button
             variant="ghost"
@@ -134,36 +125,6 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
       />
 
       <CoachSheet className="flex flex-col gap-4">
-        <Card className="gap-0 p-4">
-          <div className="flex items-start gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-accent-ink">
-              <CalendarDays className="size-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="truncate text-[15px] font-extrabold text-ink">{session.name}</h2>
-              <p className="mt-1 truncate text-[12px] text-ink-muted">{clubName}</p>
-            </div>
-            <StatusBadge tone={session.isActive ? "success" : "neutral"} className="shrink-0">
-              {session.isActive ? <Check aria-hidden="true" /> : <Minus aria-hidden="true" />}
-              {session.isActive ? "فعال" : "غیرفعال"}
-            </StatusBadge>
-          </div>
-
-          <dl className="mt-4 border-t border-[var(--line-2)] pt-2">
-            <InfoRow label="روزهای برگزاری">
-              <span className="flex flex-wrap justify-end gap-1">
-                {weekDayLabels(session.weekDays).map((day) => (
-                  <StatusBadge key={day}>{day}</StatusBadge>
-                ))}
-              </span>
-            </InfoRow>
-            <InfoRow label="ساعت برگزاری">
-              <SessionTime start={session.startTime} end={session.endTime} />
-            </InfoRow>
-            <InfoRow label="تعداد هنرجو">{toPersianDigits(String(members.length))} نفر</InfoRow>
-          </dl>
-        </Card>
-
         <div className="grid grid-cols-2 gap-3">
           <Button
             variant="brand"
@@ -216,9 +177,11 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
           />
 
           {members.length === 0 ? (
-            <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
-              هنوز هنرجویی در این کلاس ثبت نشده است
-            </p>
+            <SectionEmpty
+              icon={Users}
+              title="هنوز هنرجویی در این کلاس ثبت نشده است"
+              description="با دکمه افزودن، هنرجو را به کلاس اضافه کنید"
+            />
           ) : (
             <>
               <ToggleGroup
@@ -237,11 +200,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                   { value: "inactive", label: "غیرفعال" },
                   { value: "all", label: "همه" },
                 ].map((option) => (
-                  <ToggleGroupItem
-                    key={option.value}
-                    value={option.value}
-                    className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-                  >
+                  <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
                     {option.label}
                   </ToggleGroupItem>
                 ))}
@@ -254,9 +213,14 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                   ))}
                 </Card>
               ) : visibleStudents.length === 0 ? (
-                <p className="mt-3 rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
-                  {rosterFilter === "inactive" ? "هیچ هنرجویی با عضویت غیرفعال در این کلاس نیست" : "هنرجوی فعالی در این کلاس وجود ندارد"}
-                </p>
+                <SectionEmpty
+                  icon={Users}
+                  className="mt-3"
+                  title={
+                    rosterFilter === "inactive" ? "هیچ هنرجویی با عضویت غیرفعال در این کلاس نیست" : "هنرجوی فعالی در این کلاس وجود ندارد"
+                  }
+                  description="فیلتر دیگری را انتخاب کنید"
+                />
               ) : (
                 <>
                   <SessionRoster
@@ -324,9 +288,8 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
             variant="destructive"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={() => void applyRemove()}
-            disabled={removeStudent.isMutating}
+            loading={removeStudent.isMutating}
           >
-            {removeStudent.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {removeStudent.isMutating ? "در حال حذف..." : "حذف از کلاس"}
           </Button>
         </SheetActions>

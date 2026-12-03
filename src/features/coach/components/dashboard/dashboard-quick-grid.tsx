@@ -1,14 +1,11 @@
 "use client";
 
-import { CalendarDays, ChartColumn, ClipboardCheck, Medal, Users, Wallet } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Medal, Users, UserX, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { FeePaymentSheet } from "@/features/coach/components/clubs/fee/fee-payment-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
-import { useSessions } from "@/features/coach/hooks/use-sessions";
-import { activeClubIds } from "@/features/coach/lib/coach-data";
 import { currentFeeMonth } from "@/features/coach/lib/fee-api";
-import { pickNextSession } from "@/features/coach/lib/next-session";
 import { cn } from "@/lib/utils";
 
 type TileTone = "danger" | "warning" | "info" | "success" | "brand";
@@ -25,24 +22,15 @@ const TILE =
   "flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl border border-[var(--card-line)] bg-card py-3.5 shadow-[var(--card-shadow)] transition-transform active:scale-[0.98]";
 
 export function DashboardQuickGrid() {
-  const [now] = useState(() => new Date());
   const [payOpen, setPayOpen] = useState(false);
-  const { data: sessions } = useSessions();
   const { data: clubData } = useClubs();
-
-  const activeIds = activeClubIds(clubData?.clubs);
-  const next = pickNextSession(
-    (sessions?.sessions ?? []).filter((session) => session.isActive && (clubData === undefined || activeIds.has(session.clubId))),
-    now,
-  );
-  const attendanceHref = next ? `/coach/sessions/${next.session.id}/attendance` : "/coach/sessions";
 
   const tiles: { label: string; icon: typeof Users; tone: TileTone; href?: string; fee?: true }[] = [
     { label: "هنرجویان", icon: Users, tone: "danger", href: "/coach/students" },
     { label: "کلاس ها", icon: CalendarDays, tone: "warning", href: "/coach/sessions" },
-    { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: attendanceHref },
-    { label: "شهریه", icon: Wallet, tone: "success", fee: true },
-    { label: "گزارش ها", icon: ChartColumn, tone: "info", href: "/coach/students/absences" },
+    { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: "/coach/attendance" },
+    { label: "ثبت شهریه", icon: Wallet, tone: "success", fee: true },
+    { label: "غیبت ها", icon: UserX, tone: "info", href: "/coach/students/absences" },
     { label: "آزمون فدراسیون", icon: Medal, tone: "brand", href: "/coach/exams" },
   ];
 

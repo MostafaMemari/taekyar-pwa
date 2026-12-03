@@ -8,7 +8,6 @@ import { toast } from "@/components/ding-toaster";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { FeePaymentForm } from "@/features/coach/components/clubs/fee/fee-payment-form";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StatusBadge } from "@/features/coach/components/status-badge";
@@ -77,9 +76,6 @@ export function StudentQuickSheet({
   const router = useRouter();
   const [view, setView] = useState<QuickView>("info");
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
-  const [enrollBilling, setEnrollBilling] = useState<string | null>(null);
-  // The month wheels swap this sheet's enroll view instead of stacking a second sheet on top of it.
-  const [enrollMonthOpen, setEnrollMonthOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const { data: memberships, isLoading: clubsLoading } = useStudentClubs(student?.id ?? "");
   const { data: clubs } = useClubs();
@@ -90,8 +86,6 @@ export function StudentQuickSheet({
     if (open) {
       setView("info");
       setEnrollClubId(null);
-      setEnrollBilling(null);
-      setEnrollMonthOpen(false);
     }
   }, [open]);
 
@@ -162,33 +156,17 @@ export function StudentQuickSheet({
     <SheetFrame
       open={open}
       onOpenChange={onOpenChange}
-      // Back unwinds the month view, then the enroll drill: sessions to clubs, then clubs to info.
-      onBack={
-        enrollMonthOpen
-          ? () => setEnrollMonthOpen(false)
-          : view === "info"
-            ? undefined
-            : view === "enroll" && enrollClubId
-              ? () => setEnrollClubId(null)
-              : () => setView("info")
-      }
+      // Back unwinds the enroll drill: sessions to clubs, then clubs to info.
+      onBack={view === "info" ? undefined : view === "enroll" && enrollClubId ? () => setEnrollClubId(null) : () => setView("info")}
       title={
-        enrollMonthOpen
-          ? "انتخاب ماه و سال"
-          : view === "info"
-            ? (student?.fullName ?? "اطلاعات سریع هنرجو")
-            : view === "enroll" && enrollClubId
-              ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
-              : VIEW_META[view].title
+        view === "info"
+          ? (student?.fullName ?? "اطلاعات سریع هنرجو")
+          : view === "enroll" && enrollClubId
+            ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
+            : VIEW_META[view].title
       }
       subtitle={view === "info" ? (student?.userId ? "حساب کاربری متصل" : "حساب کاربری ندارد") : undefined}
-      description={
-        enrollMonthOpen
-          ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
-          : view === "info"
-            ? "اطلاعات پرونده هنرجو"
-            : VIEW_META[view].description
-      }
+      description={view === "info" ? "اطلاعات پرونده هنرجو" : VIEW_META[view].description}
     >
       {/* Every view swap replays a soft entrance; the enroll drill re-animates per club too. */}
       <div key={`${view}:${enrollClubId ?? ""}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
@@ -214,20 +192,15 @@ export function StudentQuickSheet({
             />
           )
         ) : view === "enroll" && student ? (
-          <div className={enrollMonthOpen ? "hidden" : ""}>
-            <StudentSessionEnrollForm
-              studentId={student.id}
-              clubId={enrollClubId}
-              billingChoice={enrollBilling}
-              onBillingChoiceChange={setEnrollBilling}
-              onOpenMonthPicker={() => setEnrollMonthOpen(true)}
-              onPickClub={setEnrollClubId}
-              onDone={() => {
-                setView("info");
-                setEnrollClubId(null);
-              }}
-            />
-          </div>
+          <StudentSessionEnrollForm
+            studentId={student.id}
+            clubId={enrollClubId}
+            onPickClub={setEnrollClubId}
+            onDone={() => {
+              setView("info");
+              setEnrollClubId(null);
+            }}
+          />
         ) : (
           <div className="mt-3 flex flex-col gap-2.5">
             {actions.length > 0 ? (
@@ -349,17 +322,6 @@ export function StudentQuickSheet({
           </div>
         )}
       </div>
-      {view === "enroll" && enrollMonthOpen ? (
-        <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
-          <BillingMonthSelect
-            embedded
-            value={enrollBilling}
-            onValueChange={setEnrollBilling}
-            onDone={() => setEnrollMonthOpen(false)}
-            onCancel={() => setEnrollMonthOpen(false)}
-          />
-        </div>
-      ) : null}
     </SheetFrame>
   );
 }

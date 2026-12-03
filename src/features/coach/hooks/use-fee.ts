@@ -18,8 +18,8 @@ export function useClubFee(clubId: string) {
 }
 
 // The club's rate history; the payment form picks the rate that covers each month.
-export function useClubFeeRates(clubId: string) {
-  return useSWR(["fee", "rates", clubId] as const, ([, , id]) => fetchClubFeeRates(id), swrReadOptions);
+export function useClubFeeRates(clubId: string | null) {
+  return useSWR(clubId ? (["fee", "rates", clubId] as const) : null, ([, , id]) => fetchClubFeeRates(id), swrReadOptions);
 }
 
 // The student profile's fee view: month periods plus their payment history, one club at a time.

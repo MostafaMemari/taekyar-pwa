@@ -1,6 +1,6 @@
 "use client";
 
-import { Landmark, Plus } from "lucide-react";
+import { Landmark, Plus, SearchX } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
@@ -11,6 +11,7 @@ import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { useClubStudentCounts, useClubs } from "@/features/coach/hooks/use-clubs";
 import { apiErrorMessage } from "@/lib/api/client";
@@ -42,8 +43,8 @@ export function ClubsDirectory() {
   const [clubSheetId, setClubSheetId] = useState<string | null>(null);
   const [sessionSheetOpen, setSessionSheetOpen] = useState(false);
   const [sessionSheetClubId, setSessionSheetClubId] = useState<string | null>(null);
-  // «همه» is the default: an inactive club never disappears, the filter only narrows.
-  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("all");
+  // «فعال» is the everyday view; the other chips narrow or widen it.
+  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("active");
   const visibleClubs = clubs.filter((club) => (statusFilter === "all" ? true : statusFilter === "active" ? club.isActive : !club.isActive));
 
   const retry = () => {
@@ -107,11 +108,7 @@ export function ClubsDirectory() {
                   { value: "inactive", label: "غیرفعال" },
                   { value: "all", label: "همه" },
                 ].map((option) => (
-                  <ToggleGroupItem
-                    key={option.value}
-                    value={option.value}
-                    className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
-                  >
+                  <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
                     {option.label}
                   </ToggleGroupItem>
                 ))}
@@ -133,9 +130,11 @@ export function ClubsDirectory() {
                 />
               ))}
               {clubs.length > 0 && visibleClubs.length === 0 ? (
-                <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold text-ink-subtle">
-                  {statusFilter === "active" ? "باشگاه فعالی وجود ندارد" : "باشگاه غیرفعالی وجود ندارد"}
-                </p>
+                <SectionEmpty
+                  icon={SearchX}
+                  title={statusFilter === "active" ? "باشگاه فعالی وجود ندارد" : "باشگاه غیرفعالی وجود ندارد"}
+                  description="فیلتر دیگری را انتخاب کنید"
+                />
               ) : null}
             </div>
           ) : null}

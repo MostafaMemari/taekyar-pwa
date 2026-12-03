@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, Landmark, Loader2, User } from "lucide-react";
+import { ChevronLeft, Landmark, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
@@ -244,11 +244,11 @@ export function FeePaymentForm({
                 type="button"
                 variant="brand"
                 className="h-11 w-full rounded-xl text-[12px] font-extrabold"
-                disabled={feeValue === "" || Number(feeValue) <= 0 || saveFee.isMutating}
+                disabled={feeValue === "" || Number(feeValue) <= 0}
+                loading={saveFee.isMutating}
                 onClick={() => void submitFee()}
               >
-                {saveFee.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-                ثبت شهریه برای باشگاه
+                {saveFee.isMutating ? "در حال ثبت..." : "ثبت شهریه برای باشگاه"}
               </Button>
             </div>
           )}
@@ -322,11 +322,7 @@ export function FeePaymentForm({
                   { value: "settled", label: "تسویه شده" },
                   { value: "partial", label: "پرداخت ناقص" },
                 ].map((option) => (
-                  <ToggleGroupItem
-                    key={option.value}
-                    value={option.value}
-                    className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
-                  >
+                  <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
                     {option.label}
                   </ToggleGroupItem>
                 ))}
@@ -353,10 +349,10 @@ export function FeePaymentForm({
           variant="brand"
           className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
           disabled={!canSubmit}
+          loading={record.isMutating}
           onClick={() => void submit()}
         >
-          {record.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-          {monthSettled ? "این ماه تسویه شده است" : "ثبت پرداخت"}
+          {record.isMutating ? "در حال ثبت..." : monthSettled ? "این ماه تسویه شده است" : "ثبت پرداخت"}
         </Button>
       </SheetActions>
     </div>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
@@ -15,7 +14,7 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useClubFee } from "@/features/coach/hooks/use-fee";
 import { useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
-import { currentFeeMonth, feeMonthLabel, feeMonthOfValue, feeRateState, nextFeeMonth } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthLabel, feeMonthOfValue, feeRateFloorMonth, feeRateState } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
@@ -26,9 +25,10 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
   const save = useSaveClubFee();
   // Stays null until the coach types, so the stored amount shows through untouched.
   const [amount, setAmount] = useState<string | null>(null);
-  // null keeps the API default: a first rate lands in the current month, later ones in the next.
+  // null keeps the API default: a new rate starts in the current month.
   const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
   const effective = feeMonthOfValue(effectiveChoice);
+  const current = currentFeeMonth();
 
   const value = amount ?? (fee ? String(Math.trunc(Number(fee.monthlyAmount))) : "");
   const parsed = Number(value);
@@ -38,13 +38,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
     try {
       await save.trigger({ clubId, monthlyAmount: parsed, effective: effective ?? undefined });
       setAmount(null);
-      toast.success(
-        effective
-          ? `نرخ جدید از ${feeMonthLabel(effective)} اعمال می شود`
-          : fee && feeRateState(fee) === "stale"
-            ? `نرخ جدید از ${feeMonthLabel(nextFeeMonth(currentFeeMonth()))} اعمال می شود`
-            : "شهریه ذخیره شد",
-      );
+      toast.success(effective ? `نرخ جدید از ${feeMonthLabel(effective)} اعمال می شود` : "شهریه ذخیره شد");
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -76,11 +70,11 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
                 <Button
                   variant="brand"
                   className="h-12 shrink-0 rounded-xl px-4 text-[12px] font-extrabold"
-                  disabled={!canSave || save.isMutating}
+                  disabled={!canSave}
+                  loading={save.isMutating}
                   onClick={() => void submit()}
                 >
-                  {save.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-                  {fee ? "ذخیره" : "ثبت"}
+                  {save.isMutating ? "در حال ذخیره..." : fee ? "ذخیره" : "ثبت"}
                 </Button>
               </div>
             </AuthField>
@@ -89,8 +83,8 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
               onValueChange={setEffectiveChoice}
               label="شروع اعتبار این نرخ از"
               hint="ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند"
-              defaultMonth={fee ? nextFeeMonth(currentFeeMonth()) : currentFeeMonth()}
-              monthsBack={12}
+              minMonth={feeRateFloorMonth(current)}
+              maxMonth={current}
             />
             {fee ? null : (
               <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
@@ -99,10 +93,10 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
             )}
             {fee ? (
               <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
-                {feeRateState(fee) === "stale"
-                  ? `تغییر نرخ از ${feeMonthLabel(nextFeeMonth(currentFeeMonth()))} اعمال می شود`
-                  : feeRateState(fee) === "scheduled"
-                    ? `نرخ جدید از ${toJalaliDate(fee.effectiveFrom)} اعمال می شود`
+                {feeRateState(fee) === "scheduled"
+                  ? `نرخ جدید از ${toJalaliDate(fee.effectiveFrom)} اعمال می شود`
+                  : feeRateState(fee) === "stale"
+                    ? "برای ماه جاری نرخی ثبت نشده است · نرخ جدید از ماه جاری اعمال می شود"
                     : `نرخ فعلی از ${toJalaliDate(fee.effectiveFrom)} فعال است`}
               </p>
             ) : null}

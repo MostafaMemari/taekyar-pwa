@@ -1,13 +1,12 @@
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SectionHeading } from "@/features/coach/components/section-heading";
 
 export function ClubClassesSkeleton() {
   return (
     <section>
-      <SectionHeading title="کلاس های باشگاه" action={<Skeleton className="h-5 w-14 rounded-full" />} />
+      <Skeleton className="h-11 w-full rounded-full" />
 
-      <output className="flex flex-col gap-2.5" aria-label="در حال بارگذاری کلاس های باشگاه">
+      <output className="mt-3 flex flex-col gap-2.5" aria-label="در حال بارگذاری کلاس های باشگاه">
         {[0, 1].map((index) => (
           <Card key={index} className="flex-row items-center gap-3 px-3.5 py-3">
             <Skeleton className="size-10 shrink-0 rounded-xl" />

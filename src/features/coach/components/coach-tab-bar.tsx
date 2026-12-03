@@ -27,11 +27,13 @@ export function CoachTabBar() {
             ? pathname === "/coach"
             : tab.href === "/coach/students"
               ? pathname.startsWith("/coach/students") || pathname.startsWith("/coach/invitations")
-              : tab.href === "/coach/profile"
-                ? pathname.startsWith("/coach/profile") ||
-                  pathname.startsWith("/coach/settings") ||
-                  pathname.startsWith("/coach/notifications")
-                : pathname.startsWith(tab.href);
+              : tab.href === "/coach/sessions"
+                ? pathname.startsWith("/coach/sessions") || pathname.startsWith("/coach/attendance")
+                : tab.href === "/coach/profile"
+                  ? pathname.startsWith("/coach/profile") ||
+                    pathname.startsWith("/coach/settings") ||
+                    pathname.startsWith("/coach/notifications")
+                  : pathname.startsWith(tab.href);
 
         return (
           <Link

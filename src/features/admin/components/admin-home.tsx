@@ -1,6 +1,6 @@
 "use client";
 
-import { Award, CalendarRange, ChevronLeft, Globe, LogOut, Scale, ShieldCheck, Trophy } from "lucide-react";
+import { Award, CalendarRange, ChevronLeft, Globe, Loader2, LogOut, Scale, ShieldCheck, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -51,8 +51,12 @@ export function AdminHome() {
 
   const signOut = async () => {
     setPending(true);
-    await logoutSession();
-    router.replace("/login");
+    try {
+      await logoutSession();
+      router.replace("/login");
+    } finally {
+      setPending(false);
+    }
   };
 
   return (
@@ -76,7 +80,7 @@ export function AdminHome() {
               onClick={signOut}
               className="size-11 shrink-0 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
             >
-              <LogOut aria-hidden="true" />
+              {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <LogOut aria-hidden="true" />}
             </Button>
           }
         />

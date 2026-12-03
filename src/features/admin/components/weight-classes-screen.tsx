@@ -122,11 +122,7 @@ export function WeightClassesScreen() {
           className="w-full rounded-full bg-muted p-1"
         >
           {GENDER_FILTERS.map((option) => (
-            <ToggleGroupItem
-              key={option.value}
-              value={option.value}
-              className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-            >
+            <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
               {option.label}
             </ToggleGroupItem>
           ))}

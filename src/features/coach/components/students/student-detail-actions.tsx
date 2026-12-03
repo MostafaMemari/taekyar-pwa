@@ -114,7 +114,7 @@ export function StudentDetailActions({
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-            disabled={remove.isMutating}
+            loading={remove.isMutating}
             onClick={() => void confirmDelete()}
           >
             {remove.isMutating ? "در حال حذف..." : "حذف پروفایل"}

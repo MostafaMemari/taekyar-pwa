@@ -12,15 +12,19 @@ export function LogoutButton() {
 
   const onClick = async () => {
     setPending(true);
-    await logoutSession();
-    router.replace("/login");
+    try {
+      await logoutSession();
+      router.replace("/login");
+    } finally {
+      setPending(false);
+    }
   };
 
   return (
     <Button
       type="button"
       variant="ghost"
-      disabled={pending}
+      loading={pending}
       onClick={onClick}
       className="h-12 w-full justify-start gap-3 rounded-none px-4 text-[12px] font-semibold text-destructive hover:bg-danger-soft hover:text-danger"
     >

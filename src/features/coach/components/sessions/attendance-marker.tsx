@@ -104,7 +104,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
     <>
       <CoachPageHeader
         title="ثبت حضور و غیاب"
-        subtitle={session.data.name}
+        subtitle={clubName}
         backHref={`/coach/sessions/${sessionId}`}
         action={
           <Button
@@ -128,7 +128,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
           <div className="min-w-0 flex-1">
             <b className="block truncate text-[13px] font-extrabold text-ink">{session.data.name}</b>
             <p className="mt-0.5 truncate text-[12px] text-ink-subtle">
-              {clubName} · <SessionTime start={session.data.startTime} end={session.data.endTime} />
+              <SessionTime start={session.data.startTime} end={session.data.endTime} />
             </p>
           </div>
           <StatusBadge tone="brand" className="shrink-0">

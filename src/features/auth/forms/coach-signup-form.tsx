@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -15,6 +14,8 @@ import { StepOneFields } from "@/components/shared/step-one-fields";
 import { Stepper } from "@/components/shared/stepper";
 import { Button } from "@/components/ui/button";
 import { toCoachSignupData } from "@/features/auth/api";
+import { ensureNationalCodeAvailable } from "@/features/auth/ensure-national-code-available";
+import { backToPreviousPage } from "@/features/auth/leave-signup";
 import { readSignupDraft, savePendingSignup, saveSignupDraft } from "@/features/auth/pending-signup";
 import { type CoachSignupValues, coachSignupSchema, type StepOneForm } from "@/features/auth/schemas";
 
@@ -42,6 +43,7 @@ const defaultValues: CoachSignupValues = {
 export function CoachSignupForm() {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [checking, setChecking] = useState(false);
   const form = useForm<CoachSignupValues>({
     resolver: zodResolver(coachSignupSchema),
     defaultValues,
@@ -53,6 +55,11 @@ export function CoachSignupForm() {
     window.scrollTo({ top: 0 });
   };
 
+  const leaveSignup = () => {
+    saveSignupDraft({ kind: "coach", step, values: form.getValues() });
+    backToPreviousPage(router, "/");
+  };
+
   useEffect(() => {
     const draft = readSignupDraft();
     if (draft?.kind !== "coach") return;
@@ -61,7 +68,13 @@ export function CoachSignupForm() {
   }, [form]);
 
   const nextStep = async () => {
-    if (await form.trigger(["fullName", "nationalCode", "gender", "province"])) goTo(1);
+    if (!(await form.trigger(["fullName", "nationalCode", "gender", "province"]))) return;
+
+    setChecking(true);
+    const available = await ensureNationalCodeAvailable(form.getValues("nationalCode"), "COACH", () => router.push("/login"));
+    setChecking(false);
+
+    if (available) goTo(1);
   };
 
   const finish = (values: CoachSignupValues) => {
@@ -130,7 +143,6 @@ export function CoachSignupForm() {
                 </Button>
                 <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold">
                   <span>ثبت و دریافت کد تایید</span>
-                  <ChevronLeft data-icon="inline-end" aria-hidden="true" />
                 </Button>
               </div>
             </div>
@@ -178,12 +190,11 @@ export function CoachSignupForm() {
 
           <div className="cta-dock mt-6">
             <div className="flex items-center gap-2">
-              <Button variant="outline" className="h-11 flex-1 rounded-xl" render={<Link href="/" />} nativeButton={false}>
+              <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={leaveSignup}>
                 بازگشت
               </Button>
-              <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold">
-                <span>مرحله بعد</span>
-                <ChevronLeft data-icon="inline-end" aria-hidden="true" />
+              <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={checking}>
+                <span>{checking ? "در حال بررسی..." : "مرحله بعد"}</span>
               </Button>
             </div>
           </div>

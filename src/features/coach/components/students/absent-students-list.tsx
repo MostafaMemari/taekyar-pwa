@@ -89,11 +89,7 @@ export function AbsentStudentsList() {
           className="w-full rounded-full bg-muted p-1"
         >
           {THRESHOLDS.map((threshold) => (
-            <ToggleGroupItem
-              key={threshold}
-              value={String(threshold)}
-              className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-            >
+            <ToggleGroupItem key={threshold} value={String(threshold)} className="h-9 flex-1 rounded-full text-[12px] font-bold">
               {toPersianDigits(String(threshold))}+
             </ToggleGroupItem>
           ))}

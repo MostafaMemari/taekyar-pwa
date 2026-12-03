@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, Minus, Pencil, Plus, Trash2 } from "lucide-react";
+import { Minus, Pencil, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
@@ -112,9 +112,8 @@ export function SessionDetailActions({
             variant="destructive"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={() => void applyDelete()}
-            disabled={deletePending}
+            loading={deletePending}
           >
-            {deletePending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {deletePending ? "در حال حذف..." : "حذف کلاس"}
           </Button>
         </SheetActions>
@@ -139,9 +138,8 @@ export function SessionDetailActions({
             variant={isActive ? "destructive" : "brand"}
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={applyStatus}
-            disabled={pending}
+            loading={pending}
           >
-            {pending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {pending ? "در حال ذخیره..." : isActive ? "غیرفعال کردن" : "فعال کردن"}
           </Button>
         </SheetActions>

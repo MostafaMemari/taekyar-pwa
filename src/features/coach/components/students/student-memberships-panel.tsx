@@ -21,11 +21,12 @@ import {
   useSetClubMemberStatus,
 } from "@/features/coach/hooks/use-club-mutations";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
+import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentSessions } from "@/features/coach/hooks/use-sessions";
 import type { ClubMembershipRecord, ClubRecord } from "@/features/coach/lib/club-api";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
-import { currentFeeMonth, feeMonthOfDate, feeMonthOfValue } from "@/features/coach/lib/fee-api";
+import { clubBillingWindow, feeMonthOfDate, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliMonth } from "@/lib/jalali";
@@ -191,10 +192,15 @@ export function StudentMembershipsPanel({
   // A guarded delete answers 400 with its reason; the sheet then offers the soft deactivation instead.
   const removeClubBlocked = removeClub.error instanceof ApiError && removeClub.error.status === 400;
 
+  // A membership can only bill from a month the club already has a rate for; no rate means no window.
+  const billingClubId = addClubTarget?.id ?? reactivateTarget?.club.id ?? billingEditTarget?.club.id ?? null;
+  const { data: rates } = useClubFeeRates(billingClubId);
+  const rateWindow = rates ? clubBillingWindow(rates) : null;
+
   const joinClubNow = async (clubId: string) => {
     try {
-      // Untouched picker still sends the current month, so the request carries the default on its own.
-      await joinClub.trigger({ clubId, studentId, billing: feeMonthOfValue(billingChoice) ?? currentFeeMonth() });
+      // Without a pick the backend uses the current month when the club's rate window covers it.
+      await joinClub.trigger({ clubId, studentId, billing: feeMonthOfValue(billingChoice) ?? undefined });
       toast.success("هنرجو به باشگاه اضافه شد");
       setAddOpen(false);
     } catch (error) {
@@ -209,7 +215,7 @@ export function StudentMembershipsPanel({
         clubId: reactivateTarget.club.id,
         studentId,
         isActive: true,
-        billing: feeMonthOfValue(billingChoice) ?? currentFeeMonth(),
+        billing: feeMonthOfValue(billingChoice) ?? undefined,
       });
       toast.success("عضویت باشگاه دوباره فعال شد");
       setReactivateTarget(null);
@@ -369,20 +375,24 @@ export function StudentMembershipsPanel({
                 value={billingChoice}
                 onValueChange={setBillingChoice}
                 onOpenRequest={() => setMonthOpen(true)}
-                hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود"
+                minMonth={rateWindow?.min ?? null}
+                loading={rates === undefined}
+                hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
               />
               <p className="rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
-                عضویت {addClubTarget.name} از ماه انتخاب شده در محاسبات شهریه لحاظ می شود؛ ماه های قبل از آن بدهی نیستند
+                {rateWindow
+                  ? `عضویت ${addClubTarget.name} از ماه انتخاب شده در محاسبات شهریه لحاظ می شود؛ ماه های قبل از آن بدهی نیستند`
+                  : "شهریه این باشگاه تعیین نشده است؛ عضویت ثبت می شود اما شروع محاسبه شهریه ندارد"}
               </p>
               <AuthFormError message={joinClub.error ? apiErrorMessage(joinClub.error) : ""} />
               <Button
                 type="button"
                 variant="brand"
                 className="h-11 w-full rounded-xl text-[12px] font-bold"
-                disabled={joinClub.isMutating}
+                loading={joinClub.isMutating}
                 onClick={() => void joinClubNow(addClubTarget.id)}
               >
-                افزودن به باشگاه
+                {joinClub.isMutating ? "در حال افزودن..." : "افزودن به باشگاه"}
               </Button>
             </div>
           ) : joinableClubs.length === 0 ? (
@@ -417,6 +427,8 @@ export function StudentMembershipsPanel({
               embedded
               value={billingChoice}
               onValueChange={setBillingChoice}
+              minMonth={rateWindow?.min ?? null}
+              loading={rates === undefined}
               onDone={() => setMonthOpen(false)}
               onCancel={() => setMonthOpen(false)}
             />
@@ -428,37 +440,18 @@ export function StudentMembershipsPanel({
         open={enrollOpen}
         onOpenChange={(open) => {
           setEnrollOpen(open);
-          if (!open) return;
-          setBillingChoice(null);
-          setMonthOpen(false);
+          if (open) setEnrollClubId(null);
         }}
-        onBack={monthOpen ? () => setMonthOpen(false) : undefined}
-        title={monthOpen ? "انتخاب ماه و سال" : `کلاس های ${enrollClubName}`}
-        description={monthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : "کلاس مورد نظر را انتخاب کنید"}
+        title={`کلاس های ${enrollClubName}`}
+        description="کلاس مورد نظر را انتخاب کنید"
       >
         {enrollClubId ? (
-          <div className={monthOpen ? "hidden" : ""}>
-            <StudentSessionEnrollForm
-              studentId={studentId}
-              clubId={enrollClubId}
-              billingChoice={billingChoice}
-              onBillingChoiceChange={setBillingChoice}
-              onOpenMonthPicker={() => setMonthOpen(true)}
-              onPickClub={() => undefined}
-              onDone={() => setEnrollOpen(false)}
-            />
-          </div>
-        ) : null}
-        {monthOpen ? (
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
-            <BillingMonthSelect
-              embedded
-              value={billingChoice}
-              onValueChange={setBillingChoice}
-              onDone={() => setMonthOpen(false)}
-              onCancel={() => setMonthOpen(false)}
-            />
-          </div>
+          <StudentSessionEnrollForm
+            studentId={studentId}
+            clubId={enrollClubId}
+            onPickClub={() => undefined}
+            onDone={() => setEnrollOpen(false)}
+          />
         ) : null}
       </SheetFrame>
 
@@ -471,7 +464,7 @@ export function StudentMembershipsPanel({
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-            disabled={leaveSession.isMutating}
+            loading={leaveSession.isMutating}
             onClick={() => void removeSessionNow()}
           >
             {leaveSession.isMutating ? "در حال حذف..." : "حذف از کلاس"}
@@ -497,7 +490,9 @@ export function StudentMembershipsPanel({
             value={billingChoice}
             onValueChange={setBillingChoice}
             onOpenRequest={() => setMonthOpen(true)}
-            hint="بدون انتخاب، بدهی از ماه جاری محاسبه می شود"
+            minMonth={rateWindow?.min ?? null}
+            loading={rates === undefined}
+            hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
             className="mt-3"
           />
           <AuthFormError message={setMemberStatus.error ? apiErrorMessage(setMemberStatus.error) : ""} />
@@ -505,7 +500,7 @@ export function StudentMembershipsPanel({
             <Button
               variant="brand"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={setMemberStatus.isMutating}
+              loading={setMemberStatus.isMutating}
               onClick={() => void reactivateNow()}
             >
               {setMemberStatus.isMutating ? "در حال فعال سازی..." : "فعال سازی عضویت"}
@@ -518,6 +513,8 @@ export function StudentMembershipsPanel({
               embedded
               value={billingChoice}
               onValueChange={setBillingChoice}
+              minMonth={rateWindow?.min ?? null}
+              loading={rates === undefined}
               onDone={() => setMonthOpen(false)}
               onCancel={() => setMonthOpen(false)}
             />
@@ -540,7 +537,11 @@ export function StudentMembershipsPanel({
             value={billingChoice}
             onValueChange={setBillingChoice}
             onOpenRequest={() => setMonthOpen(true)}
-            hint="دوره های پرداخت نشده قبل از این ماه حذف می شوند؛ دوره های دارای پرداخت و سوابق مالی حفظ می شوند"
+            minMonth={rateWindow?.min ?? null}
+            loading={rates === undefined}
+            hint={
+              rateWindow ? "دوره های پرداخت نشده قبل از این ماه حذف می شوند؛ دوره های دارای پرداخت و سوابق مالی حفظ می شوند" : undefined
+            }
             className="mt-3"
           />
           <AuthFormError message={setBillingStart.error ? apiErrorMessage(setBillingStart.error) : ""} />
@@ -548,7 +549,8 @@ export function StudentMembershipsPanel({
             <Button
               variant="brand"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={setBillingStart.isMutating || !billingChoice}
+              disabled={!billingChoice || !rateWindow}
+              loading={setBillingStart.isMutating}
               onClick={() => void billingEditNow()}
             >
               {setBillingStart.isMutating ? "در حال ذخیره..." : "ذخیره ماه شروع"}
@@ -561,6 +563,8 @@ export function StudentMembershipsPanel({
               embedded
               value={billingChoice}
               onValueChange={setBillingChoice}
+              minMonth={rateWindow?.min ?? null}
+              loading={rates === undefined}
               onDone={() => setMonthOpen(false)}
               onCancel={() => setMonthOpen(false)}
             />
@@ -584,7 +588,7 @@ export function StudentMembershipsPanel({
             <Button
               variant="destructive"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={setMemberStatus.isMutating}
+              loading={setMemberStatus.isMutating}
               onClick={() => void deactivateNow()}
             >
               {setMemberStatus.isMutating ? "در حال غیرفعال سازی..." : "غیرفعال سازی عضویت"}
@@ -593,7 +597,7 @@ export function StudentMembershipsPanel({
             <Button
               variant="destructive"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={removeClub.isMutating}
+              loading={removeClub.isMutating}
               onClick={() => void removeClubNow()}
             >
               {removeClub.isMutating ? "در حال حذف..." : "حذف از باشگاه"}

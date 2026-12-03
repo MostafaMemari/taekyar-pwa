@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarRange, Loader2 } from "lucide-react";
+import { CalendarRange } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthInput } from "@/components/shared/auth-input";
@@ -85,16 +85,10 @@ export function WeightClassTool() {
                 if (selected) setGender(selected as "MALE" | "FEMALE");
               }}
             >
-              <ToggleGroupItem
-                value="MALE"
-                className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
-              >
+              <ToggleGroupItem value="MALE" className="h-9 flex-1 rounded-full text-[12px] font-bold">
                 آقا
               </ToggleGroupItem>
-              <ToggleGroupItem
-                value="FEMALE"
-                className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
-              >
+              <ToggleGroupItem value="FEMALE" className="h-9 flex-1 rounded-full text-[12px] font-bold">
                 خانم
               </ToggleGroupItem>
             </ToggleGroup>
@@ -111,9 +105,8 @@ export function WeightClassTool() {
             />
           </AuthField>
 
-          <Button type="submit" className="h-11 w-full rounded-xl text-[12px] font-bold" disabled={pending}>
-            {pending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-            محاسبه
+          <Button type="submit" className="h-11 w-full rounded-xl text-[12px] font-bold" loading={pending}>
+            {pending ? "در حال محاسبه..." : "محاسبه"}
           </Button>
 
           {result ? (

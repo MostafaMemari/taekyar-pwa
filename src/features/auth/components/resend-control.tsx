@@ -92,7 +92,7 @@ export function ResendControl({ mobile, fromSignup, onError }: ResendControlProp
           variant="link"
           size="sm"
           className="h-auto p-0 text-[12px] font-bold text-accent-ink"
-          disabled={resending}
+          loading={resending}
           onClick={resend}
         >
           {resending ? "در حال ارسال..." : "ارسال مجدد کد"}

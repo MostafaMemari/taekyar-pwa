@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, Pencil, Power, PowerOff, Trash2 } from "lucide-react";
+import { Pencil, Power, PowerOff, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
@@ -113,9 +113,8 @@ export function ClubDetailActions({
             variant={club.isActive ? "destructive" : "brand"}
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={() => void applyStatusChange()}
-            disabled={statusPending}
+            loading={statusPending}
           >
-            {statusPending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {statusPending ? "در حال ذخیره..." : club.isActive ? "غیرفعال کردن" : "فعال کردن"}
           </Button>
         </SheetActions>
@@ -133,9 +132,8 @@ export function ClubDetailActions({
             variant="destructive"
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={() => void applyDelete()}
-            disabled={deletePending}
+            loading={deletePending}
           >
-            {deletePending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {deletePending ? "در حال حذف..." : "حذف باشگاه"}
           </Button>
         </SheetActions>

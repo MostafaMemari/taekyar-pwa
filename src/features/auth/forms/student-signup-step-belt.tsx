@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronLeft } from "lucide-react";
 import { Controller } from "react-hook-form";
 import { AuthField } from "@/components/shared/auth-field";
 import { BeltPicker } from "@/components/shared/belt-picker";
@@ -69,7 +68,6 @@ export function StudentSignupStepBelt({ form, onBack, onNext }: StudentSignupSte
             </Button>
             <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold">
               <span>مرحله بعد</span>
-              <ChevronLeft data-icon="inline-end" aria-hidden="true" />
             </Button>
           </div>
         </div>

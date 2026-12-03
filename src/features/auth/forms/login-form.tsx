@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, Smartphone } from "lucide-react";
+import { Smartphone } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -99,9 +99,8 @@ export function LoginForm() {
             <Button variant="outline" className="h-11 flex-1 rounded-xl" render={<Link href="/" />} nativeButton={false}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" disabled={isSubmitting}>
+            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={isSubmitting}>
               <span>{isSubmitting ? "در حال ارسال..." : "دریافت کد تایید"}</span>
-              <ChevronLeft data-icon="inline-end" aria-hidden="true" />
             </Button>
           </div>
         </div>

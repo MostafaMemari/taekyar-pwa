@@ -1,7 +1,8 @@
 "use client";
 
-import { EllipsisVertical, Plus, Wallet } from "lucide-react";
+import { EllipsisVertical, Plus, UserPlus, Wallet } from "lucide-react";
 import Link from "next/link";
+import { parseAsStringEnum, useQueryState } from "nuqs";
 import { useState } from "react";
 import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use
 import type { ClubRecord } from "@/features/coach/lib/club-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
+import { AddClubStudentsSheet } from "./add-club-students-sheet";
 import { ClubBand } from "./club-band";
 import { ClubClasses } from "./club-classes";
 import { ClubClassesSkeleton } from "./club-classes-skeleton";
@@ -23,6 +25,8 @@ import { ClubDetailActions } from "./club-detail-actions";
 import { ClubDetailSkeleton } from "./club-detail-skeleton";
 import { ClubMembers } from "./club-members";
 import { ClubSaveSheet } from "./club-save-sheet";
+
+const CLUB_TABS = ["classes", "members"];
 
 export function ClubDetail({ clubId }: { clubId: string }) {
   const { data: club, error, mutate } = useClub(clubId);
@@ -72,7 +76,9 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
   const [menuOpen, setMenuOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [sessionOpen, setSessionOpen] = useState(false);
-  const [tab, setTab] = useState<"classes" | "members">("classes");
+  const [addStudentsOpen, setAddStudentsOpen] = useState(false);
+  // The tab lives in the URL, so a refresh or a shared link opens the same section.
+  const [tab, setTab] = useQueryState("tab", parseAsStringEnum(CLUB_TABS).withDefault("classes"));
   // An inactive club takes no new records; editing its info and cancelling payments stay allowed.
   const clubInactive = !club.isActive;
 
@@ -107,23 +113,17 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
           aria-label="بخش های باشگاه"
           value={[tab]}
           onValueChange={(next) => {
-            const selected = next[0];
-            if (selected) setTab(selected as "classes" | "members");
+            const selected = next[0] as (typeof CLUB_TABS)[number] | undefined;
+            if (selected) void setTab(selected);
           }}
           variant="segmented"
           spacing={1}
           className="w-full rounded-full bg-muted p-1"
         >
-          <ToggleGroupItem
-            value="classes"
-            className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-          >
+          <ToggleGroupItem value="classes" className="h-9 flex-1 rounded-full text-[12px] font-bold">
             کلاس های باشگاه
           </ToggleGroupItem>
-          <ToggleGroupItem
-            value="members"
-            className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-brand-600 aria-pressed:text-white"
-          >
+          <ToggleGroupItem value="members" className="h-9 flex-1 rounded-full text-[12px] font-bold">
             هنرجویان باشگاه
           </ToggleGroupItem>
         </ToggleGroup>
@@ -134,7 +134,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
           ) : sessionsLoading ? (
             <ClubClassesSkeleton />
           ) : (
-            <ClubClasses clubId={club.id} clubName={club.name} sessions={sessions} memberCounts={memberCounts} clubActive={club.isActive} />
+            <ClubClasses clubName={club.name} sessions={sessions} memberCounts={memberCounts} clubActive={club.isActive} />
           )
         ) : (
           <ClubMembers clubId={club.id} />
@@ -143,29 +143,44 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
 
       <ClubSaveSheet open={editOpen} onOpenChange={setEditOpen} clubId={club.id} />
       <SessionSaveSheet open={sessionOpen} onOpenChange={setSessionOpen} clubId={club.id} />
+      <AddClubStudentsSheet open={addStudentsOpen} onOpenChange={setAddStudentsOpen} clubId={club.id} clubGender={club.gender} />
 
       <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
-        <div className="pointer-events-auto grid w-full max-w-md grid-cols-2 gap-3 px-4">
+        {tab === "classes" ? (
+          <div className="pointer-events-auto grid w-full max-w-md grid-cols-2 gap-3 px-4">
+            <Button
+              type="button"
+              variant="brand"
+              className="h-12 gap-2 rounded-full text-[13px] font-bold active:scale-95"
+              onClick={() => setSessionOpen(true)}
+              disabled={clubInactive}
+            >
+              <Plus data-icon="inline-start" aria-hidden="true" />
+              کلاس جدید
+            </Button>
+            <Button
+              variant="outline"
+              className="h-12 gap-2 rounded-full text-[13px] font-bold active:scale-95"
+              render={<Link href={`/coach/clubs/${club.id}/fee`} />}
+              nativeButton={false}
+            >
+              <Wallet data-icon="inline-start" aria-hidden="true" />
+              شهریه باشگاه
+            </Button>
+          </div>
+        ) : (
           <Button
             type="button"
             variant="brand"
-            className="h-12 rounded-full text-[12px] font-semibold"
-            onClick={() => setSessionOpen(true)}
+            aria-haspopup="dialog"
+            className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+            onClick={() => setAddStudentsOpen(true)}
             disabled={clubInactive}
           >
-            <Plus data-icon="inline-start" aria-hidden="true" />
-            کلاس جدید
+            <UserPlus data-icon="inline-start" aria-hidden="true" />
+            افزودن هنرجو به باشگاه
           </Button>
-          <Button
-            variant="outline"
-            className="h-12 rounded-full text-[12px] font-semibold"
-            render={<Link href={`/coach/clubs/${club.id}/fee`} />}
-            nativeButton={false}
-          >
-            <Wallet data-icon="inline-start" aria-hidden="true" />
-            شهریه باشگاه
-          </Button>
-        </div>
+        )}
       </div>
 
       <ClubDetailActions club={club} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} onEdit={() => setEditOpen(true)} />

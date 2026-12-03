@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
@@ -78,11 +77,10 @@ export function FederationSyncSheet({ open, onOpenChange }: { open: boolean; onO
           type="button"
           variant="brand"
           className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-          disabled={pending}
+          loading={pending}
           onClick={() => void submit()}
         >
-          {pending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-          شروع همگام سازی
+          {pending ? "در حال همگام سازی..." : "شروع همگام سازی"}
         </Button>
       </SheetActions>
     </SheetFrame>

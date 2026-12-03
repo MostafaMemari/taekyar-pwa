@@ -1,10 +1,10 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, Smartphone } from "lucide-react";
+import { Smartphone } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
@@ -14,6 +14,7 @@ import { AuthPageTitle } from "@/components/shared/auth-page-title";
 import { AuthScreen } from "@/components/shared/auth-screen";
 import { Button } from "@/components/ui/button";
 import { requestCoachSignupOtp, requestStudentSignupOtp } from "@/features/auth/api";
+import { backToPreviousPage } from "@/features/auth/leave-signup";
 import { clearPendingSignup, readPendingSignup, setPendingSignupMobile } from "@/features/auth/pending-signup";
 import { type MobileForm, mobileFormSchema } from "@/features/auth/schemas";
 import { apiErrorMessage } from "@/lib/api/client";
@@ -25,6 +26,7 @@ export function SignupMobileForm() {
   const role = searchParams.get("role") === "coach" ? "coach" : "student";
   const backHref = role === "coach" ? "/signup/coach" : "/signup/student";
   const [error, setError] = useState("");
+  const mounted = useRef(true);
   const {
     control,
     handleSubmit,
@@ -34,6 +36,13 @@ export function SignupMobileForm() {
     resolver: zodResolver(mobileFormSchema),
     defaultValues: { mobile: "" },
   });
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     const mobile = readPendingSignup()?.mobile;
@@ -56,9 +65,13 @@ export function SignupMobileForm() {
         await requestCoachSignupOtp(mobile, signup.coachData);
       }
 
+      // The user may have gone back or cancelled while the OTP request was in flight.
+      if (!mounted.current) return;
+
       setPendingSignupMobile(mobile);
       router.push(`/verify?from=signup&role=${role}&mobile=${mobile}`);
     } catch (requestError) {
+      if (!mounted.current) return;
       setError(apiErrorMessage(requestError));
     }
   });
@@ -113,12 +126,11 @@ export function SignupMobileForm() {
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button variant="outline" className="h-11 flex-1 rounded-xl" render={<Link href={backHref} />} nativeButton={false}>
+            <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={() => backToPreviousPage(router, backHref)}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" disabled={isSubmitting}>
+            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={isSubmitting}>
               <span>{isSubmitting ? "در حال ارسال..." : "دریافت کد تایید"}</span>
-              <ChevronLeft data-icon="inline-end" aria-hidden="true" />
             </Button>
           </div>
         </div>

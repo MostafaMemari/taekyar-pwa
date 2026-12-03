@@ -8,13 +8,11 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SessionTime } from "@/features/coach/components/session-time";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useSessions, useStudentSessions } from "@/features/coach/hooks/use-sessions";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
-import { currentFeeMonth, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
@@ -28,20 +26,12 @@ const ROW_SELECTED_CLASS = "bg-brand-50 text-accent-ink";
 export function StudentSessionEnrollForm({
   studentId,
   clubId,
-  billingChoice,
-  onBillingChoiceChange,
-  onOpenMonthPicker,
   onPickClub,
   onDone,
 }: {
   studentId: string;
   // Null shows the club list; a club id shows its sessions.
   clubId: string | null;
-  // Applies only when the auto club membership is actually created; an existing member keeps their month.
-  billingChoice: string | null;
-  onBillingChoiceChange: (value: string | null) => void;
-  // Opens the embedded month view in the parent sheet instead of stacking a second sheet.
-  onOpenMonthPicker?: () => void;
   onPickClub: (clubId: string | null) => void;
   onDone: () => void;
 }) {
@@ -65,7 +55,6 @@ export function StudentSessionEnrollForm({
         sessionId: picked.id,
         clubId: picked.clubId,
         studentIds: [studentId],
-        billing: feeMonthOfValue(billingChoice) ?? currentFeeMonth(),
       });
       toast.success("هنرجو به کلاس اضافه شد");
       onDone();
@@ -97,7 +86,6 @@ export function StudentSessionEnrollForm({
                   className={ROW_CLASS}
                   onClick={() => {
                     setSessionId(null);
-                    onBillingChoiceChange(null);
                     onPickClub(club.id);
                   }}
                 >
@@ -162,13 +150,6 @@ export function StudentSessionEnrollForm({
         )}
       </div>
 
-      <BillingMonthSelect
-        value={billingChoice}
-        onValueChange={onBillingChoiceChange}
-        onOpenRequest={onOpenMonthPicker}
-        hint="اگر هنرجو هنوز عضو این باشگاه نباشد، بدهی از این ماه حساب می شود"
-      />
-
       <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
 
       <SheetActions onSecondary={onDone} secondaryDisabled={save.isMutating}>
@@ -176,7 +157,8 @@ export function StudentSessionEnrollForm({
           type="button"
           variant="brand"
           className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-          disabled={!picked || save.isMutating}
+          disabled={!picked}
+          loading={save.isMutating}
           onClick={() => void submit()}
         >
           {save.isMutating ? "در حال افزودن..." : "افزودن به کلاس"}

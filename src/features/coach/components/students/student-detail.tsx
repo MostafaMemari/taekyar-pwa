@@ -6,7 +6,7 @@ import { parseAsStringEnum, useQueryState } from "nuqs";
 import { useState } from "react";
 import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
@@ -24,6 +24,13 @@ import { StudentMembershipsPanel } from "./student-memberships-panel";
 import { StudentSpecsPanel } from "./student-specs-panel";
 
 const STUDENT_DETAIL_TABS = ["info", "clubs", "fee", "specs"];
+
+const TAB_LABELS: Record<(typeof STUDENT_DETAIL_TABS)[number], string> = {
+  info: "اطلاعات",
+  clubs: "عضویت ها",
+  fee: "شهریه",
+  specs: "مشخصات",
+};
 
 export function StudentDetail({ studentId }: { studentId: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -90,49 +97,52 @@ export function StudentDetail({ studentId }: { studentId: string }) {
       />
 
       <CoachSheet className="flex flex-col gap-4">
-        <Tabs value={tab} onValueChange={(value) => setTab(value)} className="gap-3">
-          <TabsList className="grid h-10 w-full grid-cols-4">
-            <TabsTrigger value="info" className="px-1 text-[11px]">
-              اطلاعات
-            </TabsTrigger>
-            <TabsTrigger value="clubs" className="px-1 text-[11px]">
-              عضویت ها
-            </TabsTrigger>
-            <TabsTrigger value="fee" className="px-1 text-[11px]">
-              شهریه
-            </TabsTrigger>
-            <TabsTrigger value="specs" className="px-1 text-[11px]">
-              مشخصات
-            </TabsTrigger>
-          </TabsList>
+        <ToggleGroup
+          aria-label="بخش های پرونده هنرجو"
+          value={[tab]}
+          onValueChange={(next) => {
+            const selected = next[0] as (typeof STUDENT_DETAIL_TABS)[number] | undefined;
+            if (selected) setTab(selected);
+          }}
+          variant="segmented"
+          spacing={1}
+          className="w-full rounded-full bg-muted p-1"
+        >
+          {STUDENT_DETAIL_TABS.map((value) => (
+            <ToggleGroupItem key={value} value={value} className="h-9 flex-1 rounded-full px-1 text-[12px] font-bold">
+              {TAB_LABELS[value]}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
 
-          <TabsContent value="info" className="flex flex-col gap-4">
-            <StudentInfoPanel
-              student={profile}
-              attendance={attendance.data}
-              attendanceError={attendance.error}
-              onAttendanceRetry={() => void attendance.mutate()}
-            />
-          </TabsContent>
-          <TabsContent value="clubs" className="flex flex-col gap-4">
-            {clubs.error ? (
-              <ErrorState title="خواندن عضویت ها انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
-            ) : (
-              <StudentMembershipsPanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
-            )}
-          </TabsContent>
-          <TabsContent value="fee" className="flex flex-col gap-4">
-            {clubs.error ? (
-              <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
-            ) : (
-              <StudentFeePanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
-            )}
-          </TabsContent>
-          <TabsContent value="specs" className="flex flex-col gap-4">
-            <StudentSpecsPanel student={profile} />
-            <StudentDetailActions studentId={studentId} fullName={profile.fullName} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} />
-          </TabsContent>
-        </Tabs>
+        {tab === "info" ? (
+          <StudentInfoPanel
+            student={profile}
+            attendance={attendance.data}
+            attendanceError={attendance.error}
+            onAttendanceRetry={() => void attendance.mutate()}
+          />
+        ) : null}
+
+        {tab === "clubs" ? (
+          clubs.error ? (
+            <ErrorState title="خواندن عضویت ها انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
+          ) : (
+            <StudentMembershipsPanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
+          )
+        ) : null}
+
+        {tab === "fee" ? (
+          clubs.error ? (
+            <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
+          ) : (
+            <StudentFeePanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
+          )
+        ) : null}
+
+        {tab === "specs" ? <StudentSpecsPanel student={profile} /> : null}
+
+        <StudentDetailActions studentId={studentId} fullName={profile.fullName} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} />
       </CoachSheet>
     </main>
   );

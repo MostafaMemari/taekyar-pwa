@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, RotateCcw, Trash2, UserMinus, Users } from "lucide-react";
+import { RotateCcw, Trash2, UserMinus, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState } from "react";
@@ -10,33 +10,22 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
-import { SectionHeading } from "@/features/coach/components/section-heading";
+import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useChangeClubMemberStatus, useRemoveClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembersFeed } from "@/features/coach/hooks/use-clubs";
 import type { ClubMemberRecord } from "@/features/coach/lib/club-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
-import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
-
-type MemberFilter = "all" | "active" | "inactive";
-
-const MEMBER_FILTERS: { value: MemberFilter; label: string }[] = [
-  { value: "active", label: "فعال" },
-  { value: "inactive", label: "غیرفعال" },
-  { value: "all", label: "همه" },
-];
 
 export function ClubMembers({ clubId }: { clubId: string }) {
   const router = useRouter();
-  const [filter, setFilter] = useState<MemberFilter>("active");
-  const isActiveParam = filter === "all" ? undefined : filter === "active";
 
-  const feed = useClubMembersFeed(clubId, isActiveParam);
+  // Active and inactive memberships share one list; each row states its own status, so no second filter row.
+  const feed = useClubMembersFeed(clubId, undefined);
   const changeStatus = useChangeClubMemberStatus(clubId);
   const removeMember = useRemoveClubStudent();
 
@@ -46,12 +35,6 @@ export function ClubMembers({ clubId }: { clubId: string }) {
   const removeBlocked = removeMember.error instanceof ApiError && removeMember.error.status === 400;
 
   const members = feed.members;
-  const emptyText =
-    filter === "all"
-      ? "هنوز هنرجویی به این باشگاه اضافه نشده است"
-      : filter === "active"
-        ? "عضویت فعالی وجود ندارد"
-        : "عضویت غیرفعالی وجود ندارد";
 
   const openStatusConfirm = (member: ClubMemberRecord) => {
     changeStatus.reset();
@@ -100,53 +83,19 @@ export function ClubMembers({ clubId }: { clubId: string }) {
 
   return (
     <section>
-      <SectionHeading
-        title="هنرجویان باشگاه"
-        action={
-          <StatusBadge>
-            <Users aria-hidden="true" />
-            {toPersianDigits(String(feed.total))} نفر
-          </StatusBadge>
-        }
-      />
-
-      <ToggleGroup
-        aria-label="فیلتر هنرجویان باشگاه"
-        value={[filter]}
-        onValueChange={(next) => {
-          const selected = next[0];
-          if (selected) setFilter(selected as MemberFilter);
-        }}
-        variant="segmented"
-        spacing={1}
-        className="w-full rounded-full bg-muted p-1"
-      >
-        {MEMBER_FILTERS.map((option) => (
-          <ToggleGroupItem
-            key={option.value}
-            value={option.value}
-            className="h-9 flex-1 rounded-full text-[12px] font-bold aria-pressed:bg-background aria-pressed:text-accent-ink"
-          >
-            {option.label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-
       {feed.error ? (
-        <div className="mt-3">
-          <ErrorState title="خواندن هنرجویان باشگاه انجام نشد" message={apiErrorMessage(feed.error)} onRetry={() => void feed.mutate()} />
-        </div>
+        <ErrorState title="خواندن هنرجویان باشگاه انجام نشد" message={apiErrorMessage(feed.error)} onRetry={() => void feed.mutate()} />
       ) : feed.isLoading && members.length === 0 ? (
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           {[0, 1, 2].map((index) => (
             <Skeleton key={index} className="h-14 rounded-xl" />
           ))}
         </div>
       ) : members.length === 0 ? (
-        <p className="mt-3 rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">{emptyText}</p>
+        <SectionEmpty icon={Users} title="هنوز هنرجویی به این باشگاه اضافه نشده" description="با دکمه افزودن هنرجو اولین عضو را ثبت کنید" />
       ) : (
         <>
-          <Card className="mt-3 gap-0 px-4 py-1">
+          <Card className="gap-0 px-4 py-1">
             {members.map((member, index) => (
               <Fragment key={member.id}>
                 {index > 0 ? <Separator /> : null}
@@ -235,9 +184,8 @@ export function ClubMembers({ clubId }: { clubId: string }) {
             variant={statusTarget?.isActive ? "destructive" : "brand"}
             className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
             onClick={() => void applyStatusChange()}
-            disabled={changeStatus.isMutating}
+            loading={changeStatus.isMutating}
           >
-            {changeStatus.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {changeStatus.isMutating ? "در حال ذخیره..." : statusTarget?.isActive ? "غیرفعال کردن" : "فعال کردن"}
           </Button>
         </SheetActions>
@@ -266,9 +214,8 @@ export function ClubMembers({ clubId }: { clubId: string }) {
               variant="destructive"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
               onClick={() => void deactivateInstead()}
-              disabled={changeStatus.isMutating}
+              loading={changeStatus.isMutating}
             >
-              {changeStatus.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
               {changeStatus.isMutating ? "در حال ذخیره..." : "غیرفعال سازی عضویت"}
             </Button>
           ) : (
@@ -276,9 +223,8 @@ export function ClubMembers({ clubId }: { clubId: string }) {
               variant="destructive"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
               onClick={() => void applyRemove()}
-              disabled={removeMember.isMutating}
+              loading={removeMember.isMutating}
             >
-              {removeMember.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
               {removeMember.isMutating ? "در حال حذف..." : "حذف از باشگاه"}
             </Button>
           )}

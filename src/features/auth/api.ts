@@ -57,6 +57,10 @@ export function requestCoachSignupOtp(mobile: string, coachData: CoachSignupData
   return apiRequest<Record<string, never>>("auth/coach/signup", { method: "post", json: { mobile, coachData } });
 }
 
+export function checkNationalCodeAvailability(nationalCode: string, role: "COACH" | "STUDENT") {
+  return apiRequest<{ available: boolean }>("auth/national-code/availability", { searchParams: { nationalCode, role } });
+}
+
 export function verifyOtp(mobile: string, code: string) {
   return apiRequest<VerifyOtpResult>("auth/verify-otp", { method: "post", json: { mobile, code } });
 }

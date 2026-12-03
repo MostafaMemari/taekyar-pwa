@@ -76,7 +76,7 @@ export function StudentInsuranceForm({
         <Button
           variant="brand"
           className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-          disabled={renew.isMutating}
+          loading={renew.isMutating}
           onClick={() => void submit()}
         >
           {renew.isMutating ? "در حال ثبت..." : hasInsurance ? "تمدید بیمه" : "ثبت بیمه"}

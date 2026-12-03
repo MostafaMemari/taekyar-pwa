@@ -406,6 +406,34 @@ html[data-font="iranyekan"] {
   }
 }
 
+/* Chrome paints its own autofill background and ignores author background-color on autofilled
+   fields, so the field color is repainted with an inset shadow. The shadow variables are
+   recomposed so the field's own shadow and the focus ring keep working; unlayered so it beats
+   the shadow-* utilities. Only the autofill state is touched. */
+:is(input, textarea, select):-webkit-autofill,
+:is(input, textarea, select):-webkit-autofill:hover,
+:is(input, textarea, select):-webkit-autofill:focus,
+:is(input, textarea, select):autofill,
+:is(input, textarea, select):autofill:hover,
+:is(input, textarea, select):autofill:focus {
+  -webkit-text-fill-color: var(--ink-1);
+  caret-color: var(--ink-1);
+  background-color: var(--field-bg);
+  box-shadow:
+    inset 0 0 0 1000px var(--field-bg),
+    var(--tw-inset-shadow),
+    var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow),
+    var(--tw-ring-shadow),
+    var(--tw-shadow);
+}
+
+/* Inside an InputGroup the input is square-cornered because the group carries the radius, so the
+   autofill paint has to follow the group's rounding instead of poking past its border. */
+[data-slot="input-group"] :is(input, textarea, select):autofill {
+  border-radius: inherit;
+}
+
 @utility app-frame {
   position: relative;
   margin-inline: auto;

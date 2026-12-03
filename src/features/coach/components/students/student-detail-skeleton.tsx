@@ -38,9 +38,9 @@ export function StudentDetailSkeleton() {
 
       <CoachSheet>
         <output className="flex flex-col gap-4" aria-label="در حال بارگذاری پرونده هنرجو">
-          <div className="grid h-10 w-full grid-cols-4 gap-1 rounded-xl bg-muted p-1">
+          <div className="grid h-11 w-full grid-cols-4 gap-1 rounded-full bg-muted p-1">
             {[0, 1, 2, 3].map((index) => (
-              <Skeleton key={index} className="rounded-lg" />
+              <Skeleton key={index} className="rounded-full" />
             ))}
           </div>
 

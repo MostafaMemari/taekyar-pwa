@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Award, CalendarRange, Loader2, Trash2 } from "lucide-react";
+import { Award, CalendarRange, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -127,11 +127,10 @@ export function BeltSaveSheet({
               type="button"
               variant="destructive"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={deletePending}
+              loading={deletePending}
               onClick={() => void applyDelete()}
             >
-              {deletePending ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-              حذف کمربند
+              {deletePending ? "در حال حذف..." : "حذف کمربند"}
             </Button>
           </SheetActions>
         </div>
@@ -202,11 +201,10 @@ export function BeltSaveSheet({
               type="button"
               variant="brand"
               className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
-              disabled={isSubmitting}
+              loading={isSubmitting}
               onClick={() => void submit()}
             >
-              {isSubmitting ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
-              {belt ? "ذخیره تغییرات" : "ثبت کمربند"}
+              {isSubmitting ? "در حال ذخیره..." : belt ? "ذخیره تغییرات" : "ثبت کمربند"}
             </Button>
             {belt ? (
               <Button

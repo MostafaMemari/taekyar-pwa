@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Check, Loader2, Monitor, ShieldCheck, Smartphone, X } from "lucide-react";
+import { AlertTriangle, Check, Monitor, ShieldCheck, Smartphone, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
@@ -253,9 +253,8 @@ export function SecurityScreen() {
             variant="destructive"
             className="h-11 flex-[2] rounded-xl bg-danger text-[12px] font-bold text-white hover:bg-danger/90"
             onClick={applyRevoke}
-            disabled={revoke.isMutating}
+            loading={revoke.isMutating}
           >
-            {revoke.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {revoke.isMutating ? "در حال خروج..." : "خروج از نشست"}
           </Button>
         </SheetActions>
@@ -273,9 +272,8 @@ export function SecurityScreen() {
             variant="destructive"
             className="h-11 flex-[2] rounded-xl bg-danger text-[12px] font-bold text-white hover:bg-danger/90"
             onClick={applyRevokeAll}
-            disabled={revokeAll.isMutating}
+            loading={revokeAll.isMutating}
           >
-            {revokeAll.isMutating ? <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" /> : null}
             {revokeAll.isMutating ? "در حال لغو..." : "لغو همه نشست ها"}
           </Button>
         </SheetActions>
