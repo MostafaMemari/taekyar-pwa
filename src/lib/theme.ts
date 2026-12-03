@@ -40,12 +40,18 @@ export const STORAGE_KEYS = {
   font: "ty-font",
 } as const;
 
-export const META_THEME_COLORS = { dark: "#11151d", light: "#e11d48" } as const;
+export const META_THEME_COLORS = { dark: "#000000", light: "#ffffff" } as const;
 
-export const THEME_INIT_SOURCE = `!function(){try{var d=document.documentElement,t=localStorage.getItem("${STORAGE_KEYS.theme}"),m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(!t&&m))d.classList.add("dark");var a=localStorage.getItem("${STORAGE_KEYS.accent}");if(a)d.setAttribute("data-accent",a);var r=localStorage.getItem("${STORAGE_KEYS.radius}");if(r)d.style.setProperty("--radius",r);var f=localStorage.getItem("${STORAGE_KEYS.font}");if(f)d.setAttribute("data-font",f)}catch(e){}}();`;
+export const THEME_INIT_SOURCE = `!function(){try{var d=document.documentElement,t=localStorage.getItem("${STORAGE_KEYS.theme}"),m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(!t&&m))d.classList.add("dark");var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content",d.classList.contains("dark")?"${META_THEME_COLORS.dark}":"${META_THEME_COLORS.light}");var a=localStorage.getItem("${STORAGE_KEYS.accent}");if(a)d.setAttribute("data-accent",a);var r=localStorage.getItem("${STORAGE_KEYS.radius}");if(r)d.style.setProperty("--radius",r);var f=localStorage.getItem("${STORAGE_KEYS.font}");if(f)d.setAttribute("data-font",f)}catch(e){}}();`;
+
+function applyMetaThemeColor(mode: ThemeMode) {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", META_THEME_COLORS[mode]);
+}
 
 export function applyTheme(mode: ThemeMode) {
   document.documentElement.classList.toggle("dark", mode === "dark");
+  applyMetaThemeColor(mode);
 
   try {
     localStorage.setItem(STORAGE_KEYS.theme, mode);

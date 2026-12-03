@@ -145,6 +145,7 @@
   --app-font: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
   --canvas: #f7f8fa;
+  --app-outer-bg: #ffffff;
   --app-max-width: 520px;
   --surface: #ffffff;
   --surface-2: #f9fafb;
@@ -229,6 +230,7 @@ html[data-font="iranyekan"] {
 .dark {
   color-scheme: dark;
   --canvas: #11151d;
+  --app-outer-bg: #000000;
   --surface: #1a1f29;
   --surface-2: #202633;
   --surface-3: #272e3c;
@@ -357,10 +359,11 @@ html[data-font="iranyekan"] {
     -webkit-tap-highlight-color: transparent;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    background-color: var(--app-outer-bg);
   }
 
   body {
-    background-color: var(--canvas);
+    background-color: var(--app-outer-bg);
     color: var(--ink-1);
     -webkit-font-smoothing: antialiased;
     transition:

@@ -5,7 +5,7 @@ import { ThemeProvider } from "@/components/shared/theme-provider";
 import { InstallAppPrompt } from "@/features/pwa/components/install-app-prompt";
 import { OfflineBanner } from "@/features/pwa/components/offline-banner";
 import { ServiceWorkerRegistration } from "@/features/pwa/components/service-worker-registration";
-import { THEME_INIT_SOURCE } from "@/lib/theme";
+import { META_THEME_COLORS, THEME_INIT_SOURCE } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#e11d48",
+  themeColor: META_THEME_COLORS.light,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
