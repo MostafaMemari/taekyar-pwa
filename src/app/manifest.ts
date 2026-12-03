@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { META_THEME_COLORS } from "@/lib/theme";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -12,8 +11,6 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: META_THEME_COLORS.dark,
-    theme_color: META_THEME_COLORS.dark,
     icons: [
       {
         src: "/icons/icon-192.png",
