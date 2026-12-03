@@ -20,6 +20,9 @@
 # production
 /build
 
+# serwist
+/public/sw*
+
 # misc
 .DS_Store
 *.pem

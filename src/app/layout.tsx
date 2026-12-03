@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { DingToaster } from "@/components/ding-toaster";
 import { ThemeProvider } from "@/components/shared/theme-provider";
+import { InstallAppPrompt } from "@/features/pwa/components/install-app-prompt";
+import { OfflineBanner } from "@/features/pwa/components/offline-banner";
+import { ServiceWorkerRegistration } from "@/features/pwa/components/service-worker-registration";
 import { THEME_INIT_SOURCE } from "@/lib/theme";
 import "./globals.css";
 
@@ -12,8 +15,21 @@ export const metadata: Metadata = {
   },
   description: "همراهِ مربیان و هنرجویان تکواندو، از ثبت نام و حضور و غیاب تا پایش کمربندها و آموزش پومسه",
   applicationName: "تک یار",
+  manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/icons/app-icon.png", type: "image/png", sizes: "512x512" }],
+    icon: [
+      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/app-icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "تک یار",
+  },
+  formatDetection: {
+    telephone: false,
   },
 };
 
@@ -32,6 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SOURCE }} />
         <NuqsAdapter>
           <ThemeProvider>{children}</ThemeProvider>
+          <OfflineBanner />
+          <ServiceWorkerRegistration />
+          <InstallAppPrompt />
           <DingToaster position="top-center" />
         </NuqsAdapter>
       </body>

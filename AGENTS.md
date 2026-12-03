@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # taekyar-pwa
 
-Next.js 16.4.2 App Router app (React 19.3, Tailwind v4, shadcn/ui on Base UI, SWR, Biome). Two roles: coach (`مربی`) and student (`هنرجو`). Despite the name, there is **no PWA scaffolding yet** — no web manifest, no service worker, no offline support.
+Next.js 16.4.2 App Router app (React 19.3, Tailwind v4, shadcn/ui on Base UI, SWR, Biome). Two roles: coach (`مربی`) and student (`هنرجو`). It is an installable PWA (Serwist service worker, manifest, `/~offline` fallback) but caches no user data — see **PWA** below.
 
 The project is currently a **design-to-code conversion**: the finished HTML screens in `design/reference/shared/` are being rebuilt as React pages with shadcn/ui. That scope is the single most important constraint below.
 
@@ -29,6 +29,14 @@ Everything below the managed block is project-specific; `next dev` preserves it.
 - Forms outside auth, clubs and classes are visual only: local `useState`, `noValidate`, and a submit handler that navigates with `router.push(...)`. Prototype footnotes such as «نمونه رابط کاربری — بدون اعتبارسنجی» are intentional.
 - Implement only the small UI behaviors the designs imply (step switching, OTP countdown, theme toggle, Persian digit formatting) without adding unrelated state.
 - Reuse shared UI and layout components across roles, but keep role-specific screens separate. Don't duplicate shared UI, and don't merge unrelated role flows into one component to avoid a second file.
+
+## PWA
+
+- Serwist runs in **Configurator Mode**: `serwist.config.mts` (from `@serwist/next/config`) builds `src/sw.ts` into `public/sw.js` through `serwist build`, and `npm run build` is `next build && serwist build serwist.config.mts`. `next build` stays on Turbopack — never switch to `@serwist/next`'s `withSerwist` (webpack-only) or `@serwist/turbopack` (route handler). `public/sw*` is generated and gitignored, and the SW is never built or registered in `next dev` (`registerServiceWorker` unregisters leftovers instead).
+- Precache is deliberately minimal: `precachePrerendered: false`, `globPatterns: []`, `/~offline` (revision = hash of its prerendered HTML) plus the `/_next/static` files that HTML references, parsed in `serwist.config.mts`. Never precache `/` (it redirects from the `ty_role` cookie) or any other page. The offline page must stay static: no cookies, no session, no API.
+- Runtime caching, in order: cross-origin → `NetworkOnly` (the API is cross-origin and R2 images must not be cached); same-origin `/api`/`/auth` → `NetworkOnly`; `/_next/static/**` → `CacheFirst`; `/fonts`/`/icons`/`/images` → `CacheFirst`; navigations → `NetworkOnly` with the `/~offline` fallback. Everything else (HTML, RSC payloads, API) goes to the network. Every cache route carries `neverCachePrivateResponses` in `src/sw.ts`, which refuses `Authorization` requests and responses with `Set-Cookie`, a `private`/`no-store` `Cache-Control` or `Vary: Cookie`. Never add a rule that caches API, auth, HTML, RSC, or student, coach, fee, attendance or profile data.
+- Updates are user-confirmed: `skipWaiting: false`, `clientsClaim: true`, the page posts `SKIP_WAITING` from the ding toast action and reloads once on `controllerchange` (guarded so the first install and duplicate events never reload). `updateViaCache: "none"` makes a deploy visible immediately, and `cleanupOutdatedCaches` drops stale precache entries after install.
+- `src/app/manifest.ts` is the web manifest (fa/rtl, standalone, 192/512/maskable icons in `public/icons/`); `layout.tsx` adds `manifest`, `appleWebApp`, `icons.apple` and `formatDetection`. `src/app/~offline/page.tsx` is the fallback. `src/features/pwa/` holds registration (`lib/register-service-worker.ts`), the sticky offline banner (`hooks/use-online-status.ts` + `components/offline-banner.tsx`), the update toast and the install prompt (Chromium `beforeinstallprompt` + iOS Safari guidance), all mounted once in the root layout.
 
 ## Feature-based architecture
 
@@ -57,7 +65,7 @@ Everything below the managed block is project-specific; `next dev` preserves it.
 
 ```bash
 npm run dev                      # http://localhost:3000, Turbopack (default, no flag needed)
-npm run build                    # production build; also runs the TypeScript check
+npm run build                    # next build + Serwist SW; also runs the TypeScript check
 npm start                        # serve the production build
 npm run lint                     # biome check — reports only, applies NO fixes
 npm run format                   # biome format --write — formatting only, no lint/import fixes
@@ -176,12 +184,13 @@ Installed under `.agents/skills/` (tracked in the repo, but excluded from Biome 
 
 ## Layout
 
-- `src/app/` — App Router. `layout.tsx` (fa/rtl shell, Vazirmatn, metadata), `globals.css` (theme tokens), `page.tsx` (welcome), plus routes `login/` (with `login/clubs/`), `verify/`, `signup/student/`, `signup/coach/`, `signup/mobile/`, `complete-profile/`, `student/`, and `coach/` (including `coach/settings/` and `coach/notifications/`).
+- `src/app/` — App Router. `layout.tsx` (fa/rtl shell, Vazirmatn, metadata, PWA providers), `globals.css` (theme tokens), `manifest.ts` (web manifest), `page.tsx` (welcome), `~offline/page.tsx` (service-worker fallback), plus routes `login/` (with `login/clubs/`), `verify/`, `signup/student/`, `signup/coach/`, `signup/mobile/`, `complete-profile/`, `student/`, and `coach/` (including `coach/settings/` and `coach/notifications/`).
 - `src/components/ui/` — shadcn components only, generated by the CLI. Put generic composed/wrapper UI in `src/components/shared/`. These folders hold `.tsx` components only.
-- `src/features/` — feature code; `src/app` pages only wire routes to it. `features/auth/` holds auth forms (`forms/`), hooks (`hooks/`), components (`components/`), plus `api.ts`, `schemas.ts`, `session.ts`, `pending-signup.ts`. `features/coach/{components,hooks,lib}/` holds coach screens, their SWR hooks and their prototype data/models.
+- `src/features/` — feature code; `src/app` pages only wire routes to it. `features/auth/` holds auth forms (`forms/`), hooks (`hooks/`), components (`components/`), plus `api.ts`, `schemas.ts`, `session.ts`, `pending-signup.ts`. `features/coach/{components,hooks,lib}/` holds coach screens, their SWR hooks and their prototype data/models. `features/pwa/{components,hooks,lib}/` holds SW registration, the offline banner, the update toast and the install prompt.
 - `src/lib/` — general infrastructure: `api/` (ky client, `cache.ts` for clearing the SWR cache), `utils.ts` (`cn` re-export), `digits.ts` (Persian/Latin digit display helpers), `jalali.ts`, `provinces.ts`, `student-belts.ts`, `theme.ts`. No role-specific or auth-specific code.
 - `design/reference/` — the HTML designs being converted; source material, not shipping code.
 - `docs/coach-api.md` — the coach backend contract (endpoints, required/optional fields, envelope, enums, gaps). Keep it in sync when a coach screen or backend contract changes; it describes the API phase, not current runtime behavior.
-- `public/` — `fonts/` (Vazirmatn) and `images/` (welcome hero).
+- `public/` — `fonts/` (Vazirmatn and IRANYekan), `icons/` (manifest, maskable and apple-touch icons) and `images/` (welcome hero). `public/sw.js` is generated by `serwist build`, never edited by hand.
+- `serwist.config.mts` + `src/sw.ts` — the Serwist configurator and the service worker source; see **PWA**.
 - `@/*` resolves to `src/*` (see `tsconfig.json` `paths`).
 - `README.md` is untouched create-next-app boilerplate and is **wrong** about paths (it says `app/page.tsx`; the real file is `src/app/page.tsx`). Don't treat it as a spec.
