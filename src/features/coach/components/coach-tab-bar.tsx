@@ -24,7 +24,7 @@ export function CoachTabBar() {
       {TABS.map((tab) => {
         const active =
           tab.href === "/coach"
-            ? pathname === "/coach"
+            ? pathname === "/coach" || pathname.startsWith("/coach/tools")
             : tab.href === "/coach/students"
               ? pathname.startsWith("/coach/students") || pathname.startsWith("/coach/invitations")
               : tab.href === "/coach/sessions"

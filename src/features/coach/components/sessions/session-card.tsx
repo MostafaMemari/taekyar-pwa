@@ -13,14 +13,22 @@ export function SessionCard({
   clubName,
   memberCount,
   canAttend,
+  showClub = true,
+  showStatus = true,
+  showDetails = true,
+  live = false,
 }: {
   session: ClassSessionRecord;
   clubName: string;
   memberCount?: number;
   canAttend: boolean;
+  showClub?: boolean;
+  showStatus?: boolean;
+  showDetails?: boolean;
+  live?: boolean;
 }) {
   return (
-    <Card className="gap-0 p-0">
+    <Card className={cn("gap-0 p-0", live && "bg-success-soft/40 ring-success/30")}>
       <Link
         href={`/coach/sessions/${session.id}`}
         className="block rounded-t-xl p-4 pb-3 transition-colors active:bg-muted/40"
@@ -30,7 +38,7 @@ export function SessionCard({
           <span
             className={cn(
               "grid w-14 shrink-0 place-items-center rounded-2xl px-1 py-2.5",
-              session.isActive ? "bg-brand-50 text-accent-ink" : "bg-muted text-ink-subtle",
+              live ? "bg-success-soft text-success" : session.isActive ? "bg-brand-50 text-accent-ink" : "bg-muted text-ink-subtle",
             )}
           >
             <b className="text-[15px] font-extrabold leading-5 tabular-nums">{toPersianDigits(session.startTime)}</b>
@@ -40,38 +48,49 @@ export function SessionCard({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <b className="truncate text-[14px] font-extrabold text-ink">{session.name}</b>
-              <StatusBadge tone={session.isActive ? "success" : "neutral"} className="shrink-0">
-                {session.isActive ? <Check aria-hidden="true" /> : <Minus aria-hidden="true" />}
-                {session.isActive ? "فعال" : "غیرفعال"}
-              </StatusBadge>
+              {live ? (
+                <StatusBadge tone="success" className="shrink-0">
+                  <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                  در حال برگزاری
+                </StatusBadge>
+              ) : showStatus ? (
+                <StatusBadge tone={session.isActive ? "success" : "neutral"} className="shrink-0">
+                  {session.isActive ? <Check aria-hidden="true" /> : <Minus aria-hidden="true" />}
+                  {session.isActive ? "فعال" : "غیرفعال"}
+                </StatusBadge>
+              ) : null}
             </div>
-            <p className="mt-1 flex min-w-0 items-center gap-1 text-[12px] text-ink-subtle">
-              <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">{clubName}</span>
-            </p>
+            {showClub ? (
+              <p className="mt-1 flex min-w-0 items-center gap-1 text-[12px] text-ink-subtle">
+                <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">{clubName}</span>
+              </p>
+            ) : null}
           </div>
 
           <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          {weekDayLabels(session.weekDays).map((label) => (
-            <span key={label} className="rounded-lg bg-muted px-2 py-1 text-[11px] font-bold text-ink-muted">
-              {label}
+        {showDetails ? (
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            {weekDayLabels(session.weekDays).map((label) => (
+              <span key={label} className="rounded-lg bg-muted px-2 py-1 text-[11px] font-bold text-ink-muted">
+                {label}
+              </span>
+            ))}
+            <span className="ms-auto flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-[11px] font-bold tabular-nums text-accent-ink">
+              <Users className="size-3" aria-hidden="true" />
+              {memberCount === undefined ? "—" : toPersianDigits(String(memberCount))} هنرجو
             </span>
-          ))}
-          <span className="ms-auto flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-[11px] font-bold tabular-nums text-accent-ink">
-            <Users className="size-3" aria-hidden="true" />
-            {memberCount === undefined ? "—" : toPersianDigits(String(memberCount))} هنرجو
-          </span>
-        </div>
+          </div>
+        ) : null}
       </Link>
 
       <div className="border-t border-[var(--line-2)] bg-[var(--surface-2)]">
         <Button
           variant="ghost"
           size="sm"
-          className="h-11 w-full justify-between rounded-none px-4 text-[12px] font-semibold text-accent-ink"
+          className="h-11 w-full justify-between rounded-none bg-clip-border px-4 text-[12px] font-semibold text-accent-ink"
           render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
           nativeButton={false}
           disabled={!canAttend}

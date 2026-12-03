@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, ClipboardCheck, Medal, Users, UserX, Wallet } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Landmark, Medal, Users, UserX, Wallet, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { FeePaymentSheet } from "@/features/coach/components/clubs/fee/fee-payment-sheet";
@@ -27,11 +27,13 @@ export function DashboardQuickGrid() {
 
   const tiles: { label: string; icon: typeof Users; tone: TileTone; href?: string; fee?: true }[] = [
     { label: "هنرجویان", icon: Users, tone: "danger", href: "/coach/students" },
+    { label: "باشگاه ها", icon: Landmark, tone: "brand", href: "/coach/clubs" },
     { label: "کلاس ها", icon: CalendarDays, tone: "warning", href: "/coach/sessions" },
     { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: "/coach/attendance" },
     { label: "ثبت شهریه", icon: Wallet, tone: "success", fee: true },
     { label: "غیبت ها", icon: UserX, tone: "info", href: "/coach/students/absences" },
     { label: "آزمون فدراسیون", icon: Medal, tone: "brand", href: "/coach/exams" },
+    { label: "ابزارها", icon: Wrench, tone: "info", href: "/coach/tools" },
   ];
 
   return (

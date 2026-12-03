@@ -39,7 +39,7 @@ function MenuRow({ icon: Icon, label, href, badge }: { icon: LucideIcon; label: 
   return (
     <Button
       variant="ghost"
-      className="h-12 w-full justify-start gap-3 rounded-none px-4 text-[12px] font-semibold text-ink-body hover:bg-muted/50"
+      className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-[12px] font-semibold text-ink-body hover:bg-muted/50"
       render={<Link href={href} />}
       nativeButton={false}
     >
