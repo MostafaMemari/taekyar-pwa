@@ -1,14 +1,7 @@
 import type { MetadataRoute } from "next";
 import { META_THEME_COLORS } from "@/lib/theme";
 
-type ManifestWithColorSchemes = MetadataRoute.Manifest & {
-  color_scheme_dark?: {
-    background_color?: string;
-    theme_color?: string;
-  };
-};
-
-export default function manifest(): ManifestWithColorSchemes {
+export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
     name: "تک یار | سامانه مدیریت باشگاه تکواندو",
@@ -19,12 +12,8 @@ export default function manifest(): ManifestWithColorSchemes {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: META_THEME_COLORS.light,
-    theme_color: META_THEME_COLORS.light,
-    color_scheme_dark: {
-      background_color: META_THEME_COLORS.dark,
-      theme_color: META_THEME_COLORS.dark,
-    },
+    background_color: META_THEME_COLORS.dark,
+    theme_color: META_THEME_COLORS.dark,
     icons: [
       {
         src: "/icons/icon-192.png",
