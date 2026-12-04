@@ -46,11 +46,12 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
   const registerOpen = new Date(exam.registerDate) >= today;
   const eventDay = new Date(exam.eventDate);
   eventDay.setHours(0, 0, 0, 0);
+  const held = eventDay.getTime() < today.getTime();
   const daysLeft = Math.max(0, Math.round((eventDay.getTime() - today.getTime()) / DAY_MS));
   const places = exam.eventPlaces.join(" · ");
 
   return (
-    <li className={cn("flex items-center gap-3 px-4 py-3", index > 0 && "border-t border-[var(--line-2)]")}>
+    <li className={cn("flex items-center gap-3 px-4 py-3", index > 0 && "border-t border-[var(--line-2)]", held && "opacity-60")}>
       <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-[10px] bg-muted">
         <b className="text-[15px] leading-5 font-extrabold tabular-nums text-ink">{day}</b>
         <span className="text-[12px] leading-4 font-medium text-ink-muted">{month.join(" ")}</span>
@@ -66,8 +67,8 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
               </span>
             </div>
 
-            <StatusBadge tone={countdownTone(daysLeft)} className="shrink-0 px-1.5 py-[3px] text-[11px] tabular-nums">
-              {daysLeft === 0 ? "امروز" : durationLabel(today, eventDay)}
+            <StatusBadge tone={held ? "neutral" : countdownTone(daysLeft)} className="shrink-0 px-1.5 py-[3px] text-[11px] tabular-nums">
+              {held ? "برگزار شده" : daysLeft === 0 ? "امروز" : durationLabel(today, eventDay)}
             </StatusBadge>
           </div>
 
@@ -90,7 +91,13 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
             className="bar-fill block h-full w-full rounded-full transition-[clip-path] duration-500 motion-safe:animate-[bar-reveal_900ms_cubic-bezier(0.22,1,0.36,1)]"
             style={{
               clipPath: `inset(0 ${100 - Math.max(1, examFillPercent(exam))}% 0 0)`,
-              backgroundColor: daysLeft <= 7 ? "var(--st-red)" : daysLeft <= 30 ? "var(--st-orange)" : "var(--st-green)",
+              backgroundColor: held
+                ? "var(--ink-6)"
+                : daysLeft <= 7
+                  ? "var(--st-red)"
+                  : daysLeft <= 30
+                    ? "var(--st-orange)"
+                    : "var(--st-green)",
             }}
           />
         </div>
@@ -105,9 +112,14 @@ export function ExamsScreen() {
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
 
-  const exams = (data ?? [])
+  const all = data ?? [];
+  const upcoming = all
     .filter((exam) => new Date(exam.eventDate) >= today)
     .sort((a, b) => new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime());
+  const held = all
+    .filter((exam) => new Date(exam.eventDate) < today)
+    .sort((a, b) => new Date(b.eventDate).getTime() - new Date(a.eventDate).getTime());
+  const exams = [...upcoming, ...held];
 
   return (
     <div className="flex flex-col">
@@ -135,7 +147,7 @@ export function ExamsScreen() {
                 <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
                   <Trophy aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">آزمون فدراسیونی پیش رو ثبت نشده است</EmptyTitle>
+                <EmptyTitle className="text-[14px] font-extrabold text-ink">آزمون فدراسیونی ثبت نشده است</EmptyTitle>
                 <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
                   آزمون هایی که فدراسیون اعلام کند با شمارش معکوس اینجا می آیند
                 </EmptyDescription>
