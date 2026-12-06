@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <OfflineBanner />
           <ServiceWorkerRegistration />
           <InstallAppPrompt />
-          <DingToaster position="top-center" />
+          <DingToaster />
         </NuqsAdapter>
       </body>
     </html>

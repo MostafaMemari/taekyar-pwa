@@ -72,7 +72,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--app-font);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--app-font-heading);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -102,13 +102,13 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-brand-50: var(--ak-50);
-  --color-brand-100: var(--ak-100);
-  --color-brand-200: var(--ak-200);
-  --color-brand-300: var(--ak-300);
+  --color-brand-50: var(--ui-tint-bg);
+  --color-brand-100: var(--ui-tint-bg-strong);
+  --color-brand-200: var(--ui-tint-line);
+  --color-brand-300: var(--ui-tint-line);
   --color-brand-400: var(--ak-400);
   --color-brand-500: var(--ak-500);
-  --color-brand-600: var(--ak-600);
+  --color-brand-600: var(--ak-500);
   --color-brand-700: var(--ak-700);
   --color-brand-800: var(--ak-800);
   --color-brand-900: var(--ak-900);
@@ -132,6 +132,11 @@
   --color-info-soft: var(--st-sky-soft);
   --shadow-field: var(--field-shadow);
   --shadow-brand-xl: 0 8px 20px -12px color-mix(in srgb, var(--ak-600) 55%, transparent);
+  --shadow-sm: var(--theme-shadow-sm);
+  --shadow-md: var(--theme-shadow-md);
+  --shadow-lg: var(--theme-shadow-lg);
+  --shadow-xl: var(--theme-shadow-xl);
+  --shadow-2xl: var(--theme-shadow-2xl);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -184,10 +189,19 @@
   --ak-soft-2: color-mix(in srgb, var(--ak-600) 15%, var(--surface));
   --ak-tint-line: color-mix(in srgb, var(--ak-600) 20%, transparent);
 
-  /* The coach band is the app's one rich surface: a fixed navy hall beneath the accent wash. */
+  /* The coach band is the app's one rich surface: a themed hall beneath the accent wash. */
   --band-top: #18233f;
   --band-mid: #0e1526;
   --band-deep: #0a101f;
+  --band-wash: color-mix(in srgb, var(--ak-600) 34%, transparent);
+  --band-brush: color-mix(in srgb, var(--ak-600) 20%, transparent);
+  --band-backdrop: none;
+  --band-control-bg: rgba(255, 255, 255, 0.1);
+  --band-control-bg-hover: rgba(255, 255, 255, 0.2);
+  --band-control-border: rgba(255, 255, 255, 0.2);
+  --band-control-border-width: 1px;
+  --band-control-shadow: none;
+  --band-control-backdrop: none;
 
   --background: var(--canvas);
   --foreground: var(--ink-1);
@@ -213,6 +227,81 @@
   --chart-4: var(--ink-5);
   --chart-5: var(--ink-7);
   --radius: 0.625rem;
+  --app-font-heading: var(--app-font);
+  --theme-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --theme-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --theme-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --theme-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --theme-shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --theme-duration: 160ms;
+  --theme-ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --canvas-image: none;
+  /* The page sheet under the band. Presets with a canvas image (Glass) let it run through; the
+     first 1.5rem stays opaque to cover the band the sheet overlaps. */
+  --page-bg: var(--canvas);
+
+  /* Component tokens: presets retune these, primitives read them. Primitive aliases resolve against
+     whatever the active preset (and .dark) already set, so surface, line and shadow changes flow through. */
+  --ui-card-bg: var(--surface);
+  --ui-card-image: none;
+  --ui-card-border: var(--line-3);
+  --ui-card-border-width: 1px;
+  --ui-card-radius: calc(var(--radius) * 1.8);
+  --ui-card-shadow: var(--card-shadow);
+  --ui-card-backdrop: none;
+  --ui-card-title-weight: 500;
+  --ui-control-bg: var(--field-bg);
+  --ui-control-border: var(--field-line);
+  --ui-control-border-width: 1px;
+  --ui-control-radius: var(--radius);
+  --ui-control-shadow: var(--field-shadow);
+  --ui-control-backdrop: none;
+  --ui-button-radius: var(--radius);
+  --ui-button-border: transparent;
+  --ui-button-border-width: 1px;
+  --ui-brand-shadow: none;
+  --ui-brand-bg: linear-gradient(var(--ak-600), var(--ak-600));
+  --ui-chip-bg: var(--ak-soft);
+  --ui-chip-bg-hover: var(--ak-soft-2);
+  --ui-chip-ink: var(--ak-ink-strong);
+  --ui-chip-border: transparent;
+  --ui-chip-border-width: 0px;
+  --ui-chip-radius: 9999px;
+  --ui-chip-shadow: none;
+  /* Accent-tinted surfaces used by tiles and count chips. Resolved against the active preset's
+     surface, so the tint follows --surface instead of a fixed palette step. */
+  --ui-tint-bg: var(--ak-soft);
+  --ui-tint-bg-strong: var(--ak-soft-2);
+  --ui-tint-line: var(--ak-tint-line);
+  --ui-badge-radius: calc(var(--radius) * 2.6);
+  --ui-badge-border: transparent;
+  --ui-badge-border-width: 1px;
+  --ui-tab-radius: calc(var(--radius) * 2.6);
+  --ui-tab-active-bg: linear-gradient(to bottom right, var(--ak-500), var(--ak-600));
+  --ui-tab-active-shadow: var(--theme-shadow-sm);
+  --ui-nav-bg: var(--surface);
+  --ui-nav-border: var(--line-2);
+  --ui-nav-border-width: 1px;
+  --ui-nav-radius: calc(var(--radius) * 2.8);
+  --ui-nav-shadow: 0 16px 34px -18px rgba(16, 18, 26, 0.35), 0 2px 6px rgba(16, 18, 26, 0.04);
+  --ui-nav-backdrop: none;
+  --ui-nav-active-bg: linear-gradient(135deg, var(--ak-500), var(--ak-600));
+  --ui-nav-active-shadow: 0 6px 14px -7px color-mix(in srgb, var(--ak-600) 75%, transparent);
+  --ui-sheet-radius: calc(var(--radius) * 3);
+  --ui-sheet-bg: var(--surface);
+  --ui-sheet-image: none;
+  --ui-sheet-border: var(--line-2);
+  --ui-sheet-border-width: 1px;
+  --ui-sheet-line: transparent;
+  --ui-sheet-line-width: 0px;
+  --ui-sheet-shadow: 0 -24px 60px -30px rgba(16, 18, 26, 0.35);
+  --ui-sheet-backdrop: none;
+  --ui-heading-weight: 800;
+  --ui-section-weight: 700;
+  --ui-heading-tracking: 0;
+  --default-transition-duration: var(--theme-duration);
+  --default-transition-timing-function: var(--theme-ease);
+
   --sidebar: var(--surface);
   --sidebar-foreground: var(--ink-1);
   --sidebar-primary: var(--ak-600);
@@ -225,6 +314,320 @@
 
 html[data-font="iranyekan"] {
   --app-font: "IRANYekan", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Design presets retune primitives and the component tokens above: surfaces, lines, radius, borders,
+   shadows, blur, type weight and motion. Accent (--ak-*) is untouched, so the chosen color survives a switch.
+   Graphite is the base :root look and has no data-preset attribute. */
+[data-preset="glass"] {
+  --canvas: #e8eff8;
+  --app-outer-bg: #e8eff8;
+  --canvas-image: none;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.5);
+  --surface-3: rgba(255, 255, 255, 0.38);
+  --surface-4: rgba(255, 255, 255, 0.26);
+  --line-1: rgba(255, 255, 255, 0.5);
+  --line-2: rgba(255, 255, 255, 0.66);
+  --line-3: rgba(148, 163, 184, 0.38);
+  --glass: rgba(255, 255, 255, 0.55);
+  --ink-8: rgba(100, 116, 139, 0.32);
+  --field-bg: rgba(255, 255, 255, 0.52);
+  --field-line: rgba(148, 163, 184, 0.45);
+  --field-line-hover: rgba(100, 116, 139, 0.62);
+  --field-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --card-line: rgba(255, 255, 255, 0.65);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 20px 44px -24px rgba(30, 64, 175, 0.42);
+  --band-top: rgba(30, 62, 106, 0.9);
+  --band-mid: rgba(17, 42, 77, 0.82);
+  --band-deep: rgba(8, 24, 48, 0.74);
+  --band-wash: color-mix(in srgb, var(--ak-500) 34%, transparent);
+  --band-brush: color-mix(in srgb, var(--ak-300) 26%, transparent);
+  --band-backdrop: blur(20px) saturate(150%);
+  --band-control-bg: rgba(255, 255, 255, 0.16);
+  --band-control-bg-hover: rgba(255, 255, 255, 0.26);
+  --band-control-border: rgba(255, 255, 255, 0.4);
+  --band-control-backdrop: blur(10px) saturate(150%);
+  --radius: 0.875rem;
+  --theme-duration: 260ms;
+  --theme-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --theme-shadow-md: 0 8px 24px -10px rgba(30, 64, 175, 0.22);
+  --theme-shadow-lg: 0 18px 40px -16px rgba(30, 64, 175, 0.28);
+  --theme-shadow-xl: 0 28px 56px -20px rgba(30, 64, 175, 0.34);
+  --ui-card-bg: var(--surface);
+  --ui-card-image: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 238, 252, 0.64) 100%);
+  --ui-card-border: rgba(255, 255, 255, 0.55);
+  --ui-card-radius: calc(var(--radius) * 1.6);
+  --ui-card-shadow: var(--card-shadow);
+  --ui-card-backdrop: blur(12px) saturate(160%);
+  --ui-card-title-weight: 600;
+  --ui-control-backdrop: blur(8px) saturate(140%);
+  --ui-control-radius: calc(var(--radius) * 1.4);
+  --ui-button-radius: calc(var(--radius) * 1.4);
+  --ui-brand-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 26px -14px color-mix(in srgb, var(--ak-600) 70%, transparent);
+  --ui-brand-bg: linear-gradient(135deg, var(--ak-400), var(--ak-600));
+  --ui-badge-radius: calc(var(--radius) * 2.4);
+  --ui-tab-radius: calc(var(--radius) * 2.4);
+  --ui-nav-bg: linear-gradient(160deg, #f8fcff 0%, #e8f1fc 100%);
+  --ui-nav-border: rgba(255, 255, 255, 0.8);
+  --ui-nav-radius: calc(var(--radius) * 2.4);
+  --ui-nav-shadow: 0 18px 40px -22px rgba(30, 64, 175, 0.45);
+  --ui-nav-backdrop: none;
+  --ui-nav-active-shadow: 0 10px 22px -10px color-mix(in srgb, var(--ak-600) 75%, transparent);
+  --ui-chip-bg: rgba(255, 255, 255, 0.55);
+  --ui-chip-bg-hover: rgba(255, 255, 255, 0.78);
+  --ui-chip-ink: var(--ak-ink-strong);
+  --ui-chip-border: rgba(255, 255, 255, 0.6);
+  --ui-chip-border-width: 1px;
+  --ui-chip-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --ui-sheet-radius: calc(var(--radius) * 2.4);
+  --ui-sheet-bg: var(--surface);
+  --ui-sheet-image: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 241, 252, 0.86) 100%);
+  --ui-sheet-border: rgba(255, 255, 255, 0.5);
+  --ui-sheet-backdrop: blur(20px) saturate(150%);
+  --ui-sheet-shadow: 0 -28px 70px -34px rgba(15, 23, 42, 0.5);
+  --ui-heading-weight: 700;
+}
+
+[data-preset="saffron"] {
+  --canvas: #f6ecd2;
+  --app-outer-bg: #f6ecd2;
+  --surface: #fffbf0;
+  --surface-2: #f9f0d9;
+  --surface-3: #f0e3c2;
+  --surface-4: #e6d5aa;
+  --line-1: #f4e9cf;
+  --line-2: #d9c49a;
+  --line-3: #1f1a12;
+  --ink-1: #1b160f;
+  --ink-2: #2a2317;
+  --ink-3: #3d3423;
+  --ink-4: #4f4430;
+  --ink-5: #6b5d42;
+  --ink-6: #5e523b;
+  --ink-7: #cbb98f;
+  --ink-8: #1b160f;
+  --glass: rgba(255, 251, 240, 0.94);
+  --field-bg: #fffbf0;
+  --field-line: #1b160f;
+  --field-line-hover: #000000;
+  --field-shadow: none;
+  --card-line: #1b160f;
+  --card-shadow: 5px 5px 0 0 var(--ink-1);
+  --band-top: #382a13;
+  --band-mid: #241b0d;
+  --band-deep: #150f06;
+  --band-wash: color-mix(in srgb, var(--ak-600) 14%, transparent);
+  --band-brush: color-mix(in srgb, var(--ak-500) 10%, transparent);
+  --band-control-bg: transparent;
+  --band-control-bg-hover: rgba(255, 255, 255, 0.12);
+  --band-control-border: rgba(255, 255, 255, 0.9);
+  --band-control-border-width: 1.5px;
+  --radius: 0.25rem;
+  --theme-duration: 90ms;
+  --theme-ease: linear;
+  --theme-shadow-sm: 2px 2px 0 0 rgb(27 22 15 / 0.85);
+  --theme-shadow-md: 3px 3px 0 0 rgb(27 22 15 / 0.85);
+  --theme-shadow-lg: 5px 5px 0 0 rgb(27 22 15 / 0.85);
+  --theme-shadow-xl: 7px 7px 0 0 rgb(27 22 15 / 0.85);
+  --theme-shadow-2xl: 9px 9px 0 0 rgb(27 22 15 / 0.85);
+  --ui-card-bg: var(--surface);
+  --ui-card-border: var(--ink-1);
+  --ui-card-border-width: 2px;
+  --ui-card-radius: calc(var(--radius) * 0.6);
+  --ui-card-shadow: var(--card-shadow);
+  --ui-card-title-weight: 800;
+  --ui-control-border: var(--ink-1);
+  --ui-control-border-width: 2px;
+  --ui-control-radius: calc(var(--radius) * 0.6);
+  --ui-control-shadow: none;
+  --ui-button-radius: calc(var(--radius) * 0.6);
+  --ui-button-border: var(--ink-1);
+  --ui-button-border-width: 2px;
+  --ui-brand-shadow: 4px 4px 0 0 var(--ink-1);
+  --ui-brand-bg: linear-gradient(var(--ak-600), var(--ak-600));
+  --ui-chip-bg: var(--surface);
+  --ui-chip-bg-hover: var(--surface-2);
+  --ui-chip-ink: var(--ink-1);
+  --ui-chip-border: var(--ink-1);
+  --ui-chip-border-width: 1.5px;
+  --ui-chip-radius: calc(var(--radius) * 0.75);
+  --ui-chip-shadow: 2px 2px 0 0 var(--ink-1);
+  --ui-badge-radius: calc(var(--radius) * 0.75);
+  --ui-badge-border: var(--ink-1);
+  --ui-badge-border-width: 1.5px;
+  --ui-tab-radius: calc(var(--radius) * 0.75);
+  --ui-tab-active-bg: linear-gradient(var(--ak-600), var(--ak-600));
+  --ui-nav-bg: var(--surface);
+  --ui-nav-border: var(--ink-1);
+  --ui-nav-border-width: 2px;
+  --ui-nav-radius: calc(var(--radius) * 1.5);
+  --ui-nav-shadow: 0 5px 0 0 var(--ink-1);
+  --ui-nav-active-bg: var(--ak-600);
+  --ui-nav-active-shadow: 2px 2px 0 0 var(--ink-1);
+  --ui-sheet-radius: calc(var(--radius) * 2);
+  --ui-sheet-border: var(--ink-1);
+  --ui-sheet-border-width: 2px;
+  --ui-sheet-line: var(--ink-1);
+  --ui-sheet-line-width: 3px;
+  --ui-sheet-shadow: 0 -6px 0 0 var(--ink-1);
+  --ui-heading-weight: 900;
+  --ui-section-weight: 800;
+}
+
+[data-preset="pomegranate"] {
+  --canvas: #fbf5f1;
+  --app-outer-bg: #fbf5f1;
+  --surface: #fffdfb;
+  --surface-2: #f7efea;
+  --surface-3: #f0e5de;
+  --surface-4: #e6d7cd;
+  --line-1: #f7efea;
+  --line-2: #f0e5de;
+  --line-3: #e6d7cd;
+  --ink-1: #2c1f1a;
+  --ink-2: #3a2a24;
+  --ink-3: #4c3931;
+  --ink-4: #5e4840;
+  --ink-5: #77655c;
+  --ink-6: #6e5c53;
+  --ink-7: #d8c6bb;
+  --ink-8: #e6d7cd;
+  --glass: rgba(255, 253, 251, 0.88);
+  --field-bg: #f7efea;
+  --field-line: transparent;
+  --field-line-hover: #dcc8bc;
+  --field-shadow: inset 0 1px 2px rgba(86, 48, 36, 0.05);
+  --card-line: #f4e9e2;
+  --card-shadow: 0 2px 4px rgba(86, 48, 36, 0.04), 0 20px 44px -26px rgba(120, 60, 40, 0.35);
+  --band-top: #3d1725;
+  --band-mid: #26101b;
+  --band-deep: #160810;
+  --band-wash: color-mix(in srgb, var(--ak-600) 22%, transparent);
+  --radius: 1.1rem;
+  --theme-duration: 320ms;
+  --theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-shadow-md: 0 10px 24px -10px rgba(120, 60, 40, 0.18);
+  --theme-shadow-lg: 0 20px 44px -16px rgba(120, 60, 40, 0.22);
+  --theme-shadow-xl: 0 30px 60px -20px rgba(120, 60, 40, 0.26);
+  --ui-card-bg: var(--surface);
+  --ui-card-border: transparent;
+  --ui-card-radius: calc(var(--radius) * 1.5);
+  --ui-card-shadow: var(--card-shadow);
+  --ui-card-title-weight: 700;
+  --ui-control-border: transparent;
+  --ui-control-radius: calc(var(--radius) * 1.4);
+  --ui-button-radius: calc(var(--radius) * 99);
+  --ui-brand-shadow: 0 8px 18px -10px color-mix(in srgb, var(--ak-600) 65%, transparent);
+  --ui-brand-bg: linear-gradient(135deg, var(--ak-400), var(--ak-600));
+  --ui-chip-bg: var(--surface-2);
+  --ui-chip-bg-hover: var(--surface-3);
+  --ui-chip-ink: var(--ak-ink-strong);
+  --ui-chip-border: transparent;
+  --ui-chip-border-width: 0px;
+  --ui-chip-radius: 9999px;
+  --ui-chip-shadow: none;
+  --ui-badge-radius: calc(var(--radius) * 99);
+  --ui-badge-border: transparent;
+  --ui-tab-radius: calc(var(--radius) * 99);
+  --ui-nav-bg: var(--surface);
+  --ui-nav-border: transparent;
+  --ui-nav-radius: calc(var(--radius) * 99);
+  --ui-nav-shadow: 0 18px 38px -18px rgba(120, 60, 40, 0.35);
+  --ui-nav-backdrop: none;
+  --ui-nav-active-shadow: 0 8px 18px -8px color-mix(in srgb, var(--ak-600) 60%, transparent);
+  --ui-sheet-radius: calc(var(--radius) * 2.2);
+  --ui-sheet-border: transparent;
+  --ui-sheet-shadow: 0 -24px 60px -30px rgba(86, 48, 36, 0.35);
+  --ui-heading-weight: 800;
+}
+
+[data-preset="editorial"] {
+  --canvas: #f2ebdc;
+  --app-outer-bg: #f2ebdc;
+  --canvas-image: repeating-linear-gradient(0deg, rgba(80, 64, 38, 0.035) 0 1px, transparent 1px 5px);
+  --page-bg: var(--canvas-image), var(--canvas);
+  --surface: #faf5e9;
+  --surface-2: #f5eee0;
+  --surface-3: #ece3d1;
+  --surface-4: #ded2ba;
+  --line-1: #e9dfcc;
+  --line-2: #ddd0b7;
+  --line-3: #c4b492;
+  --ink-1: #1b1813;
+  --ink-2: #2a261e;
+  --ink-3: #3c372c;
+  --ink-4: #4d473a;
+  --ink-5: #6b6252;
+  --ink-6: #746a58;
+  --ink-7: #cbbd9f;
+  --ink-8: #c4b492;
+  --glass: rgba(250, 245, 233, 0.9);
+  --field-bg: #f7f1e4;
+  --field-line: #9c8d70;
+  --field-line-hover: #7d6f56;
+  --field-shadow: none;
+  --card-line: #d9ccb2;
+  --card-shadow: none;
+  --band-top: #241f18;
+  --band-mid: #191510;
+  --band-deep: #100d09;
+  --band-wash: color-mix(in srgb, var(--ak-600) 8%, transparent);
+  --band-brush: transparent;
+  --band-control-bg: transparent;
+  --band-control-bg-hover: rgba(255, 255, 255, 0.08);
+  --band-control-border: rgba(255, 255, 255, 0.55);
+  --band-control-border-width: 1px;
+  --radius: 0.375rem;
+  --theme-duration: 140ms;
+  --theme-ease: cubic-bezier(0.2, 0, 0, 1);
+  --theme-shadow-sm: 0 1px 0 rgb(27 24 19 / 0.12);
+  --theme-shadow-md: 0 2px 0 rgb(27 24 19 / 0.12);
+  --theme-shadow-lg: 0 4px 0 rgb(27 24 19 / 0.12);
+  --theme-shadow-xl: 0 6px 0 rgb(27 24 19 / 0.12);
+  --theme-shadow-2xl: 0 8px 0 rgb(27 24 19 / 0.12);
+  --ui-card-bg: var(--surface);
+  --ui-card-border: #b8a885;
+  --ui-card-border-width: 1px;
+  --ui-card-radius: calc(var(--radius) * 0.8);
+  --ui-card-shadow: none;
+  --ui-card-title-weight: 800;
+  --ui-control-border: #9c8d70;
+  --ui-control-radius: calc(var(--radius) * 0.5);
+  --ui-control-shadow: none;
+  --ui-button-radius: calc(var(--radius) * 0.5);
+  --ui-button-border: var(--ink-1);
+  --ui-brand-shadow: none;
+  --ui-brand-bg: linear-gradient(var(--ak-700), var(--ak-700));
+  --ui-chip-bg: transparent;
+  --ui-chip-bg-hover: var(--surface-2);
+  --ui-chip-ink: var(--ink-1);
+  --ui-chip-border: var(--ink-1);
+  --ui-chip-border-width: 1px;
+  --ui-chip-radius: calc(var(--radius) * 0.4);
+  --ui-chip-shadow: none;
+  --ui-badge-radius: calc(var(--radius) * 0.5);
+  --ui-badge-border: var(--ink-1);
+  --ui-badge-border-width: 1px;
+  --ui-tab-radius: calc(var(--radius) * 0.6);
+  --ui-tab-active-bg: linear-gradient(var(--ak-800), var(--ak-800));
+  --ui-tab-active-shadow: none;
+  --ui-nav-bg: var(--surface);
+  --ui-nav-border: var(--ink-1);
+  --ui-nav-border-width: 1px;
+  --ui-nav-radius: calc(var(--radius) * 0.4);
+  --ui-nav-shadow: none;
+  --ui-nav-active-bg: var(--ak-800);
+  --ui-nav-active-shadow: none;
+  --ui-sheet-radius: calc(var(--radius) * 1);
+  --ui-sheet-border: var(--ink-1);
+  --ui-sheet-border-width: 1px;
+  --ui-sheet-line: #b8a885;
+  --ui-sheet-line-width: 1px;
+  --ui-sheet-shadow: none;
+  --ui-heading-weight: 900;
+  --ui-section-weight: 800;
+  --ui-heading-tracking: -0.015em;
 }
 
 .dark {
@@ -270,6 +673,139 @@ html[data-font="iranyekan"] {
   --primary: var(--ak-500);
   --accent: var(--ak-soft);
   --accent-foreground: var(--ak-ink-strong);
+}
+
+/* Dark presets retune the same surface tokens .dark owns, so a preset is still visible at night.
+   .dark[data-preset] outranks both .dark and [data-preset], and Graphite has no attribute at all. */
+.dark[data-preset="glass"] {
+  --canvas: #0a1220;
+  --canvas-image: none;
+  --surface: rgba(23, 33, 49, 0.62);
+  --surface-2: rgba(30, 42, 61, 0.54);
+  --surface-3: rgba(39, 53, 75, 0.46);
+  --surface-4: rgba(49, 66, 92, 0.38);
+  --line-1: rgba(148, 163, 184, 0.12);
+  --line-2: rgba(148, 163, 184, 0.18);
+  --line-3: rgba(148, 163, 184, 0.28);
+  --glass: rgba(10, 18, 32, 0.7);
+  --ink-8: rgba(148, 163, 184, 0.3);
+  --field-bg: rgba(30, 42, 61, 0.56);
+  --field-line: rgba(148, 163, 184, 0.3);
+  --field-line-hover: rgba(203, 213, 225, 0.42);
+  --field-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --card-line: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+  --ui-card-border: rgba(255, 255, 255, 0.16);
+  --ui-card-image: linear-gradient(155deg, rgba(35, 49, 71, 0.92) 0%, rgba(17, 26, 41, 0.72) 100%);
+  --ui-nav-bg: linear-gradient(160deg, #223148 0%, #121b29 100%);
+  --ui-sheet-image: linear-gradient(180deg, rgba(30, 43, 62, 0.96) 0%, rgba(15, 23, 37, 0.92) 100%);
+  --ui-nav-border: rgba(255, 255, 255, 0.16);
+  --ui-nav-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+  --ui-sheet-border: rgba(255, 255, 255, 0.14);
+  --ui-sheet-shadow: 0 -28px 70px -34px rgba(0, 0, 0, 0.9);
+  --ui-chip-bg: rgba(255, 255, 255, 0.1);
+  --ui-chip-bg-hover: rgba(255, 255, 255, 0.16);
+  --ui-chip-ink: var(--ink-1);
+  --ui-chip-border: rgba(255, 255, 255, 0.16);
+  --ui-chip-border-width: 1px;
+  --ui-chip-shadow: none;
+  --band-top: rgba(27, 51, 88, 0.9);
+  --band-mid: rgba(16, 34, 66, 0.82);
+  --band-deep: rgba(8, 20, 41, 0.74);
+  --band-brush: color-mix(in srgb, var(--ak-400) 26%, transparent);
+  --band-backdrop: blur(20px) saturate(150%);
+  --band-control-bg: rgba(255, 255, 255, 0.16);
+  --band-control-bg-hover: rgba(255, 255, 255, 0.26);
+  --band-control-border: rgba(255, 255, 255, 0.4);
+  --band-control-backdrop: blur(10px) saturate(150%);
+}
+
+.dark[data-preset="saffron"] {
+  --canvas: #15110a;
+  --surface: #1f1910;
+  --surface-2: #261f14;
+  --surface-3: #2f2617;
+  --surface-4: #3a2f1c;
+  --line-1: #241d12;
+  --line-2: #3a2f1c;
+  --line-3: #f0dfb4;
+  --ink-1: #f6eedc;
+  --ink-2: #efe4c9;
+  --ink-3: #ddd0b4;
+  --ink-4: #cbbd9e;
+  --ink-5: #b8a983;
+  --ink-6: #a99a76;
+  --ink-7: #6b5c3f;
+  --ink-8: #f0dfb4;
+  --glass: rgba(21, 17, 10, 0.94);
+  --field-bg: #241d12;
+  --field-line: #f0dfb4;
+  --field-line-hover: #fff4da;
+  --field-shadow: none;
+  --card-line: #f0dfb4;
+  --card-shadow: 5px 5px 0 0 var(--ink-1);
+  --band-top: #2b200e;
+  --band-mid: #1d1508;
+  --band-deep: #120d05;
+}
+
+.dark[data-preset="pomegranate"] {
+  --canvas: #171013;
+  --surface: #22181c;
+  --surface-2: #2a1d22;
+  --surface-3: #332329;
+  --surface-4: #3e2b33;
+  --line-1: #261a1f;
+  --line-2: #332329;
+  --line-3: #3e2b33;
+  --ink-8: #3e2b33;
+  --glass: rgba(23, 16, 19, 0.88);
+  --field-bg: #2a1d22;
+  --field-line: transparent;
+  --field-line-hover: #4a343c;
+  --field-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  --card-line: #332329;
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 20px 44px -22px rgba(0, 0, 0, 0.8);
+  --band-top: #3a1522;
+  --band-mid: #24101a;
+  --band-deep: #16090f;
+  --ui-card-shadow: var(--card-shadow);
+  --ui-nav-bg: var(--surface);
+  --ui-nav-shadow: 0 18px 38px -18px rgba(0, 0, 0, 0.75);
+  --ui-sheet-shadow: 0 -24px 60px -30px rgba(0, 0, 0, 0.85);
+}
+
+.dark[data-preset="editorial"] {
+  --canvas: #14120f;
+  --canvas-image: none;
+  --surface: #1b1813;
+  --surface-2: #211d17;
+  --surface-3: #2a251d;
+  --surface-4: #332d23;
+  --line-1: #221e18;
+  --line-2: #353026;
+  --line-3: #6b5f47;
+  --ink-1: #f2ead8;
+  --ink-2: #e8dfcb;
+  --ink-3: #d8cdb6;
+  --ink-4: #c8bca3;
+  --ink-5: #ab9f86;
+  --ink-6: #9b8f76;
+  --ink-7: #554b38;
+  --ink-8: #6b5f47;
+  --glass: rgba(20, 18, 15, 0.9);
+  --field-bg: #211d17;
+  --field-line: #8a7a5b;
+  --field-line-hover: #a89672;
+  --field-shadow: none;
+  --card-line: #6b5f47;
+  --card-shadow: none;
+  --band-top: #171410;
+  --band-mid: #12100c;
+  --band-deep: #0c0a08;
+  --ui-card-border: #8a7a5b;
+  --ui-control-border: #8a7a5b;
+  --ui-sheet-line: #6b5f47;
 }
 
 :root,
@@ -367,8 +903,8 @@ html[data-font="iranyekan"] {
     color: var(--ink-1);
     -webkit-font-smoothing: antialiased;
     transition:
-      background-color 0.35s ease,
-      color 0.35s ease;
+      background-color var(--theme-duration) var(--theme-ease),
+      color var(--theme-duration) var(--theme-ease);
   }
 
   ::selection {
@@ -437,14 +973,93 @@ html[data-font="iranyekan"] {
   border-radius: inherit;
 }
 
+/* The band search is a glass capsule on the themed header, not a normal control: it clears the
+   preset control shadow/blur locally so an inset highlight cannot read as a halo inside it.
+   The focus ring is untouched because only the token values change. */
+.band-search {
+  --ui-control-shadow: none;
+  --ui-control-backdrop: none;
+}
+
+/* The band capsule keeps the dark header's control tokens; unlayered so it outranks the
+   InputGroup's own field background/border utilities. */
+.band-capsule {
+  background: var(--band-control-bg);
+  border-width: var(--band-control-border-width);
+  border-color: var(--band-control-border);
+}
+
+/* Chrome previews an autofill suggestion (and keeps the filled state) by repainting the field's
+   background-color; the global autofill paint would fill it with the sheet color and dark ink, a
+   light box inside the dark header. A solid background-image sits above that paint, the inset
+   shadow covers the selected state, and the text stays white. */
+.band-capsule :is(input, textarea, select):-webkit-autofill,
+.band-capsule :is(input, textarea, select):autofill {
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  background-color: var(--band-mid);
+  background-image: linear-gradient(var(--band-mid), var(--band-mid));
+  box-shadow:
+    inset 0 0 0 1000px var(--band-mid),
+    var(--tw-inset-shadow),
+    var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow),
+    var(--tw-ring-shadow),
+    var(--tw-shadow);
+}
+
+/* Chrome paints its suggestion preview (and the fill moment) with an internal highlight that no
+   author background can cover. The transition sits on the field itself so the highlight's
+   background-color change never visibly completes, which is the only way to keep it invisible
+   inside the band. Scoped to the capsule and to this one property. */
+.band-capsule :is(input, textarea, select) {
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* The search capsule draws its own themed clear button, so Chrome's native blue one is hidden
+   there only; other search fields keep the browser control. */
+.band-search input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Quick action pills inside sheets follow the preset: glass gets a frosted plate, Saffron and
+   Editorial get an inked outline, Pomegranate stays pill-soft. */
+@utility action-chip {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--ui-chip-radius);
+  border: var(--ui-chip-border-width) solid var(--ui-chip-border);
+  background: var(--ui-chip-bg);
+  padding-inline: 0.75rem;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ui-chip-ink);
+  box-shadow: var(--ui-chip-shadow);
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    transform var(--theme-duration) var(--theme-ease);
+
+  &:hover {
+    background: var(--ui-chip-bg-hover);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
 @utility app-frame {
   position: relative;
   margin-inline: auto;
   min-height: 100dvh;
   width: 100%;
   max-width: var(--app-max-width);
-  background: var(--canvas);
-  transition: background-color 0.35s ease;
+  background-color: var(--canvas);
+  background-image: var(--canvas-image);
+  transition: background-color var(--theme-duration) var(--theme-ease);
 
   @media (min-width: 521px) {
     box-shadow:
@@ -477,7 +1092,7 @@ html[data-font="iranyekan"] {
   height: 74px;
   place-items: center;
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: calc(var(--radius) * 2.6);
   border: 1px solid var(--line-3);
   background: var(--surface);
   box-shadow: var(--card-shadow);
@@ -504,7 +1119,7 @@ html[data-font="iranyekan"] {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  border-radius: 9999px;
+  border-radius: var(--ui-badge-radius);
   border: 1px solid;
   padding-inline: 0.75rem;
   padding-block: 0.25rem;
@@ -516,21 +1131,64 @@ html[data-font="iranyekan"] {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--ui-badge-radius);
+  border: var(--band-control-border-width) solid var(--band-control-border);
+  background: var(--band-control-bg);
   padding-inline: 0.625rem;
   padding-block: 0.25rem;
   font-size: 11px;
   font-weight: 700;
   color: #ffffff;
+  backdrop-filter: var(--band-control-backdrop);
+  -webkit-backdrop-filter: var(--band-control-backdrop);
+}
+
+@utility band-control {
+  border-radius: var(--ui-badge-radius);
+  border: var(--band-control-border-width) solid var(--band-control-border);
+  background: var(--band-control-bg);
+  box-shadow: var(--band-control-shadow);
+  backdrop-filter: var(--band-control-backdrop);
+  -webkit-backdrop-filter: var(--band-control-backdrop);
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    transform var(--theme-duration) var(--theme-ease);
+
+  &:hover {
+    background: var(--band-control-bg-hover);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+@utility band-avatar {
+  border-radius: 9999px;
+  border: var(--band-control-border-width) solid var(--band-control-border);
+  background: var(--band-control-bg);
+  backdrop-filter: var(--band-control-backdrop);
+  -webkit-backdrop-filter: var(--band-control-backdrop);
+}
+
+@utility band-tile {
+  border-radius: var(--ui-card-radius);
+  border: var(--band-control-border-width) solid var(--band-control-border);
+  background: var(--band-control-bg);
+}
+
+@utility chip-surface {
+  border-radius: var(--ui-chip-radius);
+  border: var(--ui-chip-border-width) solid var(--ui-chip-border);
+  background: var(--ui-chip-bg);
+  box-shadow: var(--ui-chip-shadow);
 }
 
 @utility welcome-sheet {
   position: relative;
   margin-top: auto;
-  border-start-start-radius: 32px;
-  border-start-end-radius: 32px;
+  border-start-start-radius: calc(var(--radius) * 3.2);
+  border-start-end-radius: calc(var(--radius) * 3.2);
   padding-inline: 1.25rem;
   padding-top: 1.25rem;
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -550,7 +1208,7 @@ html[data-font="iranyekan"] {
   align-items: center;
   gap: 0.75rem;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: calc(var(--radius) * 2);
   padding: 0.75rem;
   padding-inline-start: 0.875rem;
   text-align: start;
@@ -576,7 +1234,7 @@ html[data-font="iranyekan"] {
     height: 2.75rem;
     flex-shrink: 0;
     place-items: center;
-    border-radius: 14px;
+    border-radius: calc(var(--radius) * 1.4);
     color: #ffffff;
     background: linear-gradient(135deg, var(--ak-500), var(--ak-600));
     box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--ak-600) 60%, transparent);
@@ -730,16 +1388,19 @@ html[data-font="iranyekan"] {
   padding-block: max(1rem, env(safe-area-inset-top)) 2.75rem;
   padding-inline: 1rem;
   color: #ffffff;
-  /* Deep navy hall (band tokens) with the competition-red brush sweeping in from the start corner. */
+  /* The hall is retuned per preset; the accent brush sweeps in from the start corner. */
   background:
-    radial-gradient(130% 135% at 0% 0%, color-mix(in srgb, var(--ak-600) 40%, transparent), transparent 52%),
-    linear-gradient(245deg, transparent 42%, color-mix(in srgb, var(--ak-600) 22%, transparent) 60%, transparent 76%),
+    radial-gradient(130% 135% at 0% 0%, var(--band-wash), transparent 52%),
+    linear-gradient(245deg, transparent 42%, var(--band-brush) 60%, transparent 76%),
     linear-gradient(200deg, var(--band-top) 0%, var(--band-mid) 55%, var(--band-deep) 100%);
+  backdrop-filter: var(--band-backdrop);
+  -webkit-backdrop-filter: var(--band-backdrop);
 }
 
 @utility page-title {
   font-size: 21px;
-  font-weight: 800;
+  font-weight: var(--ui-heading-weight);
+  letter-spacing: var(--ui-heading-tracking);
   line-height: 1.75rem;
 }
 
@@ -747,9 +1408,10 @@ html[data-font="iranyekan"] {
   position: relative;
   z-index: 1;
   margin-top: -1.5rem;
-  border-start-start-radius: 28px;
-  border-start-end-radius: 28px;
-  background: var(--canvas);
+  border-top: var(--ui-sheet-line-width) solid var(--ui-sheet-line);
+  border-start-start-radius: var(--ui-sheet-radius);
+  border-start-end-radius: var(--ui-sheet-radius);
+  background: var(--page-bg);
   padding-inline: 1rem;
   padding-top: 1.25rem;
   padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
@@ -765,13 +1427,13 @@ html[data-font="iranyekan"] {
   width: calc(100% - 2rem);
   max-width: calc(var(--app-max-width) - 2rem);
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  border: 1px solid var(--line-2);
-  border-radius: 28px;
-  background: var(--surface);
+  border: var(--ui-nav-border-width) solid var(--ui-nav-border);
+  border-radius: var(--ui-nav-radius);
+  background: var(--ui-nav-bg);
   padding: 0.4rem;
-  box-shadow:
-    0 16px 34px -18px rgba(16, 18, 26, 0.35),
-    0 2px 6px rgba(16, 18, 26, 0.04);
+  box-shadow: var(--ui-nav-shadow);
+  backdrop-filter: var(--ui-nav-backdrop);
+  -webkit-backdrop-filter: var(--ui-nav-backdrop);
 }
 
 @utility coach-tab {
@@ -779,7 +1441,7 @@ html[data-font="iranyekan"] {
   flex-direction: column;
   align-items: center;
   gap: 0.15rem;
-  border-radius: 14px;
+  border-radius: var(--ui-tab-radius);
   padding-block: 0.3rem;
   font-size: 11px;
   font-weight: 700;
@@ -814,9 +1476,9 @@ html[data-font="iranyekan"] {
   }
 
   &.is-active .coach-tab-ico {
-    background: linear-gradient(135deg, var(--ak-500), var(--ak-600));
+    background: var(--ui-nav-active-bg);
     color: #ffffff;
-    box-shadow: 0 6px 14px -7px color-mix(in srgb, var(--ak-600) 75%, transparent);
+    box-shadow: var(--ui-nav-active-shadow);
   }
 }
 

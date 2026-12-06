@@ -75,10 +75,10 @@ export function BeltPicker({
           }}
           variant="segmented"
           spacing={1}
-          className="flex w-full rounded-xl bg-muted p-1"
+          className="flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1"
         >
           {groups.map((item) => (
-            <ToggleGroupItem key={item.value} value={item.value} className="h-10 flex-1 rounded-lg text-[13px] font-bold">
+            <ToggleGroupItem key={item.value} value={item.value} className="h-10 flex-1 rounded-(--ui-control-radius) text-[13px] font-bold">
               {item.label}
             </ToggleGroupItem>
           ))}
@@ -97,7 +97,7 @@ export function BeltPicker({
             key={option.value}
             value={option.value}
             className={cn(
-              "relative h-auto min-w-0 flex-col gap-1.5 rounded-xl border-border bg-field px-3 pt-7 pb-3 text-[12px] font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary",
+              "relative h-auto min-w-0 flex-col gap-1.5 rounded-(--ui-control-radius) border-border bg-field px-3 pt-7 pb-3 text-[12px] font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary",
               option.wide && gridColumns === 2 ? "col-span-2" : null,
             )}
           >

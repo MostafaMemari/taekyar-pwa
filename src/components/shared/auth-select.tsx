@@ -33,7 +33,7 @@ export function AuthSelect({
 
   return (
     <Select items={items} value={value} onValueChange={onValueChange} disabled={disabled}>
-      <SelectTrigger id={id} className="relative h-12 w-full rounded-xl ps-11 pe-3.5 text-sm">
+      <SelectTrigger id={id} className="relative h-12 w-full rounded-(--ui-control-radius) ps-11 pe-3.5 text-sm">
         {Icon ? (
           <Icon
             className="pointer-events-none absolute start-4 text-ink-subtle transition-colors group-focus-visible/select:text-ring"

@@ -13,7 +13,7 @@ export function AuthBrandHeader({ subtitle, trailing, className }: AuthHeaderPro
   return (
     <>
       <div className={cn("auth-brand flex flex-1 items-center gap-3", className)}>
-        <LogoMark className="size-[52px] rounded-[18px]">
+        <LogoMark className="size-[52px] rounded-(--ui-card-radius)">
           <Sparkles className="size-6" aria-hidden="true" />
         </LogoMark>
         <span className="min-w-0">

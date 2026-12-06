@@ -2,57 +2,92 @@
 
 import { create } from "zustand";
 import {
+  ACCENTS,
   type AccentId,
   applyAccent,
+  applyDesignPreset,
   applyFont,
   applyRadius,
   applyTheme,
+  DESIGN_PRESETS,
+  type DesignPresetId,
+  FONTS,
   type FontId,
   RADII,
   type RadiusId,
+  type ResolvedThemeMode,
+  resolveMode,
+  STORAGE_KEYS,
   type ThemeMode,
 } from "@/lib/theme";
 
 type ThemeState = {
   mode: ThemeMode;
+  resolvedMode: ResolvedThemeMode;
   accent: AccentId;
-  radius: RadiusId;
+  radius: RadiusId | null;
   font: FontId;
+  preset: DesignPresetId;
   setMode: (mode: ThemeMode) => void;
   toggleMode: () => void;
   setAccent: (accent: AccentId) => void;
   setRadius: (radius: RadiusId) => void;
   setFont: (font: FontId) => void;
+  setPreset: (preset: DesignPresetId) => void;
   sync: () => void;
 };
 
-function readMode(): ThemeMode {
+function readModePreference(): ThemeMode {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEYS.theme);
+    if (stored === "light" || stored === "dark" || stored === "system") return stored;
+  } catch {
+    // Fall through to the system default below.
+  }
+
+  return "system";
+}
+
+function readResolvedMode(): ResolvedThemeMode {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function readAccent(): AccentId {
-  return (document.documentElement.getAttribute("data-accent") as AccentId | null) ?? "crimson";
+  const value = document.documentElement.getAttribute("data-accent") as AccentId | null;
+  return value && ACCENTS.some((option) => option.id === value) ? value : "crimson";
 }
 
-function readRadius(): RadiusId {
-  const value = document.documentElement.style.getPropertyValue("--radius").trim();
-  return RADII.find((option) => option.value === value)?.id ?? "default";
+function readRadius(): RadiusId | null {
+  const inline = document.documentElement.style.getPropertyValue("--radius").trim();
+  if (inline) return RADII.find((option) => option.value === inline)?.id ?? null;
+
+  // No manual choice: highlight a level only when the preset's radius coincides with it.
+  const effective = window.getComputedStyle(document.documentElement).getPropertyValue("--radius").trim();
+  return RADII.find((option) => option.value === effective)?.id ?? null;
 }
 
 function readFont(): FontId {
-  return (document.documentElement.getAttribute("data-font") as FontId | null) ?? "vazirmatn";
+  const value = document.documentElement.getAttribute("data-font") as FontId | null;
+  return value && FONTS.some((option) => option.id === value) ? value : "vazirmatn";
+}
+
+function readPreset(): DesignPresetId {
+  const value = document.documentElement.getAttribute("data-preset") as DesignPresetId | null;
+  return value && DESIGN_PRESETS.some((option) => option.id === value) ? value : "graphite";
 }
 
 export const useThemeStore = create<ThemeState>((set, get) => ({
-  mode: "light",
+  mode: "system",
+  resolvedMode: "light",
   accent: "crimson",
   radius: "default",
   font: "vazirmatn",
+  preset: "graphite",
   setMode: (mode) => {
     applyTheme(mode);
-    set({ mode });
+    set({ mode, resolvedMode: resolveMode(mode) });
   },
-  toggleMode: () => get().setMode(readMode() === "dark" ? "light" : "dark"),
+  toggleMode: () => get().setMode(get().resolvedMode === "dark" ? "light" : "dark"),
   setAccent: (accent) => {
     applyAccent(accent);
     set({ accent });
@@ -65,5 +100,18 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
     applyFont(font);
     set({ font });
   },
-  sync: () => set({ mode: readMode(), accent: readAccent(), radius: readRadius(), font: readFont() }),
+  setPreset: (preset) => {
+    applyDesignPreset(preset);
+    // The preset may carry its own radius; keep the highlighted level in step without touching a manual choice.
+    set({ preset, radius: readRadius() });
+  },
+  sync: () =>
+    set({
+      mode: readModePreference(),
+      resolvedMode: readResolvedMode(),
+      accent: readAccent(),
+      radius: readRadius(),
+      font: readFont(),
+      preset: readPreset(),
+    }),
 }));

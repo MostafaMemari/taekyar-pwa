@@ -80,7 +80,7 @@ export function WheelColumn({
       {showBand ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 top-1/2 z-0 h-11 -translate-y-1/2 rounded-xl border border-primary/25 bg-background shadow-[0_2px_10px_-2px_rgba(17,24,39,0.14)]"
+          className="pointer-events-none absolute inset-x-2 top-1/2 z-0 h-11 -translate-y-1/2 rounded-[var(--ui-control-radius)] border border-primary/30 bg-(--ui-control-bg) shadow-(--ui-control-shadow)"
         />
       ) : null}
 
@@ -93,7 +93,7 @@ export function WheelColumn({
         tabIndex={0}
         onScroll={handleScroll}
         onKeyDown={handleKeyDown}
-        className="relative z-10 snap-y snap-mandatory overflow-x-hidden overflow-y-auto overscroll-contain outline-none [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)] focus-visible:rounded-xl focus-visible:ring-2 focus-visible:ring-ring/40 [&::-webkit-scrollbar]:hidden"
+        className="relative z-10 snap-y snap-mandatory overflow-x-hidden overflow-y-auto overscroll-contain outline-none [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_22%,black_78%,transparent)] focus-visible:rounded-(--ui-control-radius) focus-visible:ring-2 focus-visible:ring-ring/40 [&::-webkit-scrollbar]:hidden"
         style={{ height: WHEEL_HEIGHT, paddingBlock: WHEEL_PADDING }}
       >
         {items.map((item) => {

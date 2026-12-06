@@ -97,7 +97,7 @@ function DateWheels({
   scrollKey: string | boolean;
 }) {
   return (
-    <div className="rounded-2xl bg-muted/60 px-3 pt-3 pb-2">
+    <div className="rounded-(--ui-card-radius) bg-muted/60 px-3 pt-3 pb-2">
       <div className="grid grid-cols-3 gap-2 text-center text-[12px] font-semibold text-ink-subtle">
         <span>روز</span>
         <span>ماه</span>
@@ -107,7 +107,7 @@ function DateWheels({
       <div className="relative mt-1">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 z-0 h-11 -translate-y-1/2 rounded-xl border border-primary/25 bg-background shadow-[0_2px_10px_-2px_rgba(17,24,39,0.14)]"
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-0 h-11 -translate-y-1/2 rounded-[var(--ui-control-radius)] border border-primary/30 bg-(--ui-control-bg) shadow-(--ui-control-shadow)"
         />
 
         <div className="relative z-10 grid grid-cols-3 gap-2">
@@ -261,7 +261,7 @@ export function DatePicker({
           <Button
             type="button"
             variant="brand"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             onClick={() => {
               onChange(formatJalali(draft));
               onDone?.();
@@ -282,7 +282,7 @@ export function DatePicker({
         variant="field"
         aria-haspopup={onOpenRequest ? undefined : "dialog"}
         aria-expanded={onOpenRequest ? undefined : open}
-        className={cn("relative h-12 w-full rounded-xl px-11 text-sm font-semibold", display ? "text-ink" : "text-muted-foreground")}
+        className={cn("relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm font-semibold", display ? "text-ink" : "text-muted-foreground")}
         onClick={onOpenRequest ?? handleOpen}
       >
         <CalendarDays className="pointer-events-none absolute start-3.5 text-ink-subtle" aria-hidden="true" />
@@ -294,7 +294,7 @@ export function DatePicker({
         <SheetContent
           side="bottom"
           showCloseButton={false}
-          className="mx-auto w-full max-w-md rounded-t-3xl px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
+          className="mx-auto w-full max-w-md rounded-t-(--ui-sheet-radius) px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
         >
           <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 
@@ -322,7 +322,7 @@ export function DatePicker({
           </div>
 
           <SheetActions secondaryLabel="پاک کردن" secondaryDisabled={!value} onSecondary={clear}>
-            <Button type="button" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" onClick={confirm}>
+            <Button type="button" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" onClick={confirm}>
               تایید
             </Button>
           </SheetActions>
