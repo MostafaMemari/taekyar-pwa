@@ -152,7 +152,7 @@ export function AgeCategorySaveSheet({
         </div>
       ) : confirmDelete && category ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
             رده ای که به هنرجویی تعلق گرفته باشد حذف نمی شود
           </p>
 
@@ -162,7 +162,7 @@ export function AgeCategorySaveSheet({
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -236,7 +236,7 @@ export function AgeCategorySaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >
@@ -248,7 +248,7 @@ export function AgeCategorySaveSheet({
                 variant="ghost"
                 size="icon"
                 aria-label="حذف رده سنی"
-                className="size-11 shrink-0 rounded-xl text-danger hover:bg-danger-soft"
+                className="size-11 shrink-0 rounded-(--ui-control-radius) text-danger hover:bg-danger-soft"
                 onClick={() => setConfirmDelete(true)}
               >
                 <Trash2 aria-hidden="true" />

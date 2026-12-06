@@ -97,7 +97,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
               <span
                 key={day}
                 className={cn(
-                  "mx-auto grid size-9 place-items-center rounded-lg text-[12px] font-bold tabular-nums",
+                  "mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) text-[12px] font-bold tabular-nums",
                   iso !== null && weekDays.includes(weekDayOfDate(iso)) ? "text-ink-muted" : "text-ink-subtle/40",
                 )}
               >
@@ -112,7 +112,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
               type="button"
               onClick={() => onChange(iso)}
               className={cn(
-                "relative mx-auto grid size-9 place-items-center rounded-lg text-[12px] font-bold tabular-nums transition-colors",
+                "relative mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) text-[12px] font-bold tabular-nums transition-colors",
                 selected
                   ? "bg-brand-600 text-white"
                   : today

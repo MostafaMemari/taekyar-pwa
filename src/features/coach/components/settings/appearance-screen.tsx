@@ -1,16 +1,17 @@
 "use client";
 
-import { Check, Info, Moon, Sun } from "lucide-react";
+import { Check, Info, Monitor, Moon, Sun } from "lucide-react";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
-import { DashboardHero } from "@/features/coach/components/dashboard/dashboard-hero";
 import { SectionHeading } from "@/features/coach/components/section-heading";
-import { ACCENT_SWATCH, ACCENTS, FONTS, RADII, type ThemeMode } from "@/lib/theme";
+import { ThemePreview } from "@/features/coach/components/settings/theme-preview";
+import { ACCENT_SWATCH, ACCENTS, DESIGN_PRESET_SWATCH, DESIGN_PRESETS, FONTS, RADII, type ThemeMode } from "@/lib/theme";
 import { useThemeStore } from "@/lib/theme-store";
 import { cn } from "@/lib/utils";
 
 const MODES: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
   { value: "light", label: "روشن", icon: Sun },
   { value: "dark", label: "تاریک", icon: Moon },
+  { value: "system", label: "سیستم", icon: Monitor },
 ];
 
 export function AppearanceScreen() {
@@ -22,21 +23,58 @@ export function AppearanceScreen() {
   const setAccent = useThemeStore((state) => state.setAccent);
   const setRadius = useThemeStore((state) => state.setRadius);
   const setFont = useThemeStore((state) => state.setFont);
+  const preset = useThemeStore((state) => state.preset);
+  const setPreset = useThemeStore((state) => state.setPreset);
 
   return (
     <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
       <CoachPageHeader title="نمایش و رنگ" backHref="/coach/settings" />
 
       <section className="mt-5">
-        <SectionHeading title="پیش نمایش زنده" />
-        <div className="pointer-events-none overflow-hidden rounded-2xl border border-[var(--card-line)]" inert aria-hidden="true">
-          <DashboardHero />
+        <SectionHeading title="پیش نمایش زنده" action={<span className="text-[12px] font-bold text-ink-subtle">تعاملی</span>} />
+        <ThemePreview />
+      </section>
+
+      <section className="mt-7">
+        <SectionHeading title="سیستم طراحی" action={<span className="text-[12px] font-bold text-ink-subtle">۵ سبک</span>} />
+        <div className="grid grid-cols-2 gap-3">
+          {DESIGN_PRESETS.map((option) => {
+            const active = preset === option.id;
+
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setPreset(option.id)}
+                className={cn(
+                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 text-[12px] font-semibold transition-colors",
+                  active
+                    ? "border-brand-600 bg-brand-50 text-accent-ink"
+                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
+                )}
+              >
+                {active ? (
+                  <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full bg-brand-600 text-white">
+                    <Check className="size-2.5" aria-hidden="true" />
+                  </span>
+                ) : null}
+                <span
+                  className="size-7 rounded-full ring-2 ring-white/70 ring-offset-1 ring-offset-transparent"
+                  style={{ background: DESIGN_PRESET_SWATCH[option.id] }}
+                  aria-hidden="true"
+                />
+                <span>{option.label}</span>
+                <span className="text-[10px] font-medium text-ink-subtle">{option.hint}</span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
       <section className="mt-7">
         <SectionHeading title="حالت نمایش" />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           {MODES.map((option) => {
             const Icon = option.icon;
             const active = mode === option.value;
@@ -48,11 +86,15 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setMode(option.value)}
                 className={cn(
-                  "flex flex-col items-center gap-2 rounded-2xl border px-4 py-4 text-[12px] font-semibold transition-colors",
-                  active ? "border-brand-600 bg-brand-50 text-accent-ink" : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
+                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 text-[12px] font-semibold transition-colors",
+                  active
+                    ? "border-brand-600 bg-brand-50 text-accent-ink"
+                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
                 )}
               >
-                <span className={cn("grid size-9 place-items-center rounded-xl", active ? "bg-brand-100" : "bg-muted")}>
+                <span
+                  className={cn("grid size-9 place-items-center rounded-[var(--ui-control-radius)]", active ? "bg-brand-100" : "bg-muted")}
+                >
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="flex items-center gap-1">
@@ -78,8 +120,10 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setAccent(option.id)}
                 className={cn(
-                  "relative flex flex-col items-center gap-2 rounded-2xl border px-3 py-3 text-[12px] font-semibold transition-colors",
-                  active ? "border-brand-600 bg-brand-50 text-accent-ink" : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
+                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 text-[12px] font-semibold transition-colors",
+                  active
+                    ? "border-brand-600 bg-brand-50 text-accent-ink"
+                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
                 )}
               >
                 {active ? (
@@ -112,12 +156,14 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setRadius(option.id)}
                 className={cn(
-                  "flex flex-col items-center gap-2 rounded-2xl border px-3 py-3 text-[12px] font-semibold transition-colors",
-                  active ? "border-brand-600 bg-brand-50 text-accent-ink" : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
+                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 text-[12px] font-semibold transition-colors",
+                  active
+                    ? "border-brand-600 bg-brand-50 text-accent-ink"
+                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
                 )}
               >
                 <span
-                  className={cn("h-7 w-12 border-2", active ? "border-brand-600 bg-brand-100" : "border-[var(--line-2)] bg-muted")}
+                  className={cn("h-7 w-12 border-2", active ? "border-brand-600 bg-brand-100" : "border-(--ui-card-border) bg-muted")}
                   style={{ borderRadius: `calc(${option.value} * 1.4)` }}
                   aria-hidden="true"
                 />
@@ -129,10 +175,13 @@ export function AppearanceScreen() {
             );
           })}
         </div>
+        <p className="mt-2 text-[11px] font-medium text-ink-subtle">
+          سبک انتخابی گردی پیش فرض خودش را دارد · انتخاب دستی آن را جایگزین می کند
+        </p>
       </section>
 
       <section className="mt-7">
-        <SectionHeading title="فونت" action={<span className="text-[12px] font-bold text-ink-subtle">۲ فونت</span>} />
+        <SectionHeading title="تایپوگرافی" action={<span className="text-[12px] font-bold text-ink-subtle">۲ فونت</span>} />
         <div className="grid grid-cols-2 gap-3">
           {FONTS.map((option) => {
             const active = font === option.id;
@@ -144,13 +193,15 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setFont(option.id)}
                 className={cn(
-                  "flex flex-col items-center gap-2 rounded-2xl border px-4 py-4 text-[12px] font-semibold transition-colors",
-                  active ? "border-brand-600 bg-brand-50 text-accent-ink" : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
+                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 text-[12px] font-semibold transition-colors",
+                  active
+                    ? "border-brand-600 bg-brand-50 text-accent-ink"
+                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
                 )}
               >
                 <span
                   className={cn(
-                    "grid h-9 place-items-center rounded-xl px-4 text-[16px] font-bold",
+                    "grid h-9 place-items-center rounded-[var(--ui-control-radius)] px-4 text-[16px] font-bold",
                     active ? "bg-brand-100 text-ink" : "bg-muted text-ink-muted",
                   )}
                   style={{ fontFamily: `"${option.family}", sans-serif` }}
@@ -168,8 +219,8 @@ export function AppearanceScreen() {
         </div>
       </section>
 
-      <div className="mt-7 flex items-start gap-3 rounded-2xl bg-brand-50 p-3.5">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-card text-accent-ink">
+      <div className="mt-7 flex items-start gap-3 rounded-(--ui-card-radius) bg-brand-50 p-3.5">
+        <span className="grid size-9 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-card text-accent-ink">
           <Info className="size-4" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">

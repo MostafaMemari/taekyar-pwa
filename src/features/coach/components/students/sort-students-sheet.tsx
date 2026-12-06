@@ -30,11 +30,11 @@ export function SortStudentsSheet({
             <Label
               key={option.key}
               className={cn(
-                "flex items-center gap-3 rounded-xl border border-input bg-field px-3 py-2.5 shadow-field transition-colors hover:bg-muted/40",
+                "flex items-center gap-3 rounded-[var(--ui-control-radius)] border border-input bg-field px-3 py-2.5 shadow-field transition-colors hover:bg-muted/40",
                 sortBy === option.key && "border-primary/35 bg-brand-50/60",
               )}
             >
-              <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", option.tile)}>
+              <span className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", option.tile)}>
                 <option.icon className="size-5" aria-hidden="true" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -57,10 +57,10 @@ export function SortStudentsSheet({
             className="w-full"
             aria-label="جهت مرتب سازی"
           >
-            <ToggleGroupItem value="desc" className="h-9 flex-1 rounded-lg text-[12px] font-bold">
+            <ToggleGroupItem value="desc" className="h-9 flex-1 rounded-(--ui-control-radius) text-[12px] font-bold">
               نزولی
             </ToggleGroupItem>
-            <ToggleGroupItem value="asc" className="h-9 flex-1 rounded-lg text-[12px] font-bold">
+            <ToggleGroupItem value="asc" className="h-9 flex-1 rounded-(--ui-control-radius) text-[12px] font-bold">
               صعودی
             </ToggleGroupItem>
           </ToggleGroup>

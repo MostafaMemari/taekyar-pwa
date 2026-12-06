@@ -47,7 +47,7 @@ function NationalCodeRow({ nationalCode }: { nationalCode: string }) {
           type="button"
           aria-label="کپی کد ملی"
           onClick={() => void copy()}
-          className="grid size-6 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
+          className="grid size-6 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
         >
           {copied ? <Check className="size-3.5 text-success" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
         </button>

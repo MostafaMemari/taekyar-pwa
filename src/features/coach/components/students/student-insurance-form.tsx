@@ -66,7 +66,7 @@ export function StudentInsuranceForm({
         />
       </AuthField>
 
-      <p className="rounded-xl bg-info-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+      <p className="rounded-(--ui-control-radius) bg-info-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
         ۷ روز قبل از انقضای بیمه، یادآوری به مربی ارسال می شود
       </p>
 
@@ -75,7 +75,7 @@ export function StudentInsuranceForm({
       <SheetActions onSecondary={onDone}>
         <Button
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
           loading={renew.isMutating}
           onClick={() => void submit()}
         >

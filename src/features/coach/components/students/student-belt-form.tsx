@@ -87,9 +87,9 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
     return (
       <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
         <CoachPageHeader title="تخصیص کمربند" backHref={`/coach/students/${studentId}`} />
-        <Skeleton className="mt-4 h-24 rounded-2xl" />
-        <Skeleton className="mt-4 h-40 rounded-2xl" />
-        <Skeleton className="mt-4 h-52 rounded-2xl" />
+        <Skeleton className="mt-4 h-24 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-40 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-52 rounded-[var(--ui-card-radius)]" />
       </main>
     );
   }
@@ -232,7 +232,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <Button
           type="button"
           variant="outline"
-          className="mt-3 w-full rounded-xl text-[12px] font-semibold"
+          className="mt-3 w-full rounded-(--ui-control-radius) text-[12px] font-semibold"
           render={<Link href={`/coach/students/${studentId}`} />}
           nativeButton={false}
         >
@@ -308,7 +308,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
               </div>
             </Card>
           ) : (
-            <Alert className="rounded-xl border-none bg-info-soft/60 p-3 text-start">
+            <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
               <Info className="text-info" aria-hidden="true" />
               <AlertDescription className="text-[12px] leading-5 text-ink-muted">
                 {current
@@ -328,7 +328,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
               hint="آزمون برگزار شده ای که هنرجو در آن این کمربند را گرفته است"
             >
               {examsLoading ? (
-                <Skeleton className="h-12 w-full rounded-xl" />
+                <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
               ) : eligibleExams.length > 0 ? (
                 <AuthSelect
                   id="beltExamId"
@@ -340,7 +340,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                   itemGap
                 />
               ) : upcomingExam ? (
-                <Alert className="rounded-xl border-none bg-info-soft/60 p-3 text-start">
+                <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
                   <Info className="text-info" aria-hidden="true" />
                   <AlertDescription className="text-[12px] leading-5 text-ink-muted">
                     آزمون دوره {toPersianDigits(String(upcomingExam.examNumber))} برای این کمربند اعلام شده ولی هنوز برگزار نشده است ·
@@ -348,7 +348,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                   </AlertDescription>
                 </Alert>
               ) : (
-                <Alert className="rounded-xl border-none bg-info-soft/60 p-3 text-start">
+                <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
                   <Info className="text-info" aria-hidden="true" />
                   <AlertDescription className="text-[12px] leading-5 text-ink-muted">
                     هنوز آزمون برگزار شده ای برای این کمربند ثبت نشده است

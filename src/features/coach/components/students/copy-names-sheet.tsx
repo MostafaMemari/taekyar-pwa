@@ -75,7 +75,7 @@ export function CopyNamesSheet({
             type="button"
             variant={limit === option ? "brand" : "outline"}
             size="sm"
-            className="h-9 rounded-xl px-3.5 text-[12px] font-bold"
+            className="h-9 rounded-(--ui-control-radius) px-3.5 text-[12px] font-bold"
             onClick={() => setLimit(option)}
           >
             {option === null ? "همه" : toPersianDigits(String(option))}
@@ -85,7 +85,7 @@ export function CopyNamesSheet({
           type="button"
           variant={withCharge ? "brand" : "outline"}
           size="sm"
-          className="h-9 gap-1.5 rounded-xl px-3.5 text-[12px] font-bold"
+          className="h-9 gap-1.5 rounded-(--ui-control-radius) px-3.5 text-[12px] font-bold"
           onClick={() => setWithCharge((current) => !current)}
           aria-pressed={withCharge}
         >
@@ -99,14 +99,14 @@ export function CopyNamesSheet({
           {students.error instanceof Error ? students.error.message : "خواندن فهرست انجام نشد"}
         </p>
       ) : students.isLoading && !students.data ? (
-        <div className="flex flex-col gap-1.5 rounded-xl bg-muted/60 p-3">
+        <div className="flex flex-col gap-1.5 rounded-[var(--ui-control-radius)] bg-muted/60 p-3">
           {[0, 1, 2, 3].map((index) => (
             <Skeleton key={index} className="h-4 w-full" />
           ))}
         </div>
       ) : (
         <div className="max-h-44 overflow-y-auto no-scrollbar">
-          <pre className="rounded-xl bg-muted/60 p-3 font-sans text-start text-[12px] leading-5 whitespace-pre-wrap text-ink-body">
+          <pre className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 font-sans text-start text-[12px] leading-5 whitespace-pre-wrap text-ink-body">
             {text}
           </pre>
         </div>
@@ -117,7 +117,7 @@ export function CopyNamesSheet({
       <Button
         type="button"
         variant="brand"
-        className="h-11 w-full rounded-xl text-[13px] font-extrabold"
+        className="h-11 w-full rounded-(--ui-control-radius) text-[13px] font-extrabold"
         onClick={() => void copy()}
         disabled={students.isLoading || !students.data || copied}
       >

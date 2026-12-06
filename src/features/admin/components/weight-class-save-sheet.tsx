@@ -169,7 +169,7 @@ export function WeightClassSaveSheet({
     >
       {confirmDelete && weightClass ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
             با حذف این رده، محاسبه خودکار وزن برای آن دیگر انجام نمی شود
           </p>
 
@@ -179,7 +179,7 @@ export function WeightClassSaveSheet({
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -221,10 +221,10 @@ export function WeightClassSaveSheet({
                     }}
                     variant="segmented"
                     spacing={1}
-                    className="w-full rounded-full bg-muted p-1"
+                    className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {GENDER_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
+                      <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -325,10 +325,10 @@ export function WeightClassSaveSheet({
                     }}
                     variant="segmented"
                     spacing={1}
-                    className="w-full rounded-full bg-muted p-1"
+                    className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {START_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-full text-[11px] font-bold">
+                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold">
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -349,10 +349,10 @@ export function WeightClassSaveSheet({
                     }}
                     variant="segmented"
                     spacing={1}
-                    className="w-full rounded-full bg-muted p-1"
+                    className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {END_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-full text-[11px] font-bold">
+                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold">
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -368,7 +368,7 @@ export function WeightClassSaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >
@@ -380,7 +380,7 @@ export function WeightClassSaveSheet({
                 variant="ghost"
                 size="icon"
                 aria-label="حذف رده وزنی"
-                className="size-11 shrink-0 rounded-xl text-danger hover:bg-danger-soft"
+                className="size-11 shrink-0 rounded-(--ui-control-radius) text-danger hover:bg-danger-soft"
                 onClick={() => setConfirmDelete(true)}
               >
                 <Trash2 aria-hidden="true" />

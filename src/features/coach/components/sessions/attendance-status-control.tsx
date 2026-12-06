@@ -31,14 +31,14 @@ export function AttendanceStatusControl({
         if (selected) onChange(selected);
       }}
       spacing={1}
-      className="mt-3 flex w-full rounded-xl bg-muted p-1"
+      className="mt-3 flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1"
     >
       {STATUS_VALUES.map((status) => (
         <ToggleGroupItem
           key={status}
           value={status}
           className={cn(
-            "h-9 min-w-0 flex-1 rounded-lg text-[12px] font-semibold text-ink-muted transition active:scale-[0.97]",
+            "h-9 min-w-0 flex-1 rounded-(--ui-control-radius) text-[12px] font-semibold text-ink-muted transition active:scale-[0.97]",
             ACTIVE_CLASS[status],
           )}
         >

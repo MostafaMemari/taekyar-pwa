@@ -5,7 +5,6 @@ import { type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
@@ -13,6 +12,7 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
+import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
 import { useClubStudentCounts, useClubs } from "@/features/coach/hooks/use-clubs";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
@@ -23,7 +23,7 @@ import { ClubsSkeleton } from "./clubs-skeleton";
 
 function GlassStat({ value, label }: { value: ReactNode; label: string }) {
   return (
-    <span className="flex flex-1 flex-col items-center rounded-xl border border-white/15 bg-white/10 px-2 py-1.5">
+    <span className="band-tile flex flex-1 flex-col items-center px-2 py-1.5">
       <b className="text-[16px] font-extrabold leading-none tabular-nums">{value}</b>
       <span className="mt-1 text-[12px] font-semibold text-white/65">{label}</span>
     </span>
@@ -45,6 +45,7 @@ export function ClubsDirectory() {
   const [sessionSheetClubId, setSessionSheetClubId] = useState<string | null>(null);
   // «فعال» is the everyday view; the other chips narrow or widen it.
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("active");
+  const activeClubs = clubs.filter((club) => club.isActive).length;
   const visibleClubs = clubs.filter((club) => (statusFilter === "all" ? true : statusFilter === "active" ? club.isActive : !club.isActive));
 
   const retry = () => {
@@ -79,7 +80,7 @@ export function ClubsDirectory() {
           {isReady && clubs.length === 0 ? (
             <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-4">
               <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <Landmark aria-hidden="true" />
                 </EmptyMedia>
                 <EmptyTitle className="text-[14px] font-extrabold text-ink">هنوز باشگاهی ثبت نشده</EmptyTitle>
@@ -92,27 +93,16 @@ export function ClubsDirectory() {
 
           {isReady ? (
             <div className="mt-4 flex flex-col gap-3.5">
-              <ToggleGroup
-                aria-label="فیلتر وضعیت باشگاه"
-                value={[statusFilter]}
-                onValueChange={(next) => {
-                  const selected = next[0];
-                  if (selected) setStatusFilter(selected as "all" | "active" | "inactive");
-                }}
-                variant="segmented"
-                spacing={1}
-                className="w-full rounded-full bg-muted p-1"
-              >
-                {[
-                  { value: "active", label: "فعال" },
-                  { value: "inactive", label: "غیرفعال" },
-                  { value: "all", label: "همه" },
-                ].map((option) => (
-                  <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
-                    {option.label}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
+              <StatusFilterChips
+                label="فیلتر وضعیت باشگاه"
+                value={statusFilter}
+                onChange={(next) => setStatusFilter(next as "all" | "active" | "inactive")}
+                options={[
+                  { value: "active", label: "فعال", count: activeClubs },
+                  { value: "inactive", label: "غیرفعال", count: clubs.length - activeClubs },
+                  { value: "all", label: "همه", count: clubs.length },
+                ]}
+              />
 
               {visibleClubs.map((club) => (
                 <ClubCard

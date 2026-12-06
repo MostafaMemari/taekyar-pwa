@@ -70,8 +70,8 @@ export function CoachProfile() {
   if (isLoading && !profile) {
     return (
       <main className="px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <Skeleton className="h-40 rounded-2xl" />
-        <Skeleton className="mt-4 h-64 rounded-2xl" />
+        <Skeleton className="h-40 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-64 rounded-[var(--ui-card-radius)]" />
       </main>
     );
   }
@@ -97,9 +97,9 @@ export function CoachProfile() {
         <CoachBandBar />
 
         <div className="mt-4 flex items-center gap-3.5">
-          <Avatar className="size-16 shrink-0 ring-1 ring-white/20">
+          <Avatar className="band-avatar size-16 shrink-0">
             {imageUrlOf(profile.imageKey) ? <AvatarImage src={imageUrlOf(profile.imageKey) ?? undefined} alt="عکس مربی" /> : null}
-            <AvatarFallback className="bg-white/15 text-xl font-extrabold text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
+            <AvatarFallback className="bg-transparent text-xl font-extrabold text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
           </Avatar>
 
           <div className="min-w-0 flex-1">

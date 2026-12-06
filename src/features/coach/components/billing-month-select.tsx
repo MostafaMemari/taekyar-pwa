@@ -66,7 +66,7 @@ export function BillingMonthSelect({
   if (loading) {
     return (
       <AuthField label={label} hint={hint} className={className}>
-        <Skeleton className="h-12 w-full rounded-xl" />
+        <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
       </AuthField>
     );
   }
@@ -74,7 +74,9 @@ export function BillingMonthSelect({
   if (!min) {
     return (
       <AuthField label={label} className={className}>
-        <p className="rounded-xl bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">{noRateHint}</p>
+        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">
+          {noRateHint}
+        </p>
       </AuthField>
     );
   }

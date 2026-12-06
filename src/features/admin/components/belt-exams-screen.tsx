@@ -85,7 +85,7 @@ export function BeltExamsScreen() {
           backHref="/admin"
           chip={
             exams ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
                 {toPersianDigits(String(list.length))} آزمون
               </span>
             ) : null
@@ -103,12 +103,12 @@ export function BeltExamsScreen() {
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
-          <ToggleGroupItem value="upcoming" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="upcoming" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
             برگزار نشده
           </ToggleGroupItem>
-          <ToggleGroupItem value="held" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="held" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
             برگزار شده
           </ToggleGroupItem>
         </ToggleGroup>
@@ -116,7 +116,7 @@ export function BeltExamsScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[88px] rounded-2xl" />
+              <Skeleton key={row} className="h-[88px] rounded-[var(--ui-card-radius)]" />
             ))}
           </div>
         ) : error ? (
@@ -124,7 +124,7 @@ export function BeltExamsScreen() {
         ) : list.length === 0 ? (
           <Empty className="min-h-[45dvh] border-none bg-transparent p-4">
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <Trophy aria-hidden="true" />
               </EmptyMedia>
               <EmptyTitle className="text-[14px] font-extrabold text-ink">
@@ -174,8 +174,8 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
 
   return (
     <button type="button" onClick={() => onSelect(exam)} className="block w-full text-start transition duration-150 active:scale-[0.995]">
-      <Card className={cn("flex-row items-center gap-3 rounded-2xl px-3 py-3", held && "opacity-60")}>
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", meta.tile)} aria-hidden="true">
+      <Card className={cn("flex-row items-center gap-3 px-3 py-3", held && "opacity-60")}>
+        <span className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", meta.tile)} aria-hidden="true">
           <Trophy className="size-5" />
         </span>
 

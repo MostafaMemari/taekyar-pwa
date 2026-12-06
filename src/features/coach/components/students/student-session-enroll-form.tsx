@@ -17,7 +17,7 @@ import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 
-const LIST_CLASS = "max-h-56 overflow-y-auto no-scrollbar rounded-xl border border-[var(--line-2)]";
+const LIST_CLASS = "max-h-56 overflow-y-auto no-scrollbar rounded-(--ui-control-radius) border border-[var(--line-2)]";
 const ROW_CLASS = "flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-start transition-colors hover:bg-muted/50";
 const ROW_SELECTED_CLASS = "bg-brand-50 text-accent-ink";
 
@@ -70,7 +70,7 @@ export function StudentSessionEnrollForm({
           {!clubs || !data ? (
             <div className="flex flex-col gap-2 p-2.5">
               {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-11 w-full rounded-lg" />
+                <Skeleton key={row} className="h-11 w-full rounded-[var(--ui-badge-radius)]" />
               ))}
             </div>
           ) : clubRecords.length === 0 ? (
@@ -111,7 +111,7 @@ export function StudentSessionEnrollForm({
         {!clubs || !data || joined === undefined ? (
           <div className="flex flex-col gap-2 p-2.5">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-11 w-full rounded-lg" />
+              <Skeleton key={row} className="h-11 w-full rounded-[var(--ui-badge-radius)]" />
             ))}
           </div>
         ) : clubSessions.length === 0 ? (
@@ -156,7 +156,7 @@ export function StudentSessionEnrollForm({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
           disabled={!picked}
           loading={save.isMutating}
           onClick={() => void submit()}

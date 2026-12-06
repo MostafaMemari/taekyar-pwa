@@ -125,7 +125,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
             aria-label="در حال بارگذاری اندازه گیری ها"
           >
             <Skeleton className="h-6 w-40" />
-            <Skeleton className="h-44 w-full rounded-xl" />
+            <Skeleton className="h-44 w-full rounded-[var(--ui-control-radius)]" />
           </output>
         ) : trend ? (
           <ChartContainer config={chartConfig} className="mx-auto mt-3 h-44 w-full">
@@ -225,14 +225,14 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
             با ثبت اندازه گیری های بعدی، روند قد و وزن اینجا رسم می شود
           </p>
         ) : (
-          <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
             هنوز اندازه گیری ای برای این هنرجو ثبت نشده است
           </p>
         )}
 
         {saved ? <p className="mt-2 text-[12px] font-bold text-success">اندازه گیری جدید ثبت شد</p> : null}
 
-        <Button type="button" variant="outline" className="mt-3 h-11 w-full rounded-xl text-[12px] font-bold" onClick={openForm}>
+        <Button type="button" variant="outline" className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold" onClick={openForm}>
           ثبت اندازه گیری
         </Button>
       </Card>
@@ -282,7 +282,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
         <SheetActions onSecondary={() => setOpen(false)}>
           <Button
             variant="brand"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             loading={add.isMutating}
             onClick={() => void submit()}
           >

@@ -36,7 +36,7 @@ export function StudentFeePanel({
     return (
       <div className="flex flex-col gap-3">
         {[0, 1].map((row) => (
-          <Skeleton key={row} className="h-28 rounded-2xl" />
+          <Skeleton key={row} className="h-28 rounded-[var(--ui-card-radius)]" />
         ))}
       </div>
     );
@@ -46,7 +46,7 @@ export function StudentFeePanel({
     return (
       <section>
         <SectionHeading title="شهریه" />
-        <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
           هنرجو عضو هیچ باشگاهی نیست
         </p>
       </section>
@@ -88,7 +88,7 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
       {fee.error ? (
         <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(fee.error)} onRetry={() => void fee.mutate()} />
       ) : fee.isLoading ? (
-        <Skeleton className="h-24 rounded-2xl" />
+        <Skeleton className="h-24 rounded-[var(--ui-card-radius)]" />
       ) : periods.length === 0 ? (
         <Card className="gap-0 px-4 py-1">
           <p className="py-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">شهریه ای برای این باشگاه ثبت نشده است</p>
@@ -127,7 +127,7 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-8 shrink-0 rounded-lg px-2.5 text-[11px] font-bold"
+                      className="h-8 shrink-0 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
                       loading={settlement.isMutating}
                       onClick={() => void changeSettlement(period, !manualSettled)}
                     >

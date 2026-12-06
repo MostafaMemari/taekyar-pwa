@@ -39,7 +39,7 @@ export function LogoutButton() {
         <SheetContent
           side="bottom"
           showCloseButton={false}
-          className="mx-auto w-full max-w-md gap-3 rounded-t-3xl px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
+          className="mx-auto w-full max-w-md gap-3 rounded-t-(--ui-sheet-radius) px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
         >
           <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 
@@ -53,7 +53,7 @@ export function LogoutButton() {
           <SheetActions onSecondary={() => setOpen(false)} secondaryDisabled={pending}>
             <Button
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               onClick={() => void onClick()}
               loading={pending}
             >

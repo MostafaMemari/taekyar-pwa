@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowUpDown, CalendarX2, ChevronLeft, Copy, ListFilter, Search, UserPlus, Users } from "lucide-react";
+import { ArrowUpDown, CalendarX2, ChevronLeft, Copy, ListFilter, Search, UserPlus, Users, X } from "lucide-react";
 import Link from "next/link";
 import { useQueryStates } from "nuqs";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
@@ -40,9 +40,9 @@ import { StudentsSkeleton } from "./students-skeleton";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
-const BAND_CIRCLE = "size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20";
+const BAND_CIRCLE = "size-11 band-control text-white";
 
-const STUCK_CIRCLE = "size-11 rounded-full border bg-background text-ink hover:bg-muted";
+const STUCK_CIRCLE = "size-11 rounded-[var(--ui-badge-radius)] border bg-background text-ink hover:bg-muted";
 
 export function StudentsDirectory() {
   const [filters, setFilters] = useQueryStates(studentFilterParsers);
@@ -118,25 +118,23 @@ export function StudentsDirectory() {
           icon={Users}
           chip={
             stats ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
                 {toPersianDigits(String(stats.total))} هنرجو
               </span>
             ) : null
           }
           action={
-            <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label="غیبت ها"
-                className={BAND_CIRCLE}
-                render={<Link href="/coach/students/absences" />}
-                nativeButton={false}
-              >
-                <CalendarX2 aria-hidden="true" />
-              </Button>
-            </>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="غیبت ها"
+              className={BAND_CIRCLE}
+              render={<Link href="/coach/students/absences" />}
+              nativeButton={false}
+            >
+              <CalendarX2 aria-hidden="true" />
+            </Button>
           }
         />
 
@@ -146,21 +144,45 @@ export function StudentsDirectory() {
       <div ref={searchRowRef} className={cn("sticky top-0 z-30 -mt-26 px-4 pb-9", PAGE_ENTER)}>
         <div
           className={cn(
-            "flex items-center gap-2 rounded-full py-2 transition-[background-color,box-shadow,border-radius,margin] duration-200",
+            "flex items-center gap-2 rounded-(--ui-badge-radius) py-2 transition-[background-color,box-shadow,border-radius,margin] duration-200",
             searchStuck &&
-              "-mx-4 rounded-b-[28px] rounded-t-none bg-[var(--canvas)]/90 px-4 shadow-[0_12px_28px_-24px_rgba(16,18,26,0.55)] backdrop-blur-md",
+              "-mx-4 rounded-b-(--ui-badge-radius) rounded-t-none bg-[var(--canvas)]/90 px-4 shadow-[0_12px_28px_-24px_rgba(16,18,26,0.55)] backdrop-blur-md",
           )}
         >
-          <InputGroup className={cn("h-12 min-w-0 flex-1 rounded-full", searchStuck ? "bg-background" : "border-white/20 bg-white/10")}>
+          <InputGroup
+            className={cn(
+              "band-search h-12 min-w-0 flex-1 rounded-[var(--ui-badge-radius)]",
+              searchStuck ? "bg-background" : "band-capsule",
+            )}
+          >
             <InputGroupInput
               type="search"
+              autoComplete="off"
               placeholder="جستجو با نام یا کد ملی..."
               aria-label="جستجوی هنرجو"
-              className={searchStuck ? undefined : "text-white placeholder:text-white/60"}
+              className={cn(
+                "text-start focus:placeholder:text-transparent",
+                searchStuck ? undefined : "text-white placeholder:text-white/60",
+              )}
               value={filters.q}
               onChange={(event) => void setFilters({ q: event.target.value })}
             />
-            <InputGroupAddon align="inline-end">
+            <InputGroupAddon align="inline-end" className="pe-4">
+              <InputGroupButton
+                size="icon-xs"
+                aria-label="پاک کردن جستجو"
+                aria-hidden={filters.q ? undefined : true}
+                tabIndex={filters.q ? undefined : -1}
+                onClick={() => void setFilters({ q: "" })}
+                onMouseDown={(event) => event.preventDefault()}
+                className={cn(
+                  "rounded-[var(--ui-badge-radius)]",
+                  !filters.q && "invisible",
+                  searchStuck ? "text-ink-subtle" : "text-white/70 hover:bg-[var(--band-control-bg-hover)] hover:text-white",
+                )}
+              >
+                <X aria-hidden="true" />
+              </InputGroupButton>
               <Search className={cn("size-4", searchStuck ? "text-ink-subtle" : "text-white/70")} aria-hidden="true" />
             </InputGroupAddon>
           </InputGroup>
@@ -218,10 +240,10 @@ export function StudentsDirectory() {
           <Button
             type="button"
             variant="outline"
-            className="h-14 w-full justify-start gap-3 rounded-xl border-primary/25 bg-brand-50/50 px-3 text-accent-ink hover:bg-brand-50"
+            className="h-14 w-full justify-start gap-3 rounded-[var(--ui-control-radius)] border-primary/25 bg-brand-50/50 px-3 text-accent-ink hover:bg-brand-50"
             onClick={() => setCopyOpen(true)}
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-brand-600 text-white">
+            <span className="grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) bg-brand-600 text-white">
               <Copy className="size-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 text-start">
@@ -254,10 +276,10 @@ export function StudentsDirectory() {
                 onClear={clearFilters}
               />
 
-              {isValidating && hasMore ? <Skeleton className="mt-2.5 h-16 w-full rounded-xl" /> : null}
+              {isValidating && hasMore ? <Skeleton className="mt-2.5 h-16 w-full rounded-[var(--ui-control-radius)]" /> : null}
 
               {error && students.length > 0 ? (
-                <Button type="button" variant="outline" size="sm" className="mt-3 w-full rounded-xl" onClick={() => void mutate()}>
+                <Button type="button" variant="outline" size="sm" className="mt-3 w-full rounded-(--ui-control-radius)" onClick={() => void mutate()}>
                   بارگذاری بیشتر
                 </Button>
               ) : null}

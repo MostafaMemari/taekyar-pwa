@@ -88,7 +88,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
       ) : feed.isLoading && members.length === 0 ? (
         <div className="flex flex-col gap-2">
           {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-14 rounded-xl" />
+            <Skeleton key={index} className="h-14 rounded-[var(--ui-control-radius)]" />
           ))}
         </div>
       ) : members.length === 0 ? (
@@ -118,7 +118,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
+                    className="relative size-8 shrink-0 rounded-(--ui-control-radius) text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-(--ui-control-radius) after:content-['']"
                     aria-label={
                       member.isActive ? `غیرفعال کردن عضویت ${member.student.fullName}` : `فعال کردن عضویت ${member.student.fullName}`
                     }
@@ -135,7 +135,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
                       type="button"
                       variant="ghost"
                       size="icon"
-                      className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
+                      className="relative size-8 shrink-0 rounded-(--ui-control-radius) text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-(--ui-control-radius) after:content-['']"
                       aria-label={`حذف ${member.student.fullName} از باشگاه`}
                       onClick={() => openRemoveConfirm(member)}
                     >
@@ -151,7 +151,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
             <Button
               type="button"
               variant="outline"
-              className="mt-3 h-11 w-full rounded-xl text-[12px] font-bold"
+              className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
               disabled={feed.isValidating}
               onClick={() => void feed.setSize(feed.size + 1)}
             >
@@ -169,7 +169,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
         title={statusTarget?.isActive ? "غیرفعال کردن عضویت" : "فعال کردن عضویت"}
         description="تایید تغییر وضعیت عضویت"
       >
-        <p className="rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
           {statusTarget?.isActive
             ? `با غیرفعال کردن عضویت، ${statusTarget ? statusTarget.student.fullName : ""} در فهرست هنرجویان فعال باشگاه نمی آید. این کار قابل بازگشت است`
             : `با فعال کردن عضویت، ${statusTarget ? statusTarget.student.fullName : ""} دوباره در فهرست هنرجویان باشگاه قرار می گیرد`}
@@ -182,7 +182,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
         <SheetActions onSecondary={() => setStatusTarget(null)} secondaryDisabled={changeStatus.isMutating}>
           <Button
             variant={statusTarget?.isActive ? "destructive" : "brand"}
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             onClick={() => void applyStatusChange()}
             loading={changeStatus.isMutating}
           >
@@ -199,7 +199,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
         title="حذف از باشگاه"
         description={removeTarget?.student.fullName ?? ""}
       >
-        <p className="rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
           با حذف، ثبت نام های این هنرجو در کلاس های این باشگاه هم پاک می شود. اگر سابقه شهریه یا حضور و غیاب در این باشگاه داشته باشد، عضویت
           حذف نمی شود و فقط می توان آن را غیرفعال کرد
         </p>
@@ -212,7 +212,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
           {removeBlocked ? (
             <Button
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               onClick={() => void deactivateInstead()}
               loading={changeStatus.isMutating}
             >
@@ -221,7 +221,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
           ) : (
             <Button
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               onClick={() => void applyRemove()}
               loading={removeMember.isMutating}
             >

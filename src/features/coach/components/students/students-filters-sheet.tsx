@@ -122,14 +122,14 @@ export function StudentsFiltersSheet({
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
           aria-label="دسته بندی فیلتر"
         >
           {tabs.map((item) => (
-            <ToggleGroupItem key={item.id} value={item.id} className="group h-9 flex-1 gap-1 rounded-full px-1.5 text-[11px] font-bold">
+            <ToggleGroupItem key={item.id} value={item.id} className="group h-9 flex-1 gap-1 rounded-(--ui-tab-radius) px-1.5 text-[11px] font-bold">
               {item.label}
               {item.count > 0 ? (
-                <span className="rounded-full bg-brand-50 px-1 text-[9px] font-bold text-accent-ink group-aria-pressed:bg-white/90 tabular-nums">
+                <span className="rounded-(--ui-badge-radius) bg-brand-50 px-1 text-[9px] font-bold text-accent-ink group-aria-pressed:bg-white group-aria-pressed:text-brand-600 tabular-nums">
                   {toPersianDigits(String(item.count))}
                 </span>
               ) : null}
@@ -170,7 +170,7 @@ export function StudentsFiltersSheet({
                         <ToggleGroupItem
                           key={option.value}
                           value={option.value}
-                          className="h-9 gap-1 rounded-xl px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                          className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                         >
                           <span
                             className="size-2.5 shrink-0 rounded-full ring-1 ring-black/10"
@@ -232,7 +232,7 @@ export function StudentsFiltersSheet({
                   <ToggleGroupItem
                     key={name}
                     value={name}
-                    className="h-11 flex-col justify-center gap-0.5 rounded-xl px-1 text-[11px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                    className="h-11 flex-col justify-center gap-0.5 rounded-[var(--ui-control-radius)] px-1 text-[11px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                   >
                     <span>{AGE_CATEGORY_LABELS[name]}</span>
                     {range ? <span className="text-[10px] font-medium text-ink-subtle tabular-nums">{range}</span> : null}
@@ -264,7 +264,7 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={value}
                       value={value}
-                      className="h-9 justify-start gap-1.5 rounded-xl px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                      className="h-9 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                     >
                       <Icon className="size-4" aria-hidden="true" />
                       {meta.label}
@@ -294,7 +294,7 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={option.value || "all"}
                       value={option.value}
-                      className="h-9 rounded-xl text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                      className="h-9 rounded-[var(--ui-control-radius)] text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                     >
                       {option.label}
                     </ToggleGroupItem>
@@ -328,7 +328,7 @@ export function StudentsFiltersSheet({
                 <ToggleGroupItem
                   key={item.id}
                   value={item.id}
-                  className="h-10 justify-start gap-1.5 rounded-xl px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-10 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{item.name}</span>
@@ -357,7 +357,7 @@ export function StudentsFiltersSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
           onClick={() => onOpenChange(false)}
         >
           {resultCount === undefined ? (

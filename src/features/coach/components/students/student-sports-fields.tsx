@@ -107,7 +107,7 @@ export function StudentSportsFields({ control, errors, mode }: FieldsProps) {
         </>
       ) : (
         <>
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-field p-3.5">
+          <div className="flex items-center justify-between gap-3 rounded-(--ui-control-radius) border border-border bg-field p-3.5">
             <div className="min-w-0 flex-1">
               <p className="text-[12px] font-medium text-ink-subtle">کمربند فعلی</p>
               <p className="mt-1 text-[13px] font-extrabold text-ink">{belt?.label ?? "ثبت نشده"}</p>

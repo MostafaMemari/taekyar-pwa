@@ -104,7 +104,7 @@ export function AttendanceForm({
 
   return (
     <>
-      <div className="mt-3 flex items-center gap-3 rounded-2xl border border-[var(--card-line)] bg-card px-4 py-3 shadow-[var(--card-shadow)]">
+      <div className="mt-3 flex items-center gap-3 rounded-(--ui-card-radius) border border-[var(--card-line)] bg-card px-4 py-3 shadow-[var(--card-shadow)]">
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[12px] font-semibold text-ink-body">پیشرفت علامت گذاری</span>
@@ -126,7 +126,7 @@ export function AttendanceForm({
             ))}
           </div>
         </div>
-        <Button type="button" variant="outline" className="h-9 shrink-0 rounded-xl px-3 text-[12px] font-semibold" onClick={markAllPresent}>
+        <Button type="button" variant="outline" className="h-9 shrink-0 rounded-(--ui-control-radius) px-3 text-[12px] font-semibold" onClick={markAllPresent}>
           <Check data-icon="inline-start" aria-hidden="true" />
           همه حاضر
         </Button>
@@ -141,7 +141,7 @@ export function AttendanceForm({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 gap-1 rounded-lg px-2.5 text-[11px] font-bold"
+                className="h-7 gap-1 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
                 onClick={() => setGuestOpen(true)}
               >
                 <UserPlus data-icon="inline-start" aria-hidden="true" />
@@ -172,14 +172,14 @@ export function AttendanceForm({
 
       <ActionDock>
         {error || removeError ? (
-          <p role="alert" className="mb-2 rounded-xl bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger">
+          <p role="alert" className="mb-2 rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger">
             {error || removeError}
           </p>
         ) : null}
         <Button
           type="button"
           variant="brand"
-          className="h-12 w-full rounded-xl text-[13px] font-extrabold"
+          className="h-12 w-full rounded-(--ui-control-radius) text-[13px] font-extrabold"
           onClick={save}
           disabled={total === 0}
           loading={pending}

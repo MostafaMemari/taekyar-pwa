@@ -44,7 +44,7 @@ export function AgeCategoriesScreen() {
           backHref="/admin"
           chip={
             categories ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
                 {toPersianDigits(String(categories.length))} رده
               </span>
             ) : null
@@ -56,7 +56,7 @@ export function AgeCategoriesScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[62px] rounded-2xl" />
+              <Skeleton key={row} className="h-[62px] rounded-[var(--ui-card-radius)]" />
             ))}
           </div>
         ) : error ? (
@@ -64,7 +64,7 @@ export function AgeCategoriesScreen() {
         ) : categories && categories.length === 0 ? (
           <Empty className="min-h-[45dvh] border-none bg-transparent p-4">
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <CalendarRange aria-hidden="true" />
               </EmptyMedia>
               <EmptyTitle className="text-[14px] font-extrabold text-ink">هنوز رده سنی ثبت نشده است</EmptyTitle>
@@ -105,8 +105,11 @@ function AgeCategoryRow({ category, onSelect }: { category: AgeCategoryRecord; o
       onClick={() => onSelect(category)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >
-      <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-accent-ink" aria-hidden="true">
+      <Card className="flex-row items-center gap-3 px-3 py-3">
+        <span
+          className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink"
+          aria-hidden="true"
+        >
           <CalendarRange className="size-5" />
         </span>
 

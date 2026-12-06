@@ -24,14 +24,14 @@ export function CoachActionMenu({ items }: { items: CoachActionMenuItem[] }) {
             type="button"
             variant="ghost"
             className={cn(
-              "h-12 w-full justify-start gap-3 rounded-xl px-2 text-[13px] font-medium",
+              "h-12 w-full justify-start gap-3 rounded-(--ui-control-radius) px-2 text-[13px] font-medium",
               danger ? "text-destructive hover:bg-danger-soft hover:text-danger" : "text-ink-body",
             )}
             onClick={item.onSelect}
           >
             <span
               className={cn(
-                "grid size-8 shrink-0 place-items-center rounded-[10px]",
+                "grid size-8 shrink-0 place-items-center rounded-(--ui-control-radius)",
                 danger ? "bg-danger-soft text-danger" : "bg-muted text-ink-muted",
               )}
             >

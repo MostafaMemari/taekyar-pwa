@@ -26,7 +26,7 @@ export function ClubBand({
       <CoachBandBar backHref={backHref} action={action} />
 
       <div className="mt-4 flex items-center gap-3.5">
-        <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/15 ring-1 ring-white/20">
+        <span className="band-tile grid size-16 shrink-0 place-items-center">
           <Landmark className="size-7" aria-hidden="true" />
         </span>
 

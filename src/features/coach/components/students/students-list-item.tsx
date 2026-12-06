@@ -55,7 +55,7 @@ export function StudentsListItem({
       onClick={() => onSelect(student)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >
-      <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
+      <Card className="flex-row items-center gap-3 px-3 py-3">
         <span className="relative shrink-0 rounded-full p-[2.5px]" style={beltRing}>
           <PersonAvatar name={student.fullName} className="ring-2 ring-card" />
           {student.userId ? (

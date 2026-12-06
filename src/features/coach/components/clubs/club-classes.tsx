@@ -1,8 +1,8 @@
 import { CalendarDays } from "lucide-react";
 import { useState } from "react";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
+import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
 import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
 
 export function ClubClasses({
@@ -17,6 +17,7 @@ export function ClubClasses({
   clubActive: boolean;
 }) {
   const [filter, setFilter] = useState<"all" | "active" | "inactive">("active");
+  const activeCount = sessions.filter((session) => session.isActive).length;
   const visible = sessions.filter((session) => (filter === "all" ? true : filter === "active" ? session.isActive : !session.isActive));
 
   if (sessions.length === 0) {
@@ -25,27 +26,16 @@ export function ClubClasses({
 
   return (
     <section>
-      <ToggleGroup
-        aria-label="فیلتر کلاس ها"
-        value={[filter]}
-        onValueChange={(next) => {
-          const selected = next[0];
-          if (selected) setFilter(selected as "all" | "active" | "inactive");
-        }}
-        variant="segmented"
-        spacing={1}
-        className="w-full rounded-full bg-muted p-1"
-      >
-        {[
-          { value: "active", label: "فعال" },
-          { value: "inactive", label: "غیرفعال" },
-          { value: "all", label: "همه" },
-        ].map((option) => (
-          <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
-            {option.label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+      <StatusFilterChips
+        label="فیلتر کلاس ها"
+        value={filter}
+        onChange={(next) => setFilter(next as "all" | "active" | "inactive")}
+        options={[
+          { value: "active", label: "فعال", count: activeCount },
+          { value: "inactive", label: "غیرفعال", count: sessions.length - activeCount },
+          { value: "all", label: "همه", count: sessions.length },
+        ]}
+      />
 
       <div className="mt-3 flex flex-col gap-2.5">
         {visible.length === 0 ? (

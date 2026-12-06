@@ -158,7 +158,7 @@ export function StudentBeltPanel({
         {nextKey !== null && isBeltAssignmentOpen(assignment) ? (
           <Button
             variant="outline"
-            className="mt-4 h-11 w-full rounded-xl text-[12px] font-bold"
+            className="mt-4 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
             render={<Link href={`/coach/students/${studentId}/belt`} />}
             nativeButton={false}
           >

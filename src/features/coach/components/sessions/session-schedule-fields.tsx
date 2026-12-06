@@ -31,7 +31,7 @@ function TimeTrigger({ id, ariaLabel, value, onOpen }: { id: string; ariaLabel: 
       variant="field"
       aria-haspopup="dialog"
       aria-label={ariaLabel}
-      className="relative h-12 w-full rounded-xl px-11 text-sm font-semibold text-ink"
+      className="relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm font-semibold text-ink"
       onClick={onOpen}
     >
       <Clock className="pointer-events-none absolute start-3.5 text-ink-subtle" aria-hidden="true" />

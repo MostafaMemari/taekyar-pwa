@@ -34,7 +34,7 @@ export function StudentsList({
     return (
       <Empty role="status" className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
         <EmptyHeader>
-          <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+          <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
             {hasFilters ? <SearchX aria-hidden="true" /> : <Users aria-hidden="true" />}
           </EmptyMedia>
           <EmptyTitle className="text-[14px] font-extrabold text-ink">
@@ -46,7 +46,7 @@ export function StudentsList({
         </EmptyHeader>
         {hasFilters ? (
           <EmptyContent>
-            <Button type="button" variant="outline" size="sm" className="rounded-lg" onClick={onClear}>
+            <Button type="button" variant="outline" size="sm" className="rounded-(--ui-control-radius)" onClick={onClear}>
               پاک کردن فیلترها
             </Button>
           </EmptyContent>

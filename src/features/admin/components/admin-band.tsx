@@ -26,14 +26,14 @@ export function AdminBand({
             variant="ghost"
             size="icon"
             aria-label="بازگشت"
-            className="size-11 shrink-0 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className="size-11 shrink-0 band-control text-white"
             render={<Link href={backHref} />}
             nativeButton={false}
           >
             <ChevronRight aria-hidden="true" />
           </Button>
         ) : (
-          <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10" aria-hidden="true">
+          <span className="grid size-11 shrink-0 place-items-center band-control" aria-hidden="true">
             <Icon className="size-5 text-white" />
           </span>
         )}

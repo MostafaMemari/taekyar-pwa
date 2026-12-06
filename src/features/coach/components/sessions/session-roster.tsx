@@ -53,7 +53,7 @@ export function SessionRoster({
               {linkStudents ? (
                 <Link
                   href={`/coach/students/${entry.studentId}`}
-                  className="min-w-0 flex-1 rounded-lg transition duration-150 active:scale-[0.995]"
+                  className="min-w-0 flex-1 rounded-(--ui-control-radius) transition duration-150 active:scale-[0.995]"
                 >
                   {row}
                 </Link>
@@ -65,7 +65,7 @@ export function SessionRoster({
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger"
+                  className="size-8 shrink-0 rounded-(--ui-control-radius) text-ink-subtle hover:bg-danger-soft hover:text-danger"
                   aria-label={`حذف ${entry.name} از کلاس`}
                   onClick={() => onRemove(entry)}
                 >

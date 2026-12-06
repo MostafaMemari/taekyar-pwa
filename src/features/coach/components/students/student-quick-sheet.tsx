@@ -42,7 +42,7 @@ const VIEW_META: Record<Exclude<QuickView, "info">, { title: string; description
 
 function Stat({ label, chip, className, children }: { label: string; chip?: ReactNode; className?: string; children: ReactNode }) {
   return (
-    <div className={cn("min-w-0 rounded-xl bg-muted/40 px-3 py-2", className)}>
+    <div className={cn("min-w-0 rounded-[var(--ui-control-radius)] bg-muted/40 px-3 py-2", className)}>
       <span className="flex items-center justify-between gap-1.5">
         <span className="min-w-0 truncate text-[11px] font-medium text-ink-muted">{label}</span>
         {chip ? <span className="shrink-0">{chip}</span> : null}
@@ -179,7 +179,7 @@ export function StudentQuickSheet({
           clubsLoading ? (
             <output aria-busy="true" aria-label="خواندن باشگاه های هنرجو" className="mt-3 flex flex-col gap-2">
               {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-12 w-full rounded-xl" />
+                <Skeleton key={row} className="h-12 w-full rounded-[var(--ui-control-radius)]" />
               ))}
             </output>
           ) : (
@@ -207,12 +207,7 @@ export function StudentQuickSheet({
               // Centered pills hug the content, so any action count stays tight instead of leaving a lone tile.
               <div className="flex flex-wrap justify-center gap-1.5">
                 {actions.map((action) => (
-                  <button
-                    key={action.label}
-                    type="button"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-50/60 px-3 text-[12px] font-bold text-accent-ink transition-colors hover:bg-brand-50/90 active:bg-brand-50"
-                    onClick={action.onClick}
-                  >
+                  <button key={action.label} type="button" className="action-chip" onClick={action.onClick}>
                     <action.icon className="size-3.5" aria-hidden="true" />
                     {action.label}
                   </button>
@@ -227,7 +222,7 @@ export function StudentQuickSheet({
                   type="button"
                   aria-label="کپی کد ملی"
                   onClick={() => void copyNationalCode()}
-                  className="grid size-5 shrink-0 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
+                  className="grid size-5 shrink-0 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
                 >
                   {copied ? (
                     <Check className="size-3.5 text-success" aria-hidden="true" />
@@ -287,7 +282,7 @@ export function StudentQuickSheet({
             </div>
 
             {belt ? (
-              <div className="flex items-center gap-3 rounded-xl bg-brand-50/60 px-3 py-2">
+              <div className="chip-surface flex items-center gap-3 px-3 py-2">
                 <BeltStrip
                   color={belt.color}
                   bottomColor={belt.bottomColor}
@@ -313,7 +308,7 @@ export function StudentQuickSheet({
 
             <Button
               variant="brand"
-              className="mt-2 h-11 w-full rounded-xl text-[12px]"
+              className="mt-2 h-11 w-full rounded-(--ui-control-radius) text-[12px]"
               render={<Link href={`/coach/students/${student?.id ?? ""}`} />}
               nativeButton={false}
             >

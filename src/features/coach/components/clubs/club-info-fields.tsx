@@ -50,7 +50,7 @@ export function ClubInfoFields({ control, nameError, addressError }: FieldsProps
               onChange={(event) => field.onChange(event.target.value)}
               onBlur={field.onBlur}
               ref={field.ref}
-              className="min-h-24 resize-none rounded-xl px-4 py-3 text-sm leading-6"
+              className="min-h-24 resize-none rounded-(--ui-control-radius) px-4 py-3 text-sm leading-6"
             />
           )}
         />

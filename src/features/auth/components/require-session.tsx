@@ -66,7 +66,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
   if (!allowed) {
     return (
       <div className="grid min-h-dvh place-items-center">
-        <LogoMark className="size-14 rounded-2xl motion-safe:animate-pulse" />
+        <LogoMark className="size-14 rounded-(--ui-card-radius) motion-safe:animate-pulse" />
       </div>
     );
   }

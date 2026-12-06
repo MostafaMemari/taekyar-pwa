@@ -193,7 +193,7 @@ function ClubSaveSheetForm({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
           disabled={feeInvalid}
           loading={isSubmitting}
           onClick={() => void submit()}

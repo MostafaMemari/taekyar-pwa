@@ -68,11 +68,11 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
       ) : isLoading && !payments.length ? (
         <div className="flex flex-col gap-2">
           {[0, 1, 2].map((row) => (
-            <Skeleton key={row} className="h-14 rounded-xl" />
+            <Skeleton key={row} className="h-14 rounded-[var(--ui-control-radius)]" />
           ))}
         </div>
       ) : payments.length === 0 ? (
-        <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
           پرداختی برای این ماه ثبت نشده است
         </p>
       ) : (
@@ -111,7 +111,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-info-soft hover:text-info after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
+                        className="relative size-8 shrink-0 rounded-(--ui-control-radius) text-ink-subtle hover:bg-info-soft hover:text-info after:absolute after:-inset-1.5 after:rounded-(--ui-control-radius) after:content-['']"
                         aria-label={`برگشت وجه پرداخت ${payment.student.fullName}`}
                         onClick={() => {
                           setRefundReason("");
@@ -124,7 +124,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="relative size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-lg after:content-['']"
+                        className="relative size-8 shrink-0 rounded-(--ui-control-radius) text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-(--ui-control-radius) after:content-['']"
                         aria-label={`لغو پرداخت ${payment.student.fullName}`}
                         onClick={() => {
                           setCancelReason("");
@@ -140,7 +140,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
             );
           })}
 
-          {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-xl" /> : null}
+          {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
           <LoadMoreSentinel
             disabled={!hasMore || isValidating || Boolean(error)}
             onLoadMore={() => void setSize((current) => current + 1)}
@@ -156,7 +156,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         title="لغو پرداخت"
         description="این پرداخت لغو شود؟"
       >
-        <p className="rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
           با لغو پرداخت {cancelTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
 
@@ -172,7 +172,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         <SheetActions onSecondary={() => setCancelTarget(null)} secondaryDisabled={cancel.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             onClick={() => void confirmCancel()}
             loading={cancel.isMutating}
           >
@@ -189,7 +189,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         title="برگشت وجه"
         description="وجه این پرداخت برگشت داده شود؟"
       >
-        <p className="rounded-xl bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
           با برگشت وجه {refundTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
 
@@ -205,7 +205,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         <SheetActions onSecondary={() => setRefundTarget(null)} secondaryDisabled={refund.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             onClick={() => void confirmRefund()}
             loading={refund.isMutating}
           >

@@ -126,10 +126,10 @@ export function SignupMobileForm() {
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={() => backToPreviousPage(router, backHref)}>
+            <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={() => backToPreviousPage(router, backHref)}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={isSubmitting}>
+            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" loading={isSubmitting}>
               <span>{isSubmitting ? "در حال ارسال..." : "دریافت کد تایید"}</span>
             </Button>
           </div>

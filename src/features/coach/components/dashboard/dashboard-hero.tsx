@@ -19,7 +19,7 @@ function CoachAvatar({ name, imageKey }: { name?: string; imageKey?: string | nu
   const src = imageUrlOf(imageKey);
 
   return (
-    <Avatar className="size-11 border border-white/20 bg-white/10 text-white after:border-transparent">
+    <Avatar className="band-avatar size-11 text-white after:border-transparent">
       {src ? <AvatarImage src={src} alt="عکس مربی" /> : null}
       <AvatarFallback className="bg-transparent text-[15px] font-extrabold text-white/85">{name ? name.slice(0, 1) : null}</AvatarFallback>
     </Avatar>
@@ -46,13 +46,13 @@ export function DashboardHero() {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-medium tabular-nums text-white/70">
+        <span className="band-control inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium tabular-nums text-white/70">
           <CalendarDays className="size-3.5 shrink-0 text-white/55" aria-hidden="true" />
           {WEEK_DAY_META[todayWeekDay()].label} {toPersianDigits(toJalaliDate(now.toISOString()))}
         </span>
 
         {belt ? (
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pe-3 ps-2 text-[12px] font-medium text-white/70">
+          <span className="band-control inline-flex items-center gap-2 py-1 pe-3 ps-2 text-[12px] font-medium text-white/70">
             <BeltStrip
               color={belt.color}
               bottomColor={belt.bottomColor}

@@ -39,7 +39,7 @@ function owedMonthOf(debtor: DebtorRow): FeeMonth {
 
 function DebtorStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-muted/40 px-3 py-2">
+    <div className="rounded-[var(--ui-control-radius)] bg-muted/40 px-3 py-2">
       <span className="block text-[11px] font-semibold text-ink-subtle">{label}</span>
       <b className="mt-0.5 block text-[12px] font-extrabold tabular-nums text-ink-body">{value}</b>
     </div>
@@ -95,7 +95,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
         {(feeLoading || isLoading) && !summary ? (
           <div className="flex flex-col gap-2">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-6 w-full rounded-lg" />
+              <Skeleton key={row} className="h-6 w-full rounded-[var(--ui-badge-radius)]" />
             ))}
           </div>
         ) : feeError ? (
@@ -108,7 +108,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
             }}
           />
         ) : !fee ? (
-          <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
             برای محاسبه بدهکاران، ابتدا مبلغ شهریه را در بخش تنظیم شهریه ثبت کنید
           </p>
         ) : error ? (
@@ -126,16 +126,16 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
 
             <div className="border-t border-[var(--line-2)] pt-3">
               <div className="flex items-center gap-2">
-                <InputGroup className="h-11 min-w-0 flex-1 rounded-xl">
+                <InputGroup className="h-11 min-w-0 flex-1 rounded-(--ui-control-radius)">
                   <InputGroupInput
                     type="search"
                     placeholder="جستجوی نام هنرجو..."
                     aria-label="جستجوی هنرجو در بدهکاران"
-                    className="text-[13px]"
+                    className="text-start text-[13px] focus:placeholder:text-transparent"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                   />
-                  <InputGroupAddon align="inline-end">
+                  <InputGroupAddon align="inline-end" className="pe-3">
                     <Search className="size-4 text-ink-subtle" aria-hidden="true" />
                   </InputGroupAddon>
                 </InputGroup>
@@ -145,7 +145,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                   size="icon"
                   aria-label="فیلترها"
                   aria-haspopup="dialog"
-                  className="relative size-11 shrink-0 rounded-xl"
+                  className="relative size-11 shrink-0 rounded-(--ui-control-radius)"
                   onClick={() => setFiltersOpen(true)}
                 >
                   <ListFilter aria-hidden="true" />
@@ -178,7 +178,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="h-7 shrink-0 gap-1 rounded-lg px-2.5 text-[11px] font-bold"
+                          className="h-7 shrink-0 gap-1 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
                           onClick={() => {
                             setPayTarget(debtor);
                             setPayOpen(true);
@@ -195,14 +195,14 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                   </Fragment>
                 ))}
 
-                {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-xl" /> : null}
+                {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
                 <LoadMoreSentinel
                   disabled={!hasMore || isValidating || Boolean(error)}
                   onLoadMore={() => void setSize((current) => current + 1)}
                 />
               </div>
             ) : (
-              <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
                 {hasFilters ? "با این فیلترها هنرجویی پیدا نشد" : "بدهی معوقه ای برای این ماه وجود ندارد"}
               </p>
             )}

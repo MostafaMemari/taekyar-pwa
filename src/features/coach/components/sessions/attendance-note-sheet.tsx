@@ -49,8 +49,8 @@ export function AttendanceNoteSheet({
   return (
     <SheetFrame open={open} onOpenChange={onOpenChange} title="توضیح حضور و غیاب" description={`ثبت توضیح برای ${studentName}`}>
       <div className="flex flex-col gap-4 pt-3">
-        <div className="flex items-center gap-2.5 rounded-2xl bg-muted/70 px-3 py-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-accent-ink">
+        <div className="flex items-center gap-2.5 rounded-(--ui-card-radius) bg-muted/70 px-3 py-2.5">
+          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
             <StickyNote className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
@@ -95,10 +95,10 @@ export function AttendanceNoteSheet({
         </FieldGroup>
 
         <div className="flex items-center gap-2">
-          <Button type="button" variant="brand" className="h-11 flex-1 rounded-xl text-[12px] font-semibold" onClick={save}>
+          <Button type="button" variant="brand" className="h-11 flex-1 rounded-(--ui-control-radius) text-[12px] font-semibold" onClick={save}>
             ثبت توضیح
           </Button>
-          <Button type="button" variant="outline" className="h-11 rounded-xl px-4 text-[12px]" onClick={clear}>
+          <Button type="button" variant="outline" className="h-11 rounded-(--ui-control-radius) px-4 text-[12px]" onClick={clear}>
             حذف
           </Button>
         </div>

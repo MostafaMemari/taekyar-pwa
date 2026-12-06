@@ -14,9 +14,9 @@ export function StudentAttendancePanel({ studentId, attendance }: { studentId: s
   if (!attendance) {
     return (
       <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال بارگذاری حضور و غیاب">
-        <Skeleton className="h-28 w-full rounded-2xl" />
+        <Skeleton className="h-28 w-full rounded-[var(--ui-card-radius)]" />
         {[0, 1, 2].map((row) => (
-          <Skeleton key={row} className="h-16 w-full rounded-xl" />
+          <Skeleton key={row} className="h-16 w-full rounded-[var(--ui-control-radius)]" />
         ))}
       </output>
     );
@@ -51,14 +51,14 @@ export function StudentAttendancePanel({ studentId, attendance }: { studentId: s
           ))}
         </div>
       ) : (
-        <p className="mt-3 rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+        <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
           هنوز جلسه ای برای این هنرجو ثبت نشده است
         </p>
       )}
 
       <Button
         variant="outline"
-        className="mt-3 h-11 w-full rounded-xl text-[12px] font-bold"
+        className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
         render={<Link href={`/coach/students/${studentId}/attendance`} />}
         nativeButton={false}
       >

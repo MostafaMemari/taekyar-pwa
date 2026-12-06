@@ -25,13 +25,13 @@ export function StudentBand({
     <CoachBand>
       <CoachBandBar
         backHref={backHref}
-        chip={chip ? <span className="hero-chip border-white/20 bg-white/10 text-white">{chip}</span> : null}
+        chip={chip ? <span className="hero-chip band-control text-white">{chip}</span> : null}
         action={action}
       />
 
       <div className="mt-4 flex items-center gap-3.5">
-        <Avatar className="size-16 shrink-0 ring-1 ring-white/20">
-          <AvatarFallback className="bg-white/15 text-xl font-extrabold text-white">{fullName.slice(0, 1)}</AvatarFallback>
+        <Avatar className="band-avatar size-16 shrink-0">
+          <AvatarFallback className="bg-transparent text-xl font-extrabold text-white">{fullName.slice(0, 1)}</AvatarFallback>
         </Avatar>
 
         <div className="min-w-0 flex-1">

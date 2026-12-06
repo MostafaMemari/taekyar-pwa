@@ -93,7 +93,7 @@ export function InviteForm() {
             placeholder={toPersianDigits("0012345678")}
             value={toPersianDigits(nationalCode)}
             onChange={(event) => setNationalCode(digitsOnly(event.target.value, 10))}
-            className="h-12 rounded-xl px-4 text-center text-sm font-bold tracking-widest"
+            className="h-12 rounded-(--ui-control-radius) px-4 text-center text-sm font-bold tracking-widest"
           />
         </AuthField>
       </FormSection>
@@ -116,8 +116,8 @@ export function InviteForm() {
         <Card className="gap-0 p-0">
           {recent.isLoading && !recent.data ? (
             <div className="flex flex-col gap-2 p-4">
-              <Skeleton className="h-10 rounded-xl" />
-              <Skeleton className="h-10 rounded-xl" />
+              <Skeleton className="h-10 rounded-[var(--ui-control-radius)]" />
+              <Skeleton className="h-10 rounded-[var(--ui-control-radius)]" />
             </div>
           ) : recentInvitations.length === 0 ? (
             <p className="p-4 text-center text-[12px] font-semibold text-ink-muted">هنوز دعوت نامه ای ارسال نکرده اید</p>
@@ -161,7 +161,7 @@ export function InviteForm() {
 
       <Button
         variant="outline"
-        className="h-11 w-full rounded-xl text-[12px] font-semibold"
+        className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-semibold"
         render={<Link href="/coach/students/new" />}
         nativeButton={false}
       >
@@ -172,7 +172,7 @@ export function InviteForm() {
       <AuthFormError message={message} />
 
       <ActionDock>
-        <Button type="submit" variant="brand" className="h-12 w-full rounded-xl text-[12px] font-semibold" loading={send.isMutating}>
+        <Button type="submit" variant="brand" className="h-12 w-full rounded-(--ui-control-radius) text-[12px] font-semibold" loading={send.isMutating}>
           <Send data-icon="inline-start" aria-hidden="true" />
           {send.isMutating ? "در حال ارسال..." : "ارسال دعوت نامه"}
         </Button>

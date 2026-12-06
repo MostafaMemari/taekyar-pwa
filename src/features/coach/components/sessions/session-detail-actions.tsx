@@ -101,7 +101,7 @@ export function SessionDetailActions({
       </SheetFrame>
 
       <SheetFrame open={deleteOpen} onOpenChange={setDeleteOpen} title="حذف کلاس" description="تایید حذف کلاس">
-        <p className="rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
           با حذف {session.name}، هنرجوهای ثبت شده در آن از کلاس حذف می شوند. کلاسی که سابقه حضور و غیاب داشته باشد حذف نمی شود
         </p>
 
@@ -110,7 +110,7 @@ export function SessionDetailActions({
         <SheetActions onSecondary={() => setDeleteOpen(false)} secondaryDisabled={deletePending}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             onClick={() => void applyDelete()}
             loading={deletePending}
           >
@@ -125,7 +125,7 @@ export function SessionDetailActions({
         title={isActive ? "غیرفعال کردن کلاس" : "فعال کردن کلاس"}
         description={isActive ? "تایید غیرفعال کردن کلاس" : "تایید فعال کردن کلاس"}
       >
-        <p className="rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
           {isActive
             ? `با غیرفعال کردن ${session.name}، این کلاس از فهرست کلاس های فعال خارج می شود. این کار قابل بازگشت است`
             : `با فعال کردن ${session.name}، دوباره می توانید این کلاس را مدیریت کنید`}
@@ -136,7 +136,7 @@ export function SessionDetailActions({
         <SheetActions onSecondary={() => setConfirmOpen(false)} secondaryDisabled={pending}>
           <Button
             variant={isActive ? "destructive" : "brand"}
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             onClick={applyStatus}
             loading={pending}
           >

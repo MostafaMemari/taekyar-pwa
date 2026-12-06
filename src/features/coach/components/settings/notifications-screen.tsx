@@ -56,10 +56,10 @@ function NotificationCard({ notification, onMarkRead }: { notification: Notifica
   const Icon = meta.icon;
 
   return (
-    <Card className={cn("relative flex-row items-start gap-3 rounded-2xl px-3.5 py-3.5", notification.isRead && "opacity-80")}>
+    <Card className={cn("relative flex-row items-start gap-3 px-3.5 py-3.5", notification.isRead && "opacity-80")}>
       {notification.isRead ? null : <span className={cn("absolute inset-y-3 end-0 w-1 rounded-full", meta.bar)} aria-hidden="true" />}
 
-      <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", meta.box)}>
+      <span className={cn("grid size-9 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", meta.box)}>
         <Icon className="size-[18px]" aria-hidden="true" />
       </span>
 
@@ -77,7 +77,7 @@ function NotificationCard({ notification, onMarkRead }: { notification: Notifica
           type="button"
           variant="ghost"
           size="icon"
-          className="size-8 shrink-0 rounded-lg text-ink-subtle hover:bg-brand-50 hover:text-accent-ink"
+          className="size-8 shrink-0 rounded-[var(--ui-badge-radius)] text-ink-subtle hover:bg-brand-50 hover:text-accent-ink"
           aria-label={`علامت گذاری ${notification.title} به عنوان خوانده شده`}
           onClick={() => onMarkRead(notification.id)}
         >
@@ -123,7 +123,7 @@ export function NotificationsScreen() {
             size="icon"
             aria-label="علامت گذاری همه به عنوان خوانده شده"
             title="علامت گذاری همه به عنوان خوانده شده"
-            className="size-10 rounded-xl text-ink-body"
+            className="size-10 rounded-(--ui-control-radius) text-ink-body"
             onClick={() => void markAllRead()}
             disabled={!unreadCount || markAll.isMutating}
           >
@@ -140,7 +140,7 @@ export function NotificationsScreen() {
             aria-pressed={filter === option.value}
             onClick={() => setFilter(option.value)}
             className={cn(
-              "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors",
+              "flex items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 py-1.5 text-[12px] font-bold transition-colors",
               filter === option.value
                 ? "border-transparent bg-brand-600 text-white"
                 : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
@@ -169,13 +169,13 @@ export function NotificationsScreen() {
       ) : isLoading && !data ? (
         <div className="mt-4 flex flex-col gap-2.5">
           {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-[92px] rounded-2xl" />
+            <Skeleton key={index} className="h-[92px] rounded-[var(--ui-card-radius)]" />
           ))}
         </div>
       ) : visible.length === 0 ? (
         <Empty role="status" className="mt-4 min-h-[45dvh] border-none bg-transparent p-4">
           <EmptyHeader>
-            <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+            <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
               <Bell aria-hidden="true" />
             </EmptyMedia>
             <EmptyTitle className="text-[14px] font-extrabold text-ink">

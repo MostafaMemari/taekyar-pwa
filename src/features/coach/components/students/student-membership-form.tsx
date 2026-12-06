@@ -28,14 +28,14 @@ export function StudentMembershipForm({ studentId, onDone }: { studentId: string
 
   return (
     <>
-      <p className="mt-3 rounded-xl bg-info-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+      <p className="mt-3 rounded-(--ui-control-radius) bg-info-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
         سال شارژ به سال جاری ({currentYear}) به روز می شود
       </p>
       <AuthFormError message={renew.error ? apiErrorMessage(renew.error) : ""} />
       <SheetActions onSecondary={onDone}>
         <Button
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
           loading={renew.isMutating}
           onClick={() => void submit()}
         >

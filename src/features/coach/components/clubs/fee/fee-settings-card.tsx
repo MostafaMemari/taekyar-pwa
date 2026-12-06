@@ -50,7 +50,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
       <SectionHeading title="تنظیم شهریه" />
       <Card className="flex flex-col gap-3 p-4">
         {isLoading && !fee ? (
-          <Skeleton className="h-12 w-full rounded-xl" />
+          <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
         ) : error ? (
           <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : (
@@ -69,7 +69,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
                 </div>
                 <Button
                   variant="brand"
-                  className="h-12 shrink-0 rounded-xl px-4 text-[12px] font-extrabold"
+                  className="h-12 shrink-0 rounded-(--ui-control-radius) px-4 text-[12px] font-extrabold"
                   disabled={!canSave}
                   loading={save.isMutating}
                   onClick={() => void submit()}

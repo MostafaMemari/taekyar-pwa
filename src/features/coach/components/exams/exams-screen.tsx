@@ -27,7 +27,7 @@ function countdownTone(days: number): "danger" | "warning" | "neutral" {
 function ExamRowSkeleton() {
   return (
     <div className="flex items-start gap-3">
-      <Skeleton className="size-14 shrink-0 rounded-[10px]" />
+      <Skeleton className="size-14 shrink-0 rounded-(--ui-control-radius)" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-1.5">
           <Skeleton className="h-4 w-2/3" />
@@ -52,7 +52,7 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
 
   return (
     <li className={cn("flex items-center gap-3 px-4 py-3", index > 0 && "border-t border-[var(--line-2)]", held && "opacity-60")}>
-      <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-[10px] bg-muted">
+      <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-(--ui-control-radius) bg-muted">
         <b className="text-[15px] leading-5 font-extrabold tabular-nums text-ink">{day}</b>
         <span className="text-[12px] leading-4 font-medium text-ink-muted">{month.join(" ")}</span>
       </span>
@@ -144,7 +144,7 @@ export function ExamsScreen() {
           ) : exams.length === 0 ? (
             <Empty className="min-h-[45dvh] border-none bg-transparent p-6">
               <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <Trophy aria-hidden="true" />
                 </EmptyMedia>
                 <EmptyTitle className="text-[14px] font-extrabold text-ink">آزمون فدراسیونی ثبت نشده است</EmptyTitle>

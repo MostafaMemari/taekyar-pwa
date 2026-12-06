@@ -88,7 +88,7 @@ export function StudentDetail({ studentId }: { studentId: string }) {
             variant="ghost"
             size="icon"
             aria-label="عملیات بیشتر"
-            className="size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className="size-11 band-control text-white"
             onClick={() => setMenuOpen(true)}
           >
             <EllipsisVertical aria-hidden="true" />
@@ -106,10 +106,10 @@ export function StudentDetail({ studentId }: { studentId: string }) {
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full bg-muted p-1"
         >
           {STUDENT_DETAIL_TABS.map((value) => (
-            <ToggleGroupItem key={value} value={value} className="h-9 flex-1 rounded-full px-1 text-[12px] font-bold">
+            <ToggleGroupItem key={value} value={value} className="h-9 flex-1 px-1 text-[12px] font-bold">
               {TAB_LABELS[value]}
             </ToggleGroupItem>
           ))}

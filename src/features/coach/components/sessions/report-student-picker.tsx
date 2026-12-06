@@ -32,7 +32,7 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
               <Link
                 key={entry.studentId}
                 href={`/coach/students/${entry.studentId}/attendance`}
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-muted/50"
+                className="flex items-center gap-3 rounded-[var(--ui-control-radius)] px-3 py-2.5 transition-colors hover:bg-muted/50"
                 onClick={() => setOpen(false)}
               >
                 <PersonAvatar name={entry.student.fullName} className="size-9" fallbackClassName="text-[12px]" />
@@ -47,7 +47,7 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
             ))}
           </div>
           {entries.length === 0 ? (
-            <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
               هنرجویی برای این جلسه ثبت نشده است
             </p>
           ) : (

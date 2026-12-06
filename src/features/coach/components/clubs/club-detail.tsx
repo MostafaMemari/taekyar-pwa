@@ -94,7 +94,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
             variant="ghost"
             size="icon"
             aria-label="عملیات بیشتر"
-            className="size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className="size-11 band-control text-white"
             onClick={() => setMenuOpen(true)}
           >
             <EllipsisVertical aria-hidden="true" />
@@ -104,7 +104,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
 
       <CoachSheet className={cn("flex flex-col gap-4 pb-44", PAGE_ENTER)}>
         {clubInactive ? (
-          <p className="rounded-xl bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">
             این باشگاه غیرفعال است و امکان ثبت کلاس، هنرجو یا شهریه وجود ندارد
           </p>
         ) : null}
@@ -118,12 +118,12 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full bg-muted p-1"
         >
-          <ToggleGroupItem value="classes" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="classes" className="h-9 flex-1 text-[12px] font-bold">
             کلاس های باشگاه
           </ToggleGroupItem>
-          <ToggleGroupItem value="members" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="members" className="h-9 flex-1 text-[12px] font-bold">
             هنرجویان باشگاه
           </ToggleGroupItem>
         </ToggleGroup>

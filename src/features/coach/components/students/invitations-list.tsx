@@ -29,7 +29,7 @@ export function InvitationsList() {
     <div className="mt-4 flex flex-col gap-2.5">
       <div className="grid grid-cols-3 gap-2.5">
         {SUMMARY.map((item) => (
-          <Card key={item.status} className="items-center gap-1 rounded-2xl p-3 text-center">
+          <Card key={item.status} className="items-center gap-1 p-3 text-center">
             <b className={cn("text-[19px] font-extrabold leading-none tabular-nums", item.tone)}>
               {data ? toPersianDigits(String(invitations.filter((invitation) => invitation.status === item.status).length)) : ""}
             </b>
@@ -43,11 +43,11 @@ export function InvitationsList() {
       ) : isLoading && !data ? (
         <div className="flex flex-col gap-2.5">
           {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-[80px] rounded-2xl" />
+            <Skeleton key={index} className="h-[80px] rounded-[var(--ui-card-radius)]" />
           ))}
         </div>
       ) : invitations.length === 0 ? (
-        <Card className="rounded-2xl px-4 py-6 text-center text-[12px] font-semibold text-ink-muted">
+        <Card className="rounded-(--ui-card-radius) px-4 py-6 text-center text-[12px] font-semibold text-ink-muted">
           هنوز دعوت نامه ای ارسال نکرده اید
         </Card>
       ) : (
@@ -57,7 +57,7 @@ export function InvitationsList() {
             const Icon = meta.icon;
 
             return (
-              <Card key={invitation.id} className="flex-row items-center gap-3 rounded-2xl px-3.5 py-3.5">
+              <Card key={invitation.id} className="flex-row items-center gap-3 px-3.5 py-3.5">
                 <PersonAvatar name={invitation.student?.fullName ?? invitation.nationalCode} />
 
                 <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export function InvitationsList() {
 
       <Button
         variant="outline"
-        className="mt-2 h-12 w-full rounded-xl border-dashed text-[12px] font-semibold text-ink-muted"
+        className="mt-2 h-12 w-full rounded-(--ui-control-radius) border-dashed text-[12px] font-semibold text-ink-muted"
         render={<Link href="/coach/students/invite" />}
         nativeButton={false}
       >

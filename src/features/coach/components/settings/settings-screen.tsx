@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, CalendarDays, ChevronLeft, Clock, Info, Languages, type LucideIcon, Moon, ShieldCheck, Sun } from "lucide-react";
+import { Bell, CalendarDays, ChevronLeft, Clock, Info, Languages, type LucideIcon, Monitor, Moon, ShieldCheck, Sun } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { LogoMark } from "@/components/shared/taekyar-mark";
@@ -15,7 +15,7 @@ import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
 import { toPersianDigits } from "@/lib/digits";
-import { ACCENT_SWATCH, ACCENTS } from "@/lib/theme";
+import { ACCENT_SWATCH, ACCENTS, type ThemeMode } from "@/lib/theme";
 import { useThemeStore } from "@/lib/theme-store";
 import { cn } from "@/lib/utils";
 
@@ -96,20 +96,24 @@ export function SettingsScreen() {
             aria-label="حالت نمایش"
             value={[mode]}
             onValueChange={(next) => {
-              const selected = next[0] as "light" | "dark" | undefined;
+              const selected = next[0] as ThemeMode | undefined;
               if (selected) setMode(selected);
             }}
             variant="segmented"
             spacing={1}
-            className="flex w-full rounded-xl bg-muted p-1"
+            className="flex w-full bg-muted p-1"
           >
-            <ToggleGroupItem value="light" className="h-9 flex-1 gap-1.5 rounded-lg text-[12px] font-semibold">
+            <ToggleGroupItem value="light" className="h-9 flex-1 gap-1.5 text-[12px] font-semibold">
               <Sun aria-hidden="true" />
               روشن
             </ToggleGroupItem>
-            <ToggleGroupItem value="dark" className="h-9 flex-1 gap-1.5 rounded-lg text-[12px] font-semibold">
+            <ToggleGroupItem value="dark" className="h-9 flex-1 gap-1.5 text-[12px] font-semibold">
               <Moon aria-hidden="true" />
               تاریک
+            </ToggleGroupItem>
+            <ToggleGroupItem value="system" className="h-9 flex-1 gap-1.5 text-[12px] font-semibold">
+              <Monitor aria-hidden="true" />
+              سیستم
             </ToggleGroupItem>
           </ToggleGroup>
 
@@ -180,7 +184,7 @@ export function SettingsScreen() {
 
       <SheetFrame open={aboutOpen} onOpenChange={setAboutOpen} title="درباره تک یار" description="معرفی برنامه">
         <div className="flex flex-col items-center gap-3 py-2 text-center">
-          <LogoMark className="size-16 rounded-[22px]" />
+          <LogoMark className="size-16 rounded-(--ui-card-radius)" />
           <div>
             <b className="block text-[15px] font-extrabold text-ink">تک یار</b>
             <span className="mt-0.5 block text-[12px] font-semibold text-ink-subtle">همیار تمرین تکواندو: هنرجو، مربی، باشگاه</span>

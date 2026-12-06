@@ -63,8 +63,11 @@ export function FederationScreen() {
               onClick={() => setOpenAction(action.key)}
               className="block w-full text-start transition duration-150 active:scale-[0.995]"
             >
-              <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
-                <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", action.tile)} aria-hidden="true">
+              <Card className="flex-row items-center gap-3 px-3 py-3">
+                <span
+                  className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", action.tile)}
+                  aria-hidden="true"
+                >
                   <Icon className="size-5" />
                 </span>
 

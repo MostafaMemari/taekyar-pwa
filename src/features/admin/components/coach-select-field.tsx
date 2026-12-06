@@ -23,7 +23,7 @@ export function CoachSelectField({ id, value, onValueChange, error }: CoachSelec
   return (
     <AuthField label="مربی" htmlFor={id} required error={error}>
       <Combobox items={coachItems} value={value ?? null} onValueChange={(coachId) => onValueChange(coachId ?? null)}>
-        <ComboboxInput id={id} placeholder="جستجو و انتخاب مربی" className="h-12 w-full rounded-xl" />
+        <ComboboxInput id={id} placeholder="جستجو و انتخاب مربی" className="h-12 w-full rounded-(--ui-control-radius)" />
         <ComboboxContent className="min-w-0">
           <ComboboxEmpty>مربی ای با این نام ثبت نشده است</ComboboxEmpty>
           <ComboboxList>

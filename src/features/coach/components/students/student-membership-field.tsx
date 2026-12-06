@@ -34,7 +34,7 @@ export function StudentMembershipField({
               onChange={(event) => field.onChange(digitsOnly(event.target.value, 4))}
               onBlur={field.onBlur}
               ref={field.ref}
-              className="h-12 rounded-xl px-3 text-center text-sm font-semibold"
+              className="h-12 rounded-(--ui-control-radius) px-3 text-center text-sm font-semibold"
             />
           )}
         />

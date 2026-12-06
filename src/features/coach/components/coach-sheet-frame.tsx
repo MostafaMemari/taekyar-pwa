@@ -27,7 +27,7 @@ export function SheetFrame({
       <SheetContent
         side="bottom"
         showCloseButton={false}
-        className="mx-auto w-full max-w-md rounded-t-3xl px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
+        className="mx-auto w-full max-w-md rounded-t-(--ui-sheet-radius) px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
       >
         <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 

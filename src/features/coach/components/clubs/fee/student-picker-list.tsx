@@ -40,18 +40,18 @@ export function StudentPickerList({
           onChange={(event) => setSearch(event.target.value)}
           placeholder="جستجوی نام یا کد ملی"
           aria-label="جستجوی نام یا کد ملی"
-          className="h-11 rounded-xl ps-10"
+          className="h-11 rounded-(--ui-control-radius) ps-10"
         />
       </div>
       <div className="flex h-[50vh] flex-col gap-2 overflow-y-auto no-scrollbar">
         {isLoading && activeMembers.length === 0 ? (
           <div className="flex flex-col gap-2">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-14 w-full rounded-xl" />
+              <Skeleton key={row} className="h-14 w-full rounded-[var(--ui-control-radius)]" />
             ))}
           </div>
         ) : activeMembers.length === 0 ? (
-          <p className="rounded-xl bg-muted/60 p-4 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-4 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
             {term ? "هنرجویی با این نام یا کد ملی پیدا نشد" : "هنرجوی فعالی در این باشگاه نیست"}
           </p>
         ) : (

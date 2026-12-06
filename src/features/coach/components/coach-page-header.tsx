@@ -20,7 +20,7 @@ export function CoachPageHeader({
         variant="ghost"
         size="icon"
         aria-label="بازگشت"
-        className="-ms-2 size-11 shrink-0 rounded-xl text-ink-body"
+        className="-ms-2 size-11 shrink-0 rounded-(--ui-control-radius) text-ink-body"
         render={<Link href={backHref} />}
         nativeButton={false}
       >

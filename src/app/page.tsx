@@ -36,7 +36,7 @@ export default async function WelcomePage() {
           </div>
 
           <div className="relative mt-4 flex items-center justify-center gap-3">
-            <LogoMark className="size-12 rounded-2xl" />
+            <LogoMark className="size-12 rounded-(--ui-card-radius)" />
             <h1 className="text-[36px] font-extrabold leading-none tracking-tight text-ink">تک یار</h1>
           </div>
 

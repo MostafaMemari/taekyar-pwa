@@ -93,8 +93,8 @@ export function CoachProfileForm() {
         <form className="mt-4 flex flex-col gap-4" onSubmit={submit} noValidate>
           {isLoading && !profile ? (
             <>
-              <Skeleton className="h-64 rounded-2xl" />
-              <Skeleton className="h-52 rounded-2xl" />
+              <Skeleton className="h-64 rounded-[var(--ui-card-radius)]" />
+              <Skeleton className="h-52 rounded-[var(--ui-card-radius)]" />
             </>
           ) : (
             <>

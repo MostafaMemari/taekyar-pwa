@@ -195,7 +195,7 @@ export function BeltExamSaveSheet({
         </div>
       ) : confirmDelete && exam ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
             آزمونی که هنرجویی در آن ثبت نام کرده باشد حذف نمی شود
           </p>
 
@@ -205,7 +205,7 @@ export function BeltExamSaveSheet({
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -266,7 +266,7 @@ export function BeltExamSaveSheet({
                 control={control}
                 name="eventPlaces"
                 render={({ field }) => (
-                  <InputGroup className="h-auto min-h-12 flex-wrap gap-1.5 rounded-xl py-2 ps-3.5 pe-2">
+                  <InputGroup className="h-auto min-h-12 flex-wrap gap-1.5 rounded-(--ui-control-radius) py-2 ps-3.5 pe-2">
                     <InputGroupAddon className="ps-0 pe-0 text-ink-subtle transition-colors group-focus-within/input-group:text-ring">
                       <MapPin aria-hidden="true" />
                     </InputGroupAddon>
@@ -282,7 +282,7 @@ export function BeltExamSaveSheet({
                             onClick={() => field.onChange(field.value.filter((item) => item !== place))}
                           />
                         }
-                        className="h-8 gap-1 rounded-lg border-border bg-background px-2 text-[12px] font-bold text-ink-body hover:text-danger"
+                        className="h-8 gap-1 rounded-(--ui-control-radius) border-border bg-background px-2 text-[12px] font-bold text-ink-body hover:text-danger"
                       >
                         {place}
                         <X className="size-3.5" aria-hidden="true" />
@@ -325,7 +325,7 @@ export function BeltExamSaveSheet({
                       <ToggleGroupItem
                         key={gender}
                         value={gender}
-                        className="h-10 gap-1.5 rounded-xl text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                        className="h-10 gap-1.5 rounded-[var(--ui-control-radius)] text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                       >
                         <Users className="size-3.5" aria-hidden="true" />
                         {GENDER_META[gender].clubLabel}
@@ -395,7 +395,7 @@ export function BeltExamSaveSheet({
                         <ToggleGroupItem
                           key={belt.id}
                           value={belt.id}
-                          className="relative h-auto min-w-0 flex-col gap-1.5 rounded-xl border-border bg-field px-3 pt-7 pb-3 text-[12px] font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary"
+                          className="relative h-auto min-w-0 flex-col gap-1.5 rounded-(--ui-control-radius) border-border bg-field px-3 pt-7 pb-3 text-[12px] font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary"
                         >
                           <span className="absolute start-2 top-2 grid size-4 place-items-center rounded-full border border-border text-transparent group-aria-pressed/toggle:border-primary group-aria-pressed/toggle:bg-primary group-aria-pressed/toggle:text-primary-foreground">
                             <Check className="size-3" aria-hidden="true" />
@@ -424,7 +424,7 @@ export function BeltExamSaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >
@@ -436,7 +436,7 @@ export function BeltExamSaveSheet({
                 variant="ghost"
                 size="icon"
                 aria-label="حذف آزمون"
-                className="size-11 shrink-0 rounded-xl text-danger hover:bg-danger-soft"
+                className="size-11 shrink-0 rounded-(--ui-control-radius) text-danger hover:bg-danger-soft"
                 onClick={() => setConfirmDelete(true)}
               >
                 <Trash2 aria-hidden="true" />

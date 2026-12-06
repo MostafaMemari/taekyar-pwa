@@ -24,7 +24,7 @@ import { AbsentStudentsFiltersSheet } from "./absent-filters-sheet";
 
 const THRESHOLDS = [1, 2, 3];
 
-const BAND_CIRCLE = "relative size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20";
+const BAND_CIRCLE = "relative size-11 band-control text-white";
 
 const absentFilterParsers = {
   min: parseAsInteger.withDefault(2),
@@ -50,7 +50,7 @@ export function AbsentStudentsList() {
           subtitle="غیبت های غیرموجه در ۳۰ روز اخیر"
           chip={
             data ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
                 {toPersianDigits(String(visible.length))} هنرجو
               </span>
             ) : null
@@ -86,10 +86,10 @@ export function AbsentStudentsList() {
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
           {THRESHOLDS.map((threshold) => (
-            <ToggleGroupItem key={threshold} value={String(threshold)} className="h-9 flex-1 rounded-full text-[12px] font-bold">
+            <ToggleGroupItem key={threshold} value={String(threshold)} className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
               {toPersianDigits(String(threshold))}+
             </ToggleGroupItem>
           ))}
@@ -97,14 +97,14 @@ export function AbsentStudentsList() {
 
         <div aria-busy={isLoading && !data} className="flex flex-col gap-2">
           {isLoading && !data ? (
-            [0, 1, 2].map((row) => <Skeleton key={row} className="h-[68px] w-full rounded-2xl" />)
+            [0, 1, 2].map((row) => <Skeleton key={row} className="h-[68px] w-full rounded-[var(--ui-card-radius)]" />)
           ) : error && !data ? (
             <ErrorState title="خواندن غیبت ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
           ) : visible.length === 0 ? (
             students.length === 0 ? (
               <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
                 <EmptyHeader>
-                  <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                  <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                     <CalendarX2 aria-hidden="true" />
                   </EmptyMedia>
                   <EmptyTitle className="text-[14px] font-extrabold text-ink">در ۳۰ روز اخیر غیبتی با این شرط ثبت نشده</EmptyTitle>
@@ -116,7 +116,7 @@ export function AbsentStudentsList() {
             ) : (
               <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
                 <EmptyHeader>
-                  <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                  <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                     <CalendarX2 aria-hidden="true" />
                   </EmptyMedia>
                   <EmptyTitle className="text-[14px] font-extrabold text-ink">با این فیلترها هنرجویی یافت نشد</EmptyTitle>
@@ -127,7 +127,7 @@ export function AbsentStudentsList() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="rounded-lg"
+                    className="rounded-(--ui-control-radius)"
                     onClick={() => void setFilters({ club: "", fee: null })}
                   >
                     پاک کردن فیلترها
@@ -142,7 +142,7 @@ export function AbsentStudentsList() {
                 href={`/coach/students/${student.studentId}`}
                 className="block transition duration-150 active:scale-[0.995]"
               >
-                <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
+                <Card className="flex-row items-center gap-3 px-3 py-3">
                   <PersonAvatar name={student.fullName} />
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-[13px] font-extrabold text-ink">{student.fullName}</b>

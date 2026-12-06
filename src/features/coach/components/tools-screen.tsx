@@ -21,7 +21,7 @@ const TOOL_TILES: Record<ToolKey, string> = {
 function ToolTrigger({ icon: Icon, label, tone }: { icon: LucideIcon; label: string; tone: ToolKey }) {
   return (
     <span className="flex items-center gap-3">
-      <span className={`grid size-9 shrink-0 place-items-center rounded-full ${TOOL_TILES[tone]}`}>
+      <span className={`grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) ${TOOL_TILES[tone]}`}>
         <Icon className="size-4" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1 truncate text-[13px] font-bold text-ink">{label}</span>

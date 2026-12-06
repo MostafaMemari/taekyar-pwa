@@ -21,7 +21,7 @@ export function StudentAttendanceRecordCard({
   return (
     <Card className="flex-row items-center gap-3 p-3">
       {showIcon ? (
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-ink-muted">
+        <span className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-muted text-ink-muted">
           <CalendarDays className="size-[18px]" aria-hidden="true" />
         </span>
       ) : null}

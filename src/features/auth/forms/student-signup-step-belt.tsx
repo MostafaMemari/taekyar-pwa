@@ -63,10 +63,10 @@ export function StudentSignupStepBelt({ form, onBack, onNext }: StudentSignupSte
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={onBack}>
+            <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={onBack}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold">
+            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold">
               <span>مرحله بعد</span>
             </Button>
           </div>

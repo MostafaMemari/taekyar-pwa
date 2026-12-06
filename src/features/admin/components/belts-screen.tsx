@@ -44,7 +44,7 @@ export function BeltsScreen() {
           backHref="/admin"
           chip={
             belts ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
                 {toPersianDigits(String(belts.length))} کمربند
               </span>
             ) : null
@@ -56,7 +56,7 @@ export function BeltsScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[62px] rounded-2xl" />
+              <Skeleton key={row} className="h-[62px] rounded-[var(--ui-card-radius)]" />
             ))}
           </div>
         ) : error ? (
@@ -91,7 +91,7 @@ function BeltRow({ belt, onSelect }: { belt: BeltRecord; onSelect: (belt: BeltRe
 
   return (
     <button type="button" onClick={() => onSelect(belt)} className="block w-full text-start transition duration-150 active:scale-[0.995]">
-      <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
+      <Card className="flex-row items-center gap-3 px-3 py-3">
         <span className="w-12 shrink-0">
           <BeltStrip color={meta.color} bottomColor={meta.bottomColor} outline={meta.outline} stripes={meta.stripeCount} />
         </span>

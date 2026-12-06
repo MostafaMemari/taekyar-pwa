@@ -78,9 +78,9 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   if (!student.data || !summary.data) {
     return (
       <CoachSheet className="flex flex-col gap-3">
-        <Skeleton className="h-28 w-full rounded-2xl" />
+        <Skeleton className="h-28 w-full rounded-[var(--ui-card-radius)]" />
         {[0, 1, 2].map((row) => (
-          <Skeleton key={row} className="h-16 w-full rounded-xl" />
+          <Skeleton key={row} className="h-16 w-full rounded-[var(--ui-control-radius)]" />
         ))}
       </CoachSheet>
     );
@@ -134,7 +134,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
             <ToggleGroupItem
               key={option.value}
               value={option.value}
-              className="h-8 rounded-full px-3.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+              className="h-8 rounded-(--ui-badge-radius) px-3.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
             >
               {option.label}
             </ToggleGroupItem>
@@ -166,7 +166,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
               <Button
                 type="button"
                 variant="outline"
-                className="mt-3 h-11 w-full rounded-xl text-[12px] font-bold"
+                className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
                 disabled={feed.isValidating}
                 onClick={() => void feed.setSize(feed.size + 1)}
               >
@@ -177,7 +177,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
         ) : (
           <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <CalendarCheck2 aria-hidden="true" />
               </EmptyMedia>
               <EmptyTitle className="text-[14px] font-extrabold text-ink">رکوردی با این وضعیت یافت نشد</EmptyTitle>

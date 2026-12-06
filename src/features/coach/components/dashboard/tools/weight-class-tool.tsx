@@ -58,7 +58,7 @@ export function WeightClassTool() {
   return (
     <div className="flex flex-col gap-3 px-4 py-3">
       {isLoading && !categories ? (
-        <Skeleton className="h-12 w-full rounded-xl" />
+        <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
       ) : error ? (
         <ErrorState title="خواندن رده های سنی انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
       ) : (
@@ -78,17 +78,17 @@ export function WeightClassTool() {
               aria-label="جنسیت"
               variant="segmented"
               spacing={1}
-              className="w-full rounded-full bg-muted p-1"
+              className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
               value={[gender]}
               onValueChange={(next) => {
                 const selected = next[0];
                 if (selected) setGender(selected as "MALE" | "FEMALE");
               }}
             >
-              <ToggleGroupItem value="MALE" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+              <ToggleGroupItem value="MALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
                 آقا
               </ToggleGroupItem>
-              <ToggleGroupItem value="FEMALE" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+              <ToggleGroupItem value="FEMALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
                 خانم
               </ToggleGroupItem>
             </ToggleGroup>
@@ -105,12 +105,12 @@ export function WeightClassTool() {
             />
           </AuthField>
 
-          <Button type="submit" className="h-11 w-full rounded-xl text-[12px] font-bold" loading={pending}>
+          <Button type="submit" className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold" loading={pending}>
             {pending ? "در حال محاسبه..." : "محاسبه"}
           </Button>
 
           {result ? (
-            <div className="rounded-xl bg-muted/60 p-3">
+            <div className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3">
               <p className="text-center text-[15px] font-extrabold text-ink">{toPersianDigits(result.weightClass.label)}</p>
               <p className="mt-1 text-center text-[12px] font-medium text-ink-subtle tabular-nums">
                 {result.weightClass.maxWeightKg === null
@@ -119,7 +119,7 @@ export function WeightClassTool() {
               </p>
             </div>
           ) : miss ? (
-            <p className="rounded-xl bg-danger-soft/60 px-3 py-2.5 text-center text-[12px] font-semibold text-danger">{miss}</p>
+            <p className="rounded-(--ui-control-radius) bg-danger-soft/60 px-3 py-2.5 text-center text-[12px] font-semibold text-danger">{miss}</p>
           ) : null}
         </form>
       )}

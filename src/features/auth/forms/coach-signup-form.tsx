@@ -95,7 +95,7 @@ export function CoachSignupForm() {
         <div className="mt-6 flex flex-1 flex-col">
           <div className="flex items-center gap-2">
             <AuthPageTitle className="text-[22px] leading-8">مشخصات حرفه ای</AuthPageTitle>
-            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[12px] font-bold text-ink-subtle">اختیاری</span>
+            <span className="shrink-0 rounded-(--ui-badge-radius) bg-muted px-2 py-0.5 text-[12px] font-bold text-ink-subtle">اختیاری</span>
           </div>
           <AuthPageLead>همه اختیاری؛ بعداً از پروفایل تکمیل کنید</AuthPageLead>
 
@@ -138,10 +138,10 @@ export function CoachSignupForm() {
 
             <div className="cta-dock mt-6">
               <div className="flex items-center gap-2">
-                <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={() => goTo(0)}>
+                <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={() => goTo(0)}>
                   بازگشت
                 </Button>
-                <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold">
+                <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold">
                   <span>ثبت و دریافت کد تایید</span>
                 </Button>
               </div>
@@ -190,10 +190,10 @@ export function CoachSignupForm() {
 
           <div className="cta-dock mt-6">
             <div className="flex items-center gap-2">
-              <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={leaveSignup}>
+              <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={leaveSignup}>
                 بازگشت
               </Button>
-              <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={checking}>
+              <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" loading={checking}>
                 <span>{checking ? "در حال بررسی..." : "مرحله بعد"}</span>
               </Button>
             </div>

@@ -67,7 +67,10 @@ export function FederationImportJobStatus({ jobId }: { jobId: string }) {
   return (
     <Card className="gap-0 p-0" aria-label={`وضعیت job ${jobId}`}>
       <div className="flex items-start gap-3 p-4 pb-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-info-soft text-info" aria-hidden="true">
+        <span
+          className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-info-soft text-info"
+          aria-hidden="true"
+        >
           <Download className="size-5" />
         </span>
 

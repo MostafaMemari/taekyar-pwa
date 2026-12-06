@@ -79,10 +79,10 @@ export function VerifyOtpForm() {
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button variant="outline" className="h-11 flex-1 rounded-xl" render={<Link href={backHref} />} nativeButton={false}>
+            <Button variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" render={<Link href={backHref} />} nativeButton={false}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={isSubmitting}>
+            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" loading={isSubmitting}>
               <span>{isSubmitting ? "در حال بررسی..." : "تایید و ادامه"}</span>
             </Button>
           </div>
@@ -94,7 +94,7 @@ export function VerifyOtpForm() {
           ) : (
             <Button
               variant="outline"
-              className="mt-2.5 h-11 w-full rounded-xl text-[12px] font-bold"
+              className="mt-2.5 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
               render={<Link href="/login/clubs" />}
               nativeButton={false}
             >

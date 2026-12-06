@@ -8,7 +8,7 @@ export function OfflineRetryButton() {
     <Button
       type="button"
       variant="brand"
-      className="h-11 w-full rounded-xl text-[12px] font-semibold"
+      className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-semibold"
       onClick={() => window.location.reload()}
     >
       <RotateCw data-icon="inline-start" aria-hidden="true" />

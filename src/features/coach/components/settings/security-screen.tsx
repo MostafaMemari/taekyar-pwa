@@ -67,12 +67,12 @@ function SessionCard({ session, current, onRevoke }: { session: AccountSession; 
   return (
     <Card
       className={cn(
-        "flex-row items-start gap-3 rounded-2xl px-3.5 py-3.5",
+        "flex-row items-start gap-3 rounded-(--ui-card-radius) px-3.5 py-3.5",
         current && "bg-brand-50/50 ring-brand-200",
         state !== "active" && "opacity-80",
       )}
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-ink-muted">
+      <span className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-muted text-ink-muted">
         <DeviceIcon className="size-5" aria-hidden="true" />
       </span>
 
@@ -116,7 +116,7 @@ function SessionCard({ session, current, onRevoke }: { session: AccountSession; 
         <Button
           variant="outline"
           size="sm"
-          className="h-8 shrink-0 rounded-lg border-danger/30 text-[12px] font-semibold text-danger hover:bg-danger-soft hover:text-danger"
+          className="h-8 shrink-0 rounded-(--ui-control-radius) border-danger/30 text-[12px] font-semibold text-danger hover:bg-danger-soft hover:text-danger"
           onClick={onRevoke}
         >
           خروج از نشست
@@ -182,8 +182,8 @@ export function SecurityScreen() {
         <ErrorState className="mt-4" title="خواندن نشست ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
       ) : isLoading && !data ? (
         <div className="mt-5 flex flex-col gap-2.5">
-          <Skeleton className="h-[132px] rounded-2xl" />
-          <Skeleton className="h-[132px] rounded-2xl" />
+          <Skeleton className="h-[132px] rounded-[var(--ui-card-radius)]" />
+          <Skeleton className="h-[132px] rounded-[var(--ui-card-radius)]" />
         </div>
       ) : (
         <>
@@ -197,7 +197,7 @@ export function SecurityScreen() {
           <section className="mt-5">
             <SectionHeading title="سایر نشست ها" />
             {others.length === 0 ? (
-              <Card className="rounded-2xl px-4 py-6 text-center text-[12px] font-semibold text-ink-muted">
+              <Card className="rounded-(--ui-card-radius) px-4 py-6 text-center text-[12px] font-semibold text-ink-muted">
                 نشست دیگری روی این حساب ثبت نشده است
               </Card>
             ) : (
@@ -214,7 +214,7 @@ export function SecurityScreen() {
             )}
           </section>
 
-          <section className="mt-8 rounded-2xl border border-danger/20 bg-danger-soft/40 p-4">
+          <section className="mt-8 rounded-(--ui-card-radius) border border-danger/20 bg-danger-soft/40 p-4">
             <h2 className="flex items-center gap-2 text-[13px] font-extrabold text-danger">
               <AlertTriangle className="size-4" aria-hidden="true" />
               منطقه خطر
@@ -224,7 +224,7 @@ export function SecurityScreen() {
             </p>
             <Button
               variant="destructive"
-              className="mt-3 h-11 w-full rounded-xl bg-danger text-[12px] font-semibold text-white hover:bg-danger/90"
+              className="mt-3 h-11 w-full rounded-(--ui-control-radius) bg-danger text-[12px] font-semibold text-white hover:bg-danger/90"
               onClick={openRevokeAll}
               disabled={sessions.length === 0}
             >
@@ -242,7 +242,7 @@ export function SecurityScreen() {
         title="خروج از نشست"
         description="تایید خروج از نشست انتخاب شده"
       >
-        <p className="rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
           نشست {revokeTarget ? describeDevice(revokeTarget) : ""} بسته می شود و برای استفاده از این دستگاه باید دوباره وارد شوید
         </p>
 
@@ -251,7 +251,7 @@ export function SecurityScreen() {
         <SheetActions onSecondary={() => setRevokeTarget(null)} secondaryDisabled={revoke.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-xl bg-danger text-[12px] font-bold text-white hover:bg-danger/90"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) bg-danger text-[12px] font-bold text-white hover:bg-danger/90"
             onClick={applyRevoke}
             loading={revoke.isMutating}
           >
@@ -261,7 +261,7 @@ export function SecurityScreen() {
       </SheetFrame>
 
       <SheetFrame open={revokeAllOpen} onOpenChange={setRevokeAllOpen} title="لغو همه نشست ها" description="تایید لغو همه نشست ها">
-        <p className="rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
           همه نشست ها از جمله نشست فعلی لغو می شوند و برای ادامه باید دوباره وارد حساب شوید
         </p>
 
@@ -270,7 +270,7 @@ export function SecurityScreen() {
         <SheetActions onSecondary={() => setRevokeAllOpen(false)} secondaryDisabled={revokeAll.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-xl bg-danger text-[12px] font-bold text-white hover:bg-danger/90"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) bg-danger text-[12px] font-bold text-white hover:bg-danger/90"
             onClick={applyRevokeAll}
             loading={revokeAll.isMutating}
           >

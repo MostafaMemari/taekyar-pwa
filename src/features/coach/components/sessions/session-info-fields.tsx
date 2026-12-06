@@ -67,7 +67,7 @@ export function SessionInfoFields({ control, clubLocked, initialClubId, nameErro
       </AuthField>
 
       {presetLabel || clubLocked ? (
-        <p className="rounded-xl bg-info-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-info-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
           {clubLocked
             ? "باشگاه کلاس پس از ساخت تغییر نمی کند؛ برای جابه جایی کلاس، یک کلاس در باشگاه دیگر بسازید"
             : `کلاس به باشگاه ${presetLabel} متصل می شود؛ افزودن هنرجو پس از ساخت کلاس انجام می شود`}

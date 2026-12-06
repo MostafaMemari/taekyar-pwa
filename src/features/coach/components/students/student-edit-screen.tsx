@@ -44,8 +44,8 @@ export function StudentEditScreen({ studentId }: { studentId: string }) {
     return (
       <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
         <CoachPageHeader title="ویرایش اطلاعات هنرجو" backHref={`/coach/students/${studentId}`} />
-        <Skeleton className="mt-4 h-64 rounded-2xl" />
-        <Skeleton className="mt-4 h-72 rounded-2xl" />
+        <Skeleton className="mt-4 h-64 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-72 rounded-[var(--ui-card-radius)]" />
       </main>
     );
   }

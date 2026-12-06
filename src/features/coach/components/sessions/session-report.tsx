@@ -102,7 +102,7 @@ export function SessionReport({
         </Card>
 
         {marked === 0 ? (
-          <Alert className="rounded-xl border-none bg-info-soft/60 p-3 text-start">
+          <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
             <Info className="text-info" aria-hidden="true" />
             <AlertDescription className="text-[12px] leading-5 text-ink-muted">
               برای این تاریخ هنوز حضور و غیابی ثبت نشده است
@@ -110,7 +110,7 @@ export function SessionReport({
             <Button
               variant="brand"
               size="sm"
-              className="mt-2 rounded-lg text-[12px] font-semibold"
+              className="mt-2 rounded-(--ui-control-radius) text-[12px] font-semibold"
               render={<Link href={`/coach/sessions/${session.id}/attendance?date=${date}`} />}
               nativeButton={false}
             >
@@ -152,7 +152,7 @@ export function SessionReport({
         <div className="flex items-center gap-2">
           <Button
             variant="brand"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
             render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
             nativeButton={false}
           >
@@ -161,7 +161,7 @@ export function SessionReport({
           </Button>
           <Button
             variant="outline"
-            className="h-11 flex-1 rounded-xl"
+            className="h-11 flex-1 rounded-(--ui-control-radius)"
             render={<Link href={`/coach/sessions/${session.id}`} />}
             nativeButton={false}
           >

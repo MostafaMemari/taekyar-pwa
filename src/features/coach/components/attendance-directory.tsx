@@ -49,7 +49,7 @@ export function AttendanceDirectory() {
           {isReady && visible.length === 0 ? (
             <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
               <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <ClipboardCheck aria-hidden="true" />
                 </EmptyMedia>
                 <EmptyTitle className="text-[14px] font-extrabold text-ink">کلاس فعالی برای ثبت حضور نیست</EmptyTitle>

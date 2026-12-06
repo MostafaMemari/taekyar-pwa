@@ -65,7 +65,7 @@ export function FeeDebtorsFiltersSheet({
               <ToggleGroupItem
                 key={option.value}
                 value={option.value}
-                className="h-9 rounded-xl px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="h-9 rounded-[var(--ui-control-radius)] px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
               >
                 {option.label}
               </ToggleGroupItem>
@@ -92,7 +92,7 @@ export function FeeDebtorsFiltersSheet({
               <ToggleGroupItem
                 key={option.value}
                 value={option.value}
-                className="h-9 rounded-xl px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="h-9 rounded-[var(--ui-control-radius)] px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
               >
                 {option.label}
               </ToggleGroupItem>
@@ -132,7 +132,7 @@ export function FeeDebtorsFiltersSheet({
               <ToggleGroupItem
                 key={option.value}
                 value={option.value}
-                className="h-9 rounded-xl px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="h-9 rounded-[var(--ui-control-radius)] px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
               >
                 {option.label}
               </ToggleGroupItem>
@@ -153,7 +153,7 @@ export function FeeDebtorsFiltersSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
           onClick={() => onOpenChange(false)}
         >
           نمایش نتایج

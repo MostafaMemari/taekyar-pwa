@@ -75,7 +75,7 @@ export function SessionsFiltersSheet({
                 <ToggleGroupItem
                   key={value}
                   value={value}
-                  className="h-9 rounded-xl text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-9 rounded-[var(--ui-control-radius)] text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {SESSION_STATUS_META[value]}
                 </ToggleGroupItem>
@@ -102,7 +102,7 @@ export function SessionsFiltersSheet({
                 <ToggleGroupItem
                   key={item.id || "all"}
                   value={item.id}
-                  className="h-9 gap-1 rounded-xl px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {item.name}
                 </ToggleGroupItem>
@@ -127,7 +127,7 @@ export function SessionsFiltersSheet({
                 <ToggleGroupItem
                   key={day}
                   value={day}
-                  className="h-9 rounded-xl text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-9 rounded-[var(--ui-control-radius)] text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {WEEK_DAY_META[day].label}
                 </ToggleGroupItem>
@@ -149,7 +149,7 @@ export function SessionsFiltersSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
           onClick={() => onOpenChange(false)}
         >
           {resultCount === undefined ? "نمایش نتایج" : `نمایش ${toPersianDigits(String(resultCount))} کلاس`}
