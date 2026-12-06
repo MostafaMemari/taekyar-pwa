@@ -2,8 +2,8 @@
 
 import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionHeading } from "@/features/coach/components/section-heading";
-import type { StudentAttendance } from "@/features/coach/lib/attendance-api";
-import type { StudentDetailRecord } from "@/features/coach/lib/student-api";
+import type { StudentAttendance, StudentDetailRecord } from "@/features/coach/types";
+
 import { apiErrorMessage } from "@/lib/api/client";
 import { StudentAttendancePanel } from "./student-attendance-panel";
 import { StudentAttendanceTrend } from "./student-attendance-trend";

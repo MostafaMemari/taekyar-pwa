@@ -1,19 +1,7 @@
 import { authRequestWithMeta } from "@/features/auth/api";
-import type { Gender } from "@/features/coach/lib/coach-data";
+import type { BeltExamRecord } from "@/features/coach/types";
 import { toLatinDigits } from "@/lib/digits";
 import { todayJalali, toGregorianDate } from "@/lib/jalali";
-
-export type BeltExamRecord = {
-  id: string;
-  name: string;
-  examNumber: number;
-  description: string | null;
-  eventDate: string;
-  registerDate: string;
-  genders: Gender[];
-  eventPlaces: string[];
-  belts?: { id: string; name: string; level: number }[];
-};
 
 export const BELT_EXAMS_PAGE_SIZE = 100;
 

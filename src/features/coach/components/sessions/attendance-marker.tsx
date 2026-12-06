@@ -16,15 +16,9 @@ import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendance, useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
 import { useSaveAttendance } from "@/features/coach/hooks/use-attendance-mutations";
 import { useSession } from "@/features/coach/hooks/use-sessions";
-import type { AttendanceItem } from "@/features/coach/lib/attendance-api";
-import {
-  nextSessionDate,
-  previousSessionDate,
-  snapToSessionDate,
-  WEEK_DAY_META,
-  type WeekDay,
-  weekDayOfDate,
-} from "@/features/coach/lib/coach-data";
+import { nextSessionDate, previousSessionDate, snapToSessionDate, WEEK_DAY_META, weekDayOfDate } from "@/features/coach/lib/coach-data";
+import type { AttendanceItem, WeekDay } from "@/features/coach/types";
+
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";

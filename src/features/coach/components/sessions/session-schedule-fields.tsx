@@ -6,9 +6,9 @@ import { AuthField } from "@/components/shared/auth-field";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import type { WeekDay } from "@/features/coach/lib/coach-data";
 import type { SessionFormValues } from "@/features/coach/lib/session-form-model";
 import { SESSION_DAY_OPTIONS } from "@/features/coach/lib/session-form-options";
+import type { WeekDay } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 
 type FieldsProps = {

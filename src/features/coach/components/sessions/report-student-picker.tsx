@@ -6,8 +6,9 @@ import { useState } from "react";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import type { ClassAttendanceEntry } from "@/features/coach/lib/attendance-api";
-import { ATTENDANCE_META, type AttendanceStatus } from "@/features/coach/lib/coach-data";
+import { ATTENDANCE_META } from "@/features/coach/lib/coach-data";
+import type { AttendanceStatus, ClassAttendanceEntry } from "@/features/coach/types";
+
 import { toPersianDigits } from "@/lib/digits";
 
 export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry[] }) {

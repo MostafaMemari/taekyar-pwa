@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
-import type { FeeMonth } from "@/features/coach/lib/fee-api";
+import type { ClubRecord, FeeMonth } from "@/features/coach/types";
+
 import { FeePaymentForm } from "./fee-payment-form";
 import { StudentPickerList } from "./student-picker-list";
 
@@ -40,9 +40,7 @@ export function FeePaymentSheet({
       subtitle={view === "form" ? subtitle : undefined}
       description={view === "student" ? "هنرجوی فعال این باشگاه را انتخاب کنید" : "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود"}
     >
-
       <div className={view === "form" ? "" : "hidden"}>
-
         <FeePaymentForm
           key={initialStudentId ?? "none"}
           clubId={clubId}

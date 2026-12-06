@@ -24,10 +24,10 @@ import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentSessions } from "@/features/coach/hooks/use-sessions";
-import type { ClubMembershipRecord, ClubRecord } from "@/features/coach/lib/club-api";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import { clubBillingWindow, feeMonthOfDate, feeMonthOfValue } from "@/features/coach/lib/fee-api";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord, ClubMembershipRecord, ClubRecord } from "@/features/coach/types";
+
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliMonth } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
@@ -113,7 +113,12 @@ function MembershipCard({
       <div className="mt-3 grid grid-cols-2 gap-2">
         {membership.isActive ? (
           <>
-            <Button type="button" variant="outline" className="h-10 w-full rounded-(--ui-control-radius) text-[12px] font-bold" onClick={onEnroll}>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-10 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+              onClick={onEnroll}
+            >
               ثبت نام در کلاس
             </Button>
             <Button
@@ -333,7 +338,12 @@ export function StudentMembershipsPanel({
         </section>
       ) : null}
 
-      <Button type="button" variant="outline" className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-semibold" onClick={() => setAddOpen(true)}>
+      <Button
+        type="button"
+        variant="outline"
+        className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-semibold"
+        onClick={() => setAddOpen(true)}
+      >
         افزودن به باشگاه
       </Button>
 

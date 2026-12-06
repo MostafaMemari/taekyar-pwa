@@ -9,7 +9,7 @@ import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
 import { useWeightClassSuggestion } from "@/features/coach/hooks/use-weight-class";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
-import type { AgeCategoryRecord, StudentDetailRecord } from "@/features/coach/lib/student-api";
+import type { AgeCategoryRecord, StudentDetailRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { PROVINCES } from "@/lib/provinces";
@@ -34,8 +34,7 @@ function NationalCodeRow({ nationalCode }: { nationalCode: string }) {
       setCopied(true);
       toast.success("کد ملی کپی شد");
       setTimeout(() => setCopied(false), 1500);
-    } catch {
-    }
+    } catch {}
   };
 
   return (

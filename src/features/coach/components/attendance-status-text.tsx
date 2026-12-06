@@ -1,4 +1,5 @@
-import { ATTENDANCE_META, type AttendanceStatus } from "@/features/coach/lib/coach-data";
+import { ATTENDANCE_META } from "@/features/coach/lib/coach-data";
+import type { AttendanceStatus } from "@/features/coach/types";
 import { cn } from "@/lib/utils";
 
 export function AttendanceStatusText({ status, className }: { status: AttendanceStatus; className?: string }) {

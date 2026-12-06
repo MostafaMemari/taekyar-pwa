@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { CoachActionMenu } from "@/features/coach/components/coach-action-menu";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useChangeClubStatus, useDeleteClub } from "@/features/coach/hooks/use-club-mutations";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
+import type { ClubRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 
 export function ClubDetailActions({

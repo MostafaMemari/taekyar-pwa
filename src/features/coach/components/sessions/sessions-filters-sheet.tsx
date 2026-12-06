@@ -6,9 +6,9 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
 import { WEEK_DAY_META, WEEK_DAY_ORDER } from "@/features/coach/lib/coach-data";
 import { SESSION_FILTER_STATUSES, SESSION_STATUS_META, type SessionFilterStatus } from "@/features/coach/lib/sessions-filters";
+import type { ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 
 function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {

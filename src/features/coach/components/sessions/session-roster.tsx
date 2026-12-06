@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { AttendanceStatusText } from "@/features/coach/components/attendance-status-text";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
-import type { AttendanceStatus } from "@/features/coach/lib/coach-data";
+import type { AttendanceStatus } from "@/features/coach/types";
 import { cn } from "@/lib/utils";
 
 type RosterEntry = { studentId: string; name: string; status?: AttendanceStatus; note?: string; subline?: string };

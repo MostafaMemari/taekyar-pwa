@@ -1,61 +1,18 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
-import type { AttendanceStatus } from "@/features/coach/lib/coach-data";
-import type { StudentFeeStatus } from "@/features/coach/lib/students-options";
+import type {
+  AbsentStudentRecord,
+  AbsentStudentsQuery,
+  AttendanceRecord,
+  ClassAttendanceEntry,
+  SaveAttendanceInput,
+  StudentAttendance,
+  StudentAttendanceEntry,
+  StudentAttendanceSummaryRecord,
+} from "@/features/coach/types";
+
 import type { PagerMeta } from "@/lib/api/client";
 
-export type AttendanceRecord = {
-  id: string;
-  classSessionId: string;
-  studentId: string;
-  sessionDate: string;
-  status: AttendanceStatus;
-  note: string | null;
-};
-
-export type ClassAttendanceEntry = {
-  id: string;
-  classSessionId: string;
-  studentId: string;
-  student: { id: string; fullName: string };
-  attendance: AttendanceRecord | null;
-  isGuest: boolean;
-};
-
-export type AttendanceItem = {
-  studentId: string;
-  status: AttendanceStatus;
-  note: string | null;
-};
-
-export type SaveAttendanceInput = {
-  sessionDate: string;
-  items: AttendanceItem[];
-};
-
 type SaveAttendanceResponse = { attendance: AttendanceRecord[] };
-
-export type StudentAttendanceSummaryRecord = { total: number; present: number; late: number; absent: number; excused: number };
-
-export type StudentAttendanceEntry = {
-  id: string;
-  studentId: string;
-  sessionDate: string;
-  status: AttendanceStatus;
-  note: string | null;
-  classSession: { id: string; name: string; club: { id: string; name: string } };
-};
-
-export type StudentAttendance = { counts: StudentAttendanceSummaryRecord; records: StudentAttendanceEntry[] };
-
-export type AbsentStudentsQuery = { minAbsences: number; clubId?: string | null };
-
-export type AbsentStudentRecord = {
-  studentId: string;
-  fullName: string;
-  absentCount: number;
-  clubName: string | null;
-  feeStatus: StudentFeeStatus | null;
-};
 
 export function fetchClassAttendance(classSessionId: string, date: string): Promise<ClassAttendanceEntry[]> {
   return authRequest<ClassAttendanceEntry[]>(`attendance/class/${classSessionId}/daily?date=${date}`);

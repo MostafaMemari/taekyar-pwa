@@ -2,8 +2,8 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Card } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { SectionHeading } from "@/features/coach/components/section-heading";
-import type { StudentAttendanceEntry } from "@/features/coach/lib/attendance-api";
 import { ATTENDANCE_META } from "@/features/coach/lib/coach-data";
+import type { StudentAttendanceEntry } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliMonth, toJalaliMonthName } from "@/lib/jalali";
 

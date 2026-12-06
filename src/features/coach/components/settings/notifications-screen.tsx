@@ -12,7 +12,7 @@ import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { useMarkAllNotificationsRead, useMarkNotificationRead } from "@/features/coach/hooks/use-notification-mutations";
 import { useNotifications } from "@/features/coach/hooks/use-notifications";
-import type { NotificationRecord, NotificationType } from "@/features/coach/lib/notification-api";
+import type { NotificationRecord, NotificationType } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";

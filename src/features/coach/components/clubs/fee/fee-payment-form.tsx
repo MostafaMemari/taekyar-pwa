@@ -15,15 +15,9 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useClubFeeRates, useStudentFee } from "@/features/coach/hooks/use-fee";
 import { useRecordFeePayment, useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
-import {
-  clampFeeMonth,
-  currentFeeMonth,
-  type FeeMonth,
-  feeMonthIndex,
-  feeMonthOfDate,
-  rateAmountForMonth,
-} from "@/features/coach/lib/fee-api";
+import { clampFeeMonth, currentFeeMonth, feeMonthIndex, feeMonthOfDate, rateAmountForMonth } from "@/features/coach/lib/fee-api";
+import type { ClubRecord, FeeMonth } from "@/features/coach/types";
+
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { cn } from "@/lib/utils";
@@ -210,7 +204,10 @@ export function FeePaymentForm({
                 />
               </AuthField>
               {saveFee.error ? (
-                <p role="alert" className="rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger">
+                <p
+                  role="alert"
+                  className="rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger"
+                >
                   {apiErrorMessage(saveFee.error)}
                 </p>
               ) : null}
@@ -293,7 +290,11 @@ export function FeePaymentForm({
                   { value: "settled", label: "تسویه شده" },
                   { value: "partial", label: "پرداخت ناقص" },
                 ].map((option) => (
-                  <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
+                  <ToggleGroupItem
+                    key={option.value}
+                    value={option.value}
+                    className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold"
+                  >
                     {option.label}
                   </ToggleGroupItem>
                 ))}

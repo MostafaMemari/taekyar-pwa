@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import useSWRInfinite from "swr/infinite";
-import { fetchStudents, STUDENTS_PAGE_SIZE, type StudentFeedQuery } from "@/features/coach/lib/student-api";
+import { fetchStudents, STUDENTS_PAGE_SIZE } from "@/features/coach/lib/student-api";
+import type { StudentFeedQuery } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 export function useStudentsFeed(query: StudentFeedQuery) {

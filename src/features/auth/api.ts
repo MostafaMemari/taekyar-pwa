@@ -1,49 +1,12 @@
 import type { Options } from "ky";
 import type { CoachSignupValues, StudentSignupForm } from "@/features/auth/schemas";
 import { clearSession, getAccessToken, type SessionRole, saveSession, setAccessToken } from "@/features/auth/session";
+import type { CoachSignupData, CompleteStudentProfileData, StudentSignupData, TokenResponse, VerifyOtpResult } from "@/features/auth/types";
 import { clearDataCache } from "@/lib/api/cache";
 import { ApiError, apiRequest, apiRequestWithMeta, type PagerMeta } from "@/lib/api/client";
 import { toGregorianDate } from "@/lib/jalali";
 
-export type StudentSignupData = {
-  fullName: string;
-  nationalCode: string;
-  gender: string;
-  province: string;
-  birthDate: string;
-  belt: string;
-  beltDate: string;
-  height?: number;
-  weight?: number;
-};
-
-export type CoachSignupData = {
-  fullName: string;
-  nationalCode: string;
-  gender: string;
-  province: string;
-  birthDate?: string;
-  belt?: string;
-};
-
-export type CompleteStudentProfileData = {
-  fullName: string;
-  nationalCode: string;
-  gender: string;
-  birthDate?: string;
-  fatherName?: string;
-  phoneNumber?: string;
-};
-
-type TokenResponse = { accessToken: string };
 type RefreshResult = TokenResponse & { userId: string; type: SessionRole };
-
-export type VerifyOtpResult = TokenResponse & {
-  userId: string;
-  type: SessionRole;
-  student?: { id?: string };
-  coach?: { id?: string };
-};
 
 export function requestLoginOtp(mobile: string) {
   return apiRequest<Record<string, never>>("auth/login", { method: "post", json: { mobile } });

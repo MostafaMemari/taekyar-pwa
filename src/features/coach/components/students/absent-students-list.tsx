@@ -17,7 +17,8 @@ import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useAbsentStudents } from "@/features/coach/hooks/use-attendance";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
-import { STUDENT_FEE_STATUSES, type StudentFeeStatus } from "@/features/coach/lib/students-options";
+import { STUDENT_FEE_STATUSES } from "@/features/coach/lib/students-options";
+import type { StudentFeeStatus } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { AbsentStudentsFiltersSheet } from "./absent-filters-sheet";
@@ -89,7 +90,11 @@ export function AbsentStudentsList() {
           className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
           {THRESHOLDS.map((threshold) => (
-            <ToggleGroupItem key={threshold} value={String(threshold)} className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
+            <ToggleGroupItem
+              key={threshold}
+              value={String(threshold)}
+              className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold"
+            >
               {toPersianDigits(String(threshold))}+
             </ToggleGroupItem>
           ))}

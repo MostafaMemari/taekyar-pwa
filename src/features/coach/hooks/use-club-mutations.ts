@@ -2,8 +2,6 @@ import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
 import {
   addStudentToClub,
-  type ClubInput,
-  type ClubRecord,
   changeClubMemberStatus,
   changeClubStatus,
   createClub,
@@ -12,7 +10,8 @@ import {
   setClubBillingStart,
   updateClub,
 } from "@/features/coach/lib/club-api";
-import type { FeeMonth } from "@/features/coach/lib/fee-api";
+import type { ClubInput, ClubRecord, FeeMonth } from "@/features/coach/types";
+
 import { revalidateResource } from "@/lib/api/swr";
 
 const revalidateClubs = () => mutate((key) => Array.isArray(key) && key[0] === "club");

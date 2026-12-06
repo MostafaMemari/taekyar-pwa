@@ -14,9 +14,10 @@ import { Segmented } from "@/components/shared/segmented";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
-import { type CompleteStudentProfileData, completeStudentProfile } from "@/features/auth/api";
+import { completeStudentProfile } from "@/features/auth/api";
 import { type CompleteProfileValues, completeProfileSchema } from "@/features/auth/schemas";
 import { clearSession, getAccessToken } from "@/features/auth/session";
+import type { CompleteStudentProfileData } from "@/features/auth/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
 import { toGregorianDate } from "@/lib/jalali";
@@ -224,10 +225,20 @@ export function CompleteProfileForm() {
 
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur">
           <div className="mx-auto flex w-full max-w-md items-center gap-3">
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" loading={isSubmitting}>
+            <Button
+              type="submit"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              loading={isSubmitting}
+            >
               <span>{isSubmitting ? "در حال ذخیره..." : "ذخیره اطلاعات"}</span>
             </Button>
-            <Button variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" render={<Link href="/student" />} nativeButton={false}>
+            <Button
+              variant="outline"
+              className="h-11 flex-1 rounded-(--ui-control-radius)"
+              render={<Link href="/student" />}
+              nativeButton={false}
+            >
               انصراف
             </Button>
           </div>

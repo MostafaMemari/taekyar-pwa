@@ -2,7 +2,8 @@
 
 import { CalendarDays, CalendarRange } from "lucide-react";
 import { AuthSelect } from "@/components/shared/auth-select";
-import { currentFeeMonth, type FeeMonth, feeMonthIndex } from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthIndex } from "@/features/coach/lib/fee-api";
+import type { FeeMonth } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { JALALI_MONTHS } from "@/lib/jalali";
 

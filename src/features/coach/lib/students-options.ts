@@ -11,7 +11,7 @@ import {
   ShieldX,
   Type,
 } from "lucide-react";
-import type { AgeCategoryRecord, StudentBeltAssignment } from "@/features/coach/lib/student-api";
+import type { AgeCategoryRecord, StudentBeltAssignment, StudentFeeStatus, StudentInsuranceStatus } from "@/features/coach/types";
 import { digitsOnly } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { type StudentBeltKey, studentBeltLabel } from "@/lib/student-belts";
@@ -22,8 +22,6 @@ export function examBeltRangeOf(belts: { name: string; level: number }[] | undef
   const first = studentBeltLabel(beltKeyOf(sorted[0].name));
   return sorted.length === 1 ? first : `${first} تا ${studentBeltLabel(beltKeyOf(sorted[sorted.length - 1].name))}`;
 }
-
-export type StudentInsuranceStatus = "valid" | "expiring" | "expired" | "none";
 
 export const INSURANCE_STATUSES = ["valid", "expiring", "expired", "none"] as const;
 
@@ -36,8 +34,6 @@ export const INSURANCE_META: Record<
   expired: { label: "بیمه منقضی", shortLabel: "منقضی", tone: "danger", icon: ShieldX, tile: "bg-danger-soft text-danger" },
   none: { label: "بدون بیمه", shortLabel: "بدون بیمه", tone: "neutral", icon: ShieldOff, tile: "bg-muted text-ink-muted" },
 };
-
-export type StudentFeeStatus = "PAID" | "OWED";
 
 export const STUDENT_FEE_STATUSES = ["PAID", "OWED"] as const;
 

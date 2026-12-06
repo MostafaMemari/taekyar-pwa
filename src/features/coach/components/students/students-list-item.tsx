@@ -3,7 +3,6 @@ import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Card } from "@/components/ui/card";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/lib/student-api";
 import {
   AGE_CATEGORY_LABELS,
   ageCategoryOf,
@@ -12,6 +11,7 @@ import {
   INSURANCE_META,
   insuranceStatusOf,
 } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";

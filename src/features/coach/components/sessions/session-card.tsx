@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 

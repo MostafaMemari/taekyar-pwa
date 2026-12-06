@@ -4,7 +4,7 @@ import { SearchX, Users } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/lib/student-api";
+import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { StudentQuickSheet } from "./student-quick-sheet";
 import { StudentsListItem } from "./students-list-item";
 

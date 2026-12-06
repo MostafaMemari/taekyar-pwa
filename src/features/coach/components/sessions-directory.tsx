@@ -16,8 +16,9 @@ import { SessionSaveSheet } from "@/features/coach/components/sessions/session-s
 import { SessionsFiltersSheet } from "@/features/coach/components/sessions/sessions-filters-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
-import { activeClubIds, type WeekDay, weekDayLabels } from "@/features/coach/lib/coach-data";
+import { activeClubIds, weekDayLabels } from "@/features/coach/lib/coach-data";
 import { activeSessionFilterCount, sessionFilterParsers } from "@/features/coach/lib/sessions-filters";
+import type { WeekDay } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";

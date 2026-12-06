@@ -10,8 +10,8 @@ import {
   fetchStudentSessions,
   SESSION_STUDENTS_PAGE_SIZE,
   SESSIONS_PAGE_SIZE,
-  type SessionStudentRow,
 } from "@/features/coach/lib/session-api";
+import type { SessionStudentRow } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 const sessionKeys = {

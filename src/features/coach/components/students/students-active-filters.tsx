@@ -7,9 +7,8 @@ import {
   FEE_META,
   INSURANCE_META,
   type StudentBeltApiName,
-  type StudentFeeStatus,
-  type StudentInsuranceStatus,
 } from "@/features/coach/lib/students-options";
+import type { StudentFeeStatus, StudentInsuranceStatus } from "@/features/coach/types";
 import { getStudentBeltMeta } from "@/lib/student-belts";
 
 function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {

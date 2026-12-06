@@ -11,7 +11,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
 import { AGE_CATEGORY_LABELS, type AgeCategoryName } from "@/features/coach/lib/students-options";
-import { calculateWeightClass, type WeightClassCalculation } from "@/features/coach/lib/weight-api";
+import { calculateWeightClass } from "@/features/coach/lib/weight-api";
+import type { WeightClassCalculation } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { decimalOnly, toPersianDigits } from "@/lib/digits";
 
@@ -119,7 +120,9 @@ export function WeightClassTool() {
               </p>
             </div>
           ) : miss ? (
-            <p className="rounded-(--ui-control-radius) bg-danger-soft/60 px-3 py-2.5 text-center text-[12px] font-semibold text-danger">{miss}</p>
+            <p className="rounded-(--ui-control-radius) bg-danger-soft/60 px-3 py-2.5 text-center text-[12px] font-semibold text-danger">
+              {miss}
+            </p>
           ) : null}
         </form>
       )}

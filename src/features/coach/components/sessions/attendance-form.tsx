@@ -7,8 +7,9 @@ import { ActionDock } from "@/features/coach/components/action-dock";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useRemoveAttendance } from "@/features/coach/hooks/use-attendance-mutations";
-import type { AttendanceItem, ClassAttendanceEntry } from "@/features/coach/lib/attendance-api";
-import { ATTENDANCE_META, type AttendanceStatus } from "@/features/coach/lib/coach-data";
+import { ATTENDANCE_META } from "@/features/coach/lib/coach-data";
+import type { AttendanceItem, AttendanceStatus, ClassAttendanceEntry } from "@/features/coach/types";
+
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { AttendanceGuestSheet } from "./attendance-guest-sheet";
@@ -124,7 +125,12 @@ export function AttendanceForm({
             ))}
           </div>
         </div>
-        <Button type="button" variant="outline" className="h-9 shrink-0 rounded-(--ui-control-radius) px-3 text-[12px] font-semibold" onClick={markAllPresent}>
+        <Button
+          type="button"
+          variant="outline"
+          className="h-9 shrink-0 rounded-(--ui-control-radius) px-3 text-[12px] font-semibold"
+          onClick={markAllPresent}
+        >
           <Check data-icon="inline-start" aria-hidden="true" />
           همه حاضر
         </Button>
@@ -170,7 +176,10 @@ export function AttendanceForm({
 
       <ActionDock>
         {error || removeError ? (
-          <p role="alert" className="mb-2 rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger">
+          <p
+            role="alert"
+            className="mb-2 rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger"
+          >
             {error || removeError}
           </p>
         ) : null}

@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useExamStudents } from "@/features/coach/hooks/use-exam-students";
-import type { StudentFeedQuery } from "@/features/coach/lib/student-api";
 import { membershipChargeOf } from "@/features/coach/lib/students-options";
+import type { StudentFeedQuery } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 
 const COUNT_OPTIONS: (number | null)[] = [10, 25, 50, 100, null];

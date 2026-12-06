@@ -13,7 +13,6 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClubs, useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { currentFeeMonth } from "@/features/coach/lib/fee-api";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/lib/student-api";
 import {
   AGE_CATEGORY_LABELS,
   ageCategoryOf,
@@ -22,6 +21,7 @@ import {
   insuranceStatusOf,
   membershipChargeOf,
 } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
@@ -143,8 +143,7 @@ export function StudentQuickSheet({
       setCopied(true);
       toast.success("کد ملی کپی شد");
       setTimeout(() => setCopied(false), 1500);
-    } catch {
-    }
+    } catch {}
   };
 
   return (
@@ -162,7 +161,6 @@ export function StudentQuickSheet({
       subtitle={view === "info" ? (student?.userId ? "حساب کاربری متصل" : "حساب کاربری ندارد") : undefined}
       description={view === "info" ? "اطلاعات پرونده هنرجو" : VIEW_META[view].description}
     >
-
       <div key={`${view}:${enrollClubId ?? ""}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         {view === "insurance" && student ? (
           <StudentInsuranceForm studentId={student.id} hasInsurance={Boolean(student.sportsInsuranceDate)} onDone={() => setView("info")} />

@@ -1,16 +1,8 @@
 import { useEffect } from "react";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
-import {
-  type FeeDebtorFilters,
-  type FeeDebtors,
-  type FeePaymentRecord,
-  fetchClubFee,
-  fetchClubFeeRates,
-  fetchFeeDebtors,
-  fetchFeePayments,
-  fetchStudentFee,
-} from "@/features/coach/lib/fee-api";
+import { fetchClubFee, fetchClubFeeRates, fetchFeeDebtors, fetchFeePayments, fetchStudentFee } from "@/features/coach/lib/fee-api";
+import type { FeeDebtorFilters, FeeDebtors, FeePaymentRecord } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 export function useClubFee(clubId: string) {

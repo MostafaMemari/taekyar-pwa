@@ -1,17 +1,5 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
-
-export type AccountSession = {
-  id: string;
-  deviceId: string | null;
-  deviceName: string | null;
-  platform: string | null;
-  ipAddress: string | null;
-  userAgent: string | null;
-  expiresAt: string;
-  lastUsedAt: string;
-  revokedAt: string | null;
-  createdAt: string;
-};
+import type { AccountSession } from "@/features/coach/types";
 
 export const ACCOUNT_SESSIONS_PAGE_SIZE = 50;
 

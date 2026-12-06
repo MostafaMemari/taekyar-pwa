@@ -1,13 +1,6 @@
 import useSWRMutation from "swr/mutation";
-import {
-  cancelFeePayment,
-  type FeeMonth,
-  type RecordFeePaymentInput,
-  recordFeePayment,
-  refundFeePayment,
-  saveClubFee,
-  setFeeSettlement,
-} from "@/features/coach/lib/fee-api";
+import { cancelFeePayment, recordFeePayment, refundFeePayment, saveClubFee, setFeeSettlement } from "@/features/coach/lib/fee-api";
+import type { FeeMonth, RecordFeePaymentInput } from "@/features/coach/types";
 import { revalidateResource } from "@/lib/api/swr";
 
 const revalidateFees = () => revalidateResource("fee");

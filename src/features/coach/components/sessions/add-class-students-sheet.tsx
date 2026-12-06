@@ -15,7 +15,7 @@ import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel
 import { StudentPickerRow } from "@/features/coach/components/student-picker-row";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
-import type { Gender } from "@/features/coach/lib/coach-data";
+import type { Gender } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 

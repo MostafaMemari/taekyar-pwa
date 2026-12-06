@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { CoachActionMenu } from "@/features/coach/components/coach-action-menu";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useChangeSessionStatus, useDeleteSession } from "@/features/coach/hooks/use-session-mutations";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 
 export function SessionDetailActions({

@@ -13,7 +13,6 @@ import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useCreateStudent, useUpdateStudent } from "@/features/coach/hooks/use-student-mutations";
 import { clubBillingWindow, feeMonthOfValue } from "@/features/coach/lib/fee-api";
-import type { StudentDetailRecord } from "@/features/coach/lib/student-api";
 import {
   emptyStudentForm,
   type StudentFormValues,
@@ -23,6 +22,7 @@ import {
   studentFormToInput,
   studentFormToUpdateInput,
 } from "@/features/coach/lib/student-form-model";
+import type { StudentDetailRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { StudentEnrollFields } from "./student-enroll-fields";
 import { StudentMembershipField } from "./student-membership-field";

@@ -7,7 +7,7 @@ import { toast } from "@/components/ding-toaster";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
 import { useFederationImportJob } from "@/features/admin/hooks/use-federation-mutations";
-import type { FederationImportStatus } from "@/features/admin/lib/admin-api";
+import type { FederationImportStatus } from "@/features/admin/types";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";

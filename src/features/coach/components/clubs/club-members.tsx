@@ -17,7 +17,7 @@ import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useChangeClubMemberStatus, useRemoveClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembersFeed } from "@/features/coach/hooks/use-clubs";
-import type { ClubMemberRecord } from "@/features/coach/lib/club-api";
+import type { ClubMemberRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliDate } from "@/lib/jalali";
 

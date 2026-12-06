@@ -1,6 +1,7 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
-import { type CoachProfileInput, updateCoachProfile, uploadCoachImage } from "@/features/coach/lib/coach-profile-api";
+import { updateCoachProfile, uploadCoachImage } from "@/features/coach/lib/coach-profile-api";
+import type { CoachProfileInput } from "@/features/coach/types";
 
 const revalidateCoach = () => mutate((key) => Array.isArray(key) && key[0] === "coach");
 

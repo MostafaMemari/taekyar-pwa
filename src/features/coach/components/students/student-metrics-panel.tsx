@@ -16,7 +16,7 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useStudentMetrics } from "@/features/coach/hooks/use-student-metrics";
 import { useAddStudentMetrics } from "@/features/coach/hooks/use-student-mutations";
-import type { StudentMetricRecord } from "@/features/coach/lib/student-api";
+import type { StudentMetricRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
 
@@ -231,7 +231,12 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
 
         {saved ? <p className="mt-2 text-[12px] font-bold text-success">اندازه گیری جدید ثبت شد</p> : null}
 
-        <Button type="button" variant="outline" className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold" onClick={openForm}>
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+          onClick={openForm}
+        >
           ثبت اندازه گیری
         </Button>
       </Card>

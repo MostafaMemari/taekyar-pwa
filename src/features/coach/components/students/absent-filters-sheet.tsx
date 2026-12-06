@@ -6,8 +6,9 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
-import { FEE_META, STUDENT_FEE_STATUSES, type StudentFeeStatus } from "@/features/coach/lib/students-options";
+import { FEE_META, STUDENT_FEE_STATUSES } from "@/features/coach/lib/students-options";
+import type { ClubRecord, StudentFeeStatus } from "@/features/coach/types";
+
 import { toPersianDigits } from "@/lib/digits";
 
 function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {

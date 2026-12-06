@@ -15,11 +15,11 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useDeleteWeightClass, useSaveWeightClass } from "@/features/admin/hooks/use-weight-class-mutations";
-import type { WeightClassRecord } from "@/features/admin/lib/admin-api";
+import type { WeightClassRecord } from "@/features/admin/types";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
-import type { AgeCategoryRecord } from "@/features/coach/lib/student-api";
 import { AGE_CATEGORY_LABELS, type AgeCategoryName } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { decimalOnly, digitsOnly, toLatinDigits, toPersianDigits } from "@/lib/digits";
 
@@ -222,7 +222,11 @@ export function WeightClassSaveSheet({
                     className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {GENDER_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
+                      <ToggleGroupItem
+                        key={option.value}
+                        value={option.value}
+                        className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold"
+                      >
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -326,7 +330,11 @@ export function WeightClassSaveSheet({
                     className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {START_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold">
+                      <ToggleGroupItem
+                        key={option.value}
+                        value={option.value}
+                        className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold"
+                      >
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -350,7 +358,11 @@ export function WeightClassSaveSheet({
                     className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {END_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold">
+                      <ToggleGroupItem
+                        key={option.value}
+                        value={option.value}
+                        className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold"
+                      >
                         {option.label}
                       </ToggleGroupItem>
                     ))}

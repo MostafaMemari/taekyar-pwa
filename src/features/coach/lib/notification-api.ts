@@ -1,19 +1,7 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
+import type { NotificationRecord } from "@/features/coach/types";
 
 type UnreadCount = { message: string; unreadCount: number };
-
-export type NotificationType = "INSURANCE_EXPIRING" | "PHOTO_EXPIRING" | "BELT_UPGRADE_DUE" | "BELT_PROMOTION" | "GENERAL";
-
-export type NotificationRecord = {
-  id: string;
-  type: NotificationType;
-  title: string;
-  body: string;
-  isRead: boolean;
-  readAt: string | null;
-  sentAt: string;
-  createdAt: string;
-};
 
 export const NOTIFICATIONS_PAGE_SIZE = 100;
 

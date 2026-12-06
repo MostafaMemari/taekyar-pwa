@@ -16,7 +16,7 @@ import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useRevokeAccountSession, useRevokeAllAccountSessions } from "@/features/coach/hooks/use-account-session-mutations";
 import { useAccountSessions } from "@/features/coach/hooks/use-account-sessions";
-import type { AccountSession } from "@/features/coach/lib/account-session-api";
+import type { AccountSession } from "@/features/coach/types";
 import { clearDataCache } from "@/lib/api/cache";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";

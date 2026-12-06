@@ -1,23 +1,5 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
-import type { Gender, InvitationStatus } from "@/features/coach/lib/coach-data";
-
-export type InvitationStudent = {
-  id: string;
-  fullName: string;
-  nationalCode: string;
-  gender: Gender;
-  imageKey: string | null;
-};
-
-export type InvitationRecord = {
-  id: string;
-  studentId: string;
-  nationalCode: string;
-  status: InvitationStatus;
-  respondedAt: string | null;
-  createdAt: string;
-  student: InvitationStudent;
-};
+import type { InvitationRecord } from "@/features/coach/types";
 
 export const INVITATIONS_PAGE_SIZE = 100;
 

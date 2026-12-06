@@ -1,6 +1,7 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
-import { removeClassAttendance, type SaveAttendanceInput, saveClassAttendance } from "@/features/coach/lib/attendance-api";
+import { removeClassAttendance, saveClassAttendance } from "@/features/coach/lib/attendance-api";
+import type { SaveAttendanceInput } from "@/features/coach/types";
 
 const revalidateAttendance = () => mutate((key) => Array.isArray(key) && key[0] === "attendance");
 

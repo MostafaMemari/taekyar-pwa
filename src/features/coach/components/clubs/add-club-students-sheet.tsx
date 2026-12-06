@@ -18,8 +18,8 @@ import { useAddClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembers } from "@/features/coach/hooks/use-clubs";
 import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
-import type { Gender } from "@/features/coach/lib/coach-data";
 import { clubBillingWindow, feeMonthOfValue } from "@/features/coach/lib/fee-api";
+import type { Gender } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 

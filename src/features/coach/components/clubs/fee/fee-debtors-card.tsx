@@ -14,14 +14,8 @@ import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClub } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useFeeDebtors } from "@/features/coach/hooks/use-fee";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
-import {
-  currentFeeMonth,
-  type FeeDebtorFilters,
-  type FeeDebtorStatusFilter,
-  type FeeDebtors,
-  type FeeMonth,
-  feeMonthLabel,
-} from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthLabel } from "@/features/coach/lib/fee-api";
+import type { FeeDebtorFilters, FeeDebtorStatusFilter, FeeDebtors, FeeMonth } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { formatMoney, toPersianDigits } from "@/lib/digits";
 import { FeeDebtorsFiltersSheet } from "./fee-debtors-filters-sheet";

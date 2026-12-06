@@ -4,14 +4,8 @@ import { useEffect } from "react";
 import { AuthField } from "@/components/shared/auth-field";
 import { MonthPicker } from "@/components/shared/month-picker";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  clampFeeMonth,
-  currentFeeMonth,
-  type FeeMonth,
-  feeMonthIndex,
-  feeMonthOfValue,
-  feeRateFloorMonth,
-} from "@/features/coach/lib/fee-api";
+import { clampFeeMonth, currentFeeMonth, feeMonthIndex, feeMonthOfValue, feeRateFloorMonth } from "@/features/coach/lib/fee-api";
+import type { FeeMonth } from "@/features/coach/types";
 
 function toPickerValue(month: FeeMonth): string {
   return `${month.year}/${String(month.month).padStart(2, "0")}`;

@@ -3,14 +3,13 @@ import useSWRMutation from "swr/mutation";
 import { addStudentToClub } from "@/features/coach/lib/club-api";
 import {
   addStudentsToSession,
-  type ClassSessionRecord,
-  type CreateClassSessionInput,
   changeSessionStatus,
   createSession,
   deleteSession,
   removeStudentFromSession,
   updateSession,
 } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord, CreateClassSessionInput } from "@/features/coach/types";
 import { ApiError } from "@/lib/api/client";
 import { revalidateResource } from "@/lib/api/swr";
 

@@ -1,14 +1,13 @@
 import { type inferParserType, parseAsArrayOf, parseAsString, parseAsStringEnum } from "nuqs";
-import type { StudentFeedQuery } from "@/features/coach/lib/student-api";
 import {
   AGE_CATEGORY_NAMES,
   BELT_API_NAMES,
   INSURANCE_STATUSES,
   SORT_FIELDS,
   STUDENT_FEE_STATUSES,
-  type StudentFeeStatus,
   type StudentSortDirection,
 } from "@/features/coach/lib/students-options";
+import type { StudentFeedQuery, StudentFeeStatus } from "@/features/coach/types";
 
 export const studentFilterParsers = {
   q: parseAsString.withDefault(""),

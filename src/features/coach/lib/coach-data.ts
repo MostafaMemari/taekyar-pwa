@@ -1,11 +1,7 @@
 import { Check, Clock, X } from "lucide-react";
+import type { AttendanceStatus, Gender, WeekDay } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import type { StudentBeltKey } from "@/lib/student-belts";
-
-export type Gender = "MALE" | "FEMALE";
-export type AttendanceStatus = "PRESENT" | "LATE" | "ABSENT" | "EXCUSED";
-
-export type WeekDay = "SATURDAY" | "SUNDAY" | "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY";
 
 export const WEEK_DAY_ORDER: WeekDay[] = ["SATURDAY", "SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
 
@@ -75,8 +71,6 @@ export const ATTENDANCE_META: Record<AttendanceStatus, { label: string; tone: "s
     ABSENT: { label: "غایب", tone: "danger", color: "#ef4444" },
     EXCUSED: { label: "موجه", tone: "info", color: "#0ea5e9" },
   };
-
-export type InvitationStatus = "PENDING" | "CONFIRMED" | "REJECTED";
 
 export const INVITATION_STATUS_META = {
   PENDING: { label: "در انتظار", tone: "warning", icon: Clock },

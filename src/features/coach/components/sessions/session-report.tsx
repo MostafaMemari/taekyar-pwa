@@ -10,9 +10,9 @@ import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionTime } from "@/features/coach/components/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
-import type { ClassAttendanceEntry } from "@/features/coach/lib/attendance-api";
 import { type AttendanceCounts, attendanceRate, attendanceTotal } from "@/features/coach/lib/attendance-summary";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassAttendanceEntry, ClassSessionRecord } from "@/features/coach/types";
+
 import { toPersianDigits } from "@/lib/digits";
 import { todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
 import { ReportStudentPicker } from "./report-student-picker";

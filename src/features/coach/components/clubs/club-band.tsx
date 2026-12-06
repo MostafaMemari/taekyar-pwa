@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
+import type { ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 

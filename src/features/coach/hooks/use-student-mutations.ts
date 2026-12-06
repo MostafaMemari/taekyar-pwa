@@ -1,19 +1,17 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
 import {
-  type AssignBeltInput,
   addStudentMetrics,
   assignStudentBelt,
-  type CreateStudentInput,
   createStudent,
   deleteStudent,
   removeStudentInsurance,
   renewStudentInsurance,
   renewStudentMembershipYear,
-  type UpdateStudentInput,
   updateStudent,
   uploadStudentImage,
 } from "@/features/coach/lib/student-api";
+import type { AssignBeltInput, CreateStudentInput, UpdateStudentInput } from "@/features/coach/types";
 import { revalidateResource } from "@/lib/api/swr";
 
 const revalidateStudents = () => revalidateResource("student");

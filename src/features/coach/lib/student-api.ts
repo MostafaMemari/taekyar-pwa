@@ -1,102 +1,17 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
-import type { Gender } from "@/features/coach/lib/coach-data";
+import type {
+  AgeCategoryRecord,
+  AssignBeltInput,
+  BeltRecord,
+  CreateStudentInput,
+  StudentDetailRecord,
+  StudentMetricRecord,
+  StudentQuery,
+  StudentRecord,
+  StudentStats,
+  UpdateStudentInput,
+} from "@/features/coach/types";
 import type { PagerMeta } from "@/lib/api/client";
-
-export type StudentBeltRecord = {
-  id: string;
-  name: string;
-  level: number;
-};
-
-export type StudentBeltAssignment = { beltDate: string; nextBeltDate: string | null; belt: StudentBeltRecord };
-
-export type StudentMetricsRecord = { height: string | number | null; weight: string | number | null };
-
-export type StudentRecord = {
-  id: string;
-  userId: string | null;
-  fullName: string;
-  gender: Gender;
-  nationalCode: string;
-  birthDate: string | null;
-  sportsInsuranceDate: string | null;
-  membershipYear?: number | null;
-  feeStatus?: "PAID" | "OWED" | null;
-  currentBelt: StudentBeltAssignment | null;
-  metrics: StudentMetricsRecord[];
-};
-
-export type StudentDetailRecord = {
-  id: string;
-  userId: string | null;
-  fullName: string;
-  gender: Gender;
-  nationalCode: string;
-  birthDate: string | null;
-  sportsInsuranceDate: string | null;
-  fatherName: string | null;
-  phoneNumber: string | null;
-  landlineNumber: string | null;
-  province: string | null;
-  membershipYear: number | null;
-  expireImageDate: string | null;
-  imageKey: string | null;
-  createdAt: string;
-  currentBelt: StudentBeltAssignment | null;
-  height: string | null;
-  weight: string | null;
-};
-
-export type StudentQuery = {
-  page: number;
-  take: number;
-  search?: string;
-  belt?: string[];
-  ageCategory?: string[];
-  insurance?: string[];
-  beltExamId?: string;
-  clubId?: string[];
-  gender?: Gender;
-  excludeIds?: string[];
-  fee?: "PAID" | "OWED";
-  sortBy?: string;
-  sortDirection?: string;
-};
-
-export type StudentFeedQuery = Omit<StudentQuery, "page" | "take">;
-
-export type CreateStudentInput = {
-  fullName: string;
-  nationalCode: string;
-  gender?: Gender;
-  birthDate: string;
-  belt: string;
-  beltDate: string;
-  province?: string;
-  fatherName?: string;
-  phoneNumber?: string;
-  landlineNumber?: string;
-  membershipYear?: number;
-  height?: number;
-  weight?: number;
-};
-
-export type UpdateStudentInput = {
-  phoneNumber: string | null;
-  landlineNumber: string | null;
-  expireImageDate: string | null;
-};
-
-export type StudentInsuranceSummary = { valid: number; expiring: number; expired: number; none: number };
-
-export type StudentStats = { total: number; byInsurance: StudentInsuranceSummary; expiringDays: number; feePaid: number; feeOwed: number };
-
-export type AgeCategoryRecord = {
-  id: string;
-  name: string;
-  startDate: string;
-  endDate: string;
-};
 
 export const STUDENTS_PAGE_SIZE = 20;
 
@@ -148,8 +63,6 @@ export function addStudentMetrics(id: string, height: number, weight: number): P
   return authRequest<unknown>(`student/${id}/metrics`, { method: "post", json: { height, weight } }).then(() => undefined);
 }
 
-export type StudentMetricRecord = { id: string; height: string; weight: string; recordedAt: string };
-
 export function fetchStudentMetrics(id: string): Promise<StudentMetricRecord[]> {
   return authRequestWithMeta<StudentMetricRecord[]>(`student/${id}/metrics`).then(({ data }) => data);
 }
@@ -160,13 +73,9 @@ export function uploadStudentImage(id: string, file: File): Promise<void> {
   return authRequest<unknown>(`student/${id}/image`, { method: "post", body: form }).then(() => undefined);
 }
 
-export type AssignBeltInput = { beltId: string; beltDate?: string; beltExamId?: string };
-
 export function assignStudentBelt(id: string, input: AssignBeltInput): Promise<void> {
   return authRequest<unknown>(`student/${id}/belt`, { method: "patch", json: input }).then(() => undefined);
 }
-
-export type BeltRecord = { id: string; name: string; level: number; durationMonth?: number };
 
 export function fetchBelts(): Promise<BeltRecord[]> {
   return authRequestWithMeta<BeltRecord[]>("belt?page=1&take=100&sortBy=level&sortDirection=asc").then(({ data }) => data);

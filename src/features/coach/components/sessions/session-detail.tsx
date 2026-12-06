@@ -21,7 +21,7 @@ import { StatusBadge } from "@/features/coach/components/status-badge";
 import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useSession, useSessionStudentsFeed } from "@/features/coach/hooks/use-sessions";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";

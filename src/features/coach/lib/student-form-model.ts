@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { CreateStudentInput, StudentDetailRecord, UpdateStudentInput } from "@/features/coach/lib/student-api";
 import { beltApiName, beltKeyOf } from "@/features/coach/lib/students-options";
+import type { CreateStudentInput, StudentDetailRecord, UpdateStudentInput } from "@/features/coach/types";
 import { toLatinDigits } from "@/lib/digits";
 import { toGregorianDate, toJalaliDate } from "@/lib/jalali";
 import type { StudentBeltKey } from "@/lib/student-belts";

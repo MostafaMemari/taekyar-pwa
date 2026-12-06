@@ -1,73 +1,18 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
+import type {
+  ClubFeeRateRecord,
+  ClubFeeRecord,
+  FeeDebtorFilters,
+  FeeDebtors,
+  FeeMonth,
+  FeePaymentRecord,
+  FeeRateState,
+  RecordFeePaymentInput,
+  StudentFeeView,
+} from "@/features/coach/types";
 import type { PagerMeta } from "@/lib/api/client";
 import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { JALALI_MONTHS, todayJalali, toJalaliDate } from "@/lib/jalali";
-
-export type ClubFeeRecord = {
-  id: string;
-  clubId: string;
-  monthlyAmount: string;
-  effectiveFrom: string;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type FeePaymentStatus = "CONFIRMED" | "CANCELLED" | "REFUNDED";
-
-export type FeePeriodStatus = "UNPAID" | "PARTIAL" | "PAID" | "UNPRICED";
-
-export type FeePaymentRecord = {
-  id: string;
-  studentId: string;
-  amount: string;
-  paidAt: string;
-  note: string | null;
-  status: FeePaymentStatus;
-  cancelReason: string | null;
-  refundNote: string | null;
-  period: { periodStart: string; status: FeePeriodStatus };
-  student: { id: string; fullName: string; nationalCode: string };
-};
-
-export type FeeDebtorStatusFilter = "UNPAID" | "PARTIAL";
-
-export type FeeDebtorFilters = {
-  year: number;
-  month: number;
-  status?: FeeDebtorStatusFilter;
-  minMonthsOwed?: number;
-  search?: string;
-  membershipStatus?: "active" | "inactive";
-  sessionId?: string;
-  page?: number;
-  take?: number;
-};
-
-export type FeeDebtors = {
-  summary: { monthlyAmount: string | null; debtorCount: number; totalDebt: string };
-  debtors: Array<{
-    studentId: string;
-    fullName: string;
-    monthsOwed: number;
-    firstUnpaidMonth: string;
-    totalDebt: string;
-    membershipActive: boolean;
-    hasPartial: boolean;
-    sessionNames: string[];
-  }>;
-  pager: PagerMeta;
-};
-
-export type FeeMonth = { year: number; month: number };
-
-export type RecordFeePaymentInput = {
-  studentId: string;
-  year: number;
-  month: number;
-  amount: number;
-  note?: string;
-  settle?: boolean;
-};
 
 export function currentFeeMonth(): FeeMonth {
   const [year, month] = toLatinDigits(todayJalali()).slice(0, 7).split("/");
@@ -107,8 +52,6 @@ export function feeMonthOfDate(iso: string): FeeMonth {
   return { year, month };
 }
 
-export type FeeRateState = "current" | "scheduled" | "stale";
-
 function feeRateMonth(rate: { effectiveFrom: string }): { year: number; month: number } {
   const [year, month] = toLatinDigits(toJalaliDate(rate.effectiveFrom)).split("/").map(Number);
   return { year, month };
@@ -121,13 +64,6 @@ export function feeRateState(fee: ClubFeeRecord): FeeRateState {
   if (rate.year === current.year && rate.month === current.month) return "current";
   return "stale";
 }
-
-export type ClubFeeRateRecord = {
-  id: string;
-  clubId: string;
-  monthlyAmount: string;
-  effectiveFrom: string;
-};
 
 export function rateAmountForMonth(rates: ClubFeeRateRecord[], month: FeeMonth): number | null {
   let amount: number | null = null;
@@ -191,27 +127,6 @@ export function fetchFeeDebtors(clubId: string, filters: FeeDebtorFilters): Prom
   params.set("take", String(filters.take ?? 20));
   return authRequest<FeeDebtors>(`club/${clubId}/fee/debtors?${params.toString()}`);
 }
-
-export type StudentFeePeriod = {
-  periodStart: string;
-  expectedAmount: string | null;
-  paidAmount: string;
-  status: FeePeriodStatus;
-  settledAt: string | null;
-};
-
-export type StudentFeePayment = {
-  id: string;
-  amount: string;
-  paidAt: string;
-  note: string | null;
-  status: FeePaymentStatus;
-  cancelReason: string | null;
-  refundNote: string | null;
-  period: { periodStart: string };
-};
-
-export type StudentFeeView = { periods: StudentFeePeriod[]; payments: StudentFeePayment[] };
 
 export function fetchStudentFee(clubId: string, studentId: string): Promise<StudentFeeView> {
   return authRequest<StudentFeeView>(`club/${clubId}/fee/students/${studentId}`);

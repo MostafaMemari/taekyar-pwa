@@ -5,8 +5,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AttendanceBars } from "@/features/coach/components/attendance-bars";
 import { AttendanceRing } from "@/features/coach/components/attendance-ring";
 import { AttendanceStatusText } from "@/features/coach/components/attendance-status-text";
-import type { StudentAttendance } from "@/features/coach/lib/attendance-api";
 import { attendanceRate, attendanceTotal } from "@/features/coach/lib/attendance-summary";
+import type { StudentAttendance } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDay } from "@/lib/jalali";
 

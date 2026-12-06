@@ -8,8 +8,6 @@ import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
-import type { AgeCategoryRecord } from "@/features/coach/lib/student-api";
 import {
   AGE_CATEGORY_LABELS,
   type AgeCategoryName,
@@ -21,9 +19,9 @@ import {
   INSURANCE_STATUSES,
   STUDENT_FEE_STATUSES,
   type StudentBeltApiName,
-  type StudentFeeStatus,
-  type StudentInsuranceStatus,
 } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord, ClubRecord, StudentFeeStatus, StudentInsuranceStatus } from "@/features/coach/types";
+
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { beltDotStyle, STUDENT_BELT_GROUPS, type StudentBeltKey } from "@/lib/student-belts";
@@ -125,7 +123,11 @@ export function StudentsFiltersSheet({
           aria-label="دسته بندی فیلتر"
         >
           {tabs.map((item) => (
-            <ToggleGroupItem key={item.id} value={item.id} className="group h-9 flex-1 gap-1 rounded-(--ui-tab-radius) px-1.5 text-[11px] font-bold">
+            <ToggleGroupItem
+              key={item.id}
+              value={item.id}
+              className="group h-9 flex-1 gap-1 rounded-(--ui-tab-radius) px-1.5 text-[11px] font-bold"
+            >
               {item.label}
               {item.count > 0 ? (
                 <span className="rounded-(--ui-badge-radius) bg-brand-50 px-1 text-[9px] font-bold text-accent-ink group-aria-pressed:bg-white group-aria-pressed:text-brand-600 tabular-nums">

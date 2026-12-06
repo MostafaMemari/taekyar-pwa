@@ -4,7 +4,6 @@ import useSWRInfinite from "swr/infinite";
 import {
   CLUB_MEMBERS_PAGE_SIZE,
   CLUBS_PAGE_SIZE,
-  type ClubMemberRecord,
   fetchClub,
   fetchClubMembers,
   fetchClubMembersPage,
@@ -13,6 +12,7 @@ import {
   fetchClubs,
   fetchStudentClubs,
 } from "@/features/coach/lib/club-api";
+import type { ClubMemberRecord } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 const clubKeys = {

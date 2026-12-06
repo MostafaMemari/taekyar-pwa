@@ -1,5 +1,6 @@
 import useSWRMutation from "swr/mutation";
-import { type BeltExamInput, deleteBeltExam, saveBeltExam } from "@/features/admin/lib/admin-api";
+import { deleteBeltExam, saveBeltExam } from "@/features/admin/lib/admin-api";
+import type { BeltExamInput } from "@/features/admin/types";
 import { revalidateResource } from "@/lib/api/swr";
 
 export function useSaveBeltExam(id: string | null) {

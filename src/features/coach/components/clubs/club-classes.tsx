@@ -3,7 +3,7 @@ import { useState } from "react";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
 import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord } from "@/features/coach/types";
 
 export function ClubClasses({
   clubName,

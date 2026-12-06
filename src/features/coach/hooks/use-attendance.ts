@@ -2,15 +2,14 @@ import { useEffect } from "react";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import {
-  type AbsentStudentsQuery,
   fetchAbsentStudents,
   fetchClassAttendance,
   fetchClassAttendanceDates,
   fetchStudentAttendance,
   fetchStudentAttendancePage,
   fetchStudentAttendanceSummary,
-  type StudentAttendanceEntry,
 } from "@/features/coach/lib/attendance-api";
+import type { AbsentStudentsQuery, StudentAttendanceEntry } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 export function useClassAttendance(classSessionId: string, date: string) {

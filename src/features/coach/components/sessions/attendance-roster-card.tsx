@@ -4,7 +4,7 @@ import { NotebookPen, StickyNote, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
-import type { AttendanceStatus } from "@/features/coach/lib/coach-data";
+import type { AttendanceStatus } from "@/features/coach/types";
 import { AttendanceStatusControl } from "./attendance-status-control";
 
 export function AttendanceRosterCard({

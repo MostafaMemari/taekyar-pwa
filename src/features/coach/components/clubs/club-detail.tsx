@@ -14,7 +14,7 @@ import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { useClub, useClubStudentCount } from "@/features/coach/hooks/use-clubs";
 import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
+import type { ClubRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 import { AddClubStudentsSheet } from "./add-club-students-sheet";

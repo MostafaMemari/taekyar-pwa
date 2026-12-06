@@ -1,5 +1,6 @@
 import useSWR from "swr";
-import { fetchStudents, type StudentFeedQuery } from "@/features/coach/lib/student-api";
+import { fetchStudents } from "@/features/coach/lib/student-api";
+import type { StudentFeedQuery } from "@/features/coach/types";
 import { swrReadOptions } from "@/lib/api/swr";
 
 export type ExamStudentRecord = { fullName: string; membershipYear: number | null };

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { CoachProfileInput, CoachProfileRecord } from "@/features/coach/lib/coach-profile-api";
+import type { CoachProfileInput, CoachProfileRecord } from "@/features/coach/types";
 import { toLatinDigits } from "@/lib/digits";
 import { toGregorianDate, toJalaliDate } from "@/lib/jalali";
 
