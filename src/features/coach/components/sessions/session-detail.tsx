@@ -68,7 +68,6 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const [removeTarget, setRemoveTarget] = useState<{ studentId: string; name: string } | null>(null);
   const removeStudent = useRemoveSessionStudent(session.id);
   const clubName = session.club?.name ?? "باشگاه حذف شده";
-  // An inactive class (or one in an inactive club) records nothing.
   const sessionOperable = session.isActive && (session.club?.isActive ?? true);
   const members = (session.students ?? []).map((membership) => ({
     studentId: membership.studentId,
@@ -84,7 +83,6 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
     rosterFilter === "all" ? true : rosterFilter === "active" ? member.clubActive : !member.clubActive,
   );
 
-  // Filtered views must not hide rows that sit on unloaded pages, so the feed drains to the end.
   useEffect(() => {
     if (rosterFilter !== "all" && studentsFeed.hasMore && !studentsFeed.isValidating) void studentsFeed.setSize(studentsFeed.size + 1);
   }, [rosterFilter, studentsFeed.hasMore, studentsFeed.isValidating, studentsFeed.size, studentsFeed.setSize]);

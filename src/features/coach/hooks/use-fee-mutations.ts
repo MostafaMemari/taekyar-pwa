@@ -10,7 +10,6 @@ import {
 } from "@/features/coach/lib/fee-api";
 import { revalidateResource } from "@/lib/api/swr";
 
-// Fee writes change the debtor math and each student's fee chip on the students list, so both branches revalidate.
 const revalidateFees = () => revalidateResource("fee");
 const revalidateStudents = () => revalidateResource("student");
 
@@ -33,7 +32,6 @@ export function useRecordFeePayment() {
   });
 }
 
-// The coach's settlement decision is a status write, so the same fee and student branches refresh.
 export function useSetFeeSettlement(clubId: string) {
   return useSWRMutation(
     ["fee", "settle"] as const,

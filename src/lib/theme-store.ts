@@ -42,7 +42,6 @@ function readModePreference(): ThemeMode {
     const stored = window.localStorage.getItem(STORAGE_KEYS.theme);
     if (stored === "light" || stored === "dark" || stored === "system") return stored;
   } catch {
-    // Fall through to the system default below.
   }
 
   return "system";
@@ -61,7 +60,6 @@ function readRadius(): RadiusId | null {
   const inline = document.documentElement.style.getPropertyValue("--radius").trim();
   if (inline) return RADII.find((option) => option.value === inline)?.id ?? null;
 
-  // No manual choice: highlight a level only when the preset's radius coincides with it.
   const effective = window.getComputedStyle(document.documentElement).getPropertyValue("--radius").trim();
   return RADII.find((option) => option.value === effective)?.id ?? null;
 }
@@ -102,7 +100,6 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   },
   setPreset: (preset) => {
     applyDesignPreset(preset);
-    // The preset may carry its own radius; keep the highlighted level in step without touching a manual choice.
     set({ preset, radius: readRadius() });
   },
   sync: () =>

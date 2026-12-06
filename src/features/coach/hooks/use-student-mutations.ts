@@ -16,7 +16,6 @@ import {
 } from "@/features/coach/lib/student-api";
 import { revalidateResource } from "@/lib/api/swr";
 
-// A new student changes the list, the stats and every picker fed by them, so the whole student branch is revalidated.
 const revalidateStudents = () => revalidateResource("student");
 
 export function useCreateStudent() {
@@ -82,8 +81,6 @@ export function useDeleteStudent() {
   return useSWRMutation(["student", "delete"] as const, async (_key: unknown, { arg }: { arg: string }) => {
     await deleteStudent(arg);
 
-    // Same hard-delete rule as useDeleteSession: drop the profile's own caches (its attendance,
-    // membership and class cross-links share the id) before the refetch lands, so no stale row 404s.
     await mutate((key) => Array.isArray(key) && key.includes(arg), undefined, { revalidate: false });
     await revalidateStudents();
   });

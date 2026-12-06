@@ -35,7 +35,6 @@ function NationalCodeRow({ nationalCode }: { nationalCode: string }) {
       toast.success("کد ملی کپی شد");
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      // clipboard unavailable (insecure context); nothing to recover
     }
   };
 
@@ -76,7 +75,6 @@ function nextDayIso(iso: string) {
   return date.toISOString().slice(0, 10);
 }
 
-// Same bounds the backend uses to place a student in an age category: birthDate >= startDate && < endDate + 1 day.
 function ageCategoryForBirthDate(birthDate: string | null, categories: AgeCategoryRecord[]) {
   if (!birthDate) return null;
   const day = birthDate.slice(0, 10);

@@ -16,7 +16,6 @@ import { digitsOnly } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { type StudentBeltKey, studentBeltLabel } from "@/lib/student-belts";
 
-// «قرمز تا پوم ۳» — the exam's belt span, used by the filter sheet and the copy-names output.
 export function examBeltRangeOf(belts: { name: string; level: number }[] | undefined): string | null {
   const sorted = [...(belts ?? [])].sort((a, b) => a.level - b.level);
   if (sorted.length === 0) return null;
@@ -47,7 +46,6 @@ export const FEE_META: Record<StudentFeeStatus, { label: string; shortLabel: str
   OWED: { label: "بدهکار شهریه این ماه", shortLabel: "بدهکار", tone: "danger", icon: CircleAlert },
 };
 
-// Payment rows that no longer count: cancelled and refunded keep their reason key for the secondary line.
 export const FEE_PAYMENT_VOID_META: Record<
   "CANCELLED" | "REFUNDED",
   { label: string; tone: "danger" | "warning"; reasonKey: "cancelReason" | "refundNote" }
@@ -56,7 +54,6 @@ export const FEE_PAYMENT_VOID_META: Record<
   REFUNDED: { label: "برگشت داده شد", tone: "warning", reasonKey: "refundNote" },
 };
 
-// Month period badges on fee lists; UNPRICED months predate the club's first rate.
 export const FEE_PERIOD_META: Record<
   "UNPAID" | "PARTIAL" | "PAID" | "UNPRICED",
   { label: string; tone: "success" | "warning" | "danger" | "neutral" }
@@ -141,7 +138,6 @@ export function ageCategoryOf(birthDate: string | null, categories: AgeCategoryR
   return (match?.name as AgeCategoryName | undefined) ?? null;
 }
 
-// membershipYear is the last year the federation database charge covers; the value is how many years are owed.
 export function membershipChargeOf(membershipYear: number | null | undefined): { due: number } | null {
   if (typeof membershipYear !== "number") return null;
 
@@ -149,7 +145,6 @@ export function membershipChargeOf(membershipYear: number | null | undefined): {
   return { due: Math.max(0, currentYear - membershipYear) };
 }
 
-// The backend rejects belt assignment while nextBeltDate is in the future; the UI hides it under the same rule.
 export function isBeltAssignmentOpen(currentBelt: StudentBeltAssignment | null): boolean {
   if (currentBelt === null || currentBelt.nextBeltDate === null) return true;
 

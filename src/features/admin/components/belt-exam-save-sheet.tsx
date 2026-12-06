@@ -74,9 +74,7 @@ export function BeltExamSaveSheet({
   const save = useSaveBeltExam(exam?.id ?? null);
   const remove = useDeleteBeltExam();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  // The date pickers swap views inside this sheet instead of stacking a second sheet on top of it.
   const [picker, setPicker] = useState<DateField | null>(null);
-  // Clearing picker on close re-renders the tall form mid-exit; read it from the ref while closed.
   const lastViewRef = useRef<DateField | null>(null);
   if (picker) lastViewRef.current = picker;
   const [placeDraft, setPlaceDraft] = useState("");

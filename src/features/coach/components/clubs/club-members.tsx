@@ -24,14 +24,12 @@ import { toJalaliDate } from "@/lib/jalali";
 export function ClubMembers({ clubId }: { clubId: string }) {
   const router = useRouter();
 
-  // Active and inactive memberships share one list; each row states its own status, so no second filter row.
   const feed = useClubMembersFeed(clubId, undefined);
   const changeStatus = useChangeClubMemberStatus(clubId);
   const removeMember = useRemoveClubStudent();
 
   const [statusTarget, setStatusTarget] = useState<ClubMemberRecord | null>(null);
   const [removeTarget, setRemoveTarget] = useState<ClubMemberRecord | null>(null);
-  // A guarded delete answers 400 with its reason; the sheet then offers the soft deactivation instead.
   const removeBlocked = removeMember.error instanceof ApiError && removeMember.error.status === 400;
 
   const members = feed.members;

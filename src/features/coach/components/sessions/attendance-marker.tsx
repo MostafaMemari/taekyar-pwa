@@ -40,20 +40,17 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
   const save = useSaveAttendance(sessionId);
   const { data: recordedDates } = useClassAttendanceDates(sessionId);
 
-  // Today is resolved after mount so a prerendered page never keeps the build date.
   useEffect(() => {
     if (!initialJalali) setDate(todayJalali());
   }, [initialJalali]);
 
   const weekDays: WeekDay[] = session.data?.weekDays ?? [];
   const isoDate = date ? toGregorianDate(date) : null;
-  // Attendance follows the class's real session days; a picked or opened non-class day snaps back to the latest one.
   const sessionDate = isoDate ? snapToSessionDate(isoDate, weekDays) : null;
   const roster = useClassAttendance(sessionId, sessionDate ?? "");
   const previousIso = sessionDate ? previousSessionDate(sessionDate, weekDays) : null;
   const nextIso = sessionDate ? nextSessionDate(sessionDate, weekDays) : null;
   const todayIso = toGregorianDate(todayJalali()) ?? "";
-  // The selected session date rides the ?date= query, so a refresh lands on the same session.
   const [queryDate, setQueryDate] = useQueryState("date", parseAsString);
   useEffect(() => {
     if (sessionDate && sessionDate !== queryDate) void setQueryDate(sessionDate);
@@ -96,7 +93,6 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
   const shownDate = sessionDate ?? "";
   const hasUpcoming = nextIso !== null && nextIso <= todayIso;
   const clubName = session.data.club?.name ?? "باشگاه حذف شده";
-  // An inactive class (or one in an inactive club) records nothing.
   const operable = session.data.isActive && (session.data.club?.isActive ?? true);
   const total = roster.data.length;
 

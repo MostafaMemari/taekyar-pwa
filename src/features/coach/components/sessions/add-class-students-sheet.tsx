@@ -41,7 +41,6 @@ export function AddClassStudentsSheet({
   const [term, setTerm] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
 
-  // The API does the search; typing waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
@@ -56,12 +55,10 @@ export function AddClassStudentsSheet({
   const existing = new Set(existingStudentIds);
   const visible = students.filter((student) => !existing.has(student.id));
 
-  // A full page of already-member students renders nothing; pull the next page instead of showing a dead end.
   useEffect(() => {
     if (open && !isLoading && !isValidating && !error && visible.length === 0 && hasMore) void setSize((current) => current + 1);
   }, [error, hasMore, isLoading, isValidating, open, setSize, visible.length]);
 
-  // Closing keeps the picks, so reopening continues the same selection; a successful submit clears them.
   const close = () => {
     setSearch("");
     setTerm("");

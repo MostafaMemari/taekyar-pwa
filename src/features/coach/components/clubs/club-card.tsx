@@ -18,7 +18,6 @@ export function ClubCard({
 }: {
   club: ClubRecord;
   studentCount?: number;
-  // Open the session/club sheets hosted by the directory instead of navigating to form routes.
   onAddSession: (club: ClubRecord) => void;
   onEdit: (club: ClubRecord) => void;
 }) {

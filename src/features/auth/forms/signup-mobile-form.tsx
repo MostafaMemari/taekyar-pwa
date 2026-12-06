@@ -65,7 +65,6 @@ export function SignupMobileForm() {
         await requestCoachSignupOtp(mobile, signup.coachData);
       }
 
-      // The user may have gone back or cancelled while the OTP request was in flight.
       if (!mounted.current) return;
 
       setPendingSignupMobile(mobile);

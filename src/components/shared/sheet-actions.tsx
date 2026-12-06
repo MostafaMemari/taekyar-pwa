@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// The one footer for every sheet: outlined secondary action and the primary at a fixed 1:2 ratio.
 export function SheetActions({
   secondaryLabel = "انصراف",
   onSecondary,

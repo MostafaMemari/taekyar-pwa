@@ -3,7 +3,6 @@
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StudentInsuranceForm } from "./student-insurance-form";
 
-// One insurance form shared by the student panels and the quick-info sheet.
 export function StudentInsuranceSheet({
   open,
   onOpenChange,

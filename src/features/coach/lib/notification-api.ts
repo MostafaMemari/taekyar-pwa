@@ -17,7 +17,6 @@ export type NotificationRecord = {
 
 export const NOTIFICATIONS_PAGE_SIZE = 100;
 
-// shortcut: QueryNotificationDto does not convert `isRead`/`type` from the query string, so the screen filters the fetched page on the client.
 export function fetchNotifications(): Promise<NotificationRecord[]> {
   return authRequestWithMeta<NotificationRecord[]>(
     `notifications?page=1&take=${NOTIFICATIONS_PAGE_SIZE}&sortBy=sentAt&sortDirection=desc`,

@@ -12,7 +12,6 @@ type FieldsProps = {
   addressError?: string;
 };
 
-// Plain field flow, matching the other form sheets — labels and validation errors only, no helper furniture.
 export function ClubInfoFields({ control, nameError, addressError }: FieldsProps) {
   return (
     <div className="flex flex-col gap-3.5">

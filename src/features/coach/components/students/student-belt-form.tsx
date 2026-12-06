@@ -99,14 +99,12 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
   const currentKey = current ? beltKeyOf(current.belt.name) : null;
   const currentMeta = currentKey ? getStudentBeltMeta(currentKey) : null;
 
-  // shortcut: the seeded nextBelt chain alternates poom/dan, so the age-aware rule drives the choice and the list only maps it to an id.
   const nextKey = currentKey ? nextStudentBelt(currentKey, ageFromIso(profile.birthDate)) : null;
   const nextMeta = nextKey ? getStudentBeltMeta(nextKey) : null;
   const nextBeltId = nextKey
     ? belts.data?.find((belt) => belt.name.toUpperCase() === nextKey.toUpperCase().replace("-", "_"))?.id
     : undefined;
 
-  // قرمز به بالا فقط با آزمون فدراسیون ثبت می شود و تاریخ کمربند از تاریخ برگزاری آزمون می آید
   const examBeltName =
     nextKey !== null && (nextKey === "red" || nextKey.startsWith("poom") || nextKey.startsWith("dan")) ? beltApiName(nextKey) : null;
   const needsExam = examBeltName !== null;
@@ -130,7 +128,6 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
             label: `آزمون دوره ${toPersianDigits(String(exam.examNumber))}`,
             description: [`برگزاری ${toJalaliDate(exam.eventDate)}`, exam.eventPlaces.join("، ")].filter(Boolean).join(" · "),
           }));
-  // Exams announced for this belt but not held yet cannot be used (the belt date comes from the event date); naming the nearest one explains the empty list.
   const upcomingExams =
     examBeltName === null
       ? []

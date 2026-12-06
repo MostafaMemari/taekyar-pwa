@@ -31,19 +31,16 @@ export function AttendanceGuestSheet({
   const [term, setTerm] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
 
-  // The API does the search; typing waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [search]);
 
-  // The backend drops excluded ids itself, so class members and picked guests never enter a page.
   const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed({
     search: term || undefined,
     excludeIds: [...excludeIds],
   });
 
-  // Closing keeps the picks, so reopening continues the same selection; a confirmed submit clears them.
   const close = () => {
     setSearch("");
     setTerm("");

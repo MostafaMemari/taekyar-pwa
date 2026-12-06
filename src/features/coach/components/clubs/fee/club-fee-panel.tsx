@@ -18,7 +18,7 @@ export function ClubFeePanel({ clubId }: { clubId: string }) {
       <CoachPageHeader title="شهریه باشگاه" backHref={`/coach/clubs/${clubId}`} />
       <CoachSheet className="mt-3 flex flex-col gap-4">
         <FeeSettingsCard clubId={clubId} />
-        {/* One slim month picker drives the payments list and the debtor report below it. */}
+
         <Card className="flex items-center gap-3 p-3">
           <span className="shrink-0 text-[12px] font-semibold text-ink-subtle">مشاهده ماه</span>
           <div className="min-w-0 flex-1">

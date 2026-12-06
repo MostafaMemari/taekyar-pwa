@@ -10,7 +10,6 @@ import type { ClassAttendanceEntry } from "@/features/coach/lib/attendance-api";
 import { ATTENDANCE_META, type AttendanceStatus } from "@/features/coach/lib/coach-data";
 import { toPersianDigits } from "@/lib/digits";
 
-// The entry list is the picker: one tap opens that student's attendance report.
 export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry[] }) {
   const [open, setOpen] = useState(false);
 

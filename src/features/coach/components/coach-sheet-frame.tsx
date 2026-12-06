@@ -14,10 +14,8 @@ export function SheetFrame({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  // Shows a back chevron next to the title; for sheets that swap content in steps.
   onBack?: () => void;
   title: string;
-  // Small muted line under the title, e.g. a record name or status.
   subtitle?: string;
   description: string;
   children: ReactNode;

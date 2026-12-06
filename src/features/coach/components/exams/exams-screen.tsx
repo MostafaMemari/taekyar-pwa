@@ -42,7 +42,6 @@ function ExamRowSkeleton() {
 
 function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; today: Date }) {
   const [day, ...month] = toJalaliDayMonth(exam.eventDate).split(" ");
-  // registerDate is the registration deadline; a past deadline on an upcoming exam closes it.
   const registerOpen = new Date(exam.registerDate) >= today;
   const eventDay = new Date(exam.eventDate);
   eventDay.setHours(0, 0, 0, 0);

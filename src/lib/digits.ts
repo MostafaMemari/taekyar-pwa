@@ -18,7 +18,6 @@ export function digitsOnly(value: string, maxLength?: number): string {
 
 export function decimalOnly(value: string, maxWhole = 3, maxFraction = 1): string {
   const [whole, ...fractionParts] = toLatinDigits(value)
-    // The Persian decimal separator «٫» must become a dot before stripping, or ۴۵٫۵ collapses to 455.
     .replace(/٫/g, ".")
     .replace(/[^\d.]/g, "")
     .split(".");
@@ -32,7 +31,6 @@ export function formatMobileForDisplay(value: string): string {
   return toPersianDigits(`${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7, 11)}`.trim());
 }
 
-// fa-IR already renders Persian digits with the ٬ thousands separator.
 export function formatMoney(value: string | number): string {
   return new Intl.NumberFormat("fa-IR").format(Number(value));
 }

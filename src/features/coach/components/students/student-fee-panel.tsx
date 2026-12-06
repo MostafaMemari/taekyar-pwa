@@ -19,8 +19,6 @@ import { formatMoney, toPersianDigits } from "@/lib/digits";
 import { toJalaliDateTime } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
 
-// The student profile's fee tab: month statuses plus payment history for every club membership,
-// including the paused ones — paid history must not disappear when a membership is deactivated.
 export function StudentFeePanel({
   studentId,
   memberships,
@@ -62,7 +60,6 @@ export function StudentFeePanel({
   );
 }
 
-// One card per club: the month rows carry the charges, the labeled tail carries the payments.
 function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: string; clubId: string; clubName: string }) {
   const fee = useStudentFee(clubId, studentId);
   const periods = fee.data?.periods ?? [];
@@ -70,8 +67,6 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
   const settlement = useSetFeeSettlement(clubId);
   const now = currentFeeMonth();
 
-  // The coach's decision is separate from the money: settling writes no payment, reverting returns
-  // the month to the automatic paid/partial math of its real payments.
   const changeSettlement = async (period: StudentFeePeriod, settled: boolean) => {
     try {
       await settlement.trigger({ studentId, month: feeMonthOfDate(period.periodStart), settled });
@@ -98,7 +93,6 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
           {periods.map((period, index) => {
             const meta = FEE_PERIOD_META[period.status];
             const manualSettled = period.settledAt !== null;
-            // A month paid in full needs no decision; an unpriced or future month has nothing to settle.
             const settleable =
               !manualSettled &&
               period.status !== "PAID" &&

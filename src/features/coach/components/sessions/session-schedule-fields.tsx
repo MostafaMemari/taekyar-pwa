@@ -14,13 +14,11 @@ import { toPersianDigits } from "@/lib/digits";
 type FieldsProps = {
   control: Control<SessionFormValues>;
   weekDaysError?: string;
-  // Opens the embedded time view in the parent sheet instead of stacking a second sheet.
   onPickTime?: (field: "startTime" | "endTime") => void;
   startTimeError?: string;
   endTimeError?: string;
 };
 
-// Same trigger shell as TimePicker; the wheels open as a view inside the parent sheet.
 function TimeTrigger({ id, ariaLabel, value, onOpen }: { id: string; ariaLabel: string; value: string; onOpen: () => void }) {
   const display = value.match(/^(\d{1,2}):(\d{2})$/);
 

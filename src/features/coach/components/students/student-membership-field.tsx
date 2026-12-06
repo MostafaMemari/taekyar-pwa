@@ -8,7 +8,6 @@ import { FormSection } from "@/features/coach/components/form-section";
 import type { StudentFormValues } from "@/features/coach/lib/student-form-model";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
 
-// Insurance never comes from this form: the server registers it for exactly one year via PATCH /student/:id/insurance.
 export function StudentMembershipField({
   control,
   errors,

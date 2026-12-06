@@ -12,7 +12,6 @@ import { useRenewStudentInsurance } from "@/features/coach/hooks/use-student-mut
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { addJalaliYears, todayJalali, toGregorianDate } from "@/lib/jalali";
 
-// Insurance form without its own sheet: the panel sheet wraps it, the quick-info sheet swaps it in.
 export function StudentInsuranceForm({
   studentId,
   hasInsurance,
@@ -23,12 +22,10 @@ export function StudentInsuranceForm({
   onDone: () => void;
 }) {
   const router = useRouter();
-  // Fresh mount on every open, so the initializer alone starts from the full-year date the backend accepts.
   const defaultDate = addJalaliYears(todayJalali(), 1);
   const [date, setDate] = useState(defaultDate);
   const [dateError, setDateError] = useState("");
   const renew = useRenewStudentInsurance();
-  // Bounds come from the default, so a cleared value can never collapse the year wheel.
   const year = Number(defaultDate.split("/")[0]);
 
   const submit = async () => {

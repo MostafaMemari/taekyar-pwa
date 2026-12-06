@@ -23,15 +23,15 @@ type DatePickerProps = {
   defaultValue?: string;
   fromYear?: number;
   toYear?: number;
-  /** Latin or Persian YYYY/MM/DD — the earliest selectable date, e.g. today for insurance. */
+
   from?: string;
-  /** Latin or Persian YYYY/MM/DD — the latest selectable date, e.g. today for attendance. */
+
   to?: string;
-  /** Renders the wheels inline so a parent sheet can swap views instead of stacking a second sheet. */
+
   embedded?: boolean;
   onDone?: () => void;
   onCancel?: () => void;
-  /** Parent sheets swap their own view; the trigger never opens the nested sheet. */
+
   onOpenRequest?: () => void;
 };
 
@@ -65,7 +65,6 @@ function todayJalali(): DateParts {
       return { year, month, day: Math.min(day, jalaaliMonthLength(year, month)) };
     }
   } catch {
-    // Fall through to a stable default when the Persian calendar is unavailable.
   }
 
   return { year: 1400, month: 1, day: 1 };

@@ -7,7 +7,6 @@ export type WeightClassSuggestion = {
   allowanceKg: number;
 };
 
-// Open to every signed-in user, so the coach panel can suggest a weight class from the student's own data.
 export function calculateWeightClass(input: { ageCategoryId: string; gender: Gender; weightKg: number }): Promise<WeightClassSuggestion> {
   return authRequest<WeightClassSuggestion>("weight-class/calculate", { method: "post", json: input });
 }

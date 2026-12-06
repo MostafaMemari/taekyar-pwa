@@ -10,7 +10,6 @@ import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { todayJalali } from "@/lib/jalali";
 
-// Membership-renewal confirmation without its own sheet: the panel sheet wraps it, the quick-info sheet swaps it in.
 export function StudentMembershipForm({ studentId, onDone }: { studentId: string; onDone: () => void }) {
   const router = useRouter();
   const renew = useRenewStudentMembershipYear();

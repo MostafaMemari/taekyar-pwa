@@ -37,7 +37,6 @@ const EXAM_PHASE_META: Record<ExamPhase, { label: string; tone: "neutral" | "dan
   open: { label: "در حال ثبت نام", tone: "success", tile: "bg-success-soft text-success" },
 };
 
-// Day-level ISO strings keep the phase compare clean of timezone hour drift.
 function localIsoDate(date: Date) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
@@ -63,7 +62,6 @@ export function BeltExamsScreen() {
   const inView = (exams ?? []).filter((exam) =>
     view === "held" ? exam.eventDate.slice(0, 10) < todayIso : exam.eventDate.slice(0, 10) >= todayIso,
   );
-  // Order comes from the API (eventDate desc): newest dates on top, oldest at the bottom.
   const list = inView;
 
   const openCreate = () => {
@@ -166,7 +164,6 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
   const beltRange = examBeltRangeOf(exam.belts);
   const held = phase === "held";
   const percent = held ? 100 : examFillPercent(exam);
-  // Exact day gap between two pure dates; both sides parse as UTC midnights so no hour drift.
   const dayOf = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).getTime();
   const daysLeft = Math.round((dayOf(exam.eventDate) - dayOf(todayIso)) / DAY_MS);
   const today = new Date(`${todayIso}T00:00:00`);

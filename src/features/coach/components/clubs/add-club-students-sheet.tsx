@@ -40,15 +40,12 @@ export function AddClubStudentsSheet({
   const [search, setSearch] = useState("");
   const [term, setTerm] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
-  // One billing month for the whole batch, so every new membership starts its debt on the same period.
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
-  // The month wheels swap this sheet's view instead of stacking a second sheet on top of it.
   const [picker, setPicker] = useState(false);
   const lastViewRef = useRef(false);
   if (picker) lastViewRef.current = true;
   const view = open ? picker : lastViewRef.current;
 
-  // The API does the search; typing waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
@@ -60,14 +57,12 @@ export function AddClubStudentsSheet({
   });
   const members = useClubMembers(open ? clubId : "");
   const add = useAddClubStudent();
-  // A membership can only bill from a month the club already has a rate for.
   const { data: rates } = useClubFeeRates(open ? clubId : null);
   const rateWindow = rates ? clubBillingWindow(rates) : null;
 
   const existing = new Set((members.data ?? []).map((member) => member.studentId));
   const visible = students.filter((student) => !existing.has(student.id));
 
-  // A full page of already-member students renders nothing; pull the next page instead of showing a dead end.
   useEffect(() => {
     if (open && !isLoading && !isValidating && !error && visible.length === 0 && hasMore) void setSize((current) => current + 1);
   }, [error, hasMore, isLoading, isValidating, open, setSize, visible.length]);
@@ -85,7 +80,6 @@ export function AddClubStudentsSheet({
 
   const submit = async () => {
     try {
-      // No explicit month means the club's rate window decides; a rate-less club gets no billing start.
       const billing = feeMonthOfValue(billingChoice) ?? undefined;
       await Promise.all(selected.map((studentId) => add.trigger({ clubId, studentId, billing })));
       toast.success("هنرجو به باشگاه اضافه شد");

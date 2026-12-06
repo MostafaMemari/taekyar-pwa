@@ -54,7 +54,6 @@ export function StudentSignupFlow() {
 
   const nextFromStepOne = async () => {
     const valid = await form.trigger(["fullName", "nationalCode", "gender", "province", "birthDate"]);
-    // zodResolver validates the whole object, so drop errors from the later steps.
     form.clearErrors(["belt", "beltDate", "weight", "height"]);
     if (!valid) return;
 

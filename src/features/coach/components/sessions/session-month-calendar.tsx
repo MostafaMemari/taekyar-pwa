@@ -29,13 +29,10 @@ type SessionMonthCalendarProps = {
   recorded?: readonly string[];
 };
 
-// A Jalali month grid where only the class's own days are tappable; months past the cap
-// (today) are unreachable.
 export function SessionMonthCalendar({ weekDays, value, capIso, onChange, recorded }: SessionMonthCalendarProps) {
   const recordedSet = new Set(recorded ?? []);
   const [viewed, setViewed] = useState<MonthView | null>(() => monthOfIso(value) ?? monthOfIso(capIso));
 
-  // External date changes (جلسه قبل/بعد, deep links) pull the viewed month along.
   useEffect(() => {
     const target = monthOfIso(value) ?? monthOfIso(capIso);
     if (!target) return;

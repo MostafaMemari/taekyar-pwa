@@ -24,7 +24,6 @@ import { ClubFormFieldsSkeleton } from "./club-form-fields-skeleton";
 import { ClubInfoFields } from "./club-info-fields";
 
 export function ClubSaveSheet({ open, onOpenChange, clubId }: { open: boolean; onOpenChange: (open: boolean) => void; clubId?: string }) {
-  // The month wheels swap this sheet's view instead of stacking a second sheet on top of it.
   const [picker, setPicker] = useState(false);
   const lastViewRef = useRef(false);
   if (picker) lastViewRef.current = true;
@@ -77,8 +76,6 @@ export function ClubSaveSheet({ open, onOpenChange, clubId }: { open: boolean; o
   );
 }
 
-// Stays mounted inside the always-mounted sheet; refills once per open so a fresh create never
-// inherits the previous entries and a revalidation while typing never clobbers them.
 function ClubSaveSheetForm({
   open,
   onOpenChange,
@@ -98,7 +95,6 @@ function ClubSaveSheetForm({
   const { data: club, isLoading } = useClub(clubId);
   const save = useSaveClub(clubId);
   const saveFee = useSaveClubFee();
-  // The first fee rides the create flow; edits are handled on the fee page.
   const [fee, setFee] = useState("");
 
   const {
@@ -122,7 +118,6 @@ function ClubSaveSheetForm({
 
     filled.current = true;
     reset(club ? clubToForm(club) : emptyClubForm);
-    // The fee draft rides the form refill: a fresh create must not inherit the previous entries either.
     setFee("");
   }, [open, club, clubId, reset]);
 

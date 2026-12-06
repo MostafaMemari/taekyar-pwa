@@ -11,8 +11,6 @@ type CoachSelectFieldProps = {
   error?: string;
 };
 
-// The autocomplete select from the shadcn combobox docs: typing in the field itself filters
-// the list, and picking a coach fills the field with their name.
 export function CoachSelectField({ id, value, onValueChange, error }: CoachSelectFieldProps) {
   const { data: coaches } = useCoaches();
   const coachItems = createItems(coaches ?? [], {
@@ -28,7 +26,6 @@ export function CoachSelectField({ id, value, onValueChange, error }: CoachSelec
           <ComboboxEmpty>مربی ای با این نام ثبت نشده است</ComboboxEmpty>
           <ComboboxList>
             {(coach) => (
-              // RTL: the check indicator sits at the logical end of the row.
               <ComboboxItem key={coach.id} value={coach.id} className="pr-1.5 pl-8 [&>span]:right-auto [&>span]:left-2">
                 {coach.fullName}
               </ComboboxItem>

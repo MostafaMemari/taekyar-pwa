@@ -4,7 +4,6 @@ import { WEEK_DAY_ORDER, type WeekDay } from "@/features/coach/lib/coach-data";
 export const SESSION_FILTER_STATUSES = ["ACTIVE", "INACTIVE", "ALL"] as const;
 export type SessionFilterStatus = (typeof SESSION_FILTER_STATUSES)[number];
 
-// The sessions list keeps filters in the URL like the students page; active-only is the everyday view.
 export const sessionFilterParsers = {
   status: parseAsStringEnum<SessionFilterStatus>([...SESSION_FILTER_STATUSES]).withDefault("ACTIVE"),
   club: parseAsString.withDefault(""),

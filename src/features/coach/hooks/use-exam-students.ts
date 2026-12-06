@@ -4,7 +4,6 @@ import { swrReadOptions } from "@/lib/api/swr";
 
 export type ExamStudentRecord = { fullName: string; membershipYear: number | null };
 
-// The backend caps take at 100, so «همه» walks the pages until the list is exhausted.
 async function fetchExamStudents(query: StudentFeedQuery, limit: number | null): Promise<ExamStudentRecord[]> {
   const records: ExamStudentRecord[] = [];
   let page = 1;

@@ -31,7 +31,6 @@ const SEARCH_DEBOUNCE_MS = 500;
 
 type DebtorRow = FeeDebtors["debtors"][number];
 
-// The debtor's first owed month presets the payment sheet; the backend formats it as "1405/08".
 function owedMonthOf(debtor: DebtorRow): FeeMonth {
   const [year, month] = debtor.firstUnpaidMonth.split("/");
   return { year: Number(year), month: Number(month) };
@@ -52,7 +51,6 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
 
   const { data: sessionData } = useSessions();
   const [status, setStatus] = useState("ALL");
-  // The everyday view is active members only; the filters sheet widens it when needed.
   const [membership, setMembership] = useState("active");
   const [minMonths, setMinMonths] = useState("1");
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -64,7 +62,6 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
 
   const clubSessions = (sessionData?.sessions ?? []).filter((session) => session.clubId === clubId && session.isActive);
 
-  // The URL keeps every keystroke; the request waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setSearchTerm(search), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
@@ -76,12 +73,10 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
     ...(status !== "ALL" && { status: status as FeeDebtorStatusFilter }),
     ...(minMonths !== "1" && { minMonthsOwed: Number(minMonths) }),
     ...(searchTerm && { search: searchTerm }),
-    // The backend shows every membership when the param is absent, so the default must be sent explicitly.
     ...(membership !== "ALL" && { membershipStatus: membership as FeeDebtorFilters["membershipStatus"] }),
     ...(sessionId && { sessionId }),
   };
 
-  // The backend refuses debtors while no fee is set, so the request waits for the fee to exist.
   const { summary, debtors, hasMore, error, isLoading, isValidating, mutate, setSize } = useFeeDebtors(fee ? clubId : null, filters);
 
   const filterCount =
@@ -230,8 +225,6 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
         }}
       />
 
-      {/* Stays mounted so Base UI runs the slide animations; the last target is kept through the close
-          animation so the content does not swap while the sheet slides out. */}
       <FeePaymentSheet
         open={payOpen}
         onOpenChange={(open) => {

@@ -9,7 +9,6 @@ import { useClubMembers } from "@/features/coach/hooks/use-clubs";
 
 const SEARCH_DEBOUNCE_MS = 400;
 
-// Single-choice roster picker, rendered as a swapped view of the payment sheet (never a stacked sheet).
 export function StudentPickerList({
   clubId,
   pickedId,
@@ -22,7 +21,6 @@ export function StudentPickerList({
   const [search, setSearch] = useState("");
   const [term, setTerm] = useState("");
 
-  // The API does the search; typing waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);

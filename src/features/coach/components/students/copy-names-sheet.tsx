@@ -13,7 +13,6 @@ import { toPersianDigits } from "@/lib/digits";
 
 const COUNT_OPTIONS: (number | null)[] = [10, 25, 50, 100, null];
 
-// Valid charges stay silent on the line; only owed or missing charges get a suffix.
 function chargeLabelOf(membershipYear: number | null): string {
   const charge = membershipChargeOf(membershipYear);
   if (charge === null) return "شارژ ثبت نشده";

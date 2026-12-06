@@ -17,9 +17,6 @@ function toPickerValue(month: FeeMonth): string {
   return `${month.year}/${String(month.month).padStart(2, "0")}`;
 }
 
-// The shared month picker for «شروع محاسبه شهریه» and «شروع اعتبار نرخ»: never past the current month,
-// and never before the window the caller allows. A null minMonth means the window does not exist yet
-// (no club rate), so no month is offered and the caller cannot invent a start date.
 export function BillingMonthSelect({
   value,
   onValueChange,
@@ -39,9 +36,9 @@ export function BillingMonthSelect({
   onValueChange: (value: string | null) => void;
   label?: string;
   hint?: string;
-  /** Earliest selectable month; null when no month is valid at all. Defaults to Farvardin of last year. */
+
   minMonth?: FeeMonth | null;
-  /** Latest selectable month; the current month when omitted. */
+
   maxMonth?: FeeMonth;
   loading?: boolean;
   noRateHint?: string;
@@ -56,7 +53,6 @@ export function BillingMonthSelect({
   const min = minMonth === null ? null : (minMonth ?? feeRateFloorMonth(now));
   const picked = feeMonthOfValue(value);
 
-  // A stored or previously picked month outside the current window must not survive silently.
   useEffect(() => {
     if (!picked || !min) return;
     const clamped = clampFeeMonth(picked, min, max);

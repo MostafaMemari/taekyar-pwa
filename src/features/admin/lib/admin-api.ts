@@ -134,8 +134,6 @@ export type FederationSyncResult = {
   summary: { total: number; synced: number; unchanged: number; failed: number };
 };
 
-// The scraper walks federation pages and sync sleeps seconds between students, so these
-// calls legitimately run for minutes — the ky default timeout must not apply to them.
 const FEDERATION_CALL_OPTIONS = { timeout: false } as const;
 
 export function importCoachStudents(input: FederationImportInput): Promise<FederationImportResult | FederationImportAccepted> {

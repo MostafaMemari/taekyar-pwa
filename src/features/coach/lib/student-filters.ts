@@ -46,7 +46,6 @@ export function activeFilterCount(filters: StudentFilters) {
   );
 }
 
-// Adds every value when none (or some) is active, removes all once the whole group is active.
 export function toggleValues<T>(list: T[], values: T[]): T[] {
   const allActive = values.every((value) => list.includes(value));
   return allActive ? list.filter((value) => !values.includes(value)) : [...new Set([...list, ...values])];

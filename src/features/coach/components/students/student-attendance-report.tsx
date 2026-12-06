@@ -52,7 +52,6 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   const feed = useStudentAttendanceFeed(studentId);
   const clubs = useStudentClubs(studentId);
 
-  // A filtered view must not hide rows sitting on unloaded pages, so the feed drains to the end.
   useEffect(() => {
     if (filter !== "ALL" && feed.hasMore && !feed.isValidating) void feed.setSize(feed.size + 1);
   }, [filter, feed.hasMore, feed.isValidating, feed.setSize, feed.size]);

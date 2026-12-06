@@ -11,7 +11,6 @@ export type CoachActionMenuItem = {
   onSelect: () => void;
 };
 
-// The «عملیات ...» sheets: compact icon-tile rows, shared by the club, class and student detail menus.
 export function CoachActionMenu({ items }: { items: CoachActionMenuItem[] }) {
   return (
     <div className="flex flex-col gap-0.5">

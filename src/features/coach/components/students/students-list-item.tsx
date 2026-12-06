@@ -44,7 +44,6 @@ export function StudentsListItem({
   const beltName = student.currentBelt?.belt.name;
   const belt = beltName ? getStudentBeltMeta(beltKeyOf(beltName)) : null;
 
-  // The avatar wears the student's belt: a two-tone ring for poom ranks, solid for the rest.
   const beltRing = belt
     ? { background: `linear-gradient(to bottom, ${belt.color} 50%, ${belt.bottomColor ?? belt.color} 50%)` }
     : undefined;

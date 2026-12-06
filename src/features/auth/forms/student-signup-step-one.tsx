@@ -33,7 +33,6 @@ export function StudentSignupStepOne({ form, onNext, onBack, checking }: Student
         noValidate
       >
         <StepOneFields
-          // RHF control is invariant; the step-one subset is structurally safe.
           control={form.control as unknown as Control<StepOneForm>}
           errors={form.formState.errors}
           withBirthDate

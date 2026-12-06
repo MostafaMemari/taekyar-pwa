@@ -115,7 +115,6 @@ export function applyAccent(accent: AccentId) {
 export function applyRadius(radius: RadiusId) {
   const option = RADII.find((item) => item.id === radius) ?? RADII[1];
 
-  // Always write it explicitly: picking "default" is a manual choice that must win over a preset's radius.
   document.documentElement.style.setProperty("--radius", option.value);
 
   try {

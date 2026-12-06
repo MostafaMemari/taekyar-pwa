@@ -18,14 +18,11 @@ export type BeltExamRecord = {
 export const BELT_EXAMS_PAGE_SIZE = 100;
 
 export function fetchBeltExams(): Promise<BeltExamRecord[]> {
-  // shortcut: past exams are never filtered out server-side (eventDate is an exact-match filter), so take the largest page the list endpoints use and split held/upcoming on the screen.
   return authRequestWithMeta<BeltExamRecord[]>(
     `belt-exam?page=1&take=${BELT_EXAMS_PAGE_SIZE}&sortBy=eventDate&sortDirection=desc&includeBelt=true`,
   ).then(({ data }) => data);
 }
 
-// The exam progress bar fills from the start of the current Jalali year toward each exam's own
-// event date, so exams at different dates read at different fill levels.
 export function examFillPercent(exam: BeltExamRecord) {
   const [jalaliYear] = toLatinDigits(todayJalali()).split("/");
   const yearStartMs = new Date(`${toGregorianDate(`${jalaliYear}/01/01`)}T00:00:00`).getTime();

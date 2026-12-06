@@ -23,9 +23,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
   const router = useRouter();
   const { data: fee, error, isLoading, mutate } = useClubFee(clubId);
   const save = useSaveClubFee();
-  // Stays null until the coach types, so the stored amount shows through untouched.
   const [amount, setAmount] = useState<string | null>(null);
-  // null keeps the API default: a new rate starts in the current month.
   const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
   const effective = feeMonthOfValue(effectiveChoice);
   const current = currentFeeMonth();

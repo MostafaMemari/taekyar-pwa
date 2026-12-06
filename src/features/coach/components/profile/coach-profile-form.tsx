@@ -61,7 +61,6 @@ export function CoachProfileForm() {
     defaultValues: emptyCoachProfileForm,
   });
 
-  // Revalidating the profile while the coach types must not overwrite what they entered, so the form is filled once.
   const filled = useRef(false);
 
   useEffect(() => {

@@ -15,7 +15,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void attempt; // the retry button bumps this to re-run the check
+    void attempt;
     let active = true;
 
     ensureAccessToken()
@@ -33,7 +33,6 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
       .catch((error) => {
         if (!active) return;
 
-        // A transient failure keeps the saved session; only a real 401 means login is needed.
         if (error instanceof ApiError && error.status === 401) router.replace("/login");
         else setFailed(true);
       });

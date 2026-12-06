@@ -65,7 +65,6 @@ export function fetchClassAttendanceDates(classSessionId: string): Promise<strin
   return authRequest<string[]>(`attendance/class/${classSessionId}/dates`);
 }
 
-// The backend window is fixed at the last 30 days and counts ABSENT only; the fee filter is client-side.
 export function fetchAbsentStudents({ minAbsences, clubId }: AbsentStudentsQuery): Promise<AbsentStudentRecord[]> {
   const params = new URLSearchParams({ minAbsences: String(minAbsences) });
   if (clubId) params.set("clubId", clubId);
@@ -73,7 +72,6 @@ export function fetchAbsentStudents({ minAbsences, clubId }: AbsentStudentsQuery
   return authRequest<{ students: AbsentStudentRecord[] }>(`attendance/coach/absent-students?${params}`).then((report) => report.students);
 }
 
-// shortcut: one page of 100 sessions feeds the profile panel's trend chart.
 export function fetchStudentAttendance(studentId: string): Promise<StudentAttendance> {
   return Promise.all([
     authRequest<StudentAttendanceSummaryRecord>(`attendance/student/${studentId}/summary`),
@@ -85,7 +83,6 @@ export function fetchStudentAttendanceSummary(studentId: string): Promise<Studen
   return authRequest<StudentAttendanceSummaryRecord>(`attendance/student/${studentId}/summary`);
 }
 
-// The report screen pages through the whole history one 100-row window at a time.
 export function fetchStudentAttendancePage(
   studentId: string,
   page: number,

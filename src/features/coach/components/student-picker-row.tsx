@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { cn } from "@/lib/utils";
 
-// One selectable row for every student picker sheet, single or multi choice.
 export function StudentPickerRow({ name, selected, onToggle }: { name: string; selected: boolean; onToggle: () => void }) {
   return (
     <Button

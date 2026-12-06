@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 
-// Single-select groups always carry an explicit "همه" value, so the selection can never be empty.
 export function FeeDebtorsFiltersSheet({
   open,
   onOpenChange,

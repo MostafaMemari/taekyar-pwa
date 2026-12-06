@@ -16,8 +16,6 @@ export type CoachProfileRecord = {
   updatedAt: string;
 };
 
-// Identity fields (fullName, nationalCode, gender, province) are not self-editable; the backend
-// whitelist strips them, so only these reach PATCH /coach/:id.
 export type CoachProfileInput = {
   birthDate?: string;
   belt: string | null;

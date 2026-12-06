@@ -12,7 +12,6 @@ type AuthSelectProps = {
   icon?: LucideIcon;
   disabled?: boolean;
   itemGap?: boolean;
-  // Filters that always hold a value hide the placeholder row; selects that clear on it keep showing it.
   placeholderAsOption?: boolean;
 };
 

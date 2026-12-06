@@ -44,7 +44,6 @@ const weightClassFormSchema = z
 
 type WeightClassFormValues = z.infer<typeof weightClassFormSchema>;
 
-// Taekwondo convention: the lower bound counts, the upper bound is the next class's territory.
 const emptyWeightClassForm: WeightClassFormValues = {
   ageCategoryId: "",
   gender: "MALE",
@@ -61,7 +60,6 @@ const GENDER_OPTIONS = [
   { value: "FEMALE", label: "بانوان" },
 ] as const;
 
-// Whether the athlete standing exactly on the boundary weight belongs to this class or the next one.
 const START_BOUNDARY_OPTIONS = [
   { value: "in", label: "از همین وزن" },
   { value: "out", label: "بعد از این وزن" },

@@ -16,14 +16,11 @@ type FieldsProps = {
   clubIdError?: string;
 };
 
-// Plain field flow, matching the other form sheets — no bordered section cards inside SheetFrame.
 export function SessionInfoFields({ control, clubLocked, initialClubId, nameError, clubIdError }: FieldsProps) {
   const { data } = useClubs();
-  // Inactive clubs take no new classes; a pinned club stays visible so the locked select shows its name.
   const clubOptions = (data?.clubs ?? [])
     .filter((club) => club.isActive || club.id === initialClubId)
     .map((club) => ({ value: club.id, label: club.name }));
-  // A club passed from the club context is locked once its option exists; until the list loads the select stays open.
   const clubPinned = clubLocked || (initialClubId !== undefined && clubOptions.some((option) => option.value === initialClubId));
   const presetLabel = clubOptions.find((option) => option.value === initialClubId)?.label;
 

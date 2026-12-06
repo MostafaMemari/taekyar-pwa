@@ -21,7 +21,6 @@ export function SessionDetailActions({
   session: ClassSessionRecord;
   menuOpen: boolean;
   onMenuOpenChange: (open: boolean) => void;
-  // Opens the edit sheet hosted by the detail screen; the edit route no longer exists.
   onEdit: () => void;
 }) {
   const router = useRouter();
@@ -66,7 +65,6 @@ export function SessionDetailActions({
       toast.success("کلاس حذف شد");
       router.push("/coach/sessions");
     } catch (requestError) {
-      // The sheet renders the failure inline, so a ding would just duplicate it.
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
     }
   };

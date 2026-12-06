@@ -196,7 +196,6 @@ export function NotificationsScreen() {
             <NotificationCard
               key={notification.id}
               notification={notification}
-              // One in-flight PATCH at a time; a double tap must not send the same mark twice.
               onMarkRead={(id) => {
                 if (!markRead.isMutating) void markRead.trigger(id);
               }}

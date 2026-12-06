@@ -23,8 +23,6 @@ export function StudentsList({
 }) {
   const [quickOpen, setQuickOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  // Derived from the live list so mutations inside the sheet (fee, insurance, membership) update it
-  // instantly; the ref keeps the last record through close and for a refetch that drops the row.
   const selectedRef = useRef<StudentRecord | null>(null);
   const liveSelected = students.find((student) => student.id === selectedId) ?? null;
   if (liveSelected) selectedRef.current = liveSelected;

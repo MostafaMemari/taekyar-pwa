@@ -35,7 +35,6 @@ export function SessionsDirectory() {
   const [searchStuck, setSearchStuck] = useState(false);
   const searchRowRef = useRef<HTMLDivElement>(null);
 
-  // The glass search row becomes a full-bleed sticky bar once it pins to the viewport top.
   useEffect(() => {
     const onScroll = () => {
       const node = searchRowRef.current;
@@ -77,7 +76,6 @@ export function SessionsDirectory() {
     void setFilters({ status: "ACTIVE", club: "", days: [] });
   };
 
-  // One group per club, so a coach finds a class by its club instead of scanning the whole list.
   const groups = new Map<string, typeof visible>();
   for (const session of visible) {
     const list = groups.get(session.clubId);

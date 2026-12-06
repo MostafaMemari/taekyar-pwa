@@ -25,8 +25,6 @@ import { cn } from "@/lib/utils";
 
 const GENDER_LABELS: Record<Gender, string> = { MALE: "آقایان", FEMALE: "بانوان" };
 
-// Groups follow the canonical youngest-first age-category order (the API list is oldest-first),
-// then men before women, then the stored order.
 function sortWeightClasses(classes: WeightClassRecord[], categories: AgeCategoryRecord[]) {
   const categoryNameOf = new Map(categories.map((category) => [category.id, category.name as AgeCategoryName]));
   const rankOf = (id: string) => {
@@ -71,7 +69,6 @@ export function WeightClassesScreen() {
     return category ? (AGE_CATEGORY_LABELS[category.name as AgeCategoryName] ?? category.name) : "رده سنی";
   };
 
-  // Adjacent rows share an age category, so the flat list collapses into labelled sections.
   const groups: { categoryId: string; label: string; entries: WeightClassRecord[] }[] = [];
   for (const entry of weightClasses) {
     const last = groups[groups.length - 1];

@@ -50,7 +50,6 @@ export type SessionStudentsPage = { members: SessionStudentRow[]; total: number 
 
 export const SESSION_STUDENTS_PAGE_SIZE = 10;
 
-// Paged class roster for the session screen.
 export function fetchSessionStudentsPage(id: string, page: number): Promise<SessionStudentsPage> {
   const query = new URLSearchParams({ page: String(page), take: String(SESSION_STUDENTS_PAGE_SIZE) });
 
@@ -82,7 +81,6 @@ export function fetchSessionStudentCount(id: string): Promise<number> {
   );
 }
 
-// shortcut: GET /class-session returns no member count, so one class costs one extra request; collapse to one call when the backend adds counts.
 export function fetchSessionStudentTotals(ids: string[]): Promise<Record<string, number>> {
   return Promise.all(ids.map(async (id) => [id, await fetchSessionStudentCount(id)] as const)).then(Object.fromEntries);
 }

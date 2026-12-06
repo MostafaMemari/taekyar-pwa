@@ -10,7 +10,6 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "
 
 const Combobox = ComboboxPrimitive.Root;
 
-// Derives { value, label } items for the root; the label also drives filtering and typeahead.
 const createItems = ComboboxPrimitive.createItems;
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {

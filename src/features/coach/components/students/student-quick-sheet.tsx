@@ -32,7 +32,6 @@ import { StudentSessionEnrollForm } from "./student-session-enroll-form";
 
 type QuickView = "info" | "insurance" | "membership" | "fee" | "enroll";
 
-// Actions swap this sheet's content instead of stacking a second sheet on top.
 const VIEW_META: Record<Exclude<QuickView, "info">, { title: string; description: string }> = {
   insurance: { title: "ثبت بیمه ورزشی", description: "تاریخ اعتبار بیمه سالانه هنرجو را تایید کنید" },
   membership: { title: "تمدید شارژ", description: "تایید تمدید سال شارژ هنرجو" },
@@ -80,8 +79,6 @@ export function StudentQuickSheet({
   const { data: memberships, isLoading: clubsLoading } = useStudentClubs(student?.id ?? "");
   const { data: clubs } = useClubs();
 
-  // Reset on open, not on close: a mid-form close keeps its content through the exit animation,
-  // and the enter animation already shows the info view.
   useEffect(() => {
     if (open) {
       setView("info");
@@ -116,7 +113,6 @@ export function StudentQuickSheet({
     .filter(Boolean)
     .join(" · ");
 
-  // Always-available actions lead; the conditional fixes follow, so the top of the sheet never reshuffles.
   const actions = [
     { icon: Wallet, label: "ثبت شهریه", onClick: () => setView("fee") },
     { icon: CalendarPlus, label: "افزودن به کلاس", onClick: () => setView("enroll") },
@@ -148,7 +144,6 @@ export function StudentQuickSheet({
       toast.success("کد ملی کپی شد");
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      // clipboard unavailable (insecure context); nothing to recover
     }
   };
 
@@ -156,7 +151,6 @@ export function StudentQuickSheet({
     <SheetFrame
       open={open}
       onOpenChange={onOpenChange}
-      // Back unwinds the enroll drill: sessions to clubs, then clubs to info.
       onBack={view === "info" ? undefined : view === "enroll" && enrollClubId ? () => setEnrollClubId(null) : () => setView("info")}
       title={
         view === "info"
@@ -168,14 +162,13 @@ export function StudentQuickSheet({
       subtitle={view === "info" ? (student?.userId ? "حساب کاربری متصل" : "حساب کاربری ندارد") : undefined}
       description={view === "info" ? "اطلاعات پرونده هنرجو" : VIEW_META[view].description}
     >
-      {/* Every view swap replays a soft entrance; the enroll drill re-animates per club too. */}
+
       <div key={`${view}:${enrollClubId ?? ""}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         {view === "insurance" && student ? (
           <StudentInsuranceForm studentId={student.id} hasInsurance={Boolean(student.sportsInsuranceDate)} onDone={() => setView("info")} />
         ) : view === "membership" && student ? (
           <StudentMembershipForm studentId={student.id} onDone={() => setView("info")} />
         ) : view === "fee" && student ? (
-          // The no-club notice inside the form must not flash while the memberships load.
           clubsLoading ? (
             <output aria-busy="true" aria-label="خواندن باشگاه های هنرجو" className="mt-3 flex flex-col gap-2">
               {[0, 1, 2].map((row) => (
@@ -204,7 +197,6 @@ export function StudentQuickSheet({
         ) : (
           <div className="mt-3 flex flex-col gap-2.5">
             {actions.length > 0 ? (
-              // Centered pills hug the content, so any action count stays tight instead of leaving a lone tile.
               <div className="flex flex-wrap justify-center gap-1.5">
                 {actions.map((action) => (
                   <button key={action.label} type="button" className="action-chip" onClick={action.onClick}>

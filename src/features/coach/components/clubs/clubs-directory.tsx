@@ -43,7 +43,6 @@ export function ClubsDirectory() {
   const [clubSheetId, setClubSheetId] = useState<string | null>(null);
   const [sessionSheetOpen, setSessionSheetOpen] = useState(false);
   const [sessionSheetClubId, setSessionSheetClubId] = useState<string | null>(null);
-  // «فعال» is the everyday view; the other chips narrow or widen it.
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("active");
   const activeClubs = clubs.filter((club) => club.isActive).length;
   const visibleClubs = clubs.filter((club) => (statusFilter === "all" ? true : statusFilter === "active" ? club.isActive : !club.isActive));
@@ -147,8 +146,6 @@ export function ClubsDirectory() {
         </Button>
       </div>
 
-      {/* Both stay mounted so Base UI runs the slide animations; the last id is kept through the close
-          animation so the content does not swap while the sheet slides out. */}
       <ClubSaveSheet open={clubSheetOpen} onOpenChange={setClubSheetOpen} clubId={clubSheetId ?? undefined} />
       <SessionSaveSheet open={sessionSheetOpen} onOpenChange={setSessionSheetOpen} clubId={sessionSheetClubId ?? undefined} />
     </main>

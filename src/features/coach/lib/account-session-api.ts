@@ -21,7 +21,6 @@ function fetchSessionPage(isActive: boolean): Promise<AccountSession[]> {
   ).then(({ data }) => data);
 }
 
-// shortcut: QuerySessionDto transforms a missing `isActive` into `false`, so a request without it returns only revoked sessions. Fetch both halves and merge until the DTO stops defaulting.
 export async function fetchAccountSessions(): Promise<AccountSession[]> {
   const [active, revoked] = await Promise.all([fetchSessionPage(true), fetchSessionPage(false)]);
   const byId = new Map([...active, ...revoked].map((session) => [session.id, session]));

@@ -14,7 +14,6 @@ import {
 } from "@/features/coach/lib/session-api";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
-// Index 0 is always "session" so one filter revalidates the whole branch; index 1 is the class id or a list/counts sentinel.
 const sessionKeys = {
   list: ["session", "list", SESSIONS_PAGE_SIZE] as const,
   detail: (id: string) => ["session", id] as const,
@@ -33,7 +32,6 @@ export function useStudentSessions(studentId: string) {
 
 type SessionStudentsPage = { members: SessionStudentRow[]; total: number };
 
-// Endless class roster; refreshes itself when the session resource is revalidated.
 export function useSessionStudentsFeed(id: string) {
   const feed = useSWRInfinite(
     (index, previous: SessionStudentsPage | undefined) => {
@@ -47,8 +45,6 @@ export function useSessionStudentsFeed(id: string) {
   const pages = feed.data ?? [];
   const members = [...new Map(pages.flatMap((page) => page.members).map((member) => [member.studentId, member])).values()];
   const total = pages[0]?.total ?? 0;
-  // Offset pagination drifts while rows shift, so the deduped count can never reach total; a short
-  // or empty last page is the only reliable end marker.
   const lastPage = pages[pages.length - 1];
   const hasMore = Boolean(lastPage && lastPage.members.length === SESSION_STUDENTS_PAGE_SIZE);
 

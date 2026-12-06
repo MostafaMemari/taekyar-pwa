@@ -91,7 +91,6 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                       {voided ? (
                         <StatusBadge tone={voided.tone}>{voided.label}</StatusBadge>
                       ) : // The badge reads the month's settlement state, not the transaction: an installment row
-                      // stays «پرداخت ناقص» until the period behind it is fully PAID.
                       payment.period.status === "PAID" ? (
                         <StatusBadge tone="success">تسویه شده</StatusBadge>
                       ) : (

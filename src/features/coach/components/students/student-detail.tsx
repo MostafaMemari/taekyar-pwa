@@ -34,12 +34,10 @@ const TAB_LABELS: Record<(typeof STUDENT_DETAIL_TABS)[number], string> = {
 
 export function StudentDetail({ studentId }: { studentId: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  // The active tab lives in the URL, so a refresh or shared link lands on the same tab.
   const [tab, setTab] = useQueryState("tab", parseAsStringEnum(STUDENT_DETAIL_TABS).withDefault("info"));
   const student = useStudent(studentId);
   const attendance = useStudentAttendance(studentId);
   const clubs = useStudentClubs(studentId);
-  // Opened from a club or class page: back returns there instead of the students list.
   const from = useSearchParams().get("from");
   const backHref = from?.startsWith("/coach/") ? from : "/coach/students";
 

@@ -34,7 +34,6 @@ const BELT_GROUP_HINTS: Record<string, string> = {
   dan: "کمربند مشکی",
 };
 
-// The product's six-division ladder: شکوفه→BLOSSOM, خردسالان→YOUTH, … پیشکسوت (ULTRA) stays out of the filter.
 const FILTER_AGE_NAMES: AgeCategoryName[] = ["BLOSSOM", "YOUTH", "CADET", "JUNIOR", "YOUNG", "SENIOR"];
 
 type FilterTab = "belt" | "age" | "cover" | "club";

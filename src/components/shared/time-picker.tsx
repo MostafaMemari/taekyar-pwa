@@ -17,7 +17,6 @@ type TimePickerProps = {
   value: string;
   onChange: (value: string) => void;
   defaultValue?: string;
-  // Renders the wheels inline so a parent sheet can swap views instead of stacking a second sheet.
   embedded?: boolean;
   onDone?: () => void;
   onCancel?: () => void;

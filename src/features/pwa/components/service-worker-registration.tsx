@@ -26,8 +26,6 @@ function readDismissedUpdate(): DismissedUpdate | null {
   }
 }
 
-// The bytes the server currently serves as sw.js are the build identity: the precache revisions
-// embedded in them change whenever any asset changes, so the digest changes with every real build.
 let buildHashPromise: Promise<string | null> | null = null;
 
 function currentBuildHash(): Promise<string | null> {
@@ -56,7 +54,6 @@ export function ServiceWorkerRegistration() {
       const activated = await activateWaitingServiceWorker();
 
       if (!activated) {
-        // No announcement, no reload: put the toast back so the user can retry the update.
         notified = false;
         void notifyUpdateReady();
         return;
@@ -65,7 +62,6 @@ export function ServiceWorkerRegistration() {
       try {
         window.localStorage.setItem(ACTIVATED_KEY, String(Date.now()));
       } catch {
-        // Other tabs hear about the activation on their next update check instead.
       }
 
       window.location.reload();
@@ -77,11 +73,10 @@ export function ServiceWorkerRegistration() {
       const hash = await currentBuildHash();
       const dismissed = readDismissedUpdate();
 
-      // Same build dismissed within 24h stays quiet everywhere; a different build hash shows again at once.
       const dismissedForThisBuild =
         dismissed !== null && Date.now() - dismissed.at < COOLDOWN_MS && (!hash || !dismissed.hash || dismissed.hash === hash);
       if (dismissedForThisBuild) {
-        buildHashPromise = null; // let a later updatefound in this tab re-read the served sw.js
+        buildHashPromise = null;
         return;
       }
 
@@ -103,10 +98,8 @@ export function ServiceWorkerRegistration() {
               const value: DismissedUpdate = { hash: hash ?? "", at: Date.now() };
               window.localStorage.setItem(DISMISSED_KEY, JSON.stringify(value));
             } catch {
-              // Without storage the toast returns next visit; the session still hides it via `notified`.
             }
 
-            // Allow a later build in this same session to notify again; the 24h record above still suppresses this build.
             notified = false;
             buildHashPromise = null;
           },

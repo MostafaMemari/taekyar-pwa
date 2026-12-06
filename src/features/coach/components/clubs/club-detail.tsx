@@ -77,9 +77,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
   const [editOpen, setEditOpen] = useState(false);
   const [sessionOpen, setSessionOpen] = useState(false);
   const [addStudentsOpen, setAddStudentsOpen] = useState(false);
-  // The tab lives in the URL, so a refresh or a shared link opens the same section.
   const [tab, setTab] = useQueryState("tab", parseAsStringEnum(CLUB_TABS).withDefault("classes"));
-  // An inactive club takes no new records; editing its info and cancelling payments stay allowed.
   const clubInactive = !club.isActive;
 
   return (

@@ -31,7 +31,6 @@ const timeFormatter = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute
 type MetricPoint = { label: string; height: number; weight: number };
 
 function chartDataOf(metrics: StudentMetricRecord[]): MetricPoint[] {
-  // Recharts axis tooltips look up the record by its label, so records sharing a date need unique labels.
   const dates = metrics.map((metric) => tickFormatter.format(new Date(metric.recordedAt)));
   const shared = new Set(dates.filter((date, index) => dates.indexOf(date) !== index));
   return metrics.map((metric, index) => ({
@@ -197,7 +196,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
                   />
                 }
               />
-              {/* Area svg props (stroke, strokeWidth, fillOpacity) leak into dot objects — set them explicitly so dots stay small and solid. */}
+
               <Area
                 yAxisId="height"
                 dataKey="height"

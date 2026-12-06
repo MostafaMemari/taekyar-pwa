@@ -40,8 +40,6 @@ export function AttendanceForm({
   const [noteTarget, setNoteTarget] = useState<ClassAttendanceEntry | null>(null);
   const remove = useRemoveAttendance();
 
-  // Guests picked here are local until save; the roster refetch returns them as saved entries.
-  // Entries win over local picks so a student can never render twice.
   const entryIds = new Set(entries.map((entry) => entry.studentId));
   const allEntries = [...entries, ...guests.filter((guest) => !entryIds.has(guest.studentId))];
 

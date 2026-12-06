@@ -11,7 +11,6 @@ import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import type { StudentFormValues } from "@/features/coach/lib/student-form-model";
 import { toPersianDigits } from "@/lib/digits";
 
-// Optional club and class at first registration; the form enrolls the created student after POST /student succeeds.
 export function StudentEnrollFields({
   control,
   setValue,
@@ -39,7 +38,6 @@ export function StudentEnrollFields({
               value={field.value || null}
               onValueChange={(value) => {
                 field.onChange(value ?? "");
-                // Sessions belong to their club, so a club change clears the stale pick.
                 setValue("sessionId", "");
               }}
               options={clubs.map((club) => ({ value: club.id, label: club.name }))}

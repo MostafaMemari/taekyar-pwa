@@ -49,8 +49,6 @@ const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST,
   precacheOptions: { cleanupOutdatedCaches: true },
   skipWaiting: false,
-  // No claim: an activated worker must not take over tabs still running the old bundle;
-  // each tab adopts the new worker only on its own reload.
   clientsClaim: false,
   navigationPreload: false,
   runtimeCaching: [

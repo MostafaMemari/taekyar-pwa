@@ -15,7 +15,6 @@ import {
 } from "@/features/coach/lib/club-api";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
-// Index 0 is always "club" so one filter revalidates the whole branch; index 1 is the club id or a list/counts sentinel.
 const clubKeys = {
   list: ["club", "list", CLUBS_PAGE_SIZE] as const,
   detail: (id: string) => ["club", id] as const,
@@ -51,7 +50,6 @@ export function useClubMembers(id: string, search?: string) {
 
 type ClubMembersPage = { members: ClubMemberRecord[]; total: number };
 
-// Endless member feed for the club screen; a filter change restarts at page 1.
 export function useClubMembersFeed(id: string, isActive: boolean | undefined) {
   const feed = useSWRInfinite(
     (index, previous: ClubMembersPage | undefined) => {
@@ -65,11 +63,9 @@ export function useClubMembersFeed(id: string, isActive: boolean | undefined) {
   const pages = feed.data ?? [];
   const members = [...new Map(pages.flatMap((page) => page.members).map((member) => [member.id, member])).values()];
   const total = pages[0]?.total ?? 0;
-  // Same end-marker rule as the session feed: the deduped count can never reach a drifted total.
   const lastPage = pages[pages.length - 1];
   const hasMore = Boolean(lastPage && lastPage.members.length === CLUB_MEMBERS_PAGE_SIZE);
 
-  // Filter mutates skip infinite keys, so the feed refreshes itself when the club resource is revalidated.
   useEffect(() => subscribeResource("club", () => feed.mutate()), [feed.mutate]);
 
   return { ...feed, members, total, hasMore };

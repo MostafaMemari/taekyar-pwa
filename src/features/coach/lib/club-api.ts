@@ -42,7 +42,6 @@ export type ClubMembershipRecord = {
   isActive: boolean;
   removedAt: string | null;
   updatedAt: string;
-  // First day of the month this membership bills from; null means no billing window at all.
   billingStart?: string | null;
   club: ClubRecord;
 };
@@ -57,7 +56,6 @@ export function fetchClubStudentCount(id: string): Promise<number> {
   );
 }
 
-// shortcut: GET /club returns no member count, so one club costs one extra request; collapse to one call when the backend adds counts.
 export function fetchClubStudentTotals(ids: string[]): Promise<Record<string, number>> {
   return Promise.all(ids.map(async (id) => [id, await fetchClubStudentCount(id)] as const)).then(Object.fromEntries);
 }
@@ -85,7 +83,6 @@ export type ClubMemberRecord = {
   student: { id: string; fullName: string };
 };
 
-// shortcut: one page of 100 members feeds the member panels and pickers; add paging when a club outgrows it.
 export function fetchClubMembers(id: string, search?: string): Promise<ClubMemberRecord[]> {
   const query = new URLSearchParams({ page: "1", take: "100" });
   if (search) query.set("search", search);
@@ -95,7 +92,6 @@ export function fetchClubMembers(id: string, search?: string): Promise<ClubMembe
 
 export type ClubMembersPage = { members: ClubMemberRecord[]; total: number };
 
-// Paged member feed for the club screen; the backend filters by isActive natively.
 export const CLUB_MEMBERS_PAGE_SIZE = 10;
 
 export function fetchClubMembersPage(id: string, page: number, isActive: boolean | undefined): Promise<ClubMembersPage> {

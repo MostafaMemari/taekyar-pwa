@@ -54,13 +54,11 @@ export function StudentsDirectory() {
   const [searchStuck, setSearchStuck] = useState(false);
   const searchRowRef = useRef<HTMLDivElement>(null);
 
-  // The URL keeps every keystroke; the request waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setSearchTerm(filters.q), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [filters.q]);
 
-  // The glass search row becomes a solid sticky bar once it pins to the viewport top.
   useEffect(() => {
     const onScroll = () => {
       const node = searchRowRef.current;
@@ -82,7 +80,6 @@ export function StudentsDirectory() {
   const examChipLabel = examLabel ? toPersianDigits(examLabel) : null;
   const selectedClubs = filters.club.map((id) => ({ id, label: clubs.find((item) => item.id === id)?.name ?? "باشگاه" }));
 
-  // One copy entry point: it always mirrors the on-screen filtered list; the header names the active contexts.
   const examRecord = filters.exam ? exams?.find((item) => item.id === filters.exam) : null;
   const insuranceLine = filters.ins.length > 0 ? `بیمه: ${filters.ins.map((status) => INSURANCE_META[status].label).join(" و ")}` : null;
   const copyContext = examRecord

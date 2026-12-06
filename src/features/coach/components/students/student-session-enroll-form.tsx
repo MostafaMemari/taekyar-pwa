@@ -21,8 +21,6 @@ const LIST_CLASS = "max-h-56 overflow-y-auto no-scrollbar rounded-(--ui-control-
 const ROW_CLASS = "flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-start transition-colors hover:bg-muted/50";
 const ROW_SELECTED_CLASS = "bg-brand-50 text-accent-ink";
 
-// Enrolls one fixed student: the coach drills from clubs down to sessions; sessions the student
-// already attends render ticked and untouchable.
 export function StudentSessionEnrollForm({
   studentId,
   clubId,
@@ -30,7 +28,6 @@ export function StudentSessionEnrollForm({
   onDone,
 }: {
   studentId: string;
-  // Null shows the club list; a club id shows its sessions.
   clubId: string | null;
   onPickClub: (clubId: string | null) => void;
   onDone: () => void;

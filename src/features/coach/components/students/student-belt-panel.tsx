@@ -54,11 +54,8 @@ export function StudentBeltPanel({
   const today = new Date();
   const target = nextDate === null ? null : new Date(`${nextDate.slice(0, 10)}T00:00:00`);
 
-  // Poom and dan belts are granted through federation exams; the exam periods in the backend announce them.
   const nextIsFederation = nextKey !== null && (nextKey.startsWith("poom") || nextKey.startsWith("dan"));
   const examsLoading = exams.isLoading && !exams.data;
-  // Only exams the student can actually sit: the event must be today or later AND on/after the
-  // eligibility date — an exam announced before nextBeltDate is out of reach and must not show.
   const federationExam = nextIsFederation
     ? ([...(exams.data ?? [])]
         .filter(

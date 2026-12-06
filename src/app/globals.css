@@ -189,7 +189,6 @@
   --ak-soft-2: color-mix(in srgb, var(--ak-600) 15%, var(--surface));
   --ak-tint-line: color-mix(in srgb, var(--ak-600) 20%, transparent);
 
-  /* The coach band is the app's one rich surface: a themed hall beneath the accent wash. */
   --band-top: #18233f;
   --band-mid: #0e1526;
   --band-deep: #0a101f;
@@ -236,12 +235,9 @@
   --theme-duration: 160ms;
   --theme-ease: cubic-bezier(0.2, 0, 0.2, 1);
   --canvas-image: none;
-  /* The page sheet under the band. Presets with a canvas image (Glass) let it run through; the
-     first 1.5rem stays opaque to cover the band the sheet overlaps. */
+
   --page-bg: var(--canvas);
 
-  /* Component tokens: presets retune these, primitives read them. Primitive aliases resolve against
-     whatever the active preset (and .dark) already set, so surface, line and shadow changes flow through. */
   --ui-card-bg: var(--surface);
   --ui-card-image: none;
   --ui-card-border: var(--line-3);
@@ -268,8 +264,7 @@
   --ui-chip-border-width: 0px;
   --ui-chip-radius: 9999px;
   --ui-chip-shadow: none;
-  /* Accent-tinted surfaces used by tiles and count chips. Resolved against the active preset's
-     surface, so the tint follows --surface instead of a fixed palette step. */
+
   --ui-tint-bg: var(--ak-soft);
   --ui-tint-bg-strong: var(--ak-soft-2);
   --ui-tint-line: var(--ak-tint-line);
@@ -316,9 +311,6 @@ html[data-font="iranyekan"] {
   --app-font: "IRANYekan", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Design presets retune primitives and the component tokens above: surfaces, lines, radius, borders,
-   shadows, blur, type weight and motion. Accent (--ak-*) is untouched, so the chosen color survives a switch.
-   Graphite is the base :root look and has no data-preset attribute. */
 [data-preset="glass"] {
   --canvas: #e8eff8;
   --app-outer-bg: #e8eff8;
@@ -675,8 +667,6 @@ html[data-font="iranyekan"] {
   --accent-foreground: var(--ak-ink-strong);
 }
 
-/* Dark presets retune the same surface tokens .dark owns, so a preset is still visible at night.
-   .dark[data-preset] outranks both .dark and [data-preset], and Graphite has no attribute at all. */
 .dark[data-preset="glass"] {
   --canvas: #0a1220;
   --canvas-image: none;
@@ -879,7 +869,6 @@ html[data-font="iranyekan"] {
   --ak-950: #172554;
 }
 
-/* Tints live after the accent presets so dark mode wins the cascade. */
 .dark {
   --ak-50: color-mix(in srgb, var(--ak-500) 16%, var(--surface));
   --ak-100: color-mix(in srgb, var(--ak-500) 28%, var(--surface));
@@ -925,9 +914,6 @@ html[data-font="iranyekan"] {
     outline-offset: 2px;
   }
 
-  /* Recharts marks internal layers with tabindex="-1" (zIndex <g> layers, tooltip wrapper), so the
-     global [tabindex] focus rule would paint an accent ring around the whole plot on click. The
-     chart is tap-tooltip only, so none of its nodes may show a focus ring. */
   :where([class*="recharts"]):focus,
   :where([class*="recharts"]):focus-visible {
     outline: none;
@@ -945,10 +931,6 @@ html[data-font="iranyekan"] {
   }
 }
 
-/* Chrome paints its own autofill background and ignores author background-color on autofilled
-   fields, so the field color is repainted with an inset shadow. The shadow variables are
-   recomposed so the field's own shadow and the focus ring keep working; unlayered so it beats
-   the shadow-* utilities. Only the autofill state is touched. */
 :is(input, textarea, select):-webkit-autofill,
 :is(input, textarea, select):-webkit-autofill:hover,
 :is(input, textarea, select):-webkit-autofill:focus,
@@ -967,32 +949,21 @@ html[data-font="iranyekan"] {
     var(--tw-shadow);
 }
 
-/* Inside an InputGroup the input is square-cornered because the group carries the radius, so the
-   autofill paint has to follow the group's rounding instead of poking past its border. */
 [data-slot="input-group"] :is(input, textarea, select):autofill {
   border-radius: inherit;
 }
 
-/* The band search is a glass capsule on the themed header, not a normal control: it clears the
-   preset control shadow/blur locally so an inset highlight cannot read as a halo inside it.
-   The focus ring is untouched because only the token values change. */
 .band-search {
   --ui-control-shadow: none;
   --ui-control-backdrop: none;
 }
 
-/* The band capsule keeps the dark header's control tokens; unlayered so it outranks the
-   InputGroup's own field background/border utilities. */
 .band-capsule {
   background: var(--band-control-bg);
   border-width: var(--band-control-border-width);
   border-color: var(--band-control-border);
 }
 
-/* Chrome previews an autofill suggestion (and keeps the filled state) by repainting the field's
-   background-color; the global autofill paint would fill it with the sheet color and dark ink, a
-   light box inside the dark header. A solid background-image sits above that paint, the inset
-   shadow covers the selected state, and the text stays white. */
 .band-capsule :is(input, textarea, select):-webkit-autofill,
 .band-capsule :is(input, textarea, select):autofill {
   -webkit-text-fill-color: #ffffff;
@@ -1008,23 +979,15 @@ html[data-font="iranyekan"] {
     var(--tw-shadow);
 }
 
-/* Chrome paints its suggestion preview (and the fill moment) with an internal highlight that no
-   author background can cover. The transition sits on the field itself so the highlight's
-   background-color change never visibly completes, which is the only way to keep it invisible
-   inside the band. Scoped to the capsule and to this one property. */
 .band-capsule :is(input, textarea, select) {
   transition: background-color 9999s ease-in-out 0s;
 }
 
-/* The search capsule draws its own themed clear button, so Chrome's native blue one is hidden
-   there only; other search fields keep the browser control. */
 .band-search input[type="search"]::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
 
-/* Quick action pills inside sheets follow the preset: glass gets a frosted plate, Saffron and
-   Editorial get an inked outline, Pomegranate stays pill-soft. */
 @utility action-chip {
   display: inline-flex;
   height: 2.25rem;
@@ -1388,7 +1351,7 @@ html[data-font="iranyekan"] {
   padding-block: max(1rem, env(safe-area-inset-top)) 2.75rem;
   padding-inline: 1rem;
   color: #ffffff;
-  /* The hall is retuned per preset; the accent brush sweeps in from the start corner. */
+
   background:
     radial-gradient(130% 135% at 0% 0%, var(--band-wash), transparent 52%),
     linear-gradient(245deg, transparent 42%, var(--band-brush) 60%, transparent 76%),
@@ -1490,8 +1453,6 @@ html[data-font="iranyekan"] {
   }
 }
 
-/* Ding toast, painted with the app tokens. The doubled class out-ranks ding's runtime-injected sheet,
-   and color-scheme follows the app's .dark class instead of the OS. */
 .tst-viewport.tst-viewport {
   color-scheme: light;
   font-family: inherit;
@@ -1508,7 +1469,6 @@ html[data-font="iranyekan"] {
   color-scheme: dark;
 }
 
-/* Welcome illustration settles into place once on load. */
 @keyframes hero-art-in {
   from {
     opacity: 0;
@@ -1516,14 +1476,12 @@ html[data-font="iranyekan"] {
   }
 }
 
-/* Progress bars reveal their staged gradient from the left on mount (belt, insurance). */
 @keyframes bar-reveal {
   from {
     clip-path: inset(0 100% 0 0);
   }
 }
 
-/* Filled progress bars carry a sweeping sheen over their solid stage color (belt, insurance). */
 .bar-fill {
   position: relative;
   overflow: hidden;

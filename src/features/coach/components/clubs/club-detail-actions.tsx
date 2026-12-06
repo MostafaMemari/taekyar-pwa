@@ -21,7 +21,6 @@ export function ClubDetailActions({
   club: ClubRecord;
   menuOpen: boolean;
   onMenuOpenChange: (open: boolean) => void;
-  // Opens the edit sheet hosted by the detail screen.
   onEdit: () => void;
 }) {
   const router = useRouter();
@@ -49,7 +48,6 @@ export function ClubDetailActions({
       toast.success("باشگاه حذف شد");
       router.push("/coach/clubs");
     } catch (requestError) {
-      // The sheet renders the failure inline, so a ding would just duplicate it.
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
     }
   };
@@ -60,7 +58,6 @@ export function ClubDetailActions({
       toast.success(club.isActive ? "باشگاه غیرفعال شد" : "باشگاه فعال شد");
       setStatusOpen(false);
     } catch (requestError) {
-      // The sheet renders the failure inline, so a ding would just duplicate it.
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
     }
   };

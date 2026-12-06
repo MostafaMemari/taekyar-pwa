@@ -111,10 +111,8 @@ export function refreshSession(): Promise<string> {
     try {
       return await fetchAccessToken();
     } catch (error) {
-      // Only a real 401 ends the session locally; a network blip must not log the user out.
       if (!(error instanceof ApiError) || error.status !== 401) throw error;
 
-      // One retry: the cookie snapshot this attempt sent may predate another tab's rotation.
       try {
         return await fetchAccessToken();
       } catch (retryError) {
@@ -138,8 +136,6 @@ function isUnauthorized(error: unknown): boolean {
   return error instanceof ApiError && error.status === 401;
 }
 
-// A final 401 (refresh rejected, or the retried request still rejected) means the server ended
-// the session: drop it centrally so read screens cannot strand on an error state.
 function expireSession() {
   clearSession();
   if (window.location.pathname !== "/login") window.location.replace("/login");
@@ -200,7 +196,6 @@ export async function logoutSession() {
   try {
     await apiRequest<unknown>("auth/logout", { method: "post" });
   } catch {
-    // A failed revoke must not keep the user signed in locally.
   } finally {
     clearSession();
     void clearDataCache();

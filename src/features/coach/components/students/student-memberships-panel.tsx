@@ -32,7 +32,6 @@ import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliMonth } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
 
-// One card shape serves live and past memberships; the active/inactive difference is the action row.
 function MembershipCard({
   membership,
   clubClasses,
@@ -174,7 +173,6 @@ export function StudentMembershipsPanel({
   const [removeClubTarget, setRemoveClubTarget] = useState<ClubMembershipRecord | null>(null);
   const [reactivateTarget, setReactivateTarget] = useState<ClubMembershipRecord | null>(null);
   const [billingEditTarget, setBillingEditTarget] = useState<ClubMembershipRecord | null>(null);
-  // The month wheels swap the open sheet's view instead of stacking a second sheet on top of it.
   const [monthOpen, setMonthOpen] = useState(false);
 
   const joinClub = useAddClubStudent();
@@ -189,17 +187,14 @@ export function StudentMembershipsPanel({
   const activeClubIds = new Set(activeMemberships.map((membership) => membership.club.id));
   const joinableClubs = (clubs?.clubs ?? []).filter((club) => club.isActive && !activeClubIds.has(club.id));
   const enrollClubName = memberships.find((membership) => membership.club.id === enrollClubId)?.club.name ?? "";
-  // A guarded delete answers 400 with its reason; the sheet then offers the soft deactivation instead.
   const removeClubBlocked = removeClub.error instanceof ApiError && removeClub.error.status === 400;
 
-  // A membership can only bill from a month the club already has a rate for; no rate means no window.
   const billingClubId = addClubTarget?.id ?? reactivateTarget?.club.id ?? billingEditTarget?.club.id ?? null;
   const { data: rates } = useClubFeeRates(billingClubId);
   const rateWindow = rates ? clubBillingWindow(rates) : null;
 
   const joinClubNow = async (clubId: string) => {
     try {
-      // Without a pick the backend uses the current month when the club's rate window covers it.
       await joinClub.trigger({ clubId, studentId, billing: feeMonthOfValue(billingChoice) ?? undefined });
       toast.success("هنرجو به باشگاه اضافه شد");
       setAddOpen(false);
@@ -347,7 +342,6 @@ export function StudentMembershipsPanel({
         onOpenChange={(open) => {
           setAddOpen(open);
           if (!open) return;
-          // A fresh open starts at the club list; the exit animation keeps the last view.
           setAddClubTarget(null);
           setBillingChoice(null);
           setMonthOpen(false);
