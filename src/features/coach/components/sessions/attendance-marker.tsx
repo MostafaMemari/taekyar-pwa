@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
-import { SessionTime } from "@/features/coach/components/session-time";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendance, useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
 import { useSaveAttendance } from "@/features/coach/hooks/use-attendance-mutations";

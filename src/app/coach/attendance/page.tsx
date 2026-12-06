@@ -1,4 +1,4 @@
-import { AttendanceDirectory } from "@/features/coach/components/attendance-directory";
+import { AttendanceDirectory } from "@/features/coach/components/attendance/attendance-directory";
 
 export const metadata = { title: "حضور و غیاب" };
 

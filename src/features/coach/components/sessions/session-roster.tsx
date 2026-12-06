@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { AttendanceStatusText } from "@/features/coach/components/attendance-status-text";
+import { AttendanceStatusText } from "@/features/coach/components/attendance/attendance-status-text";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import type { AttendanceStatus } from "@/features/coach/types";
 import { cn } from "@/lib/utils";

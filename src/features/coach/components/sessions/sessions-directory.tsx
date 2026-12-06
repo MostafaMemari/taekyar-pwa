@@ -22,7 +22,7 @@ import type { WeekDay } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
-import { SessionsSkeleton } from "./sessions/sessions-skeleton";
+import { SessionsSkeleton } from "./sessions-skeleton";
 
 const BAND_CIRCLE = "size-11 band-control text-white";
 

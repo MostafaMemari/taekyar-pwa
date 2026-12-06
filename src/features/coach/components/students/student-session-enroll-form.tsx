@@ -8,7 +8,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SessionTime } from "@/features/coach/components/session-time";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useSessions, useStudentSessions } from "@/features/coach/hooks/use-sessions";

@@ -1,6 +1,6 @@
 import { CalendarDays } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { AttendanceStatusText } from "@/features/coach/components/attendance-status-text";
+import { AttendanceStatusText } from "@/features/coach/components/attendance/attendance-status-text";
 import type { AttendanceStatus } from "@/features/coach/types";
 
 export function StudentAttendanceRecordCard({

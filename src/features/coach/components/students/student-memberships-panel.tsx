@@ -11,7 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import { SessionTime } from "@/features/coach/components/session-time";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { StudentSessionEnrollForm } from "@/features/coach/components/students/student-session-enroll-form";
 import {

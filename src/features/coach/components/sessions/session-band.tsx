@@ -2,7 +2,7 @@ import { CalendarDays } from "lucide-react";
 import type { ReactNode } from "react";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
-import { SessionTime } from "@/features/coach/components/session-time";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import type { WeekDay } from "@/features/coach/types";
 

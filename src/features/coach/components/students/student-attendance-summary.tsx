@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card";
-import { AttendanceBars } from "@/features/coach/components/attendance-bars";
-import { AttendanceRing } from "@/features/coach/components/attendance-ring";
+import { AttendanceBars } from "@/features/coach/components/attendance/attendance-bars";
+import { AttendanceRing } from "@/features/coach/components/attendance/attendance-ring";
 import type { AttendanceCounts } from "@/features/coach/lib/attendance-summary";
 import { attendanceRate } from "@/features/coach/lib/attendance-summary";
 
