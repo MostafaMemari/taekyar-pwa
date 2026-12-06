@@ -96,19 +96,31 @@ export function toCoachSignupData(values: CoachSignupValues): CoachSignupData {
 
 let refreshPromise: Promise<string> | null = null;
 
+async function fetchAccessToken(): Promise<string> {
+  const result = await apiRequest<RefreshResult>("auth/refresh", { method: "post" });
+
+  setAccessToken(result.accessToken);
+  saveSession({ userId: result.userId, role: result.type });
+  return result.accessToken;
+}
+
 export function refreshSession(): Promise<string> {
   if (refreshPromise) return refreshPromise;
 
   refreshPromise = (async () => {
     try {
-      const result = await apiRequest<RefreshResult>("auth/refresh", { method: "post" });
-
-      setAccessToken(result.accessToken);
-      saveSession({ userId: result.userId, role: result.type });
-      return result.accessToken;
+      return await fetchAccessToken();
     } catch (error) {
-      clearSession();
-      throw error;
+      // Only a real 401 ends the session locally; a network blip must not log the user out.
+      if (!(error instanceof ApiError) || error.status !== 401) throw error;
+
+      // One retry: the cookie snapshot this attempt sent may predate another tab's rotation.
+      try {
+        return await fetchAccessToken();
+      } catch (retryError) {
+        if (retryError instanceof ApiError && retryError.status === 401) clearSession();
+        throw retryError;
+      }
     }
   })().finally(() => {
     refreshPromise = null;
@@ -122,15 +134,47 @@ export function ensureAccessToken(): Promise<string> {
   return accessToken ? Promise.resolve(accessToken) : refreshSession();
 }
 
+function isUnauthorized(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 401;
+}
+
+// A final 401 (refresh rejected, or the retried request still rejected) means the server ended
+// the session: drop it centrally so read screens cannot strand on an error state.
+function expireSession() {
+  clearSession();
+  if (window.location.pathname !== "/login") window.location.replace("/login");
+}
+
 async function withAccessToken<T>(run: (accessToken: string) => Promise<T>): Promise<T> {
-  const accessToken = await ensureAccessToken();
+  let accessToken: string;
+
+  try {
+    accessToken = await ensureAccessToken();
+  } catch (error) {
+    if (isUnauthorized(error)) expireSession();
+    throw error;
+  }
 
   try {
     return await run(accessToken);
   } catch (error) {
-    if (!(error instanceof ApiError) || error.status !== 401) throw error;
+    if (!isUnauthorized(error)) throw error;
 
-    return run(await refreshSession());
+    let freshToken: string;
+
+    try {
+      freshToken = await refreshSession();
+    } catch (refreshError) {
+      if (isUnauthorized(refreshError)) expireSession();
+      throw refreshError;
+    }
+
+    try {
+      return await run(freshToken);
+    } catch (retryError) {
+      if (isUnauthorized(retryError)) expireSession();
+      throw retryError;
+    }
   }
 }
 
