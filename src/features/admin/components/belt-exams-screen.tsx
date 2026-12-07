@@ -140,7 +140,7 @@ export function BeltExamsScreen() {
         )}
       </CoachSheet>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
+      <div className="fab-dock">
         <Button
           type="button"
           variant="brand"

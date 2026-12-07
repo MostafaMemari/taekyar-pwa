@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Info, Monitor, Moon, Sun } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { ThemePreview } from "@/features/coach/components/settings/theme-preview";
@@ -25,6 +26,8 @@ export function AppearanceScreen() {
   const setFont = useThemeStore((state) => state.setFont);
   const preset = useThemeStore((state) => state.preset);
   const setPreset = useThemeStore((state) => state.setPreset);
+  const tabBar = useThemeStore((state) => state.tabBar);
+  const setTabBar = useThemeStore((state) => state.setTabBar);
 
   return (
     <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
@@ -217,6 +220,28 @@ export function AppearanceScreen() {
             );
           })}
         </div>
+      </section>
+
+      <section className="mt-7">
+        <SectionHeading title="نوار پایین" />
+        <ToggleGroup
+          aria-label="نمایش نوار پایین"
+          value={[tabBar ? "show" : "hide"]}
+          onValueChange={(next) => {
+            if (next[0]) setTabBar(next[0] === "show");
+          }}
+          variant="segmented"
+          spacing={1}
+          className="w-full bg-muted p-1"
+        >
+          <ToggleGroupItem value="show" className="h-9 flex-1 text-[12px] font-bold">
+            نمایش
+          </ToggleGroupItem>
+          <ToggleGroupItem value="hide" className="h-9 flex-1 text-[12px] font-bold">
+            پنهان
+          </ToggleGroupItem>
+        </ToggleGroup>
+        <p className="mt-2 text-[11px] font-medium text-ink-subtle">با پنهان شدن نوار، دکمه های شناور پایین صفحه می نشینند</p>
       </section>
 
       <div className="mt-7 flex items-start gap-3 rounded-(--ui-card-radius) bg-brand-50 p-3.5">

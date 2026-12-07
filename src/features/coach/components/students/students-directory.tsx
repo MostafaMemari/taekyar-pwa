@@ -276,7 +276,13 @@ export function StudentsDirectory() {
               {isValidating && hasMore ? <Skeleton className="mt-2.5 h-16 w-full rounded-[var(--ui-control-radius)]" /> : null}
 
               {error && students.length > 0 ? (
-                <Button type="button" variant="outline" size="sm" className="mt-3 w-full rounded-(--ui-control-radius)" onClick={() => void mutate()}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="mt-3 w-full rounded-(--ui-control-radius)"
+                  onClick={() => void mutate()}
+                >
                   بارگذاری بیشتر
                 </Button>
               ) : null}
@@ -330,7 +336,7 @@ export function StudentsDirectory() {
         />
       </CoachSheet>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
+      <div className="fab-dock">
         <Button
           type="button"
           variant="brand"

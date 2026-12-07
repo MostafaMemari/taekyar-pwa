@@ -146,7 +146,7 @@ export function ThemePreview() {
         </ToggleGroup>
 
         <nav
-          className="coach-tabbar relative! inset-auto! bottom-auto! z-0 mx-0! mt-3 w-full! max-w-none! grid-cols-4!"
+          className="coach-tabbar preview-tabbar relative! inset-auto! bottom-auto! z-0 mx-0! mt-3 w-full! max-w-none! grid-cols-4!"
           aria-label="نمونه ناوبری"
         >
           {PREVIEW_NAV.map((item) => {
@@ -210,7 +210,12 @@ export function ThemePreview() {
             <StatusBadge tone="success">حاضر</StatusBadge>
           </Card>
           <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={() => setSheetOpen(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 flex-1 rounded-(--ui-control-radius)"
+              onClick={() => setSheetOpen(false)}
+            >
               بازگشت
             </Button>
             <Button

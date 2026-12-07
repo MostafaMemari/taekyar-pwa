@@ -1380,6 +1380,30 @@ html[data-font="iranyekan"] {
   padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
 }
 
+:root {
+  --dock-fab: 6rem;
+  --dock-action: 5.9rem;
+}
+
+html[data-tabbar="off"] {
+  --dock-fab: 0.875rem;
+  --dock-action: 0.875rem;
+}
+
+html[data-tabbar="off"] .coach-tabbar:not(.preview-tabbar) {
+  display: none;
+}
+
+@utility fab-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(var(--dock-fab) + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
 @utility coach-tabbar {
   position: fixed;
   inset-inline: 0;

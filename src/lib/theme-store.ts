@@ -8,6 +8,7 @@ import {
   applyDesignPreset,
   applyFont,
   applyRadius,
+  applyTabBar,
   applyTheme,
   DESIGN_PRESETS,
   type DesignPresetId,
@@ -28,12 +29,14 @@ type ThemeState = {
   radius: RadiusId | null;
   font: FontId;
   preset: DesignPresetId;
+  tabBar: boolean;
   setMode: (mode: ThemeMode) => void;
   toggleMode: () => void;
   setAccent: (accent: AccentId) => void;
   setRadius: (radius: RadiusId) => void;
   setFont: (font: FontId) => void;
   setPreset: (preset: DesignPresetId) => void;
+  setTabBar: (visible: boolean) => void;
   sync: () => void;
 };
 
@@ -41,8 +44,7 @@ function readModePreference(): ThemeMode {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEYS.theme);
     if (stored === "light" || stored === "dark" || stored === "system") return stored;
-  } catch {
-  }
+  } catch {}
 
   return "system";
 }
@@ -74,6 +76,10 @@ function readPreset(): DesignPresetId {
   return value && DESIGN_PRESETS.some((option) => option.id === value) ? value : "graphite";
 }
 
+function readTabBar(): boolean {
+  return document.documentElement.getAttribute("data-tabbar") !== "off";
+}
+
 export const useThemeStore = create<ThemeState>((set, get) => ({
   mode: "system",
   resolvedMode: "light",
@@ -81,6 +87,7 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   radius: "default",
   font: "vazirmatn",
   preset: "graphite",
+  tabBar: true,
   setMode: (mode) => {
     applyTheme(mode);
     set({ mode, resolvedMode: resolveMode(mode) });
@@ -102,6 +109,10 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
     applyDesignPreset(preset);
     set({ preset, radius: readRadius() });
   },
+  setTabBar: (visible) => {
+    applyTabBar(visible);
+    set({ tabBar: visible });
+  },
   sync: () =>
     set({
       mode: readModePreference(),
@@ -110,5 +121,6 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
       radius: readRadius(),
       font: readFont(),
       preset: readPreset(),
+      tabBar: readTabBar(),
     }),
 }));

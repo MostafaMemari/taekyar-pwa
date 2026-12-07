@@ -59,11 +59,12 @@ export const STORAGE_KEYS = {
   radius: "ty-radius",
   font: "ty-font",
   preset: "ty-preset",
+  tabBar: "ty-tabbar",
 } as const;
 
 export const META_THEME_COLORS = { dark: "#000000", light: "#ffffff" } as const;
 
-export const THEME_INIT_SOURCE = `!function(){try{var d=document.documentElement,t=localStorage.getItem("${STORAGE_KEYS.theme}"),m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(t!=="light"&&m))d.classList.add("dark");var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content",d.classList.contains("dark")?"${META_THEME_COLORS.dark}":"${META_THEME_COLORS.light}");var a=localStorage.getItem("${STORAGE_KEYS.accent}");if(a)d.setAttribute("data-accent",a);var r=localStorage.getItem("${STORAGE_KEYS.radius}");if(r)d.style.setProperty("--radius",r);var f=localStorage.getItem("${STORAGE_KEYS.font}");if(f)d.setAttribute("data-font",f);var p=localStorage.getItem("${STORAGE_KEYS.preset}");if(p&&["glass","saffron","pomegranate","editorial"].indexOf(p)>-1)d.setAttribute("data-preset",p)}catch(e){}}();`;
+export const THEME_INIT_SOURCE = `!function(){try{var d=document.documentElement,t=localStorage.getItem("${STORAGE_KEYS.theme}"),m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;if(t==="dark"||(t!=="light"&&m))d.classList.add("dark");var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content",d.classList.contains("dark")?"${META_THEME_COLORS.dark}":"${META_THEME_COLORS.light}");var a=localStorage.getItem("${STORAGE_KEYS.accent}");if(a)d.setAttribute("data-accent",a);var r=localStorage.getItem("${STORAGE_KEYS.radius}");if(r)d.style.setProperty("--radius",r);var f=localStorage.getItem("${STORAGE_KEYS.font}");if(f)d.setAttribute("data-font",f);var p=localStorage.getItem("${STORAGE_KEYS.preset}");if(p&&["glass","saffron","pomegranate","editorial"].indexOf(p)>-1)d.setAttribute("data-preset",p);var h=localStorage.getItem("${STORAGE_KEYS.tabBar}");if(h==="off")d.setAttribute("data-tabbar","off")}catch(e){}}();`;
 
 function applyMetaThemeColor(mode: ResolvedThemeMode) {
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -132,5 +133,18 @@ export function applyFont(font: FontId) {
   try {
     if (font === "vazirmatn") localStorage.removeItem(STORAGE_KEYS.font);
     else localStorage.setItem(STORAGE_KEYS.font, font);
+  } catch {}
+}
+
+export function applyTabBar(visible: boolean) {
+  if (visible) {
+    document.documentElement.removeAttribute("data-tabbar");
+  } else {
+    document.documentElement.setAttribute("data-tabbar", "off");
+  }
+
+  try {
+    if (visible) localStorage.removeItem(STORAGE_KEYS.tabBar);
+    else localStorage.setItem(STORAGE_KEYS.tabBar, "off");
   } catch {}
 }

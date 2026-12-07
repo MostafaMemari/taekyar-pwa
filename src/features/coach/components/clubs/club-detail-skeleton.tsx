@@ -47,7 +47,7 @@ export function ClubDetailSkeleton() {
         </output>
       </CoachSheet>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
+      <div className="fab-dock">
         <div className="pointer-events-auto grid w-full max-w-md grid-cols-2 gap-3 px-4">
           <Skeleton className="h-12 rounded-(--ui-control-radius)" />
           <Skeleton className="h-12 rounded-(--ui-control-radius)" />
