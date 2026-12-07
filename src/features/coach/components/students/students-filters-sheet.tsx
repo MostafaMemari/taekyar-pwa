@@ -130,7 +130,7 @@ export function StudentsFiltersSheet({
             >
               {item.label}
               {item.count > 0 ? (
-                <span className="rounded-(--ui-badge-radius) bg-brand-50 px-1 text-[9px] font-bold text-accent-ink group-aria-pressed:bg-white group-aria-pressed:text-brand-600 tabular-nums">
+                <span className="rounded-(--ui-badge-radius) bg-brand-50 px-1 text-[9px] font-bold text-accent-ink group-aria-pressed:bg-white group-aria-pressed:text-(--ui-brand-deep) tabular-nums">
                   {toPersianDigits(String(item.count))}
                 </span>
               ) : null}

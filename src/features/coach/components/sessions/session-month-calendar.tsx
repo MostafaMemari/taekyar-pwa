@@ -112,7 +112,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
               className={cn(
                 "relative mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) text-[12px] font-bold tabular-nums transition-colors",
                 selected
-                  ? "bg-brand-600 text-white"
+                  ? "[background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
                   : today
                     ? "text-accent-ink ring-1 ring-inset ring-brand-300"
                     : "text-ink hover:bg-muted",

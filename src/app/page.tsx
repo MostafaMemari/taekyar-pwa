@@ -61,10 +61,10 @@ export default async function WelcomePage() {
                 <User className="size-6" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <b className="block text-[15px] font-extrabold text-white">هنرجو هستم</b>
+                <b className="block text-[15px] font-extrabold text-(--ui-brand-ink)">هنرجو هستم</b>
                 <span className="role-sub">ثبت نام هنرجو: کمربند، بیمه و مشخصات</span>
               </span>
-              <ChevronLeft className="size-5 shrink-0 text-white/70" aria-hidden="true" />
+              <ChevronLeft className="size-5 shrink-0 text-(--ui-brand-ink)" aria-hidden="true" />
               <BeltWatermark />
             </Link>
 

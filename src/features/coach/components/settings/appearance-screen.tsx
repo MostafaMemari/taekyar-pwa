@@ -58,7 +58,7 @@ export function AppearanceScreen() {
                 )}
               >
                 {active ? (
-                  <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full bg-brand-600 text-white">
+                  <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)">
                     <Check className="size-2.5" aria-hidden="true" />
                   </span>
                 ) : null}
@@ -130,7 +130,7 @@ export function AppearanceScreen() {
                 )}
               >
                 {active ? (
-                  <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full bg-brand-600 text-white">
+                  <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)">
                     <Check className="size-2.5" aria-hidden="true" />
                   </span>
                 ) : null}

@@ -168,11 +168,11 @@
   --ink-6: #667085;
   --ink-7: #d1d5db;
   --ink-8: #e5e7eb;
-  --st-green: #059669;
-  --st-amber: #b45309;
+  --st-green: #065f46;
+  --st-amber: #92400e;
   --st-orange: #f97316;
-  --st-red: #dc2626;
-  --st-sky: #0284c7;
+  --st-red: #b91c1c;
+  --st-sky: #0369a1;
   --st-green-soft: color-mix(in srgb, var(--st-green) 11%, var(--surface));
   --st-amber-soft: color-mix(in srgb, var(--st-amber) 13%, var(--surface));
   --st-red-soft: color-mix(in srgb, var(--st-red) 10%, var(--surface));
@@ -208,8 +208,8 @@
   --card-foreground: var(--ink-1);
   --popover: var(--surface);
   --popover-foreground: var(--ink-1);
-  --primary: var(--ak-600);
-  --primary-foreground: #ffffff;
+  --primary: var(--ui-brand-from);
+  --primary-foreground: var(--ui-brand-ink);
   --secondary: var(--surface-3);
   --secondary-foreground: var(--ink-2);
   --muted: var(--surface-3);
@@ -256,7 +256,12 @@
   --ui-button-border: transparent;
   --ui-button-border-width: 1px;
   --ui-brand-shadow: none;
-  --ui-brand-bg: linear-gradient(var(--ak-600), var(--ak-600));
+  --ui-brand-bg: linear-gradient(var(--ui-brand-from), var(--ui-brand-from));
+  --ui-brand-ink: #ffffff;
+  --ui-brand-hover: brightness(0.96);
+  --ui-brand-from: var(--ak-600);
+  --ui-brand-to: var(--ak-700);
+  --ui-brand-deep: var(--ak-700);
   --ui-chip-bg: var(--ak-soft);
   --ui-chip-bg-hover: var(--ak-soft-2);
   --ui-chip-ink: var(--ak-ink-strong);
@@ -272,7 +277,7 @@
   --ui-badge-border: transparent;
   --ui-badge-border-width: 1px;
   --ui-tab-radius: calc(var(--radius) * 2.6);
-  --ui-tab-active-bg: linear-gradient(to bottom right, var(--ak-500), var(--ak-600));
+  --ui-tab-active-bg: var(--ui-brand-bg);
   --ui-tab-active-shadow: var(--theme-shadow-sm);
   --ui-nav-bg: var(--surface);
   --ui-nav-border: var(--line-2);
@@ -280,7 +285,7 @@
   --ui-nav-radius: calc(var(--radius) * 2.8);
   --ui-nav-shadow: 0 16px 34px -18px rgba(16, 18, 26, 0.35), 0 2px 6px rgba(16, 18, 26, 0.04);
   --ui-nav-backdrop: none;
-  --ui-nav-active-bg: linear-gradient(135deg, var(--ak-500), var(--ak-600));
+  --ui-nav-active-bg: var(--ui-brand-bg);
   --ui-nav-active-shadow: 0 6px 14px -7px color-mix(in srgb, var(--ak-600) 75%, transparent);
   --ui-sheet-radius: calc(var(--radius) * 3);
   --ui-sheet-bg: var(--surface);
@@ -357,7 +362,7 @@ html[data-font="iranyekan"] {
   --ui-control-radius: calc(var(--radius) * 1.4);
   --ui-button-radius: calc(var(--radius) * 1.4);
   --ui-brand-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 26px -14px color-mix(in srgb, var(--ak-600) 70%, transparent);
-  --ui-brand-bg: linear-gradient(135deg, var(--ak-400), var(--ak-600));
+  --ui-brand-bg: linear-gradient(135deg, var(--ui-brand-from), var(--ui-brand-to));
   --ui-badge-radius: calc(var(--radius) * 2.4);
   --ui-tab-radius: calc(var(--radius) * 2.4);
   --ui-nav-bg: linear-gradient(160deg, #f8fcff 0%, #e8f1fc 100%);
@@ -437,7 +442,7 @@ html[data-font="iranyekan"] {
   --ui-button-border: var(--ink-1);
   --ui-button-border-width: 2px;
   --ui-brand-shadow: 4px 4px 0 0 var(--ink-1);
-  --ui-brand-bg: linear-gradient(var(--ak-600), var(--ak-600));
+  --ui-brand-bg: linear-gradient(var(--ui-brand-from), var(--ui-brand-from));
   --ui-chip-bg: var(--surface);
   --ui-chip-bg-hover: var(--surface-2);
   --ui-chip-ink: var(--ink-1);
@@ -449,13 +454,11 @@ html[data-font="iranyekan"] {
   --ui-badge-border: var(--ink-1);
   --ui-badge-border-width: 1.5px;
   --ui-tab-radius: calc(var(--radius) * 0.75);
-  --ui-tab-active-bg: linear-gradient(var(--ak-600), var(--ak-600));
   --ui-nav-bg: var(--surface);
   --ui-nav-border: var(--ink-1);
   --ui-nav-border-width: 2px;
   --ui-nav-radius: calc(var(--radius) * 1.5);
   --ui-nav-shadow: 0 5px 0 0 var(--ink-1);
-  --ui-nav-active-bg: var(--ak-600);
   --ui-nav-active-shadow: 2px 2px 0 0 var(--ink-1);
   --ui-sheet-radius: calc(var(--radius) * 2);
   --ui-sheet-border: var(--ink-1);
@@ -511,7 +514,7 @@ html[data-font="iranyekan"] {
   --ui-control-radius: calc(var(--radius) * 1.4);
   --ui-button-radius: calc(var(--radius) * 99);
   --ui-brand-shadow: 0 8px 18px -10px color-mix(in srgb, var(--ak-600) 65%, transparent);
-  --ui-brand-bg: linear-gradient(135deg, var(--ak-400), var(--ak-600));
+  --ui-brand-bg: linear-gradient(135deg, var(--ui-brand-from), var(--ui-brand-to));
   --ui-chip-bg: var(--surface-2);
   --ui-chip-bg-hover: var(--surface-3);
   --ui-chip-ink: var(--ak-ink-strong);
@@ -590,7 +593,7 @@ html[data-font="iranyekan"] {
   --ui-button-radius: calc(var(--radius) * 0.5);
   --ui-button-border: var(--ink-1);
   --ui-brand-shadow: none;
-  --ui-brand-bg: linear-gradient(var(--ak-700), var(--ak-700));
+  --ui-brand-bg: linear-gradient(var(--ui-brand-deep), var(--ui-brand-deep));
   --ui-chip-bg: transparent;
   --ui-chip-bg-hover: var(--surface-2);
   --ui-chip-ink: var(--ink-1);
@@ -602,14 +605,12 @@ html[data-font="iranyekan"] {
   --ui-badge-border: var(--ink-1);
   --ui-badge-border-width: 1px;
   --ui-tab-radius: calc(var(--radius) * 0.6);
-  --ui-tab-active-bg: linear-gradient(var(--ak-800), var(--ak-800));
   --ui-tab-active-shadow: none;
   --ui-nav-bg: var(--surface);
   --ui-nav-border: var(--ink-1);
   --ui-nav-border-width: 1px;
   --ui-nav-radius: calc(var(--radius) * 0.4);
   --ui-nav-shadow: none;
-  --ui-nav-active-bg: var(--ak-800);
   --ui-nav-active-shadow: none;
   --ui-sheet-radius: calc(var(--radius) * 1);
   --ui-sheet-border: var(--ink-1);
@@ -638,8 +639,8 @@ html[data-font="iranyekan"] {
   --ink-2: #dadee8;
   --ink-3: #c0c7d5;
   --ink-4: #a2abbd;
-  --ink-5: #8791a5;
-  --ink-6: #7f8aa0;
+  --ink-5: #96a0b4;
+  --ink-6: #8a94a9;
   --ink-7: #525d73;
   --ink-8: #3c4557;
   --st-green: #34d399;
@@ -662,7 +663,7 @@ html[data-font="iranyekan"] {
   --ak-soft-2: color-mix(in srgb, var(--ak-500) 24%, var(--surface));
   --ak-tint-line: color-mix(in srgb, var(--ak-400) 30%, transparent);
 
-  --primary: var(--ak-500);
+  --primary: var(--ui-brand-from);
   --accent: var(--ak-soft);
   --accent-foreground: var(--ak-ink-strong);
 }
@@ -867,6 +868,15 @@ html[data-font="iranyekan"] {
   --ak-800: #1e40af;
   --ak-900: #1e3a8a;
   --ak-950: #172554;
+}
+
+/* Light accents keep the white brand ink, so their band steps to 700/800, where white passes AA. */
+[data-accent="orange"],
+[data-accent="gold"],
+[data-accent="emerald"] {
+  --ui-brand-from: var(--ak-700);
+  --ui-brand-to: var(--ak-800);
+  --ui-brand-deep: var(--ak-800);
 }
 
 .dark {
@@ -1222,7 +1232,7 @@ html[data-font="iranyekan"] {
 }
 
 @utility role-card-hero {
-  background: linear-gradient(135deg, var(--ak-500), var(--ak-700));
+  background: linear-gradient(135deg, var(--ui-brand-from), var(--ui-brand-to));
   border: none;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -1238,7 +1248,7 @@ html[data-font="iranyekan"] {
   }
 
   & .role-sub {
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--ui-brand-ink);
   }
 }
 
@@ -1464,7 +1474,7 @@ html[data-tabbar="off"] .coach-tabbar:not(.preview-tabbar) {
 
   &.is-active .coach-tab-ico {
     background: var(--ui-nav-active-bg);
-    color: #ffffff;
+    color: var(--ui-brand-ink);
     box-shadow: var(--ui-nav-active-shadow);
   }
 }

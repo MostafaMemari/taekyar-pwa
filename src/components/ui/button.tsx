@@ -8,8 +8,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        brand: "bg-clip-border [background-image:var(--ui-brand-bg)] text-white shadow-(--ui-brand-shadow) hover:brightness-105",
+        default: "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary),black_6%)]",
+        brand:
+          "bg-clip-border [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink) shadow-(--ui-brand-shadow) hover:[filter:var(--ui-brand-hover)]",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         field:

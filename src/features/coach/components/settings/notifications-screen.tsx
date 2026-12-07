@@ -142,7 +142,7 @@ export function NotificationsScreen() {
             className={cn(
               "flex items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 py-1.5 text-[12px] font-bold transition-colors",
               filter === option.value
-                ? "border-transparent bg-brand-600 text-white"
+                ? "border-transparent [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
                 : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
             )}
           >
@@ -151,7 +151,7 @@ export function NotificationsScreen() {
               <span
                 className={cn(
                   "grid min-w-[18px] place-items-center rounded-full px-1 text-[10px] font-bold leading-[18px] tabular-nums",
-                  filter === "unread" ? "bg-white/25 text-white" : "bg-brand-50 text-accent-ink",
+                  filter === "unread" ? "bg-white text-(--ui-brand-deep)" : "bg-brand-50 text-accent-ink",
                 )}
               >
                 {toPersianDigits(String(unreadCount))}

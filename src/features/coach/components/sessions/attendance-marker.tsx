@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendance, useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
@@ -68,7 +69,9 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
   if (sessionError || rosterError) {
     return (
       <>
-        <CoachPageHeader title="ثبت حضور و غیاب" backHref={`/coach/sessions/${sessionId}`} />
+        <div className={PAGE_ENTER}>
+          <CoachPageHeader title="ثبت حضور و غیاب" backHref={`/coach/sessions/${sessionId}`} />
+        </div>
         <ErrorState
           className="mt-4"
           title="خواندن لیست حضور و غیاب انجام نشد"
@@ -92,23 +95,25 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
 
   return (
     <>
-      <CoachPageHeader
-        title="ثبت حضور و غیاب"
-        subtitle={clubName}
-        backHref={`/coach/sessions/${sessionId}`}
-        action={
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="گزارش جلسه"
-            className="size-10 rounded-(--ui-control-radius) text-ink-body"
-            render={<Link href={`/coach/sessions/${sessionId}/report?date=${shownDate}`} />}
-            nativeButton={false}
-          >
-            <ClipboardList aria-hidden="true" />
-          </Button>
-        }
-      />
+      <div className={PAGE_ENTER}>
+        <CoachPageHeader
+          title="ثبت حضور و غیاب"
+          subtitle={clubName}
+          backHref={`/coach/sessions/${sessionId}`}
+          action={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="گزارش جلسه"
+              className="size-10 rounded-(--ui-control-radius) text-ink-body"
+              render={<Link href={`/coach/sessions/${sessionId}/report?date=${shownDate}`} />}
+              nativeButton={false}
+            >
+              <ClipboardList aria-hidden="true" />
+            </Button>
+          }
+        />
+      </div>
 
       <Card className="mt-4 gap-0 p-4">
         <div className="flex items-center gap-3">

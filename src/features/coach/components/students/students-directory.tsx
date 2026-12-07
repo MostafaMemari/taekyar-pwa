@@ -195,7 +195,7 @@ export function StudentsDirectory() {
           >
             <ListFilter aria-hidden="true" />
             {filterCount > 0 ? (
-              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[12px] font-semibold leading-[18px] text-white tabular-nums">
+              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 text-[12px] font-semibold leading-[18px] text-(--ui-brand-ink) tabular-nums">
                 {toPersianDigits(String(filterCount))}
               </span>
             ) : null}
@@ -240,7 +240,7 @@ export function StudentsDirectory() {
             className="h-14 w-full justify-start gap-3 rounded-[var(--ui-control-radius)] border-primary/25 bg-brand-50/50 px-3 text-accent-ink hover:bg-brand-50"
             onClick={() => setCopyOpen(true)}
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) bg-brand-600 text-white">
+            <span className="grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)">
               <Copy className="size-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 text-start">

@@ -161,7 +161,7 @@ export function SessionsDirectory() {
           >
             <ListFilter aria-hidden="true" />
             {filterCount > 0 ? (
-              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[12px] font-semibold leading-[18px] text-white tabular-nums">
+              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 text-[12px] font-semibold leading-[18px] text-(--ui-brand-ink) tabular-nums">
                 {toPersianDigits(String(filterCount))}
               </span>
             ) : null}
