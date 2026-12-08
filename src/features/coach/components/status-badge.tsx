@@ -10,15 +10,12 @@ const STATUS_TONES: Record<StatusTone, string> = {
   danger: "bg-danger-soft text-danger",
   info: "bg-info-soft text-info",
   brand: "bg-brand-50 text-accent-ink",
-  neutral: "bg-muted text-ink-muted",
+  neutral: "bg-muted text-ink-body",
 };
 
 export function StatusBadge({ tone = "neutral", className, children }: { tone?: StatusTone; className?: string; children: ReactNode }) {
   return (
-    <Badge
-      variant="secondary"
-      className={cn("h-auto gap-1 rounded-(--ui-badge-radius) px-2 py-0.5 text-[12px] font-bold leading-4", STATUS_TONES[tone], className)}
-    >
+    <Badge variant="secondary" className={cn("h-auto gap-1 rounded-(--ui-badge-radius) px-2 py-0.5", STATUS_TONES[tone], className)}>
       {children}
     </Badge>
   );

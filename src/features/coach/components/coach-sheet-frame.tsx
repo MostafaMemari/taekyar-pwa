@@ -36,8 +36,8 @@ export function SheetFrame({
             </Button>
           ) : null}
           <span className="min-w-0 flex-1">
-            <SheetTitle className="block truncate text-base font-extrabold text-ink">{title}</SheetTitle>
-            {subtitle ? <span className="mt-0.5 block text-[11px] font-medium text-ink-subtle">{subtitle}</span> : null}
+            <SheetTitle className="block truncate type-heading text-ink">{title}</SheetTitle>
+            {subtitle ? <span className="mt-0.5 block type-caption text-ink-subtle">{subtitle}</span> : null}
           </span>
           <SheetClose render={<Button variant="ghost" size="icon-sm" aria-label="بستن" />}>
             <X aria-hidden="true" />

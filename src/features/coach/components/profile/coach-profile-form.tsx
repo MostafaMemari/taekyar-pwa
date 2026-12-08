@@ -104,9 +104,7 @@ export function CoachProfileForm() {
                 pending={uploadImage.isMutating}
                 onSelectFile={(file) => void uploadImage.trigger(file)}
               />
-              {uploadImage.error ? (
-                <p className="text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(uploadImage.error)}</p>
-              ) : null}
+              {uploadImage.error ? <p className="type-caption font-bold text-danger">{apiErrorMessage(uploadImage.error)}</p> : null}
 
               <FormSection icon={User} title="مشخصات فردی">
                 <AuthField label="نام و نام خانوادگی" htmlFor="fullName" required error={errors.fullName?.message}>

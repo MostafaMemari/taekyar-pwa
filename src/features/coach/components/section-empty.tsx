@@ -17,8 +17,8 @@ export function SectionEmpty({
       <span className="grid size-9 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
         <Icon className="size-4" aria-hidden="true" />
       </span>
-      <p className="text-[12px] font-extrabold text-ink">{title}</p>
-      {description ? <p className="text-[11px] font-medium leading-5 text-ink-subtle">{description}</p> : null}
+      <p className="type-section text-ink">{title}</p>
+      {description ? <p className="type-body text-ink-subtle">{description}</p> : null}
     </div>
   );
 }

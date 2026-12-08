@@ -17,11 +17,16 @@ export function FormDock({
   return (
     <ActionDock>
       <div className="flex items-center gap-2 rounded-(--ui-card-radius) border border-[var(--card-line)] bg-card/95 p-2 shadow-[var(--card-shadow)] backdrop-blur">
-        <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px]" loading={pending}>
+        <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong" loading={pending}>
           {Icon ? <Icon data-icon="inline-start" aria-hidden="true" /> : null}
           {pending ? "در حال ذخیره..." : submitLabel}
         </Button>
-        <Button variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" render={<Link href={cancelHref} />} nativeButton={false}>
+        <Button
+          variant="outline"
+          className="h-11 flex-1 rounded-(--ui-control-radius)"
+          render={<Link href={cancelHref} />}
+          nativeButton={false}
+        >
           انصراف
         </Button>
       </div>

@@ -39,7 +39,7 @@ function MenuRow({ icon: Icon, label, href, badge }: { icon: LucideIcon; label: 
   return (
     <Button
       variant="ghost"
-      className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-[12px] font-semibold text-ink-body hover:bg-muted/50"
+      className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-ink-body hover:bg-muted/50"
       render={<Link href={href} />}
       nativeButton={false}
     >
@@ -99,12 +99,12 @@ export function CoachProfile() {
         <div className="mt-4 flex items-center gap-3.5">
           <Avatar className="band-avatar size-16 shrink-0">
             {imageUrlOf(profile.imageKey) ? <AvatarImage src={imageUrlOf(profile.imageKey) ?? undefined} alt="عکس مربی" /> : null}
-            <AvatarFallback className="bg-transparent text-xl font-extrabold text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
+            <AvatarFallback className="bg-transparent text-xl font-bold text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
           </Avatar>
 
           <div className="min-w-0 flex-1">
             <h1 className="page-title truncate">{profile.fullName}</h1>
-            <p className="mt-0.5 text-[12px] font-semibold text-white/65" dir="ltr">
+            <p className="mt-0.5 type-caption text-white" dir="ltr">
               {toPersianDigits(profile.mobile)}
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -138,8 +138,8 @@ export function CoachProfile() {
                   key={row.label}
                   className="flex items-center justify-between gap-3 border-b border-[var(--line-2)] py-2.5 last:border-b-0"
                 >
-                  <dt className="text-[12px] font-medium text-ink-subtle">{row.label}</dt>
-                  <dd className="flex items-center gap-1.5 text-[12px] font-semibold text-ink" dir={row.ltr ? "ltr" : undefined}>
+                  <dt className="type-caption text-ink-subtle">{row.label}</dt>
+                  <dd className="flex items-center gap-1.5 type-caption font-bold text-ink" dir={row.ltr ? "ltr" : undefined}>
                     {row.belt ? (
                       belt && beltKey ? (
                         <>
