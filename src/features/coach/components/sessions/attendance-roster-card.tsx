@@ -24,11 +24,14 @@ export function AttendanceRosterCard({
   onNoteOpen: () => void;
   onRemove?: () => void;
 }) {
+  const hasNote = Boolean(note?.trim());
+
   return (
     <Card className="gap-0 p-3.5">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5">
         <PersonAvatar name={name} className="size-9" fallbackClassName="text-[length:var(--text-caption)]" />
         <b className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{name}</b>
+
         {isGuest && onRemove ? (
           <button
             type="button"
@@ -40,29 +43,35 @@ export function AttendanceRosterCard({
             <X className="size-3" aria-hidden="true" />
           </button>
         ) : null}
+
+        {hasNote ? null : (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            aria-label={`نوشتن توضیح برای ${name}`}
+            onClick={onNoteOpen}
+            className="h-7 shrink-0 gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted hover:bg-muted hover:text-ink-body"
+          >
+            <StickyNote data-icon="inline-start" aria-hidden="true" />
+            توضیح
+          </Button>
+        )}
       </div>
 
       <AttendanceStatusControl name={name} value={status} onChange={onStatusChange} />
 
-      <div className="mt-2.5 flex items-center gap-2 border-t border-[var(--line-2)] pt-2.5">
+      {hasNote ? (
         <Button
           type="button"
           variant="ghost"
-          className="h-8 shrink-0 gap-1.5 rounded-full bg-muted px-3 type-caption font-bold text-ink-muted hover:bg-muted"
           onClick={onNoteOpen}
+          className="mt-2 flex h-auto w-full items-start justify-start gap-1.5 whitespace-normal rounded-(--ui-control-radius) bg-info-soft/50 px-2.5 py-1.5 text-start type-caption font-bold text-info hover:bg-info-soft hover:text-info"
         >
-          <StickyNote data-icon="inline-start" aria-hidden="true" />
-          توضیح
+          <NotebookPen className="mt-px size-3.5 shrink-0" aria-hidden="true" />
+          <span className="line-clamp-2 min-w-0 flex-1 break-words">{note}</span>
         </Button>
-        {note ? (
-          <span className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full bg-info-soft px-2.5 py-1.5 type-caption font-bold text-info">
-            <NotebookPen className="size-3 shrink-0" aria-hidden="true" />
-            <span className="truncate">{note}</span>
-          </span>
-        ) : (
-          <span className="min-w-0 flex-1 truncate type-caption text-ink-subtle">یادداشتی ثبت نشده</span>
-        )}
-      </div>
+      ) : null}
     </Card>
   );
 }

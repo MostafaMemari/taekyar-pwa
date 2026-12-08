@@ -2,6 +2,7 @@
 
 import { Check, UserPlus, Users } from "lucide-react";
 import { useState } from "react";
+import { toast } from "@/components/ding-toaster";
 import { Button } from "@/components/ui/button";
 import { ActionDock } from "@/features/coach/components/action-dock";
 import { SectionHeading } from "@/features/coach/components/section-heading";
@@ -72,31 +73,37 @@ export function AttendanceForm({
   };
 
   const addGuests = (picked: Array<{ id: string; fullName: string }>) => {
+    const fresh = picked.filter((student) => !guests.some((guest) => guest.studentId === student.id));
+    if (fresh.length === 0) return;
+
     setGuests((current) => [
       ...current,
-      ...picked
-        .filter((student) => !current.some((guest) => guest.studentId === student.id))
-        .map((student) => ({
-          id: student.id,
-          classSessionId: "",
-          studentId: student.id,
-          student: { id: student.id, fullName: student.fullName },
-          attendance: null,
-          isGuest: true,
-        })),
+      ...fresh.map((student) => ({
+        id: student.id,
+        classSessionId: "",
+        studentId: student.id,
+        student: { id: student.id, fullName: student.fullName },
+        attendance: null,
+        isGuest: true,
+      })),
     ]);
+    toast.success(`${toPersianDigits(String(fresh.length))} هنرجوی مهمان اضافه شد`);
   };
 
   const removeGuest = (entry: ClassAttendanceEntry) => {
     if (guests.some((guest) => guest.studentId === entry.studentId)) {
       setGuests((current) => current.filter((guest) => guest.studentId !== entry.studentId));
+      toast.success(`${entry.student.fullName} از مهمان ها حذف شد`);
       return;
     }
 
     const sessionDate = entry.attendance?.sessionDate.slice(0, 10);
     if (!sessionDate) return;
 
-    void remove.trigger({ classSessionId: entry.classSessionId, studentId: entry.studentId, sessionDate }).catch(() => undefined);
+    void remove
+      .trigger({ classSessionId: entry.classSessionId, studentId: entry.studentId, sessionDate })
+      .then(() => toast.success(`حضور ${entry.student.fullName} از این جلسه حذف شد`))
+      .catch((removeFailure) => toast.error(apiErrorMessage(removeFailure)));
   };
 
   const removeError = remove.error ? apiErrorMessage(remove.error) : "";
@@ -209,16 +216,20 @@ export function AttendanceForm({
         note={noteTarget ? (notes[noteTarget.studentId] ?? "") : ""}
         onSave={(value) => {
           if (!noteTarget) return;
+          const editing = Boolean(notes[noteTarget.studentId]);
           setNotes((current) => ({ ...current, [noteTarget.studentId]: value }));
           setReviewed((current) => new Set(current).add(noteTarget.studentId));
+          toast.success(editing ? "توضیح ویرایش شد" : "توضیح اضافه شد");
         }}
         onClear={() => {
           if (!noteTarget) return;
+          const had = Boolean(notes[noteTarget.studentId]);
           setNotes((current) => {
             const next = { ...current };
             delete next[noteTarget.studentId];
             return next;
           });
+          if (had) toast.success("توضیح حذف شد");
         }}
       />
     </>
