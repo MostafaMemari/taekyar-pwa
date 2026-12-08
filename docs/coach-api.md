@@ -1157,7 +1157,7 @@ COLOR | POOM | DAN
 | `/coach/profile` | `GET /auth/profile`، `GET /notifications/unread-count` و `POST /auth/logout` | وصل؛ اطلاعات، موبایل، کمربند و شمارنده اعلان از سرور |
 | `/coach/profile/edit` | `GET /auth/profile` و `PATCH /coach/:id` | وصل؛ react-hook-form و zod؛ تغییر جنسیت غیرفعال است چون با داشتن باشگاه یا هنرجو `400` می دهد |
 | `/coach/settings` | `GET /notifications/unread-count` | وصل؛ حالت نمایش و رنگ محلی است و فقط شمارنده اعلان از سرور خوانده می شود |
-| `/coach/settings/appearance` | — | فقط `localStorage` (`ty-theme`، `ty-accent` و `ty-radius`) و متغیر `--radius`؛ بدون درخواست سرور |
+| `/coach/settings/appearance` | — | فقط `localStorage` (`ty-theme`، `ty-accent`، `ty-preset`، `ty-font`، `ty-tabbar`)؛ بدون درخواست سرور |
 | `/coach/settings/security` | `GET /sessions?page=1&take=50&isActive=true/false`، `DELETE /sessions/:id`، `DELETE /sessions` | وصل؛ نشست فعلی از `sessionId` داخل access token و لغو همه نشست فعلی را هم باطل می کند (بخش 11.16) |
 | `/coach/notifications` | `GET /notifications?page=1&take=100&sortBy=sentAt&sortDirection=desc`، `PATCH /notifications/read-all`، `GET /notifications/unread-count` | وصل؛ فیلتر خوانده نشده و نوع در کلاینت اعمال می شود (بخش 11.15) |
 
