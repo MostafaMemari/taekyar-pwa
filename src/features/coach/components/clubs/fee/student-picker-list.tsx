@@ -32,7 +32,10 @@ export function StudentPickerList({
   return (
     <div className="mt-3 flex flex-col gap-3">
       <div className="relative">
-        <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true" />
+        <Search
+          className="pointer-events-none absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-subtle"
+          aria-hidden="true"
+        />
         <Input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -49,7 +52,7 @@ export function StudentPickerList({
             ))}
           </div>
         ) : activeMembers.length === 0 ? (
-          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-4 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted p-4 text-center type-body text-ink-muted">
             {term ? "هنرجویی با این نام یا کد ملی پیدا نشد" : "هنرجوی فعالی در این باشگاه نیست"}
           </p>
         ) : (

@@ -29,7 +29,7 @@ function TimeTrigger({ id, ariaLabel, value, onOpen }: { id: string; ariaLabel: 
       variant="field"
       aria-haspopup="dialog"
       aria-label={ariaLabel}
-      className="relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm font-semibold text-ink"
+      className="relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm text-ink"
       onClick={onOpen}
     >
       <Clock className="pointer-events-none absolute start-3.5 text-ink-subtle" aria-hidden="true" />
@@ -45,7 +45,7 @@ export function SessionScheduleFields({ control, weekDaysError, onPickTime, star
   return (
     <div className="flex flex-col gap-3.5">
       <Field>
-        <FieldLabel className="text-[13px] font-semibold text-ink-body">
+        <FieldLabel className="text-ink-body">
           روزهای برگزاری<span className="text-accent-ink"> *</span>
         </FieldLabel>
         <Controller
@@ -65,7 +65,7 @@ export function SessionScheduleFields({ control, weekDaysError, onPickTime, star
                 <ToggleGroupItem
                   key={day.value}
                   value={day.value}
-                  className="h-9 rounded-full px-3.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-9 rounded-full px-3.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {day.label}
                 </ToggleGroupItem>
@@ -73,7 +73,7 @@ export function SessionScheduleFields({ control, weekDaysError, onPickTime, star
             </ToggleGroup>
           )}
         />
-        {weekDaysError ? <FieldError className="text-start text-[12px] font-semibold">{weekDaysError}</FieldError> : null}
+        {weekDaysError ? <FieldError className="text-start type-caption font-bold">{weekDaysError}</FieldError> : null}
       </Field>
 
       <div className="grid grid-cols-2 gap-3">

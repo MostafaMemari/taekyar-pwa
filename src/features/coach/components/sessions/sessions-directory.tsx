@@ -125,7 +125,7 @@ export function SessionsDirectory() {
               aria-label="جستجوی کلاس"
               className={cn(
                 "text-start focus:placeholder:text-transparent",
-                searchStuck ? undefined : "text-white placeholder:text-white/60",
+                searchStuck ? "placeholder:text-ink-subtle" : "text-white placeholder:text-white",
               )}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -161,7 +161,7 @@ export function SessionsDirectory() {
           >
             <ListFilter aria-hidden="true" />
             {filterCount > 0 ? (
-              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 text-[12px] font-semibold leading-[18px] text-(--ui-brand-ink) tabular-nums">
+              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
                 {toPersianDigits(String(filterCount))}
               </span>
             ) : null}
@@ -183,10 +183,8 @@ export function SessionsDirectory() {
                 <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <CalendarDays aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">هنوز کلاسی ثبت نشده</EmptyTitle>
-                <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
-                  برای هر باشگاه، یک کلاس با روزها و ساعت برگزاری بسازید
-                </EmptyDescription>
+                <EmptyTitle className="text-ink">هنوز کلاسی ثبت نشده</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">برای هر باشگاه، یک کلاس با روزها و ساعت برگزاری بسازید</EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : null}
@@ -197,8 +195,8 @@ export function SessionsDirectory() {
                 <section key={group.clubId}>
                   <div className="mb-2 flex items-center gap-2 px-1">
                     <Landmark className="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    <b className="min-w-0 flex-1 truncate text-[12px] font-bold text-ink">{group.name}</b>
-                    <span className="shrink-0 text-[11px] font-semibold text-ink-subtle tabular-nums">
+                    <b className="min-w-0 flex-1 truncate type-caption font-bold text-ink">{group.name}</b>
+                    <span className="shrink-0 type-micro text-ink-subtle tabular-nums">
                       {toPersianDigits(String(group.sessions.length))} کلاس
                     </span>
                   </div>
@@ -226,10 +224,8 @@ export function SessionsDirectory() {
                 <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <CalendarDays aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">کلاسی یافت نشد</EmptyTitle>
-                <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
-                  وضعیت، باشگاه یا روز برگزاری دیگری را انتخاب کنید
-                </EmptyDescription>
+                <EmptyTitle className="text-ink">کلاسی یافت نشد</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">وضعیت، باشگاه یا روز برگزاری دیگری را انتخاب کنید</EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
                 <Button type="button" variant="outline" size="sm" className="rounded-(--ui-control-radius)" onClick={reset}>
@@ -262,7 +258,7 @@ export function SessionsDirectory() {
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong active:scale-95"
           onClick={() => setCreateOpen(true)}
         >
           <Plus data-icon="inline-start" aria-hidden="true" />

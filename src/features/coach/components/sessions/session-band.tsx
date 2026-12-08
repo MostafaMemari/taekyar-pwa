@@ -42,7 +42,7 @@ export function SessionBand({
 
         <div className="min-w-0 flex-1">
           <h1 className="page-title truncate">{name}</h1>
-          <p className="mt-1 truncate text-[12px] font-semibold text-white/65">{clubName}</p>
+          <p className="mt-1 truncate type-caption text-white">{clubName}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {meta ?? (
               <>

@@ -8,7 +8,7 @@ export function AttendanceStatusText({ status, className }: { status: Attendance
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 text-[12px] font-semibold",
+        "inline-flex shrink-0 items-center gap-1.5 type-caption",
         status === "PRESENT" && "text-success",
         status === "LATE" && "text-warning",
         status === "ABSENT" && "text-danger",

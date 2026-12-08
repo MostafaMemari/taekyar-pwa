@@ -64,9 +64,7 @@ export function BillingMonthSelect({
   if (!min) {
     return (
       <AuthField label={label} className={className}>
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">
-          {noRateHint}
-        </p>
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-caption text-ink-body">{noRateHint}</p>
       </AuthField>
     );
   }

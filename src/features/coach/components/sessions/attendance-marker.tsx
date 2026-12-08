@@ -121,8 +121,8 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
             <Zap className="size-[18px]" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block truncate text-[13px] font-extrabold text-ink">{session.data.name}</b>
-            <p className="mt-0.5 truncate text-[12px] text-ink-subtle">
+            <b className="block truncate type-body-strong text-ink">{session.data.name}</b>
+            <p className="mt-0.5 truncate type-caption text-ink-subtle">
               <SessionTime start={session.data.startTime} end={session.data.endTime} />
             </p>
           </div>
@@ -134,7 +134,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
 
         <div className="mt-3 border-t border-[var(--line-2)] pt-3">
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[12px] font-bold text-ink-subtle">
+            <span className="flex items-center gap-1.5 type-caption font-bold text-ink-subtle">
               <CalendarDays className="size-3.5" aria-hidden="true" />
               {WEEK_DAY_META[weekDayOfDate(shownDate)].label} · {toJalaliDate(shownDate)}
             </span>
@@ -143,7 +143,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
+                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
                 onClick={() => setDate(todayJalali())}
               >
                 امروز
@@ -152,7 +152,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
+                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
                 onClick={() => previousIso && setDate(toJalaliDate(previousIso))}
               >
                 جلسه قبل
@@ -161,7 +161,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
+                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
                 disabled={!hasUpcoming}
                 onClick={() => nextIso && setDate(toJalaliDate(nextIso))}
               >
@@ -182,16 +182,14 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
       {!operable ? (
         <Alert className="mt-4 rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
           <Info className="text-info" aria-hidden="true" />
-          <AlertDescription className="text-[12px] leading-5 text-ink-muted">
-            این کلاس غیرفعال است و امکان ثبت حضور و غیاب وجود ندارد
-          </AlertDescription>
+          <AlertDescription className="type-body text-ink-muted">این کلاس غیرفعال است و امکان ثبت حضور و غیاب وجود ندارد</AlertDescription>
         </Alert>
       ) : (
         <>
           {total === 0 ? (
             <Alert className="mt-4 rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
               <Info className="text-info" aria-hidden="true" />
-              <AlertDescription className="text-[12px] leading-5 text-ink-muted">
+              <AlertDescription className="type-body text-ink-muted">
                 هنوز هنرجویی در این کلاس ثبت نشده است. با «افزودن مهمان» می توانی حضور و غیاب این جلسه را ثبت کنی
               </AlertDescription>
             </Alert>

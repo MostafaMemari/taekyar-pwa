@@ -99,16 +99,16 @@ export function SessionDetailActions({
       </SheetFrame>
 
       <SheetFrame open={deleteOpen} onOpenChange={setDeleteOpen} title="حذف کلاس" description="تایید حذف کلاس">
-        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           با حذف {session.name}، هنرجوهای ثبت شده در آن از کلاس حذف می شوند. کلاسی که سابقه حضور و غیاب داشته باشد حذف نمی شود
         </p>
 
-        {deleteError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{deleteError}</p> : null}
+        {deleteError ? <p className="pt-2 type-caption font-bold text-danger">{deleteError}</p> : null}
 
         <SheetActions onSecondary={() => setDeleteOpen(false)} secondaryDisabled={deletePending}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void applyDelete()}
             loading={deletePending}
           >
@@ -123,18 +123,18 @@ export function SessionDetailActions({
         title={isActive ? "غیرفعال کردن کلاس" : "فعال کردن کلاس"}
         description={isActive ? "تایید غیرفعال کردن کلاس" : "تایید فعال کردن کلاس"}
       >
-        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           {isActive
             ? `با غیرفعال کردن ${session.name}، این کلاس از فهرست کلاس های فعال خارج می شود. این کار قابل بازگشت است`
             : `با فعال کردن ${session.name}، دوباره می توانید این کلاس را مدیریت کنید`}
         </p>
 
-        {error ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{error}</p> : null}
+        {error ? <p className="pt-2 type-caption font-bold text-danger">{error}</p> : null}
 
         <SheetActions onSecondary={() => setConfirmOpen(false)} secondaryDisabled={pending}>
           <Button
             variant={isActive ? "destructive" : "brand"}
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={applyStatus}
             loading={pending}
           >

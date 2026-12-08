@@ -18,7 +18,7 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
     <>
       <button
         type="button"
-        className="inline-flex cursor-pointer items-center gap-0.5 text-[12px] font-semibold text-accent-ink"
+        className="inline-flex cursor-pointer items-center gap-0.5 type-caption font-bold text-accent-ink"
         onClick={() => setOpen(true)}
       >
         گزارش تک هنرجو
@@ -35,8 +35,8 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
                 className="flex items-center gap-3 rounded-[var(--ui-control-radius)] px-3 py-2.5 transition-colors hover:bg-muted/50"
                 onClick={() => setOpen(false)}
               >
-                <PersonAvatar name={entry.student.fullName} className="size-9" fallbackClassName="text-[12px]" />
-                <span className="min-w-0 flex-1 truncate text-[13px] font-extrabold text-ink-body">{entry.student.fullName}</span>
+                <PersonAvatar name={entry.student.fullName} className="size-9" fallbackClassName="text-[length:var(--text-caption)]" />
+                <span className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{entry.student.fullName}</span>
                 {entry.attendance ? (
                   <StatusBadge tone={ATTENDANCE_META[entry.attendance.status as AttendanceStatus]?.tone} className="shrink-0">
                     {ATTENDANCE_META[entry.attendance.status as AttendanceStatus]?.label}
@@ -47,11 +47,11 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
             ))}
           </div>
           {entries.length === 0 ? (
-            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center type-caption text-ink-subtle">
               هنرجویی برای این جلسه ثبت نشده است
             </p>
           ) : (
-            <p className="mt-2 flex items-center justify-center gap-1 text-center text-[12px] font-semibold text-ink-subtle">
+            <p className="mt-2 flex items-center justify-center gap-1 text-center type-caption text-ink-subtle">
               <Users className="size-3.5" aria-hidden="true" />
               {toPersianDigits(String(entries.length))} هنرجو
             </p>

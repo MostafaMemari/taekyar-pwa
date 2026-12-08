@@ -24,8 +24,8 @@ import { ClubsSkeleton } from "./clubs-skeleton";
 function GlassStat({ value, label }: { value: ReactNode; label: string }) {
   return (
     <span className="band-tile flex flex-1 flex-col items-center px-2 py-1.5">
-      <b className="text-[16px] font-extrabold leading-none tabular-nums">{value}</b>
-      <span className="mt-1 text-[12px] font-semibold text-white/65">{label}</span>
+      <b className="type-numeric leading-none tabular-nums">{value}</b>
+      <span className="mt-1 type-caption text-white">{label}</span>
     </span>
   );
 }
@@ -57,7 +57,7 @@ export function ClubsDirectory() {
       <CoachBand className={PAGE_ENTER}>
         <CoachBandBar title="باشگاه های من" icon={Landmark} />
 
-        <p className="mt-2 text-[12px] font-semibold text-white/55">هر باشگاه، حضور و غیاب و کلاس بندی مستقل خودش را دارد</p>
+        <p className="mt-2 type-caption text-white">هر باشگاه، حضور و غیاب و کلاس بندی مستقل خودش را دارد</p>
 
         <div className="mt-3 flex items-center gap-2.5">
           <GlassStat value={data ? toPersianDigits(String(data.total)) : <Skeleton className="h-4 w-8 bg-white/25" />} label="باشگاه" />
@@ -82,8 +82,8 @@ export function ClubsDirectory() {
                 <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <Landmark aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">هنوز باشگاهی ثبت نشده</EmptyTitle>
-                <EmptyDescription className="text-[11px] leading-5 text-ink-subtle">
+                <EmptyTitle className="text-ink">هنوز باشگاهی ثبت نشده</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">
                   اولین باشگاه خود را بسازید تا کلاس بندی و حضور و غیاب شروع شود
                 </EmptyDescription>
               </EmptyHeader>
@@ -135,7 +135,7 @@ export function ClubsDirectory() {
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong active:scale-95"
           onClick={() => {
             setClubSheetId(null);
             setClubSheetOpen(true);

@@ -100,10 +100,14 @@ export function ClubMembers({ clubId }: { clubId: string }) {
                 <div className="flex items-center">
                   <Link href={`/coach/students/${member.studentId}?from=/coach/clubs/${clubId}`} className="min-w-0 flex-1">
                     <span className="flex items-center gap-3 py-2.5">
-                      <PersonAvatar name={member.student.fullName} className="size-9" fallbackClassName="text-[12px]" />
+                      <PersonAvatar
+                        name={member.student.fullName}
+                        className="size-9"
+                        fallbackClassName="text-[length:var(--text-caption)]"
+                      />
                       <span className="min-w-0 flex-1">
-                        <b className="block truncate text-[12px] font-semibold text-ink-body">{member.student.fullName}</b>
-                        <span className="mt-0.5 block truncate text-[12px] font-semibold tabular-nums text-ink-subtle">
+                        <b className="block truncate type-body-strong text-ink-body">{member.student.fullName}</b>
+                        <span className="mt-0.5 block truncate type-caption tabular-nums text-ink-subtle">
                           عضویت از {toJalaliDate(member.joinedAt)}
                         </span>
                       </span>
@@ -149,7 +153,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
             <Button
               type="button"
               variant="outline"
-              className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
               disabled={feed.isValidating}
               onClick={() => void feed.setSize(feed.size + 1)}
             >
@@ -167,20 +171,18 @@ export function ClubMembers({ clubId }: { clubId: string }) {
         title={statusTarget?.isActive ? "غیرفعال کردن عضویت" : "فعال کردن عضویت"}
         description="تایید تغییر وضعیت عضویت"
       >
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
           {statusTarget?.isActive
             ? `با غیرفعال کردن عضویت، ${statusTarget ? statusTarget.student.fullName : ""} در فهرست هنرجویان فعال باشگاه نمی آید. این کار قابل بازگشت است`
             : `با فعال کردن عضویت، ${statusTarget ? statusTarget.student.fullName : ""} دوباره در فهرست هنرجویان باشگاه قرار می گیرد`}
         </p>
 
-        {changeStatus.error ? (
-          <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(changeStatus.error)}</p>
-        ) : null}
+        {changeStatus.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(changeStatus.error)}</p> : null}
 
         <SheetActions onSecondary={() => setStatusTarget(null)} secondaryDisabled={changeStatus.isMutating}>
           <Button
             variant={statusTarget?.isActive ? "destructive" : "brand"}
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void applyStatusChange()}
             loading={changeStatus.isMutating}
           >
@@ -197,20 +199,18 @@ export function ClubMembers({ clubId }: { clubId: string }) {
         title="حذف از باشگاه"
         description={removeTarget?.student.fullName ?? ""}
       >
-        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           با حذف، ثبت نام های این هنرجو در کلاس های این باشگاه هم پاک می شود. اگر سابقه شهریه یا حضور و غیاب در این باشگاه داشته باشد، عضویت
           حذف نمی شود و فقط می توان آن را غیرفعال کرد
         </p>
 
-        {removeMember.error ? (
-          <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(removeMember.error)}</p>
-        ) : null}
+        {removeMember.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeMember.error)}</p> : null}
 
         <SheetActions onSecondary={() => setRemoveTarget(null)} secondaryDisabled={removeMember.isMutating || changeStatus.isMutating}>
           {removeBlocked ? (
             <Button
               variant="destructive"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               onClick={() => void deactivateInstead()}
               loading={changeStatus.isMutating}
             >
@@ -219,7 +219,7 @@ export function ClubMembers({ clubId }: { clubId: string }) {
           ) : (
             <Button
               variant="destructive"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               onClick={() => void applyRemove()}
               loading={removeMember.isMutating}
             >

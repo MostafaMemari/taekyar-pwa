@@ -97,18 +97,18 @@ export function ClubDetailActions({
         title={club.isActive ? "غیرفعال کردن باشگاه" : "فعال کردن باشگاه"}
         description="تایید تغییر وضعیت باشگاه"
       >
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 type-body text-ink-muted">
           {club.isActive
             ? `با غیرفعال کردن ${club.name}، ثبت کلاس، هنرجو و شهریه جدید در آن مسدود می شود. کلاس ها و اعضای فعلی باقی می مانند و این کار قابل بازگشت است`
             : `${club.name} دوباره فعال می شود و ثبت کلاس، هنرجو و شهریه از سر گرفته می شود`}
         </p>
 
-        {statusError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{statusError}</p> : null}
+        {statusError ? <p className="pt-2 type-caption font-bold text-danger">{statusError}</p> : null}
 
         <SheetActions onSecondary={() => setStatusOpen(false)} secondaryDisabled={statusPending}>
           <Button
             variant={club.isActive ? "destructive" : "brand"}
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void applyStatusChange()}
             loading={statusPending}
           >
@@ -118,16 +118,16 @@ export function ClubDetailActions({
       </SheetFrame>
 
       <SheetFrame open={deleteOpen} onOpenChange={setDeleteOpen} title="حذف باشگاه" description="تایید حذف باشگاه">
-        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           با حذف {club.name}، همه کلاس ها و اعضای آن حذف می شوند. باشگاهی که پرداخت یا سابقه حضور و غیاب داشته باشد حذف نمی شود
         </p>
 
-        {deleteError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{deleteError}</p> : null}
+        {deleteError ? <p className="pt-2 type-caption font-bold text-danger">{deleteError}</p> : null}
 
         <SheetActions onSecondary={() => setDeleteOpen(false)} secondaryDisabled={deletePending}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void applyDelete()}
             loading={deletePending}
           >

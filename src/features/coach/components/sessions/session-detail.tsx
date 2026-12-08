@@ -126,7 +126,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         <div className="grid grid-cols-2 gap-3">
           <Button
             variant="brand"
-            className="h-11 rounded-(--ui-control-radius) text-[12px] font-semibold"
+            className="h-11 rounded-(--ui-control-radius) type-caption font-bold"
             render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
             nativeButton={false}
             disabled={!sessionOperable}
@@ -136,7 +136,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
           </Button>
           <Button
             variant="outline"
-            className="h-11 rounded-(--ui-control-radius) text-[12px] font-semibold"
+            className="h-11 rounded-(--ui-control-radius) type-caption font-bold"
             render={<Link href={`/coach/sessions/${session.id}/report`} />}
             nativeButton={false}
           >
@@ -146,7 +146,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         </div>
 
         {!sessionOperable ? (
-          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 type-body text-ink-subtle">
             این کلاس غیرفعال است و امکان ثبت حضور و غیاب یا افزودن هنرجو وجود ندارد
           </p>
         ) : null}
@@ -163,7 +163,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-8 rounded-(--ui-control-radius) px-2.5 text-[12px] font-bold"
+                  className="h-8 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
                   onClick={() => setAddOpen(true)}
                   disabled={!sessionOperable}
                 >
@@ -227,7 +227,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                     <Button
                       type="button"
                       variant="outline"
-                      className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+                      className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
                       disabled={studentsFeed.isValidating}
                       onClick={() => void studentsFeed.setSize(studentsFeed.size + 1)}
                     >
@@ -262,18 +262,16 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         title="حذف از کلاس"
         description={removeTarget?.name ?? ""}
       >
-        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
 
-        {removeStudent.error ? (
-          <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(removeStudent.error)}</p>
-        ) : null}
+        {removeStudent.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeStudent.error)}</p> : null}
 
         <SheetActions onSecondary={() => setRemoveTarget(null)} secondaryDisabled={removeStudent.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void applyRemove()}
             loading={removeStudent.isMutating}
           >

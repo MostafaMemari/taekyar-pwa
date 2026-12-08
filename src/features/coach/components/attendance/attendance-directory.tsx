@@ -52,10 +52,8 @@ export function AttendanceDirectory() {
                 <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <ClipboardCheck aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">کلاس فعالی برای ثبت حضور نیست</EmptyTitle>
-                <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
-                  یک کلاس در باشگاه فعال بسازید تا حضور و غیاب آن را ثبت کنید
-                </EmptyDescription>
+                <EmptyTitle className="text-ink">کلاس فعالی برای ثبت حضور نیست</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">یک کلاس در باشگاه فعال بسازید تا حضور و غیاب آن را ثبت کنید</EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : null}

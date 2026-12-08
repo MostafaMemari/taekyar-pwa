@@ -72,7 +72,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
           ))}
         </div>
       ) : payments.length === 0 ? (
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
           پرداختی برای این ماه ثبت نشده است
         </p>
       ) : (
@@ -86,7 +86,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                 {index > 0 ? <Separator /> : null}
                 <div className={cn("flex items-center gap-3 py-2.5", voided && "opacity-55")}>
                   <span className="min-w-0 flex-1">
-                    <b className="flex items-center gap-1.5 truncate text-[12px] font-semibold text-ink-body">
+                    <b className="flex items-center gap-1.5 truncate type-body-strong text-ink-body">
                       <span className="truncate">{payment.student.fullName}</span>
                       {voided ? (
                         <StatusBadge tone={voided.tone}>{voided.label}</StatusBadge>
@@ -97,13 +97,13 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         <StatusBadge tone="warning">پرداخت ناقص</StatusBadge>
                       )}
                     </b>
-                    <span className="mt-0.5 block truncate text-[12px] font-medium tabular-nums text-ink-subtle">
+                    <span className="mt-0.5 block truncate type-caption tabular-nums text-ink-subtle">
                       {toJalaliDateTime(payment.paidAt)}
                       {payment.note ? ` · ${payment.note}` : ""}
                       {reason ? ` · ${reason}` : ""}
                     </span>
                   </span>
-                  <b className="shrink-0 text-[12px] font-extrabold tabular-nums text-ink-body">{formatMoney(payment.amount)}</b>
+                  <b className="shrink-0 type-body-strong tabular-nums text-ink-body">{formatMoney(payment.amount)}</b>
                   {voided ? null : (
                     <>
                       <Button
@@ -155,7 +155,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         title="لغو پرداخت"
         description="این پرداخت لغو شود؟"
       >
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
           با لغو پرداخت {cancelTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
 
@@ -171,7 +171,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         <SheetActions onSecondary={() => setCancelTarget(null)} secondaryDisabled={cancel.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void confirmCancel()}
             loading={cancel.isMutating}
           >
@@ -188,7 +188,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         title="برگشت وجه"
         description="وجه این پرداخت برگشت داده شود؟"
       >
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
           با برگشت وجه {refundTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
 
@@ -204,7 +204,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         <SheetActions onSecondary={() => setRefundTarget(null)} secondaryDisabled={refund.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void confirmRefund()}
             loading={refund.isMutating}
           >

@@ -46,12 +46,12 @@ export function FeeDebtorsFiltersSheet({
     >
       <div className="mt-3 flex flex-col gap-5">
         <section className="flex flex-col gap-2">
-          <h3 className="text-[12px] font-semibold text-ink-muted">وضعیت بدهی</h3>
+          <h3 className="type-section text-ink-muted">وضعیت بدهی</h3>
           <ToggleGroup
             value={status ? [status] : []}
             onValueChange={(next) => onStatusChange(next[0] ?? "ALL")}
             variant="outline"
-            size="sm"
+            size="lg"
             spacing={1.5}
             className="grid w-full grid-cols-3"
             aria-label="فیلتر وضعیت بدهی"
@@ -64,7 +64,7 @@ export function FeeDebtorsFiltersSheet({
               <ToggleGroupItem
                 key={option.value}
                 value={option.value}
-                className="h-9 rounded-[var(--ui-control-radius)] px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="rounded-[var(--ui-control-radius)] px-1 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
               >
                 {option.label}
               </ToggleGroupItem>
@@ -73,12 +73,12 @@ export function FeeDebtorsFiltersSheet({
         </section>
 
         <section className="flex flex-col gap-2">
-          <h3 className="text-[12px] font-semibold text-ink-muted">وضعیت عضویت</h3>
+          <h3 className="type-section text-ink-muted">وضعیت عضویت</h3>
           <ToggleGroup
             value={membership ? [membership] : []}
             onValueChange={(next) => onMembershipChange(next[0] ?? "ALL")}
             variant="outline"
-            size="sm"
+            size="lg"
             spacing={1.5}
             className="grid w-full grid-cols-3"
             aria-label="فیلتر وضعیت عضویت"
@@ -91,7 +91,7 @@ export function FeeDebtorsFiltersSheet({
               <ToggleGroupItem
                 key={option.value}
                 value={option.value}
-                className="h-9 rounded-[var(--ui-control-radius)] px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="rounded-[var(--ui-control-radius)] px-1 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
               >
                 {option.label}
               </ToggleGroupItem>
@@ -100,7 +100,7 @@ export function FeeDebtorsFiltersSheet({
         </section>
 
         <section className="flex flex-col gap-2">
-          <h3 className="text-[12px] font-semibold text-ink-muted">سانس</h3>
+          <h3 className="type-section text-ink-muted">سانس</h3>
           <AuthSelect
             id="debtorSession"
             icon={CalendarDays}
@@ -112,12 +112,12 @@ export function FeeDebtorsFiltersSheet({
         </section>
 
         <section className="flex flex-col gap-2">
-          <h3 className="text-[12px] font-semibold text-ink-muted">حداقل بدهی</h3>
+          <h3 className="type-section text-ink-muted">حداقل بدهی</h3>
           <ToggleGroup
             value={minMonths ? [minMonths] : []}
             onValueChange={(next) => onMinMonthsChange(next[0] ?? "1")}
             variant="outline"
-            size="sm"
+            size="lg"
             spacing={1.5}
             className="grid w-full grid-cols-2"
             aria-label="فیلتر حداقل بدهی"
@@ -131,7 +131,7 @@ export function FeeDebtorsFiltersSheet({
               <ToggleGroupItem
                 key={option.value}
                 value={option.value}
-                className="h-9 rounded-[var(--ui-control-radius)] px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="rounded-[var(--ui-control-radius)] px-1 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
               >
                 {option.label}
               </ToggleGroupItem>
@@ -152,7 +152,7 @@ export function FeeDebtorsFiltersSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => onOpenChange(false)}
         >
           نمایش نتایج

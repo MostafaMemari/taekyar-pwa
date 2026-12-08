@@ -36,10 +36,10 @@ export function SessionRoster({
             : (entry.subline ?? null);
         const row = (
           <div className="flex min-w-0 flex-1 items-center gap-3 py-2.5">
-            <PersonAvatar name={entry.name} className="size-9" fallbackClassName="text-[12px]" />
+            <PersonAvatar name={entry.name} className="size-9" fallbackClassName="text-[length:var(--text-caption)]" />
             <span className="min-w-0 flex-1">
-              <b className="block truncate text-[12px] font-semibold text-ink-body">{entry.name}</b>
-              {subline ? <span className="mt-0.5 block truncate text-[12px] font-semibold text-ink-subtle">{subline}</span> : null}
+              <b className="block truncate type-body-strong text-ink-body">{entry.name}</b>
+              {subline ? <span className="mt-0.5 block truncate type-caption text-ink-subtle">{subline}</span> : null}
             </span>
             {entry.status ? <AttendanceStatusText status={entry.status} /> : null}
             {linkStudents && !onRemove ? <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" /> : null}

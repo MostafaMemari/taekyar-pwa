@@ -39,7 +39,7 @@ export function AttendanceStatusControl({
           key={status}
           value={status}
           className={cn(
-            "h-9 min-w-0 flex-1 rounded-(--ui-control-radius) text-[12px] font-semibold text-ink-muted transition active:scale-[0.97]",
+            "h-9 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold text-ink-muted transition active:scale-[0.97]",
             ACTIVE_CLASS[status],
           )}
         >

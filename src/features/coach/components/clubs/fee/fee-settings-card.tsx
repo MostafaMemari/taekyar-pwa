@@ -67,7 +67,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
                 </div>
                 <Button
                   variant="brand"
-                  className="h-12 shrink-0 rounded-(--ui-control-radius) px-4 text-[12px] font-extrabold"
+                  className="h-12 shrink-0 rounded-(--ui-control-radius) px-4 type-caption font-bold"
                   disabled={!canSave}
                   loading={save.isMutating}
                   onClick={() => void submit()}
@@ -85,12 +85,10 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
               maxMonth={current}
             />
             {fee ? null : (
-              <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
-                شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود
-              </p>
+              <p className="type-body text-ink-subtle">شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود</p>
             )}
             {fee ? (
-              <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
+              <p className="type-body text-ink-subtle">
                 {feeRateState(fee) === "scheduled"
                   ? `نرخ جدید از ${toJalaliDate(fee.effectiveFrom)} اعمال می شود`
                   : feeRateState(fee) === "stale"

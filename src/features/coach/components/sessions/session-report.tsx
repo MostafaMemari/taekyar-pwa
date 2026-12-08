@@ -78,7 +78,7 @@ export function SessionReport({
 
       <CoachSheet className="flex flex-col gap-4">
         <Card className="gap-0 p-4">
-          <span className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-ink-subtle">
+          <span className="mb-1.5 flex items-center gap-1.5 type-caption font-bold text-ink-subtle">
             <CalendarDays className="size-3.5" aria-hidden="true" />
             تاریخ جلسه
           </span>
@@ -96,7 +96,7 @@ export function SessionReport({
               <AttendanceBars counts={counts} />
             </div>
           </div>
-          <p className="mt-3 border-t border-[var(--line-2)] pt-2.5 text-center text-[12px] font-semibold text-ink-subtle">
+          <p className="mt-3 border-t border-[var(--line-2)] pt-2.5 text-center type-caption text-ink-subtle">
             {toPersianDigits(String(marked))} از {toPersianDigits(String(entries.length))} هنرجو برای این تاریخ ثبت شده
           </p>
         </Card>
@@ -104,13 +104,11 @@ export function SessionReport({
         {marked === 0 ? (
           <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
             <Info className="text-info" aria-hidden="true" />
-            <AlertDescription className="text-[12px] leading-5 text-ink-muted">
-              برای این تاریخ هنوز حضور و غیابی ثبت نشده است
-            </AlertDescription>
+            <AlertDescription className="type-caption text-ink-muted">برای این تاریخ هنوز حضور و غیابی ثبت نشده است</AlertDescription>
             <Button
               variant="brand"
-              size="sm"
-              className="mt-2 rounded-(--ui-control-radius) text-[12px] font-semibold"
+              size="lg"
+              className="mt-2.5 h-9 w-full rounded-(--ui-control-radius) type-caption font-bold"
               render={<Link href={`/coach/sessions/${session.id}/attendance?date=${date}`} />}
               nativeButton={false}
             >
@@ -146,13 +144,13 @@ export function SessionReport({
               note: entry.attendance?.note ?? undefined,
             }))}
           />
-          <p className="mt-2 text-center text-[12px] font-bold text-ink-subtle">نمایش {toPersianDigits(String(entries.length))} هنرجو</p>
+          <p className="mt-2 text-center type-caption font-bold text-ink-subtle">نمایش {toPersianDigits(String(entries.length))} هنرجو</p>
         </section>
 
         <div className="flex items-center gap-2">
           <Button
             variant="brand"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
             nativeButton={false}
           >

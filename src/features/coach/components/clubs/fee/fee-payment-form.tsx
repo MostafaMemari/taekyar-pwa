@@ -155,7 +155,7 @@ export function FeePaymentForm({
   return (
     <div className="mt-3 flex flex-col gap-3">
       {clubMissing ? (
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] font-bold leading-5 text-ink-muted">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
           این هنرجو عضو هیچ باشگاه فعالی نیست · برای ثبت شهریه، ابتدا او را در یک باشگاه عضو کنید
         </p>
       ) : (
@@ -178,12 +178,12 @@ export function FeePaymentForm({
             </AuthField>
           ) : null}
           {clubInactive ? (
-            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] font-bold leading-5 text-ink-muted">
+            <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
               این باشگاه غیرفعال است و امکان ثبت شهریه وجود ندارد
             </p>
           ) : null}
           {blocked ? (
-            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] font-bold leading-5 text-ink-muted">
+            <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
               {billingMissing
                 ? "ماه شروع محاسبه شهریه این عضویت تعیین نشده است · ابتدا از پروفایل هنرجو آن را تنظیم کنید"
                 : "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · تاریخ خروج یا ماه شروع را از پروفایل هنرجو اصلاح کنید"}
@@ -191,8 +191,8 @@ export function FeePaymentForm({
           ) : null}
 
           {fee || feeLoading || activeClubId === "" || clubInactive ? null : (
-            <div className="flex flex-col gap-2.5 rounded-[var(--ui-control-radius)] bg-muted/60 p-3">
-              <p className="text-[12px] font-bold leading-5 text-ink-muted">برای این باشگاه هنوز شهریه ای ثبت نشده است</p>
+            <div className="flex flex-col gap-2.5 rounded-[var(--ui-control-radius)] bg-muted p-3">
+              <p className="type-body-strong text-ink-muted">برای این باشگاه هنوز شهریه ای ثبت نشده است</p>
               <AuthField label="مبلغ شهریه ماهانه (تومان)" htmlFor="feeInlineAmount">
                 <AuthInput
                   id="feeInlineAmount"
@@ -204,17 +204,14 @@ export function FeePaymentForm({
                 />
               </AuthField>
               {saveFee.error ? (
-                <p
-                  role="alert"
-                  className="rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 text-[12px] font-bold leading-5 text-danger"
-                >
+                <p role="alert" className="rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 type-caption font-bold text-danger">
                   {apiErrorMessage(saveFee.error)}
                 </p>
               ) : null}
               <Button
                 type="button"
                 variant="brand"
-                className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-extrabold"
+                className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
                 disabled={feeValue === "" || Number(feeValue) <= 0}
                 loading={saveFee.isMutating}
                 onClick={() => void submitFee()}
@@ -256,9 +253,9 @@ export function FeePaymentForm({
               </AuthField>
 
               {monthExpected !== null ? (
-                <p className="text-[12px] font-semibold leading-5 text-ink-subtle">{`شهریه ماهانه: ${formatMoney(monthExpected)} تومان`}</p>
+                <p className="type-caption text-ink-subtle">{`شهریه ماهانه: ${formatMoney(monthExpected)} تومان`}</p>
               ) : rates ? (
-                <p className="text-[12px] font-semibold leading-5 text-ink-subtle">برای این ماه نرخ شهریه ثبت نشده است</p>
+                <p className="type-caption text-ink-subtle">برای این ماه نرخ شهریه ثبت نشده است</p>
               ) : ratesLoading ? (
                 <Skeleton className="h-5 w-3/4" />
               ) : null}
@@ -293,7 +290,7 @@ export function FeePaymentForm({
                   <ToggleGroupItem
                     key={option.value}
                     value={option.value}
-                    className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold"
+                    className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
                   >
                     {option.label}
                   </ToggleGroupItem>
@@ -319,7 +316,7 @@ export function FeePaymentForm({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           disabled={!canSubmit}
           loading={record.isMutating}
           onClick={() => void submit()}

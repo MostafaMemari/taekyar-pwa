@@ -118,7 +118,7 @@ export function AddClubStudentsSheet({
           {students.length > 0 || term ? (
             <div className="relative">
               <Search
-                className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle"
+                className="pointer-events-none absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-subtle"
                 aria-hidden="true"
               />
               <Input
@@ -141,11 +141,11 @@ export function AddClubStudentsSheet({
             ) : error ? (
               <ErrorState title="خواندن هنرجویان انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
             ) : students.length === 0 ? (
-              <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-4 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted p-4 text-center type-body text-ink-muted">
                 {term ? "هنرجویی با این نام پیدا نشد" : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید"}
               </p>
             ) : visible.length === 0 ? (
-              <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-4 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted p-4 text-center type-body text-ink-muted">
                 هنرجوی دیگری برای افزودن نمانده است
               </p>
             ) : (
@@ -183,7 +183,7 @@ export function AddClubStudentsSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               disabled={!selected.length}
               loading={add.isMutating}
               onClick={() => void submit()}

@@ -32,9 +32,9 @@ function owedMonthOf(debtor: DebtorRow): FeeMonth {
 
 function DebtorStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[var(--ui-control-radius)] bg-muted/40 px-3 py-2">
-      <span className="block text-[11px] font-semibold text-ink-subtle">{label}</span>
-      <b className="mt-0.5 block text-[12px] font-extrabold tabular-nums text-ink-body">{value}</b>
+    <div className="rounded-[var(--ui-control-radius)] bg-muted px-3 py-2">
+      <span className="block type-micro text-ink-subtle">{label}</span>
+      <b className="mt-0.5 block type-body-strong tabular-nums text-ink-body">{value}</b>
     </div>
   );
 }
@@ -97,7 +97,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
             }}
           />
         ) : !fee ? (
-          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
             برای محاسبه بدهکاران، ابتدا مبلغ شهریه را در بخش تنظیم شهریه ثبت کنید
           </p>
         ) : error ? (
@@ -120,7 +120,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                     type="search"
                     placeholder="جستجوی نام هنرجو..."
                     aria-label="جستجوی هنرجو در بدهکاران"
-                    className="text-start text-[13px] focus:placeholder:text-transparent"
+                    className="text-start text-[length:var(--text-body)] focus:placeholder:text-transparent"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                   />
@@ -139,7 +139,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                 >
                   <ListFilter aria-hidden="true" />
                   {filterCount > 0 ? (
-                    <span className="absolute -top-1 -end-1 grid min-w-[16px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 text-[12px] font-semibold leading-4 text-(--ui-brand-ink) tabular-nums">
+                    <span className="absolute -top-1 -end-1 grid min-w-[16px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro text-(--ui-brand-ink) tabular-nums">
                       {toPersianDigits(String(filterCount))}
                     </span>
                   ) : null}
@@ -154,20 +154,20 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                     {index > 0 ? <Separator /> : null}
                     <div className="py-2.5">
                       <div className="flex items-center gap-2">
-                        <b className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink-body">{debtor.fullName}</b>
+                        <b className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{debtor.fullName}</b>
                         {debtor.hasPartial ? <StatusBadge tone="warning">پرداخت ناقص</StatusBadge> : null}
                         {debtor.membershipActive ? <StatusBadge tone="success">فعال</StatusBadge> : <StatusBadge>غیرفعال</StatusBadge>}
-                        <b className="shrink-0 text-[12px] font-extrabold tabular-nums text-ink-body">{formatMoney(debtor.totalDebt)}</b>
+                        <b className="shrink-0 type-body-strong tabular-nums text-ink-body">{formatMoney(debtor.totalDebt)}</b>
                       </div>
                       <div className="mt-1.5 flex items-center gap-2">
-                        <span className="min-w-0 flex-1 truncate text-[12px] font-medium tabular-nums text-ink-subtle">
+                        <span className="min-w-0 flex-1 truncate type-caption tabular-nums text-ink-subtle">
                           اولین ماه بدهی {toPersianDigits(debtor.firstUnpaidMonth)} · {toPersianDigits(String(debtor.monthsOwed))} ماه
                         </span>
                         <Button
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="h-7 shrink-0 gap-1 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
+                          className="h-9 shrink-0 gap-1 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
                           onClick={() => {
                             setPayTarget(debtor);
                             setPayOpen(true);
@@ -177,7 +177,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                           ثبت پرداخت
                         </Button>
                       </div>
-                      <span className="mt-1 block truncate text-[11px] font-medium text-ink-subtle">
+                      <span className="mt-1 block truncate type-caption text-ink-subtle">
                         سانس: {debtor.sessionNames.length > 0 ? debtor.sessionNames.join(" · ") : "بدون سانس"}
                       </span>
                     </div>
@@ -191,7 +191,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                 />
               </div>
             ) : (
-              <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
                 {hasFilters ? "با این فیلترها هنرجویی پیدا نشد" : "بدهی معوقه ای برای این ماه وجود ندارد"}
               </p>
             )}

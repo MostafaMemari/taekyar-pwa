@@ -21,7 +21,7 @@ export function ClubFeePanel({ clubId }: { clubId: string }) {
         <FeeSettingsCard clubId={clubId} />
 
         <Card className="flex items-center gap-3 p-3">
-          <span className="shrink-0 text-[12px] font-semibold text-ink-subtle">مشاهده ماه</span>
+          <span className="shrink-0 type-caption text-ink-subtle">مشاهده ماه</span>
           <div className="min-w-0 flex-1">
             <FeeMonthSelect value={month} onChange={setMonth} />
           </div>

@@ -64,7 +64,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
         <Button type="button" variant="ghost" size="icon-sm" aria-label="ماه قبل" onClick={() => shiftMonth(-1)}>
           <ChevronRight aria-hidden="true" />
         </Button>
-        <b className="text-[13px] font-extrabold text-ink tabular-nums">
+        <b className="type-body-strong text-ink tabular-nums">
           {JALALI_MONTHS[viewed.jm - 1]} {toPersianDigits(String(viewed.jy))}
         </b>
         <Button type="button" variant="ghost" size="icon-sm" aria-label="ماه بعد" disabled={nextDisabled} onClick={() => shiftMonth(1)}>
@@ -74,7 +74,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
 
       <div className="grid grid-cols-7 gap-0.5">
         {WEEK_DAY_ORDER.map((day) => (
-          <span key={day} className="grid h-7 place-items-center text-[9px] font-bold whitespace-nowrap text-ink-subtle">
+          <span key={day} className="grid h-7 place-items-center type-micro whitespace-nowrap text-ink-subtle">
             {WEEK_DAY_META[day].label}
           </span>
         ))}
@@ -95,7 +95,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
               <span
                 key={day}
                 className={cn(
-                  "mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) text-[12px] font-bold tabular-nums",
+                  "mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums",
                   iso !== null && weekDays.includes(weekDayOfDate(iso)) ? "text-ink-muted" : "text-ink-subtle/40",
                 )}
               >
@@ -110,7 +110,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
               type="button"
               onClick={() => onChange(iso)}
               className={cn(
-                "relative mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) text-[12px] font-bold tabular-nums transition-colors",
+                "relative mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums transition-colors",
                 selected
                   ? "[background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
                   : today
@@ -128,7 +128,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
       </div>
 
       {recorded && recorded.length > 0 ? (
-        <p className="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-semibold text-ink-subtle">
+        <p className="mt-2 flex items-center justify-center gap-1.5 type-micro text-ink-subtle">
           <span className="size-1.5 rounded-full bg-ink-body" aria-hidden="true" />
           حضور و غیاب ثبت شده
         </p>
