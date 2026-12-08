@@ -7,7 +7,7 @@ function Card({ className, size = "default", ...props }: React.ComponentProps<"d
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--ui-card-radius) border-[length:var(--ui-card-border-width)] border-(--ui-card-border) bg-(--ui-card-bg) [background-image:var(--ui-card-image)] py-(--card-spacing) text-sm text-card-foreground shadow-(--ui-card-shadow) [backdrop-filter:var(--ui-card-backdrop)] [-webkit-backdrop-filter:var(--ui-card-backdrop)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-(--ui-card-radius) *:[img:last-child]:rounded-b-(--ui-card-radius)",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--ui-card-radius) border-[length:var(--ui-card-border-width)] border-(--ui-card-border) bg-(--ui-card-bg) [background-image:var(--ui-card-image)] py-(--card-spacing) type-body text-card-foreground shadow-(--ui-card-shadow) [backdrop-filter:var(--ui-card-backdrop)] [-webkit-backdrop-filter:var(--ui-card-backdrop)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-(--ui-card-radius) *:[img:last-child]:rounded-b-(--ui-card-radius)",
         className,
       )}
       {...props}
@@ -33,7 +33,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "font-heading text-base leading-snug [font-weight:var(--ui-card-title-weight)] group-data-[size=sm]/card:text-sm",
+        "font-heading type-section leading-snug [font-weight:var(--ui-card-title-weight)] group-data-[size=sm]/card:text-[length:var(--text-caption)]",
         className,
       )}
       {...props}
@@ -42,7 +42,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card-description" className={cn("text-sm text-muted-foreground", className)} {...props} />;
+  return <div data-slot="card-description" className={cn("type-caption text-muted-foreground", className)} {...props} />;
 }
 
 function CardAction({ className, ...props }: React.ComponentProps<"div">) {
