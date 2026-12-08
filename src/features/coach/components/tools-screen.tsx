@@ -24,7 +24,7 @@ function ToolTrigger({ icon: Icon, label, tone }: { icon: LucideIcon; label: str
       <span className={`grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) ${TOOL_TILES[tone]}`}>
         <Icon className="size-4" aria-hidden="true" />
       </span>
-      <span className="min-w-0 flex-1 truncate text-[13px] font-bold text-ink">{label}</span>
+      <span className="min-w-0 flex-1 truncate type-body-strong text-ink">{label}</span>
     </span>
   );
 }

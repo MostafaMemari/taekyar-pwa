@@ -31,12 +31,12 @@ export function AgeCategoryTool() {
           </AuthField>
 
           {match ? (
-            <p className="flex items-center justify-between gap-2 rounded-[var(--ui-control-radius)] bg-muted/60 px-3 py-2.5 text-[12px] font-medium text-ink-subtle">
+            <p className="flex items-center justify-between gap-2 rounded-[var(--ui-control-radius)] bg-muted/60 px-3 py-2.5 type-caption text-ink-subtle">
               رده سنی
-              <b className="text-[13px] font-extrabold text-ink">{AGE_CATEGORY_LABELS[match]}</b>
+              <b className="type-body-strong text-ink">{AGE_CATEGORY_LABELS[match]}</b>
             </p>
           ) : isoBirth ? (
-            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 px-3 py-2.5 text-center text-[12px] font-semibold text-ink-subtle">
+            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 px-3 py-2.5 text-center type-caption text-ink-subtle">
               متولد {toPersianDigits(toJalaliDate(isoBirth))} در رده های فعلی قرار نمی گیرد
             </p>
           ) : null}

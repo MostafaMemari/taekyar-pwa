@@ -46,7 +46,7 @@ export function DashboardQuickGrid() {
               <span className={cn("grid size-12 place-items-center rounded-[var(--ui-control-radius)]", TILE_TONES[tile.tone])}>
                 <tile.icon className="size-[22px]" aria-hidden="true" />
               </span>
-              <span className="text-[12px] leading-4 font-bold text-ink">{tile.label}</span>
+              <span className="type-caption text-ink">{tile.label}</span>
             </>
           );
 

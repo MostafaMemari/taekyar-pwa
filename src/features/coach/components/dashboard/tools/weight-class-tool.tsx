@@ -86,10 +86,10 @@ export function WeightClassTool() {
                 if (selected) setGender(selected as "MALE" | "FEMALE");
               }}
             >
-              <ToggleGroupItem value="MALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
+              <ToggleGroupItem value="MALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[length:var(--text-caption)] font-bold">
                 آقا
               </ToggleGroupItem>
-              <ToggleGroupItem value="FEMALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
+              <ToggleGroupItem value="FEMALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[length:var(--text-caption)] font-bold">
                 خانم
               </ToggleGroupItem>
             </ToggleGroup>
@@ -106,21 +106,21 @@ export function WeightClassTool() {
             />
           </AuthField>
 
-          <Button type="submit" className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold" loading={pending}>
+          <Button type="submit" className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold" loading={pending}>
             {pending ? "در حال محاسبه..." : "محاسبه"}
           </Button>
 
           {result ? (
             <div className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3">
-              <p className="text-center text-[15px] font-extrabold text-ink">{toPersianDigits(result.weightClass.label)}</p>
-              <p className="mt-1 text-center text-[12px] font-medium text-ink-subtle tabular-nums">
+              <p className="text-center type-heading text-ink">{toPersianDigits(result.weightClass.label)}</p>
+              <p className="mt-1 text-center type-caption text-ink-subtle tabular-nums">
                 {result.weightClass.maxWeightKg === null
                   ? `${toPersianDigits(String(result.weightClass.minWeightKg))} کیلوگرم به بالا`
                   : `${toPersianDigits(String(result.weightClass.minWeightKg))} تا ${toPersianDigits(String(result.effectiveMaxWeightKg ?? result.weightClass.maxWeightKg))} کیلوگرم`}
               </p>
             </div>
           ) : miss ? (
-            <p className="rounded-(--ui-control-radius) bg-danger-soft/60 px-3 py-2.5 text-center text-[12px] font-semibold text-danger">
+            <p className="rounded-(--ui-control-radius) bg-danger-soft/60 px-3 py-2.5 text-center type-caption font-bold text-danger">
               {miss}
             </p>
           ) : null}

@@ -21,7 +21,7 @@ function CoachAvatar({ name, imageKey }: { name?: string; imageKey?: string | nu
   return (
     <Avatar className="band-avatar size-11 text-white after:border-transparent">
       {src ? <AvatarImage src={src} alt="عکس مربی" /> : null}
-      <AvatarFallback className="bg-transparent text-[15px] font-extrabold text-white/85">{name ? name.slice(0, 1) : null}</AvatarFallback>
+      <AvatarFallback className="bg-transparent type-section text-white">{name ? name.slice(0, 1) : null}</AvatarFallback>
     </Avatar>
   );
 }
@@ -39,20 +39,20 @@ export function DashboardHero() {
             <CoachAvatar name={profile?.fullName} imageKey={profile?.imageKey} />
           </Link>
           <div className="min-w-0">
-            <h1 className="min-w-0 truncate text-[17px] font-extrabold leading-6 text-white">{profile?.fullName ?? ""}</h1>
+            <h1 className="min-w-0 truncate type-heading text-white">{profile?.fullName ?? ""}</h1>
           </div>
         </div>
         <CoachBell />
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="band-control inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium tabular-nums text-white/70">
-          <CalendarDays className="size-3.5 shrink-0 text-white/55" aria-hidden="true" />
+        <span className="band-control inline-flex items-center gap-1.5 px-2.5 py-1 type-caption tabular-nums text-white">
+          <CalendarDays className="size-3.5 shrink-0 text-white" aria-hidden="true" />
           {WEEK_DAY_META[todayWeekDay()].label} {toPersianDigits(toJalaliDate(now.toISOString()))}
         </span>
 
         {belt ? (
-          <span className="band-control inline-flex items-center gap-2 py-1 pe-3 ps-2 text-[12px] font-medium text-white/70">
+          <span className="band-control inline-flex items-center gap-2 py-1 pe-3 ps-2 type-caption text-white">
             <BeltStrip
               color={belt.color}
               bottomColor={belt.bottomColor}
@@ -60,7 +60,7 @@ export function DashboardHero() {
               stripes={belt.stripeCount}
               className="w-9 shrink-0"
             />
-            کمربند <b className="font-bold text-white/85">{belt.label}</b>
+            کمربند <b className="font-bold text-white">{belt.label}</b>
           </span>
         ) : null}
       </div>

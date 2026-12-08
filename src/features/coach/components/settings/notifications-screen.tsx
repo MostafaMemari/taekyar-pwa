@@ -65,11 +65,11 @@ function NotificationCard({ notification, onMarkRead }: { notification: Notifica
 
       <div className="min-w-0 flex-1 pe-2">
         <div className="flex items-center gap-2">
-          <b className="truncate text-[13px] font-extrabold text-ink">{notification.title}</b>
+          <b className="truncate type-body-strong text-ink">{notification.title}</b>
           {notification.isRead ? null : <span className="size-2 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />}
         </div>
-        <p className="mt-1 text-[12px] leading-5 text-ink-subtle">{notification.body}</p>
-        <p className="mt-1.5 text-[12px] font-semibold text-ink-subtle">{relativeTime(notification.sentAt)}</p>
+        <p className="mt-1 type-body text-ink-subtle">{notification.body}</p>
+        <p className="mt-1.5 type-caption text-ink-subtle">{relativeTime(notification.sentAt)}</p>
       </div>
 
       {notification.isRead ? null : (
@@ -140,7 +140,7 @@ export function NotificationsScreen() {
             aria-pressed={filter === option.value}
             onClick={() => setFilter(option.value)}
             className={cn(
-              "flex items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 py-1.5 text-[12px] font-bold transition-colors",
+              "flex items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 py-1.5 type-caption font-bold transition-colors",
               filter === option.value
                 ? "border-transparent [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
                 : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
@@ -150,7 +150,7 @@ export function NotificationsScreen() {
             {option.value === "unread" && unreadCount > 0 ? (
               <span
                 className={cn(
-                  "grid min-w-[18px] place-items-center rounded-full px-1 text-[10px] font-bold leading-[18px] tabular-nums",
+                  "grid min-w-[18px] place-items-center rounded-full px-1 type-micro leading-[18px] tabular-nums",
                   filter === "unread" ? "bg-white text-(--ui-brand-deep)" : "bg-brand-50 text-accent-ink",
                 )}
               >
@@ -161,8 +161,8 @@ export function NotificationsScreen() {
         ))}
       </div>
 
-      {markAll.error ? <p className="mt-3 text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(markAll.error)}</p> : null}
-      {markRead.error ? <p className="mt-3 text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(markRead.error)}</p> : null}
+      {markAll.error ? <p className="mt-3 type-caption font-bold text-danger">{apiErrorMessage(markAll.error)}</p> : null}
+      {markRead.error ? <p className="mt-3 type-caption font-bold text-danger">{apiErrorMessage(markRead.error)}</p> : null}
 
       {error ? (
         <ErrorState className="mt-4" title="خواندن اعلان ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
@@ -178,14 +178,14 @@ export function NotificationsScreen() {
             <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
               <Bell aria-hidden="true" />
             </EmptyMedia>
-            <EmptyTitle className="text-[14px] font-extrabold text-ink">
+            <EmptyTitle className="text-ink">
               {filter === "all"
                 ? "هنوز اعلانی دریافت نشده"
                 : filter === "unread"
                   ? "همه اعلان ها خوانده شده اند"
                   : "اعلانی در این دسته نیست"}
             </EmptyTitle>
-            <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
+            <EmptyDescription className="text-ink-subtle">
               {filter === "all" ? "اعلان های بیمه، عکس پرونده و کمربند اینجا می آیند" : "فیلتر دیگری را امتحان کنید"}
             </EmptyDescription>
           </EmptyHeader>
