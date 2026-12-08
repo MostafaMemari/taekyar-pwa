@@ -70,7 +70,7 @@ export function ClubCard({
           type="button"
           variant="brand"
           size="sm"
-          className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
+          className="h-10 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => onAddSession(club)}
         >
           <CalendarPlus data-icon="inline-start" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function ClubCard({
         <Button
           variant="outline"
           size="sm"
-          className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
+          className="h-10 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
           render={<Link href={`/coach/clubs/${club.id}/fee`} />}
           nativeButton={false}
         >

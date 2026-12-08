@@ -35,7 +35,8 @@ function ClubCardSkeleton() {
       </div>
 
       <div className="flex items-center gap-2 px-4 pb-4 pt-3">
-        <Skeleton className="h-9 flex-1 rounded-[var(--ui-control-radius)]" />
+        <Skeleton className="h-10 flex-1 rounded-[var(--ui-control-radius)]" />
+        <Skeleton className="h-10 flex-1 rounded-[var(--ui-control-radius)]" />
         <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
         <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
       </div>
