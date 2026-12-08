@@ -26,7 +26,7 @@ export function StudentSignupStepDocuments({ form, onBack, onSubmit, onSkip }: S
       title="مدارک و مشخصات"
       lead={
         <>
-          مشخصات جسمی؛ <b className="font-extrabold text-ink-body">همه اختیاری</b>.
+          مشخصات جسمی؛ <b className="font-bold text-ink-body">همه اختیاری</b>.
         </>
       }
     >
@@ -84,13 +84,13 @@ export function StudentSignupStepDocuments({ form, onBack, onSubmit, onSkip }: S
             <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={onBack}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold">
+            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold">
               <span>ثبت و دریافت کد تایید</span>
             </Button>
           </div>
         </div>
 
-        <Link href="/signup/mobile?role=student" onClick={onSkip} className="mt-3 block text-center text-[12px] font-bold text-ink-subtle">
+        <Link href="/signup/mobile?role=student" onClick={onSkip} className="mt-3 block text-center type-caption font-bold text-ink-subtle">
           رد کردن (بعداً تکمیل می کنم)
         </Link>
       </form>

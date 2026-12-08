@@ -94,7 +94,7 @@ export function CompleteProfileForm() {
           >
             <ChevronRight data-icon="inline-start" aria-hidden="true" />
           </Button>
-          <h1 className="min-w-0 flex-1 text-[17px] font-extrabold text-ink">تکمیل پروفایل هنرجو</h1>
+          <h1 className="min-w-0 flex-1 type-heading text-ink">تکمیل پروفایل هنرجو</h1>
         </header>
 
         <Card className="mt-6">
@@ -228,7 +228,7 @@ export function CompleteProfileForm() {
             <Button
               type="submit"
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
               loading={isSubmitting}
             >
               <span>{isSubmitting ? "در حال ذخیره..." : "ذخیره اطلاعات"}</span>

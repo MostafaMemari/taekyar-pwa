@@ -57,11 +57,11 @@ export function PhotoPicker({ label, hint, optional = false, imageSrc, pending =
         />
       ) : null}
       <div className="text-center">
-        <b className="block text-[13px] font-extrabold text-ink">
+        <b className="block type-body-strong text-ink">
           {label}
-          {optional ? <span className="text-[12px] font-bold text-ink-subtle"> (اختیاری)</span> : null}
+          {optional ? <span className="type-caption font-bold text-ink-subtle"> (اختیاری)</span> : null}
         </b>
-        <span className="mt-0.5 block text-[12px] font-semibold text-ink-subtle">{pending ? "در حال آپلود..." : hint}</span>
+        <span className="mt-0.5 block type-caption text-ink-subtle">{pending ? "در حال آپلود..." : hint}</span>
       </div>
     </Card>
   );

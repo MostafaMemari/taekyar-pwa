@@ -61,10 +61,12 @@ export function BeltPicker({
 
   return (
     <Field>
-      <FieldLabel className="text-[13px] font-semibold text-ink-body">
-        {label}
-        {required && !optional ? <span className="text-accent-ink"> *</span> : null}
-        {optional ? <span className="text-[12px] font-bold text-ink-subtle"> (اختیاری)</span> : null}
+      <FieldLabel className="text-ink-body">
+        <span className="type-body-strong">
+          {label}
+          {required && !optional ? <span className="text-accent-ink"> *</span> : null}
+          {optional ? <span className="type-caption font-bold text-ink-subtle"> (اختیاری)</span> : null}
+        </span>
       </FieldLabel>
       {groups ? (
         <ToggleGroup
@@ -78,7 +80,11 @@ export function BeltPicker({
           className="flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1"
         >
           {groups.map((item) => (
-            <ToggleGroupItem key={item.value} value={item.value} className="h-10 flex-1 rounded-(--ui-control-radius) text-[13px] font-bold">
+            <ToggleGroupItem
+              key={item.value}
+              value={item.value}
+              className="h-10 flex-1 rounded-(--ui-control-radius) type-body-strong font-bold"
+            >
               {item.label}
             </ToggleGroupItem>
           ))}
@@ -97,7 +103,7 @@ export function BeltPicker({
             key={option.value}
             value={option.value}
             className={cn(
-              "relative h-auto min-w-0 flex-col gap-1.5 rounded-(--ui-control-radius) border-border bg-field px-3 pt-7 pb-3 text-[12px] font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary",
+              "relative h-auto min-w-0 flex-col gap-1.5 rounded-(--ui-control-radius) border-border bg-field px-3 pt-7 pb-3 type-caption font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary",
               option.wide && gridColumns === 2 ? "col-span-2" : null,
             )}
           >
@@ -117,8 +123,8 @@ export function BeltPicker({
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      {error ? <FieldError className="text-start text-[12px] font-semibold">{error}</FieldError> : null}
-      {hint ? <FieldDescription className="text-start text-[12px] font-medium leading-5 text-ink-muted">{hint}</FieldDescription> : null}
+      {error ? <FieldError className="text-start type-caption font-bold">{error}</FieldError> : null}
+      {hint ? <FieldDescription className="text-start type-caption text-ink-muted">{hint}</FieldDescription> : null}
     </Field>
   );
 }

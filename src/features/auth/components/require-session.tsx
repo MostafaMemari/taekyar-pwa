@@ -46,7 +46,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
     return (
       <div className="grid min-h-dvh place-items-center">
         <div className="flex flex-col items-center gap-3 px-5 text-center">
-          <p className="text-[13px] font-semibold text-ink">اتصال به سرور برقرار نشد</p>
+          <p className="type-body-strong text-ink">اتصال به سرور برقرار نشد</p>
           <Button
             type="button"
             variant="outline"

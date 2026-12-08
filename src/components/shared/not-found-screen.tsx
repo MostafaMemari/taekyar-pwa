@@ -25,14 +25,14 @@ export function NotFoundScreen({
         <EmptyMedia variant="icon" className="size-12 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
           <SearchX className="size-6" aria-hidden="true" />
         </EmptyMedia>
-        <EmptyTitle className="text-[15px] font-extrabold text-ink">{title}</EmptyTitle>
-        <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">{description}</EmptyDescription>
+        <EmptyTitle className="text-ink">{title}</EmptyTitle>
+        <EmptyDescription className="text-ink-subtle">{description}</EmptyDescription>
       </EmptyHeader>
 
       <EmptyContent>
         <Button
           variant="brand"
-          className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-semibold"
+          className="h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
           render={<Link href={backHref} />}
           nativeButton={false}
         >

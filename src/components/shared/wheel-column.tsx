@@ -113,11 +113,7 @@ export function WheelColumn({
               }}
               className={cn(
                 "flex h-11 cursor-pointer snap-center items-center justify-center whitespace-nowrap tabular-nums transition-colors",
-                distance === 0
-                  ? "text-2xl font-extrabold text-ink"
-                  : distance === 1
-                    ? "text-base font-semibold text-ink-subtle"
-                    : "text-sm font-medium text-ink-subtle",
+                distance === 0 ? "type-numeric text-ink" : distance === 1 ? "type-section text-ink-subtle" : "type-body text-ink-subtle",
               )}
               onClick={() => select(item)}
             >

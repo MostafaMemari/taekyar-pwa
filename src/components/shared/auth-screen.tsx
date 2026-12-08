@@ -42,7 +42,7 @@ export function AuthScreen({ subtitle, backHref, trailing, showHeader = true, ch
 
         <div className={cn("flex flex-1 flex-col", showHeader ? "mt-9" : null, contentClassName)}>{children}</div>
 
-        {footer ? <div className="mt-auto pt-10 text-center text-[12px] text-ink-subtle">{footer}</div> : null}
+        {footer ? <div className="mt-auto pt-10 text-center type-caption text-ink-subtle">{footer}</div> : null}
       </section>
     </main>
   );

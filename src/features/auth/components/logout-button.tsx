@@ -29,7 +29,7 @@ export function LogoutButton() {
         type="button"
         variant="ghost"
         onClick={() => setOpen(true)}
-        className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-[12px] font-semibold text-destructive hover:bg-danger-soft hover:text-danger"
+        className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 type-body-strong font-bold text-destructive hover:bg-danger-soft hover:text-danger"
       >
         <LogOut aria-hidden="true" />
         <span>خروج از حساب</span>
@@ -44,16 +44,14 @@ export function LogoutButton() {
           <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 
           <SheetHeader className="gap-1 p-0">
-            <SheetTitle className="text-base font-extrabold text-ink">خروج از حساب</SheetTitle>
-            <SheetDescription className="text-[12px] leading-5 text-ink-subtle">
-              برای ورود دوباره به تایید شماره موبایل نیاز دارید
-            </SheetDescription>
+            <SheetTitle className="text-ink">خروج از حساب</SheetTitle>
+            <SheetDescription className="text-ink-subtle">برای ورود دوباره به تایید شماره موبایل نیاز دارید</SheetDescription>
           </SheetHeader>
 
           <SheetActions onSecondary={() => setOpen(false)} secondaryDisabled={pending}>
             <Button
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
               onClick={() => void onClick()}
               loading={pending}
             >

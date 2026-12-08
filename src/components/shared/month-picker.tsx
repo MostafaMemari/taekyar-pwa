@@ -61,8 +61,7 @@ function todayMonth(): MonthParts {
     const month = read("month");
 
     if (year && month >= 1 && month <= 12) return { year, month };
-  } catch {
-  }
+  } catch {}
 
   return { year: 1400, month: 1 };
 }
@@ -88,7 +87,7 @@ function MonthWheels({
 }) {
   return (
     <div className="rounded-(--ui-card-radius) bg-muted/60 px-3 pt-3 pb-2">
-      <div className="grid grid-cols-2 gap-2 text-center text-[12px] font-semibold text-ink-subtle">
+      <div className="grid grid-cols-2 gap-2 text-center type-caption font-bold text-ink-subtle">
         <span>ماه</span>
         <span>سال</span>
       </div>
@@ -196,7 +195,7 @@ export function MonthPicker({
   if (embedded) {
     return (
       <>
-        <p className="text-[12px] font-medium leading-5 text-ink-subtle">ماه و سال را با کشیدن ستون ها انتخاب کنید</p>
+        <p className="type-caption text-ink-subtle">ماه و سال را با کشیدن ستون ها انتخاب کنید</p>
         <div className="mt-3">
           <MonthWheels
             draft={draft}
@@ -222,7 +221,7 @@ export function MonthPicker({
           <Button
             type="button"
             variant="brand"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
             onClick={() => {
               onChange(formatMonth(draft));
               onDone?.();
@@ -243,7 +242,7 @@ export function MonthPicker({
         variant="field"
         aria-haspopup={onOpenRequest ? undefined : "dialog"}
         aria-expanded={onOpenRequest ? undefined : open}
-        className={cn("relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm font-semibold", display ? "text-ink" : "text-muted-foreground")}
+        className={cn("relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm", display ? "text-ink" : "text-muted-foreground")}
         onClick={onOpenRequest ?? handleOpen}
       >
         <CalendarDays className="pointer-events-none absolute start-3.5 text-ink-subtle" aria-hidden="true" />
@@ -260,10 +259,8 @@ export function MonthPicker({
           <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 
           <SheetHeader className="gap-1 p-0 text-center">
-            <SheetTitle className="text-base font-extrabold text-ink">انتخاب {title}</SheetTitle>
-            <SheetDescription className="text-[12px] font-medium leading-5 text-ink-subtle">
-              ماه و سال را بالا یا پایین بکشید
-            </SheetDescription>
+            <SheetTitle className="text-ink">انتخاب {title}</SheetTitle>
+            <SheetDescription className="type-caption text-ink-subtle">ماه و سال را بالا یا پایین بکشید</SheetDescription>
           </SheetHeader>
 
           <div className="mt-3">
@@ -280,7 +277,12 @@ export function MonthPicker({
           </div>
 
           <SheetActions secondaryLabel="پاک کردن" secondaryDisabled={!value} onSecondary={clear}>
-            <Button type="button" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" onClick={confirm}>
+            <Button
+              type="button"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              onClick={confirm}
+            >
               تایید
             </Button>
           </SheetActions>

@@ -35,7 +35,7 @@ export function StudentSignupStep({ current, title, lead, children }: StudentSig
       <Stepper steps={STUDENT_SIGNUP_STEPS} current={current} label="مراحل ثبت نام" />
 
       <div className="mt-6 flex flex-1 flex-col">
-        <AuthPageTitle className="text-[22px] leading-8">{title}</AuthPageTitle>
+        <AuthPageTitle>{title}</AuthPageTitle>
         <AuthPageLead>{lead}</AuthPageLead>
         {children}
       </div>

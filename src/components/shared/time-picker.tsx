@@ -53,7 +53,7 @@ function TimeWheels({
 }) {
   return (
     <div className="rounded-(--ui-card-radius) bg-muted/60 px-3 pt-3 pb-2">
-      <div className="grid grid-cols-2 gap-2 text-center text-[12px] font-semibold text-ink-subtle">
+      <div className="grid grid-cols-2 gap-2 text-center type-caption font-bold text-ink-subtle">
         <span>دقیقه</span>
         <span>ساعت</span>
       </div>
@@ -113,7 +113,7 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
   if (embedded) {
     return (
       <>
-        <p className="text-[12px] font-medium leading-5 text-ink-subtle">ساعت را به صورت ۲۴ ساعته و با کشیدن ستون ها انتخاب کنید</p>
+        <p className="type-caption text-ink-subtle">ساعت را به صورت ۲۴ ساعته و با کشیدن ستون ها انتخاب کنید</p>
         <div className="mt-3">
           <TimeWheels draft={draft} onDraftChange={setDraft} scrollKey="embedded" />
         </div>
@@ -126,7 +126,7 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
           <Button
             type="button"
             variant="brand"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
             onClick={() => {
               onChange(formatTime(draft));
               onDone?.();
@@ -147,7 +147,7 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
         variant="field"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={cn("relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm font-semibold", display ? "text-ink" : "text-muted-foreground")}
+        className={cn("relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm", display ? "text-ink" : "text-muted-foreground")}
         onClick={handleOpen}
       >
         <Clock className="pointer-events-none absolute start-3.5 text-ink-subtle" aria-hidden="true" />
@@ -164,8 +164,8 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
           <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 
           <SheetHeader className="gap-1 p-0 text-center">
-            <SheetTitle className="text-base font-extrabold text-ink">انتخاب {title}</SheetTitle>
-            <SheetDescription className="text-[12px] font-medium leading-5 text-ink-subtle">
+            <SheetTitle className="text-ink">انتخاب {title}</SheetTitle>
+            <SheetDescription className="type-caption text-ink-subtle">
               ساعت را به صورت ۲۴ ساعته و با کشیدن ستون ها انتخاب کنید
             </SheetDescription>
           </SheetHeader>
@@ -175,7 +175,12 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
           </div>
 
           <SheetActions onSecondary={() => setOpen(false)}>
-            <Button type="button" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" onClick={confirm}>
+            <Button
+              type="button"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              onClick={confirm}
+            >
               تایید
             </Button>
           </SheetActions>

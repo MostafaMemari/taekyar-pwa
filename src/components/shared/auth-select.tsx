@@ -32,7 +32,7 @@ export function AuthSelect({
 
   return (
     <Select items={items} value={value} onValueChange={onValueChange} disabled={disabled}>
-      <SelectTrigger id={id} className="relative h-12 w-full rounded-(--ui-control-radius) ps-11 pe-3.5 text-sm">
+      <SelectTrigger id={id} className="relative h-12 w-full rounded-(--ui-control-radius) type-body ps-11 pe-3.5">
         {Icon ? (
           <Icon
             className="pointer-events-none absolute start-4 text-ink-subtle transition-colors group-focus-visible/select:text-ring"
@@ -47,7 +47,7 @@ export function AuthSelect({
             <SelectItem key={item.value ?? "placeholder"} value={item.value} disabled={item.disabled}>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="truncate">{item.label}</div>
-                {item.description ? <div className="truncate text-[11px] font-medium text-ink-subtle">{item.description}</div> : null}
+                {item.description ? <div className="truncate type-micro text-ink-subtle">{item.description}</div> : null}
               </div>
             </SelectItem>
           ))}

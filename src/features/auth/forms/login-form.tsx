@@ -99,7 +99,12 @@ export function LoginForm() {
             <Button variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" render={<Link href="/" />} nativeButton={false}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold" loading={isSubmitting}>
+            <Button
+              type="submit"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              loading={isSubmitting}
+            >
               <span>{isSubmitting ? "در حال ارسال..." : "دریافت کد تایید"}</span>
             </Button>
           </div>
