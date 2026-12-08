@@ -12,7 +12,8 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
-import { type BeltExamRecord, examFillPercent } from "@/features/coach/lib/exam-api";
+import { examFillPercent } from "@/features/coach/lib/exam-api";
+import type { BeltExamRecord } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { durationLabel, toJalaliDate, toJalaliDayMonth } from "@/lib/jalali";
@@ -27,7 +28,7 @@ function countdownTone(days: number): "danger" | "warning" | "neutral" {
 function ExamRowSkeleton() {
   return (
     <div className="flex items-start gap-3">
-      <Skeleton className="size-14 shrink-0 rounded-[10px]" />
+      <Skeleton className="size-14 shrink-0 rounded-(--ui-control-radius)" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-1.5">
           <Skeleton className="h-4 w-2/3" />
@@ -42,7 +43,6 @@ function ExamRowSkeleton() {
 
 function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; today: Date }) {
   const [day, ...month] = toJalaliDayMonth(exam.eventDate).split(" ");
-  // registerDate is the registration deadline; a past deadline on an upcoming exam closes it.
   const registerOpen = new Date(exam.registerDate) >= today;
   const eventDay = new Date(exam.eventDate);
   eventDay.setHours(0, 0, 0, 0);
@@ -52,27 +52,25 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
 
   return (
     <li className={cn("flex items-center gap-3 px-4 py-3", index > 0 && "border-t border-[var(--line-2)]", held && "opacity-60")}>
-      <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-[10px] bg-muted">
-        <b className="text-[15px] leading-5 font-extrabold tabular-nums text-ink">{day}</b>
-        <span className="text-[12px] leading-4 font-medium text-ink-muted">{month.join(" ")}</span>
+      <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-(--ui-control-radius) bg-muted">
+        <b className="type-section tabular-nums text-ink">{day}</b>
+        <span className="type-caption text-ink-muted">{month.join(" ")}</span>
       </span>
 
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
         <div>
           <div className="flex items-center justify-between gap-1.5">
             <div className="flex min-w-0 items-center gap-1.5">
-              <p className="min-w-0 truncate text-[13px] font-bold text-ink">{toPersianDigits(exam.name)}</p>
-              <span className="shrink-0 text-[11px] font-semibold text-ink-subtle tabular-nums">
-                دوره {toPersianDigits(String(exam.examNumber))}
-              </span>
+              <p className="min-w-0 truncate type-body-strong text-ink-body">{toPersianDigits(exam.name)}</p>
+              <span className="shrink-0 type-micro text-ink-subtle tabular-nums">دوره {toPersianDigits(String(exam.examNumber))}</span>
             </div>
 
-            <StatusBadge tone={held ? "neutral" : countdownTone(daysLeft)} className="shrink-0 px-1.5 py-[3px] text-[11px] tabular-nums">
+            <StatusBadge tone={held ? "neutral" : countdownTone(daysLeft)} className="shrink-0 px-1.5 py-[3px] tabular-nums">
               {held ? "برگزار شده" : daysLeft === 0 ? "امروز" : durationLabel(today, eventDay)}
             </StatusBadge>
           </div>
 
-          <p className="mt-1.5 flex items-center gap-2.5 text-[12px] font-medium text-ink-subtle">
+          <p className="mt-1.5 flex items-center gap-2.5 type-caption text-ink-subtle">
             <span className="flex shrink-0 items-center gap-1">
               <CalendarDays className="size-3.5" aria-hidden="true" />
               {registerOpen ? `ثبت نام تا ${toJalaliDate(exam.registerDate)}` : "پایان ثبت نام"}
@@ -144,11 +142,11 @@ export function ExamsScreen() {
           ) : exams.length === 0 ? (
             <Empty className="min-h-[45dvh] border-none bg-transparent p-6">
               <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <Trophy aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">آزمون فدراسیونی ثبت نشده است</EmptyTitle>
-                <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
+                <EmptyTitle className="text-ink">آزمون فدراسیونی ثبت نشده است</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">
                   آزمون هایی که فدراسیون اعلام کند با شمارش معکوس اینجا می آیند
                 </EmptyDescription>
               </EmptyHeader>

@@ -1,28 +1,18 @@
 import { useEffect } from "react";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
-import {
-  type FeeDebtorFilters,
-  type FeeDebtors,
-  type FeePaymentRecord,
-  fetchClubFee,
-  fetchClubFeeRates,
-  fetchFeeDebtors,
-  fetchFeePayments,
-  fetchStudentFee,
-} from "@/features/coach/lib/fee-api";
+import { fetchClubFee, fetchClubFeeRates, fetchFeeDebtors, fetchFeePayments, fetchStudentFee } from "@/features/coach/lib/fee-api";
+import type { FeeDebtorFilters, FeeDebtors, FeePaymentRecord } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 export function useClubFee(clubId: string) {
   return useSWR(["fee", "club", clubId] as const, ([, , id]) => fetchClubFee(id), swrReadOptions);
 }
 
-// The club's rate history; the payment form picks the rate that covers each month.
 export function useClubFeeRates(clubId: string | null) {
   return useSWR(clubId ? (["fee", "rates", clubId] as const) : null, ([, , id]) => fetchClubFeeRates(id), swrReadOptions);
 }
 
-// The student profile's fee view: month periods plus their payment history, one club at a time.
 export function useStudentFee(clubId: string | null, studentId: string | null) {
   return useSWR(
     clubId && studentId ? (["fee", "student", clubId, studentId] as const) : null,
@@ -33,7 +23,6 @@ export function useStudentFee(clubId: string | null, studentId: string | null) {
 
 type FeePaymentsPage = { data: FeePaymentRecord[]; pager?: { page: number; totalPages: number } };
 
-// Endless feed of one month's payments; a month change restarts at page 1.
 export function useFeePayments(clubId: string, year: number, month: number) {
   const feed = useSWRInfinite(
     (index, previous: FeePaymentsPage | undefined) => {
@@ -50,7 +39,6 @@ export function useFeePayments(clubId: string, year: number, month: number) {
 
   const payments = [...new Map(pages.flatMap((page) => page.data).map((payment) => [payment.id, payment])).values()];
 
-  // Filter mutates skip infinite keys, so the feed refreshes itself when the fee resource is revalidated.
   useEffect(() => subscribeResource("fee", () => feed.mutate()), [feed.mutate]);
 
   return {
@@ -63,7 +51,6 @@ export function useFeePayments(clubId: string, year: number, month: number) {
 
 type FeeDebtorsPage = FeeDebtors;
 
-// Endless feed of the debtor report; filters are in the key, so a change restarts at page 1.
 export function useFeeDebtors(clubId: string | null, filters: FeeDebtorFilters) {
   const feed = useSWRInfinite(
     (index, previous: FeeDebtorsPage | undefined) => {
@@ -99,10 +86,8 @@ export function useFeeDebtors(clubId: string | null, filters: FeeDebtorFilters) 
   const lastPage = pages[pages.length - 1];
   const hasMore = Boolean(lastPage && lastPage.debtors.length > 0 && lastPage.pager.page < lastPage.pager.totalPages);
 
-  // Debtors are ordered by a shifting aggregate, so offset pages can overlap; keep the freshest occurrence.
   const debtors = [...new Map(pages.flatMap((page) => page.debtors).map((debtor) => [debtor.studentId, debtor])).values()];
 
-  // Filter mutates skip infinite keys, so the feed refreshes itself when the fee resource is revalidated.
   useEffect(() => subscribeResource("fee", () => feed.mutate()), [feed.mutate]);
 
   return {

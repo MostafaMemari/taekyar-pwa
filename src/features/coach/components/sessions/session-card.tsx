@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 
@@ -31,23 +31,23 @@ export function SessionCard({
     <Card className={cn("gap-0 p-0", live && "bg-success-soft/40 ring-success/30")}>
       <Link
         href={`/coach/sessions/${session.id}`}
-        className="block rounded-t-xl p-4 pb-3 transition-colors active:bg-muted/40"
+        className="block rounded-t-(--ui-card-radius) p-4 pb-3 transition-colors active:bg-muted/40"
         aria-label={`جزئیات ${session.name}`}
       >
         <div className="flex items-center gap-3">
           <span
             className={cn(
-              "grid w-14 shrink-0 place-items-center rounded-2xl px-1 py-2.5",
+              "grid w-14 shrink-0 place-items-center rounded-[var(--ui-control-radius)] px-1 py-2.5",
               live ? "bg-success-soft text-success" : session.isActive ? "bg-brand-50 text-accent-ink" : "bg-muted text-ink-subtle",
             )}
           >
-            <b className="text-[15px] font-extrabold leading-5 tabular-nums">{toPersianDigits(session.startTime)}</b>
-            <span className="mt-0.5 text-[10px] font-bold text-ink-subtle">تا {toPersianDigits(session.endTime)}</span>
+            <b className="type-section tabular-nums">{toPersianDigits(session.startTime)}</b>
+            <span className="mt-0.5 type-micro text-ink-subtle">تا {toPersianDigits(session.endTime)}</span>
           </span>
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <b className="truncate text-[14px] font-extrabold text-ink">{session.name}</b>
+              <b className="truncate type-body-strong text-ink">{session.name}</b>
               {live ? (
                 <StatusBadge tone="success" className="shrink-0">
                   <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
@@ -61,7 +61,7 @@ export function SessionCard({
               ) : null}
             </div>
             {showClub ? (
-              <p className="mt-1 flex min-w-0 items-center gap-1 text-[12px] text-ink-subtle">
+              <p className="mt-1 flex min-w-0 items-center gap-1 type-caption text-ink-subtle">
                 <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">{clubName}</span>
               </p>
@@ -74,11 +74,11 @@ export function SessionCard({
         {showDetails ? (
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {weekDayLabels(session.weekDays).map((label) => (
-              <span key={label} className="rounded-lg bg-muted px-2 py-1 text-[11px] font-bold text-ink-muted">
+              <span key={label} className="rounded-[var(--ui-badge-radius)] bg-muted px-2 py-1 type-micro text-ink-muted">
                 {label}
               </span>
             ))}
-            <span className="ms-auto flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-[11px] font-bold tabular-nums text-accent-ink">
+            <span className="ms-auto flex items-center gap-1 rounded-[var(--ui-badge-radius)] bg-brand-50 px-2 py-1 type-micro tabular-nums text-accent-ink">
               <Users className="size-3" aria-hidden="true" />
               {memberCount === undefined ? "—" : toPersianDigits(String(memberCount))} هنرجو
             </span>
@@ -90,7 +90,7 @@ export function SessionCard({
         <Button
           variant="ghost"
           size="sm"
-          className="h-11 w-full justify-between rounded-none bg-clip-border px-4 text-[12px] font-semibold text-accent-ink"
+          className="h-11 w-full justify-between rounded-none bg-clip-border px-4 type-caption font-bold text-accent-ink"
           render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
           nativeButton={false}
           disabled={!canAttend}

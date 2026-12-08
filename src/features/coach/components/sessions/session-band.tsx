@@ -2,9 +2,9 @@ import { CalendarDays } from "lucide-react";
 import type { ReactNode } from "react";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
-import { SessionTime } from "@/features/coach/components/session-time";
-import type { WeekDay } from "@/features/coach/lib/coach-data";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
+import type { WeekDay } from "@/features/coach/types";
 
 export function SessionBand({
   name,
@@ -31,18 +31,18 @@ export function SessionBand({
     <CoachBand>
       <CoachBandBar
         backHref={backHref}
-        chip={chip ? <span className="hero-chip border-white/20 bg-white/10 text-white">{chip}</span> : null}
+        chip={chip ? <span className="hero-chip band-control text-white">{chip}</span> : null}
         action={action}
       />
 
       <div className="mt-4 flex items-center gap-3.5">
-        <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/15 ring-1 ring-white/20">
+        <span className="band-tile grid size-16 shrink-0 place-items-center">
           <CalendarDays className="size-7" aria-hidden="true" />
         </span>
 
         <div className="min-w-0 flex-1">
           <h1 className="page-title truncate">{name}</h1>
-          <p className="mt-1 truncate text-[12px] font-semibold text-white/65">{clubName}</p>
+          <p className="mt-1 truncate type-caption text-white">{clubName}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {meta ?? (
               <>

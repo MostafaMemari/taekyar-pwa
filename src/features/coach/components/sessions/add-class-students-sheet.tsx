@@ -15,7 +15,7 @@ import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel
 import { StudentPickerRow } from "@/features/coach/components/student-picker-row";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
-import type { Gender } from "@/features/coach/lib/coach-data";
+import type { Gender } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 
@@ -41,7 +41,6 @@ export function AddClassStudentsSheet({
   const [term, setTerm] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
 
-  // The API does the search; typing waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
@@ -56,12 +55,10 @@ export function AddClassStudentsSheet({
   const existing = new Set(existingStudentIds);
   const visible = students.filter((student) => !existing.has(student.id));
 
-  // A full page of already-member students renders nothing; pull the next page instead of showing a dead end.
   useEffect(() => {
     if (open && !isLoading && !isValidating && !error && visible.length === 0 && hasMore) void setSize((current) => current + 1);
   }, [error, hasMore, isLoading, isValidating, open, setSize, visible.length]);
 
-  // Closing keeps the picks, so reopening continues the same selection; a successful submit clears them.
   const close = () => {
     setSearch("");
     setTerm("");
@@ -100,13 +97,16 @@ export function AddClassStudentsSheet({
       <div className="mt-3 flex flex-col gap-3">
         {students.length > 0 || term ? (
           <div className="relative">
-            <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true" />
+            <Search
+              className="pointer-events-none absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-subtle"
+              aria-hidden="true"
+            />
             <Input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="جستجوی نام یا کد ملی"
               aria-label="جستجوی نام یا کد ملی"
-              className="h-11 rounded-xl ps-10"
+              className="h-11 rounded-(--ui-control-radius) ps-10"
             />
           </div>
         ) : null}
@@ -115,19 +115,19 @@ export function AddClassStudentsSheet({
           {isLoading ? (
             <div className="flex flex-col gap-2">
               {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-14 w-full rounded-xl" />
+                <Skeleton key={row} className="h-14 w-full rounded-[var(--ui-control-radius)]" />
               ))}
             </div>
           ) : error ? (
             <ErrorState title="خواندن هنرجویان انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
           ) : students.length === 0 ? (
-            <p className="rounded-xl bg-muted/60 p-4 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-4 text-center type-body text-ink-subtle">
               {term
                 ? "هنرجویی با این نام پیدا نشد"
                 : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید، بعد او را به این کلاس اضافه کنید"}
             </p>
           ) : visible.length === 0 ? (
-            <p className="rounded-xl bg-muted/60 p-4 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-4 text-center type-body text-ink-subtle">
               هنرجوی دیگری برای افزودن نمانده است
             </p>
           ) : (
@@ -141,7 +141,7 @@ export function AddClassStudentsSheet({
                 />
               ))}
 
-              {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-xl" /> : null}
+              {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
               <LoadMoreSentinel
                 disabled={!hasMore || isValidating || Boolean(error)}
                 onLoadMore={() => void setSize((current) => current + 1)}
@@ -156,7 +156,7 @@ export function AddClassStudentsSheet({
           <Button
             type="button"
             variant="brand"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             disabled={!selected.length}
             loading={save.isMutating}
             onClick={() => void submit()}

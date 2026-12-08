@@ -32,9 +32,11 @@ export function Segmented({
 }: SegmentedProps) {
   return (
     <Field>
-      <FieldLabel className="text-[13px] font-semibold text-ink-body">
-        {label}
-        {required ? <span className="text-accent-ink"> *</span> : null}
+      <FieldLabel className="text-ink-body">
+        <span className="type-body-strong">
+          {label}
+          {required ? <span className="text-accent-ink"> *</span> : null}
+        </span>
       </FieldLabel>
       <ToggleGroup
         aria-label={label}
@@ -46,21 +48,24 @@ export function Segmented({
         variant="segmented"
         spacing={1}
         disabled={disabled}
-        className={cn("flex w-full flex-wrap rounded-xl bg-muted p-1", disabled && "opacity-60", className)}
+        className={cn("flex w-full flex-wrap rounded-[var(--ui-control-radius)] bg-muted p-1", disabled && "opacity-60", className)}
       >
         {options.map((option) => (
           <ToggleGroupItem
             key={option.value}
             value={option.value}
-            className={cn("h-10 gap-1.5 rounded-lg text-sm font-semibold", columns === 3 ? "flex-1 basis-28" : "flex-1")}
+            className={cn(
+              "h-10 gap-1.5 rounded-(--ui-control-radius) type-body-strong font-bold",
+              columns === 3 ? "flex-1 basis-28" : "flex-1",
+            )}
           >
             {option.icon ? <option.icon aria-hidden="true" /> : null}
             {option.label}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      {error ? <FieldError className="text-start text-[12px] font-semibold">{error}</FieldError> : null}
-      {hint ? <FieldDescription className="text-start text-[12px] font-medium leading-5 text-ink-muted">{hint}</FieldDescription> : null}
+      {error ? <FieldError className="text-start type-caption font-bold">{error}</FieldError> : null}
+      {hint ? <FieldDescription className="text-start type-caption text-ink-muted">{hint}</FieldDescription> : null}
     </Field>
   );
 }

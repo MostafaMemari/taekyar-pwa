@@ -58,7 +58,7 @@ export function VerifyOtpForm() {
         {mobile ? (
           <>
             کد ۵ رقمی ارسال شده به شماره{" "}
-            <b dir="ltr" className="inline-block font-extrabold text-ink">
+            <b dir="ltr" className="inline-block font-bold text-ink">
               {formatMobileForDisplay(mobile)}
             </b>{" "}
             را وارد کنید
@@ -79,22 +79,32 @@ export function VerifyOtpForm() {
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button variant="outline" className="h-11 flex-1 rounded-xl" render={<Link href={backHref} />} nativeButton={false}>
+            <Button
+              variant="outline"
+              className="h-11 flex-1 rounded-(--ui-control-radius)"
+              render={<Link href={backHref} />}
+              nativeButton={false}
+            >
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={isSubmitting}>
+            <Button
+              type="submit"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              loading={isSubmitting}
+            >
               <span>{isSubmitting ? "در حال بررسی..." : "تایید و ادامه"}</span>
             </Button>
           </div>
 
           {fromSignup ? (
-            <Link href="/" onClick={clearPendingSignup} className="mt-3 block text-center text-[12px] font-bold text-ink-subtle">
+            <Link href="/" onClick={clearPendingSignup} className="mt-3 block text-center type-caption font-bold text-ink-subtle">
               انصراف از ثبت نام
             </Link>
           ) : (
             <Button
               variant="outline"
-              className="mt-2.5 h-11 w-full rounded-xl text-[12px] font-bold"
+              className="mt-2.5 h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
               render={<Link href="/login/clubs" />}
               nativeButton={false}
             >

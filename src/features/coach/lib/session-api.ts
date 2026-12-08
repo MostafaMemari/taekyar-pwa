@@ -1,43 +1,16 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
-import type { WeekDay } from "@/features/coach/lib/coach-data";
-
-export type ClassSessionMember = {
-  id: string;
-  classSessionId: string;
-  studentId: string;
-  student: { id: string; fullName: string; clubMemberships?: { isActive: boolean }[] };
-  createdAt: string;
-};
-
-export type ClassSessionRecord = {
-  id: string;
-  clubId: string;
-  name: string;
-  weekDays: WeekDay[];
-  startTime: string;
-  endTime: string;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
-  club?: ClubRecord;
-  students?: ClassSessionMember[];
-};
-
-export type ClassSessionInput = {
-  name: string;
-  weekDays: WeekDay[];
-  startTime: string;
-  endTime: string;
-};
-
-export type CreateClassSessionInput = ClassSessionInput & { clubId: string };
+import type {
+  ClassSessionInput,
+  ClassSessionMember,
+  ClassSessionMembershipRecord,
+  ClassSessionRecord,
+  CreateClassSessionInput,
+  SessionStudentsPage,
+} from "@/features/coach/types";
 
 type ClassSessionResponse = { classSession: ClassSessionRecord };
 
 export const SESSIONS_PAGE_SIZE = 100;
-
-export type ClassSessionMembershipRecord = { id: string; classSessionId: string; studentId: string; classSession: ClassSessionRecord };
 
 export function fetchStudentSessions(studentId: string): Promise<ClassSessionRecord[]> {
   return authRequest<ClassSessionMembershipRecord[]>(`class-session/by-student/${studentId}`).then((rows) =>
@@ -45,12 +18,8 @@ export function fetchStudentSessions(studentId: string): Promise<ClassSessionRec
   );
 }
 
-export type SessionStudentRow = { studentId: string; name: string; joinedAt: string; clubActive: boolean };
-export type SessionStudentsPage = { members: SessionStudentRow[]; total: number };
-
 export const SESSION_STUDENTS_PAGE_SIZE = 10;
 
-// Paged class roster for the session screen.
 export function fetchSessionStudentsPage(id: string, page: number): Promise<SessionStudentsPage> {
   const query = new URLSearchParams({ page: String(page), take: String(SESSION_STUDENTS_PAGE_SIZE) });
 
@@ -82,7 +51,6 @@ export function fetchSessionStudentCount(id: string): Promise<number> {
   );
 }
 
-// shortcut: GET /class-session returns no member count, so one class costs one extra request; collapse to one call when the backend adds counts.
 export function fetchSessionStudentTotals(ids: string[]): Promise<Record<string, number>> {
   return Promise.all(ids.map(async (id) => [id, await fetchSessionStudentCount(id)] as const)).then(Object.fromEntries);
 }

@@ -8,11 +8,11 @@ type AuthInputProps = ComponentProps<"input"> & { icon?: LucideIcon };
 
 export function AuthInput({ icon: Icon, className, ...props }: AuthInputProps) {
   if (!Icon) {
-    return <Input className={cn("h-12 rounded-xl px-4 text-center text-sm", className)} {...props} />;
+    return <Input className={cn("h-12 rounded-(--ui-control-radius) px-4 text-center text-sm", className)} {...props} />;
   }
 
   return (
-    <InputGroup className="h-12 rounded-xl">
+    <InputGroup className="h-12 rounded-(--ui-control-radius)">
       <InputGroupAddon className="ps-3.5 pe-0 text-ink-subtle transition-colors group-focus-within/input-group:text-ring">
         <Icon aria-hidden="true" />
       </InputGroupAddon>

@@ -13,7 +13,6 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClubs, useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { currentFeeMonth } from "@/features/coach/lib/fee-api";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/lib/student-api";
 import {
   AGE_CATEGORY_LABELS,
   ageCategoryOf,
@@ -22,6 +21,7 @@ import {
   insuranceStatusOf,
   membershipChargeOf,
 } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
@@ -32,7 +32,6 @@ import { StudentSessionEnrollForm } from "./student-session-enroll-form";
 
 type QuickView = "info" | "insurance" | "membership" | "fee" | "enroll";
 
-// Actions swap this sheet's content instead of stacking a second sheet on top.
 const VIEW_META: Record<Exclude<QuickView, "info">, { title: string; description: string }> = {
   insurance: { title: "ثبت بیمه ورزشی", description: "تاریخ اعتبار بیمه سالانه هنرجو را تایید کنید" },
   membership: { title: "تمدید شارژ", description: "تایید تمدید سال شارژ هنرجو" },
@@ -42,12 +41,12 @@ const VIEW_META: Record<Exclude<QuickView, "info">, { title: string; description
 
 function Stat({ label, chip, className, children }: { label: string; chip?: ReactNode; className?: string; children: ReactNode }) {
   return (
-    <div className={cn("min-w-0 rounded-xl bg-muted/40 px-3 py-2", className)}>
-      <span className="flex items-center justify-between gap-1.5">
-        <span className="min-w-0 truncate text-[11px] font-medium text-ink-muted">{label}</span>
-        {chip ? <span className="shrink-0">{chip}</span> : null}
+    <div className={cn("min-w-0 rounded-[var(--ui-control-radius)] bg-muted px-3 py-2", className)}>
+      <span className="flex min-h-5 items-center justify-between gap-1.5">
+        <span className="min-w-0 truncate type-micro font-medium text-ink-muted">{label}</span>
+        {chip ? <span className="flex shrink-0">{chip}</span> : null}
       </span>
-      <span className="mt-1 flex min-h-5 items-center text-[13px] font-bold text-ink">{children}</span>
+      <span className="mt-1 flex min-h-5 items-center type-body-strong text-ink">{children}</span>
     </div>
   );
 }
@@ -80,8 +79,6 @@ export function StudentQuickSheet({
   const { data: memberships, isLoading: clubsLoading } = useStudentClubs(student?.id ?? "");
   const { data: clubs } = useClubs();
 
-  // Reset on open, not on close: a mid-form close keeps its content through the exit animation,
-  // and the enter animation already shows the info view.
   useEffect(() => {
     if (open) {
       setView("info");
@@ -116,7 +113,6 @@ export function StudentQuickSheet({
     .filter(Boolean)
     .join(" · ");
 
-  // Always-available actions lead; the conditional fixes follow, so the top of the sheet never reshuffles.
   const actions = [
     { icon: Wallet, label: "ثبت شهریه", onClick: () => setView("fee") },
     { icon: CalendarPlus, label: "افزودن به کلاس", onClick: () => setView("enroll") },
@@ -147,16 +143,13 @@ export function StudentQuickSheet({
       setCopied(true);
       toast.success("کد ملی کپی شد");
       setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // clipboard unavailable (insecure context); nothing to recover
-    }
+    } catch {}
   };
 
   return (
     <SheetFrame
       open={open}
       onOpenChange={onOpenChange}
-      // Back unwinds the enroll drill: sessions to clubs, then clubs to info.
       onBack={view === "info" ? undefined : view === "enroll" && enrollClubId ? () => setEnrollClubId(null) : () => setView("info")}
       title={
         view === "info"
@@ -168,18 +161,16 @@ export function StudentQuickSheet({
       subtitle={view === "info" ? (student?.userId ? "حساب کاربری متصل" : "حساب کاربری ندارد") : undefined}
       description={view === "info" ? "اطلاعات پرونده هنرجو" : VIEW_META[view].description}
     >
-      {/* Every view swap replays a soft entrance; the enroll drill re-animates per club too. */}
       <div key={`${view}:${enrollClubId ?? ""}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         {view === "insurance" && student ? (
           <StudentInsuranceForm studentId={student.id} hasInsurance={Boolean(student.sportsInsuranceDate)} onDone={() => setView("info")} />
         ) : view === "membership" && student ? (
           <StudentMembershipForm studentId={student.id} onDone={() => setView("info")} />
         ) : view === "fee" && student ? (
-          // The no-club notice inside the form must not flash while the memberships load.
           clubsLoading ? (
             <output aria-busy="true" aria-label="خواندن باشگاه های هنرجو" className="mt-3 flex flex-col gap-2">
               {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-12 w-full rounded-xl" />
+                <Skeleton key={row} className="h-12 w-full rounded-[var(--ui-control-radius)]" />
               ))}
             </output>
           ) : (
@@ -204,15 +195,9 @@ export function StudentQuickSheet({
         ) : (
           <div className="mt-3 flex flex-col gap-2.5">
             {actions.length > 0 ? (
-              // Centered pills hug the content, so any action count stays tight instead of leaving a lone tile.
               <div className="flex flex-wrap justify-center gap-1.5">
                 {actions.map((action) => (
-                  <button
-                    key={action.label}
-                    type="button"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand-50/60 px-3 text-[12px] font-bold text-accent-ink transition-colors hover:bg-brand-50/90 active:bg-brand-50"
-                    onClick={action.onClick}
-                  >
+                  <button key={action.label} type="button" className="action-chip" onClick={action.onClick}>
                     <action.icon className="size-3.5" aria-hidden="true" />
                     {action.label}
                   </button>
@@ -227,7 +212,7 @@ export function StudentQuickSheet({
                   type="button"
                   aria-label="کپی کد ملی"
                   onClick={() => void copyNationalCode()}
-                  className="grid size-5 shrink-0 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
+                  className="grid size-5 shrink-0 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
                 >
                   {copied ? (
                     <Check className="size-3.5 text-success" aria-hidden="true" />
@@ -240,7 +225,7 @@ export function StudentQuickSheet({
                 label="تاریخ تولد"
                 chip={
                   ageCategory ? (
-                    <StatusBadge tone="neutral" className="h-5 px-2 py-0 text-[10px]">
+                    <StatusBadge tone="neutral" className="h-5 px-2 py-0">
                       {AGE_CATEGORY_LABELS[ageCategory]}
                     </StatusBadge>
                   ) : null
@@ -251,7 +236,7 @@ export function StudentQuickSheet({
               <Stat
                 label="تاریخ بیمه"
                 chip={
-                  <StatusBadge tone={insuranceMeta.tone} className="h-5 px-2 py-0 text-[10px]">
+                  <StatusBadge tone={insuranceMeta.tone} className="h-5 px-2 py-0">
                     {insuranceMeta.shortLabel}
                   </StatusBadge>
                 }
@@ -265,11 +250,11 @@ export function StudentQuickSheet({
                 chip={
                   membershipDue !== null ? (
                     membershipDue === 0 ? (
-                      <StatusBadge tone="success" className="h-5 px-2 py-0 text-[10px]">
+                      <StatusBadge tone="success" className="h-5 px-2 py-0">
                         معتبر
                       </StatusBadge>
                     ) : (
-                      <StatusBadge tone="warning" className="h-5 px-2 py-0 text-[10px]">
+                      <StatusBadge tone="warning" className="h-5 px-2 py-0">
                         {toPersianDigits(String(membershipDue))} سال شارژ
                       </StatusBadge>
                     )
@@ -287,7 +272,7 @@ export function StudentQuickSheet({
             </div>
 
             {belt ? (
-              <div className="flex items-center gap-3 rounded-xl bg-brand-50/60 px-3 py-2">
+              <div className="flex items-center gap-3 rounded-(--ui-control-radius) bg-muted px-3 py-2">
                 <BeltStrip
                   color={belt.color}
                   bottomColor={belt.bottomColor}
@@ -296,15 +281,15 @@ export function StudentQuickSheet({
                   className="size-auto w-10 shrink-0"
                 />
                 <span className="min-w-0 flex-1">
-                  <b className="block text-[13px] font-extrabold text-ink">{belt.label}</b>
-                  {beltDates ? <span className="mt-0.5 block truncate text-[11px] font-medium text-ink-muted">{beltDates}</span> : null}
+                  <b className="block type-body-strong text-ink-body">{belt.label}</b>
+                  {beltDates ? <span className="mt-0.5 block truncate type-micro font-medium text-ink-muted">{beltDates}</span> : null}
                 </span>
                 {examDue ? (
-                  <StatusBadge tone="danger" className="h-5 shrink-0 px-2 py-0 text-[10px]">
+                  <StatusBadge tone="danger" className="h-5 shrink-0 px-2 py-0">
                     وقت آزمون رسیده
                   </StatusBadge>
                 ) : examSoon ? (
-                  <StatusBadge tone="warning" className="h-5 shrink-0 px-2 py-0 text-[10px]">
+                  <StatusBadge tone="warning" className="h-5 shrink-0 px-2 py-0">
                     نزدیک آزمون
                   </StatusBadge>
                 ) : null}
@@ -313,7 +298,7 @@ export function StudentQuickSheet({
 
             <Button
               variant="brand"
-              className="mt-2 h-11 w-full rounded-xl text-[12px]"
+              className="mt-2 h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
               render={<Link href={`/coach/students/${student?.id ?? ""}`} />}
               nativeButton={false}
             >

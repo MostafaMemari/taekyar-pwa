@@ -1,49 +1,12 @@
 import type { Options } from "ky";
 import type { CoachSignupValues, StudentSignupForm } from "@/features/auth/schemas";
 import { clearSession, getAccessToken, type SessionRole, saveSession, setAccessToken } from "@/features/auth/session";
+import type { CoachSignupData, CompleteStudentProfileData, StudentSignupData, TokenResponse, VerifyOtpResult } from "@/features/auth/types";
 import { clearDataCache } from "@/lib/api/cache";
 import { ApiError, apiRequest, apiRequestWithMeta, type PagerMeta } from "@/lib/api/client";
 import { toGregorianDate } from "@/lib/jalali";
 
-export type StudentSignupData = {
-  fullName: string;
-  nationalCode: string;
-  gender: string;
-  province: string;
-  birthDate: string;
-  belt: string;
-  beltDate: string;
-  height?: number;
-  weight?: number;
-};
-
-export type CoachSignupData = {
-  fullName: string;
-  nationalCode: string;
-  gender: string;
-  province: string;
-  birthDate?: string;
-  belt?: string;
-};
-
-export type CompleteStudentProfileData = {
-  fullName: string;
-  nationalCode: string;
-  gender: string;
-  birthDate?: string;
-  fatherName?: string;
-  phoneNumber?: string;
-};
-
-type TokenResponse = { accessToken: string };
 type RefreshResult = TokenResponse & { userId: string; type: SessionRole };
-
-export type VerifyOtpResult = TokenResponse & {
-  userId: string;
-  type: SessionRole;
-  student?: { id?: string };
-  coach?: { id?: string };
-};
 
 export function requestLoginOtp(mobile: string) {
   return apiRequest<Record<string, never>>("auth/login", { method: "post", json: { mobile } });
@@ -111,10 +74,8 @@ export function refreshSession(): Promise<string> {
     try {
       return await fetchAccessToken();
     } catch (error) {
-      // Only a real 401 ends the session locally; a network blip must not log the user out.
       if (!(error instanceof ApiError) || error.status !== 401) throw error;
 
-      // One retry: the cookie snapshot this attempt sent may predate another tab's rotation.
       try {
         return await fetchAccessToken();
       } catch (retryError) {
@@ -138,8 +99,6 @@ function isUnauthorized(error: unknown): boolean {
   return error instanceof ApiError && error.status === 401;
 }
 
-// A final 401 (refresh rejected, or the retried request still rejected) means the server ended
-// the session: drop it centrally so read screens cannot strand on an error state.
 function expireSession() {
   clearSession();
   if (window.location.pathname !== "/login") window.location.replace("/login");
@@ -200,7 +159,6 @@ export async function logoutSession() {
   try {
     await apiRequest<unknown>("auth/logout", { method: "post" });
   } catch {
-    // A failed revoke must not keep the user signed in locally.
   } finally {
     clearSession();
     void clearDataCache();

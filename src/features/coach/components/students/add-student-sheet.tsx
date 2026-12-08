@@ -34,18 +34,18 @@ export function AddStudentSheet({ open, onOpenChange }: { open: boolean; onOpenC
             key={option.title}
             type="button"
             variant="field"
-            className="h-auto w-full justify-start gap-3 rounded-xl px-3 py-3 whitespace-normal"
+            className="h-auto w-full justify-start gap-3 rounded-(--ui-control-radius) px-3 py-3 whitespace-normal"
             onClick={() => {
               onOpenChange(false);
               router.push(option.href);
             }}
           >
-            <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", option.tile)}>
+            <span className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", option.tile)}>
               <option.icon aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 text-start">
-              <b className="block text-[13px] font-extrabold text-ink">{option.title}</b>
-              <span className="text-[12px] font-medium text-ink-subtle">{option.description}</span>
+              <b className="block type-body-strong text-ink-body">{option.title}</b>
+              <span className="type-caption text-ink-subtle">{option.description}</span>
             </span>
           </Button>
         ))}

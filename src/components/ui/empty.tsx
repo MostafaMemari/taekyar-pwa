@@ -6,7 +6,7 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty"
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-(--ui-card-radius) border-dashed p-6 text-center text-balance",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ const emptyMediaVariants = cva("mb-2 flex shrink-0 items-center justify-center [
   variants: {
     variant: {
       default: "bg-transparent",
-      icon: "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
+      icon: "flex size-8 shrink-0 items-center justify-center rounded-(--ui-control-radius) bg-muted text-foreground [&_svg:not([class*='size-'])]:size-4",
     },
   },
   defaultVariants: {
@@ -35,14 +35,14 @@ function EmptyMedia({ className, variant = "default", ...props }: React.Componen
 }
 
 function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="empty-title" className={cn("font-heading text-sm font-medium tracking-tight", className)} {...props} />;
+  return <div data-slot="empty-title" className={cn("font-heading type-section", className)} {...props} />;
 }
 
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
       data-slot="empty-description"
-      className={cn("text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary", className)}
+      className={cn("type-body text-ink-body [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary", className)}
       {...props}
     />
   );
@@ -52,7 +52,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="empty-content"
-      className={cn("flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance", className)}
+      className={cn("flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 type-body text-balance", className)}
       {...props}
     />
   );

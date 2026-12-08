@@ -13,8 +13,8 @@ import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
-import type { AgeCategoryRecord } from "@/features/coach/lib/student-api";
 import { AGE_CATEGORY_LABELS, type AgeCategoryName } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
@@ -44,7 +44,7 @@ export function AgeCategoriesScreen() {
           backHref="/admin"
           chip={
             categories ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
                 {toPersianDigits(String(categories.length))} رده
               </span>
             ) : null
@@ -56,7 +56,7 @@ export function AgeCategoriesScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[62px] rounded-2xl" />
+              <Skeleton key={row} className="h-[62px] rounded-[var(--ui-card-radius)]" />
             ))}
           </div>
         ) : error ? (
@@ -64,13 +64,11 @@ export function AgeCategoriesScreen() {
         ) : categories && categories.length === 0 ? (
           <Empty className="min-h-[45dvh] border-none bg-transparent p-4">
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <CalendarRange aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle className="text-[14px] font-extrabold text-ink">هنوز رده سنی ثبت نشده است</EmptyTitle>
-              <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
-                اولین رده سنی را با بازه تاریخ تولد ثبت کنید
-              </EmptyDescription>
+              <EmptyTitle className="text-ink">هنوز رده سنی ثبت نشده است</EmptyTitle>
+              <EmptyDescription className="text-ink-subtle">اولین رده سنی را با بازه تاریخ تولد ثبت کنید</EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -78,12 +76,12 @@ export function AgeCategoriesScreen() {
         )}
       </CoachSheet>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
+      <div className="fab-dock">
         <Button
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
           onClick={openCreate}
         >
           <Plus data-icon="inline-start" aria-hidden="true" />
@@ -105,14 +103,17 @@ function AgeCategoryRow({ category, onSelect }: { category: AgeCategoryRecord; o
       onClick={() => onSelect(category)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >
-      <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-accent-ink" aria-hidden="true">
+      <Card className="flex-row items-center gap-3 px-3 py-3">
+        <span
+          className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink"
+          aria-hidden="true"
+        >
           <CalendarRange className="size-5" />
         </span>
 
         <span className="min-w-0 flex-1">
-          <b className="block truncate text-[13px] font-extrabold text-ink">{label}</b>
-          <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-ink-subtle">
+          <b className="block truncate type-body-strong text-ink">{label}</b>
+          <span className="mt-1 flex flex-wrap items-center gap-x-2 type-caption text-ink-subtle">
             <span>از {toPersianDigits(toJalaliDate(category.startDate))}</span>
             <span aria-hidden="true">·</span>
             <span>تا {toPersianDigits(toJalaliDate(category.endDate))}</span>

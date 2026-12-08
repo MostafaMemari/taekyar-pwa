@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { CreateStudentInput, StudentDetailRecord, UpdateStudentInput } from "@/features/coach/lib/student-api";
 import { beltApiName, beltKeyOf } from "@/features/coach/lib/students-options";
+import type { CreateStudentInput, StudentDetailRecord, UpdateStudentInput } from "@/features/coach/types";
 import { toLatinDigits } from "@/lib/digits";
 import { toGregorianDate, toJalaliDate } from "@/lib/jalali";
 import type { StudentBeltKey } from "@/lib/student-belts";
@@ -42,14 +42,12 @@ export const studentFormSchema = z.object({
     .regex(/^$|^\d{4}$/, "سال شارژ باید ۴ رقم باشد")
     .refine((value) => !value || (Number(value) >= 1380 && Number(value) <= 1406), "سال شارژ باید بین ۱۳۸۰ و ۱۴۰۶ باشد"),
   expireImageDate: z.string(),
-  // Optional first club/class; not part of POST /student — the form enrolls the created id after it succeeds.
   clubId: z.string(),
   sessionId: z.string(),
 });
 
 export type StudentFormValues = z.infer<typeof studentFormSchema>;
 
-// Belt and belt date are create-only: the backend PATCH ignores them, so edit must not block on them.
 export const studentEditFormSchema = studentFormSchema.extend({ belt: z.string(), beltDate: z.string() });
 
 export const emptyStudentForm: StudentFormValues = {
@@ -85,13 +83,11 @@ export function studentDetailToForm(student: StudentDetailRecord): StudentFormVa
     weight: student.weight ?? "",
     membershipYear: student.membershipYear ? String(student.membershipYear) : "",
     expireImageDate: toDateInput(student.expireImageDate),
-    // Edit never renders the club/class section; these stay empty and unused.
     clubId: "",
     sessionId: "",
   };
 }
 
-// PATCH /student/:id only accepts contact fields and the image expiry; every other field is stripped server-side.
 export function studentFormToUpdateInput(values: StudentFormValues): UpdateStudentInput {
   return {
     phoneNumber: values.phone || null,

@@ -17,7 +17,6 @@ type TimePickerProps = {
   value: string;
   onChange: (value: string) => void;
   defaultValue?: string;
-  // Renders the wheels inline so a parent sheet can swap views instead of stacking a second sheet.
   embedded?: boolean;
   onDone?: () => void;
   onCancel?: () => void;
@@ -53,8 +52,8 @@ function TimeWheels({
   scrollKey: string | boolean;
 }) {
   return (
-    <div className="rounded-2xl bg-muted/60 px-3 pt-3 pb-2">
-      <div className="grid grid-cols-2 gap-2 text-center text-[12px] font-semibold text-ink-subtle">
+    <div className="rounded-(--ui-card-radius) bg-muted/60 px-3 pt-3 pb-2">
+      <div className="grid grid-cols-2 gap-2 text-center type-caption font-bold text-ink-subtle">
         <span>دقیقه</span>
         <span>ساعت</span>
       </div>
@@ -62,7 +61,7 @@ function TimeWheels({
       <div className="relative mt-1">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 z-0 h-11 -translate-y-1/2 rounded-xl border border-primary/25 bg-background shadow-[0_2px_10px_-2px_rgba(17,24,39,0.14)]"
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-0 h-11 -translate-y-1/2 rounded-[var(--ui-control-radius)] border border-primary/30 bg-(--ui-control-bg) shadow-(--ui-control-shadow)"
         />
 
         <div className="relative z-10 grid grid-cols-2 gap-2">
@@ -114,7 +113,7 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
   if (embedded) {
     return (
       <>
-        <p className="text-[12px] font-medium leading-5 text-ink-subtle">ساعت را به صورت ۲۴ ساعته و با کشیدن ستون ها انتخاب کنید</p>
+        <p className="type-caption text-ink-subtle">ساعت را به صورت ۲۴ ساعته و با کشیدن ستون ها انتخاب کنید</p>
         <div className="mt-3">
           <TimeWheels draft={draft} onDraftChange={setDraft} scrollKey="embedded" />
         </div>
@@ -127,7 +126,7 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
           <Button
             type="button"
             variant="brand"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
             onClick={() => {
               onChange(formatTime(draft));
               onDone?.();
@@ -148,7 +147,7 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
         variant="field"
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={cn("relative h-12 w-full rounded-xl px-11 text-sm font-semibold", display ? "text-ink" : "text-muted-foreground")}
+        className={cn("relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm", display ? "text-ink" : "text-muted-foreground")}
         onClick={handleOpen}
       >
         <Clock className="pointer-events-none absolute start-3.5 text-ink-subtle" aria-hidden="true" />
@@ -160,13 +159,13 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
         <SheetContent
           side="bottom"
           showCloseButton={false}
-          className="mx-auto w-full max-w-md rounded-t-3xl px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
+          className="mx-auto w-full max-w-md rounded-t-(--ui-sheet-radius) px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
         >
           <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 
           <SheetHeader className="gap-1 p-0 text-center">
-            <SheetTitle className="text-base font-extrabold text-ink">انتخاب {title}</SheetTitle>
-            <SheetDescription className="text-[12px] font-medium leading-5 text-ink-subtle">
+            <SheetTitle className="text-ink">انتخاب {title}</SheetTitle>
+            <SheetDescription className="type-caption text-ink-subtle">
               ساعت را به صورت ۲۴ ساعته و با کشیدن ستون ها انتخاب کنید
             </SheetDescription>
           </SheetHeader>
@@ -176,7 +175,12 @@ export function TimePicker({ id, title, value, onChange, defaultValue, embedded,
           </div>
 
           <SheetActions onSecondary={() => setOpen(false)}>
-            <Button type="button" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" onClick={confirm}>
+            <Button
+              type="button"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              onClick={confirm}
+            >
               تایید
             </Button>
           </SheetActions>

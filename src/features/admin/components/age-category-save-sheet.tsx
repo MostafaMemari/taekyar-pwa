@@ -15,8 +15,8 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { useDeleteAgeCategory, useSaveAgeCategory } from "@/features/admin/hooks/use-age-category-mutations";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import type { AgeCategoryRecord } from "@/features/coach/lib/student-api";
 import { AGE_CATEGORY_LABELS, AGE_CATEGORY_NAMES } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toLatinDigits } from "@/lib/digits";
 import { toGregorianDate, toJalaliDate } from "@/lib/jalali";
@@ -55,9 +55,7 @@ export function AgeCategorySaveSheet({
   const save = useSaveAgeCategory(category?.id ?? null);
   const remove = useDeleteAgeCategory();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  // The date pickers swap views inside this sheet instead of stacking a second sheet on top of it.
   const [picker, setPicker] = useState<DateField | null>(null);
-  // Clearing picker on close re-renders the tall form mid-exit; read it from the ref while closed.
   const lastViewRef = useRef<DateField | null>(null);
   if (picker) lastViewRef.current = picker;
 
@@ -152,17 +150,17 @@ export function AgeCategorySaveSheet({
         </div>
       ) : confirmDelete && category ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
             رده ای که به هنرجویی تعلق گرفته باشد حذف نمی شود
           </p>
 
-          {deleteError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{deleteError}</p> : null}
+          {deleteError ? <p className="pt-2 type-caption font-bold text-danger">{deleteError}</p> : null}
 
           <SheetActions className="mt-3" onSecondary={() => setConfirmDelete(false)} secondaryDisabled={deletePending}>
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -236,7 +234,7 @@ export function AgeCategorySaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >
@@ -248,7 +246,7 @@ export function AgeCategorySaveSheet({
                 variant="ghost"
                 size="icon"
                 aria-label="حذف رده سنی"
-                className="size-11 shrink-0 rounded-xl text-danger hover:bg-danger-soft"
+                className="size-11 shrink-0 rounded-(--ui-control-radius) text-danger hover:bg-danger-soft"
                 onClick={() => setConfirmDelete(true)}
               >
                 <Trash2 aria-hidden="true" />

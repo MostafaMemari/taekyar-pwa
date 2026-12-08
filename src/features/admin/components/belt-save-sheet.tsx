@@ -15,8 +15,8 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { useDeleteBelt, useSaveBelt } from "@/features/admin/hooks/use-belt-mutations";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import type { BeltRecord } from "@/features/coach/lib/student-api";
 import { BELT_API_NAMES, beltKeyOf } from "@/features/coach/lib/students-options";
+import type { BeltRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
 import { studentBeltLabel } from "@/lib/student-belts";
@@ -116,17 +116,17 @@ export function BeltSaveSheet({
     >
       {confirmDelete && belt ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
             کمربندی که به هنرجویی تعلق گرفته باشد حذف نمی شود
           </p>
 
-          {deleteError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{deleteError}</p> : null}
+          {deleteError ? <p className="pt-2 type-caption font-bold text-danger">{deleteError}</p> : null}
 
           <SheetActions className="mt-3" onSecondary={() => setConfirmDelete(false)} secondaryDisabled={deletePending}>
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -200,7 +200,7 @@ export function BeltSaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >
@@ -212,7 +212,7 @@ export function BeltSaveSheet({
                 variant="ghost"
                 size="icon"
                 aria-label="حذف کمربند"
-                className="size-11 shrink-0 rounded-xl text-danger hover:bg-danger-soft"
+                className="size-11 shrink-0 rounded-(--ui-control-radius) text-danger hover:bg-danger-soft"
                 onClick={() => setConfirmDelete(true)}
               >
                 <Trash2 aria-hidden="true" />

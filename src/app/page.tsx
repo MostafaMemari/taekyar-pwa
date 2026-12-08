@@ -36,8 +36,8 @@ export default async function WelcomePage() {
           </div>
 
           <div className="relative mt-4 flex items-center justify-center gap-3">
-            <LogoMark className="size-12 rounded-2xl" />
-            <h1 className="text-[36px] font-extrabold leading-none tracking-tight text-ink">تک یار</h1>
+            <LogoMark className="size-12 rounded-(--ui-card-radius)" />
+            <h1 className="type-display leading-none text-ink">تک یار</h1>
           </div>
 
           <figure className="relative mx-auto mt-4 min-h-[220px] w-full max-w-[400px] flex-1 bg-[radial-gradient(closest-side_at_50%_58%,var(--ak-soft-2),transparent_72%)]">
@@ -53,18 +53,16 @@ export default async function WelcomePage() {
         </section>
 
         <section className="welcome-sheet mx-auto w-full">
-          <h2 className="text-[17px] font-extrabold text-ink">شروع کنید</h2>
-
-          <div className="mt-3 flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5">
             <Link href="/signup/student" className="role-card role-card-hero">
               <span className="role-ico">
                 <User className="size-6" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <b className="block text-[15px] font-extrabold text-white">هنرجو هستم</b>
+                <b className="block type-section text-(--ui-brand-ink)">هنرجو هستم</b>
                 <span className="role-sub">ثبت نام هنرجو: کمربند، بیمه و مشخصات</span>
               </span>
-              <ChevronLeft className="size-5 shrink-0 text-white/70" aria-hidden="true" />
+              <ChevronLeft className="size-5 shrink-0 text-(--ui-brand-ink)" aria-hidden="true" />
               <BeltWatermark />
             </Link>
 
@@ -73,7 +71,7 @@ export default async function WelcomePage() {
                 <GraduationCap className="size-6" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <b className="block text-[14px] font-extrabold text-ink">مربی هستم</b>
+                <b className="block type-section text-ink">مربی هستم</b>
                 <span className="role-sub">ثبت نام مربی و ساخت باشگاه</span>
               </span>
               <ChevronLeft className="size-5 shrink-0 text-ink-subtle" aria-hidden="true" />
@@ -84,7 +82,7 @@ export default async function WelcomePage() {
                 <LogIn className="size-5" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <b className="block text-[14px] font-extrabold text-ink">قبلاً ثبت نام کرده ام</b>
+                <b className="block type-section text-ink">قبلاً ثبت نام کرده ام</b>
                 <span className="role-sub">ورود با شماره موبایل و کد تایید</span>
               </span>
               <ChevronLeft className="size-5 shrink-0 text-ink-subtle" aria-hidden="true" />

@@ -65,7 +65,6 @@ export function SignupMobileForm() {
         await requestCoachSignupOtp(mobile, signup.coachData);
       }
 
-      // The user may have gone back or cancelled while the OTP request was in flight.
       if (!mounted.current) return;
 
       setPendingSignupMobile(mobile);
@@ -126,16 +125,26 @@ export function SignupMobileForm() {
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={() => backToPreviousPage(router, backHref)}>
+            <Button
+              type="button"
+              variant="outline"
+              className="h-11 flex-1 rounded-(--ui-control-radius)"
+              onClick={() => backToPreviousPage(router, backHref)}
+            >
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={isSubmitting}>
+            <Button
+              type="submit"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              loading={isSubmitting}
+            >
               <span>{isSubmitting ? "در حال ارسال..." : "دریافت کد تایید"}</span>
             </Button>
           </div>
         </div>
 
-        <Link href="/" onClick={clearPendingSignup} className="mt-3 block text-center text-[12px] font-bold text-ink-subtle">
+        <Link href="/" onClick={clearPendingSignup} className="mt-3 block text-center type-caption font-bold text-ink-subtle">
           انصراف از ثبت نام
         </Link>
       </form>

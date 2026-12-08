@@ -1,11 +1,11 @@
 "use client";
 
-import { CalendarDays, Landmark, ListFilter, Plus, Search } from "lucide-react";
+import { CalendarDays, Landmark, ListFilter, Plus, Search, X } from "lucide-react";
 import { useQueryStates } from "nuqs";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
@@ -16,16 +16,17 @@ import { SessionSaveSheet } from "@/features/coach/components/sessions/session-s
 import { SessionsFiltersSheet } from "@/features/coach/components/sessions/sessions-filters-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
-import { activeClubIds, type WeekDay, weekDayLabels } from "@/features/coach/lib/coach-data";
+import { activeClubIds, weekDayLabels } from "@/features/coach/lib/coach-data";
 import { activeSessionFilterCount, sessionFilterParsers } from "@/features/coach/lib/sessions-filters";
+import type { WeekDay } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
-import { SessionsSkeleton } from "./sessions/sessions-skeleton";
+import { SessionsSkeleton } from "./sessions-skeleton";
 
-const BAND_CIRCLE = "size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20";
+const BAND_CIRCLE = "size-11 band-control text-white";
 
-const STUCK_CIRCLE = "size-11 rounded-full border bg-background text-ink hover:bg-muted";
+const STUCK_CIRCLE = "size-11 rounded-[var(--ui-badge-radius)] border bg-background text-ink hover:bg-muted";
 
 export function SessionsDirectory() {
   const [query, setQuery] = useState("");
@@ -35,7 +36,6 @@ export function SessionsDirectory() {
   const [searchStuck, setSearchStuck] = useState(false);
   const searchRowRef = useRef<HTMLDivElement>(null);
 
-  // The glass search row becomes a full-bleed sticky bar once it pins to the viewport top.
   useEffect(() => {
     const onScroll = () => {
       const node = searchRowRef.current;
@@ -77,7 +77,6 @@ export function SessionsDirectory() {
     void setFilters({ status: "ACTIVE", club: "", days: [] });
   };
 
-  // One group per club, so a coach finds a class by its club instead of scanning the whole list.
   const groups = new Map<string, typeof visible>();
   for (const session of visible) {
     const list = groups.get(session.clubId);
@@ -108,21 +107,45 @@ export function SessionsDirectory() {
       <div ref={searchRowRef} className={cn("sticky top-0 z-30 -mt-26 px-4 pb-9", PAGE_ENTER)}>
         <div
           className={cn(
-            "flex items-center gap-2 rounded-full py-2 transition-[background-color,box-shadow,border-radius,margin] duration-200",
+            "flex items-center gap-2 rounded-(--ui-badge-radius) py-2 transition-[background-color,box-shadow,border-radius,margin] duration-200",
             searchStuck &&
-              "-mx-4 rounded-b-[28px] rounded-t-none bg-[var(--canvas)]/90 px-4 shadow-[0_12px_28px_-24px_rgba(16,18,26,0.55)] backdrop-blur-md",
+              "-mx-4 rounded-b-(--ui-badge-radius) rounded-t-none bg-[var(--canvas)]/90 px-4 shadow-[0_12px_28px_-24px_rgba(16,18,26,0.55)] backdrop-blur-md",
           )}
         >
-          <InputGroup className={cn("h-12 min-w-0 flex-1 rounded-full", searchStuck ? "bg-background" : "border-white/20 bg-white/10")}>
+          <InputGroup
+            className={cn(
+              "band-search h-12 min-w-0 flex-1 rounded-[var(--ui-badge-radius)]",
+              searchStuck ? "bg-background" : "band-capsule",
+            )}
+          >
             <InputGroupInput
               type="search"
+              autoComplete="off"
               placeholder="جستجوی نام کلاس یا باشگاه..."
               aria-label="جستجوی کلاس"
-              className={searchStuck ? undefined : "text-white placeholder:text-white/60"}
+              className={cn(
+                "text-start focus:placeholder:text-transparent",
+                searchStuck ? "placeholder:text-ink-subtle" : "text-white placeholder:text-white",
+              )}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
-            <InputGroupAddon align="inline-end">
+            <InputGroupAddon align="inline-end" className="pe-4">
+              <InputGroupButton
+                size="icon-xs"
+                aria-label="پاک کردن جستجو"
+                aria-hidden={query ? undefined : true}
+                tabIndex={query ? undefined : -1}
+                onClick={() => setQuery("")}
+                onMouseDown={(event) => event.preventDefault()}
+                className={cn(
+                  "rounded-[var(--ui-badge-radius)]",
+                  !query && "invisible",
+                  searchStuck ? "text-ink-subtle" : "text-white/70 hover:bg-[var(--band-control-bg-hover)] hover:text-white",
+                )}
+              >
+                <X aria-hidden="true" />
+              </InputGroupButton>
               <Search className={cn("size-4", searchStuck ? "text-ink-subtle" : "text-white/70")} aria-hidden="true" />
             </InputGroupAddon>
           </InputGroup>
@@ -138,7 +161,7 @@ export function SessionsDirectory() {
           >
             <ListFilter aria-hidden="true" />
             {filterCount > 0 ? (
-              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[12px] font-semibold leading-[18px] text-white tabular-nums">
+              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
                 {toPersianDigits(String(filterCount))}
               </span>
             ) : null}
@@ -157,13 +180,11 @@ export function SessionsDirectory() {
           {isReady && sessions.length === 0 ? (
             <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
               <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <CalendarDays aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">هنوز کلاسی ثبت نشده</EmptyTitle>
-                <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
-                  برای هر باشگاه، یک کلاس با روزها و ساعت برگزاری بسازید
-                </EmptyDescription>
+                <EmptyTitle className="text-ink">هنوز کلاسی ثبت نشده</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">برای هر باشگاه، یک کلاس با روزها و ساعت برگزاری بسازید</EmptyDescription>
               </EmptyHeader>
             </Empty>
           ) : null}
@@ -174,8 +195,8 @@ export function SessionsDirectory() {
                 <section key={group.clubId}>
                   <div className="mb-2 flex items-center gap-2 px-1">
                     <Landmark className="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    <b className="min-w-0 flex-1 truncate text-[12px] font-bold text-ink">{group.name}</b>
-                    <span className="shrink-0 text-[11px] font-semibold text-ink-subtle tabular-nums">
+                    <b className="min-w-0 flex-1 truncate type-caption font-bold text-ink">{group.name}</b>
+                    <span className="shrink-0 type-micro text-ink-subtle tabular-nums">
                       {toPersianDigits(String(group.sessions.length))} کلاس
                     </span>
                   </div>
@@ -200,16 +221,14 @@ export function SessionsDirectory() {
           {isReady && sessions.length > 0 && visible.length === 0 ? (
             <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
               <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                   <CalendarDays aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="text-[14px] font-extrabold text-ink">کلاسی یافت نشد</EmptyTitle>
-                <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
-                  وضعیت، باشگاه یا روز برگزاری دیگری را انتخاب کنید
-                </EmptyDescription>
+                <EmptyTitle className="text-ink">کلاسی یافت نشد</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">وضعیت، باشگاه یا روز برگزاری دیگری را انتخاب کنید</EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
-                <Button type="button" variant="outline" size="sm" className="rounded-lg" onClick={reset}>
+                <Button type="button" variant="outline" size="sm" className="rounded-(--ui-control-radius)" onClick={reset}>
                   پاک کردن فیلترها
                 </Button>
               </EmptyContent>
@@ -234,12 +253,12 @@ export function SessionsDirectory() {
         </div>
       </CoachSheet>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
+      <div className="fab-dock">
         <Button
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong active:scale-95"
           onClick={() => setCreateOpen(true)}
         >
           <Plus data-icon="inline-start" aria-hidden="true" />

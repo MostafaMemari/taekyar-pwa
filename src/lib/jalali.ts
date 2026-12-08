@@ -1,7 +1,6 @@
 import { d2j, isValidJalaaliDate, j2d, jalaaliMonthLength, toGregorian } from "jalaali-js";
 import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 
-// dateStyle "short" drops the month/day zero padding, so the numeric date is built from explicit parts.
 const jalaliFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric", month: "2-digit", day: "2-digit" });
 const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long" });
 const jalaliMonthFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" });
@@ -75,7 +74,6 @@ export const JALALI_MONTHS = [
   "اسفند",
 ] as const;
 
-// Calendar-exact breakdown so 112 days reads like «۳ ماه و ۲۲ روز», borrowing real month lengths as it goes.
 export function durationLabel(from: Date, to: Date): string {
   let years = to.getFullYear() - from.getFullYear();
   let months = to.getMonth() - from.getMonth();
@@ -97,7 +95,6 @@ export function durationLabel(from: Date, to: Date): string {
   return parts.join(" و ");
 }
 
-// Same-day date one or more Jalali years ahead; Esfand 30 falls back to 29 in common years.
 export function addJalaliYears(jalali: string, years: number): string {
   const parts = parseJalaliParts(jalali);
   if (!parts) return jalali;

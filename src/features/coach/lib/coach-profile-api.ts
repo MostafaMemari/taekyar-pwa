@@ -1,27 +1,5 @@
 import { authRequest } from "@/features/auth/api";
-import type { Gender } from "@/features/coach/lib/coach-data";
-
-export type CoachProfileRecord = {
-  id: string;
-  userId: string;
-  fullName: string;
-  nationalCode: string;
-  gender: Gender;
-  province: string;
-  birthDate: string | null;
-  imageKey: string | null;
-  belt: string | null;
-  mobile: string;
-  createdAt: string;
-  updatedAt: string;
-};
-
-// Identity fields (fullName, nationalCode, gender, province) are not self-editable; the backend
-// whitelist strips them, so only these reach PATCH /coach/:id.
-export type CoachProfileInput = {
-  birthDate?: string;
-  belt: string | null;
-};
+import type { CoachProfileInput, CoachProfileRecord } from "@/features/coach/types";
 
 export function fetchCoachProfile(): Promise<CoachProfileRecord> {
   return authRequest<CoachProfileRecord>("auth/profile");

@@ -20,19 +20,19 @@ export function NotFoundScreen({
   className?: string;
 }) {
   return (
-    <Empty className={cn("rounded-3xl border border-[var(--card-line)] bg-card p-6 shadow-[var(--card-shadow)]", className)}>
+    <Empty className={cn("rounded-(--ui-card-radius) border border-[var(--card-line)] bg-card p-6 shadow-[var(--card-shadow)]", className)}>
       <EmptyHeader>
-        <EmptyMedia variant="icon" className="size-12 rounded-2xl bg-brand-50 text-accent-ink">
+        <EmptyMedia variant="icon" className="size-12 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
           <SearchX className="size-6" aria-hidden="true" />
         </EmptyMedia>
-        <EmptyTitle className="text-[15px] font-extrabold text-ink">{title}</EmptyTitle>
-        <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">{description}</EmptyDescription>
+        <EmptyTitle className="text-ink">{title}</EmptyTitle>
+        <EmptyDescription className="text-ink-subtle">{description}</EmptyDescription>
       </EmptyHeader>
 
       <EmptyContent>
         <Button
           variant="brand"
-          className="h-11 w-full rounded-xl text-[12px] font-semibold"
+          className="h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
           render={<Link href={backHref} />}
           nativeButton={false}
         >

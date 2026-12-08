@@ -1,5 +1,6 @@
 import useSWRMutation from "swr/mutation";
-import { type AgeCategoryInput, deleteAgeCategory, saveAgeCategory } from "@/features/admin/lib/admin-api";
+import { deleteAgeCategory, saveAgeCategory } from "@/features/admin/lib/admin-api";
+import type { AgeCategoryInput } from "@/features/admin/types";
 import { revalidateResource } from "@/lib/api/swr";
 
 export function useSaveAgeCategory(id: string | null) {

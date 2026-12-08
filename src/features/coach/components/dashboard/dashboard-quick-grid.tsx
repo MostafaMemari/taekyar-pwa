@@ -19,7 +19,7 @@ const TILE_TONES: Record<TileTone, string> = {
 };
 
 const TILE =
-  "flex w-full cursor-pointer flex-col items-center gap-2 rounded-2xl border border-[var(--card-line)] bg-card py-3.5 shadow-[var(--card-shadow)] transition-transform active:scale-[0.98]";
+  "flex w-full cursor-pointer flex-col items-center gap-2 rounded-[var(--ui-card-radius)] border-[length:var(--ui-card-border-width)] border-[color:var(--ui-card-border)] bg-[var(--ui-card-bg)] py-3.5 shadow-[var(--ui-card-shadow)] transition-transform active:scale-[0.98]";
 
 export function DashboardQuickGrid() {
   const [payOpen, setPayOpen] = useState(false);
@@ -43,10 +43,10 @@ export function DashboardQuickGrid() {
         {tiles.map((tile) => {
           const tileBody = (
             <>
-              <span className={cn("grid size-12 place-items-center rounded-2xl", TILE_TONES[tile.tone])}>
+              <span className={cn("grid size-12 place-items-center rounded-[var(--ui-control-radius)]", TILE_TONES[tile.tone])}>
                 <tile.icon className="size-[22px]" aria-hidden="true" />
               </span>
-              <span className="text-[12px] leading-4 font-bold text-ink">{tile.label}</span>
+              <span className="type-caption text-ink">{tile.label}</span>
             </>
           );
 

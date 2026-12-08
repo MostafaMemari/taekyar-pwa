@@ -8,8 +8,6 @@ type NavigationLike = {
   currentEntry: { index: number };
 };
 
-// Return to the page that opened this screen, but never to a blank or external tab.
-// Browsers without the Navigation API fall back to the provided entry page.
 export function backToPreviousPage(router: SignupRouter, fallbackHref: string) {
   let previousIsInApp = false;
 

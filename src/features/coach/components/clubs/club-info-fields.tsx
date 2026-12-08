@@ -12,7 +12,6 @@ type FieldsProps = {
   addressError?: string;
 };
 
-// Plain field flow, matching the other form sheets — labels and validation errors only, no helper furniture.
 export function ClubInfoFields({ control, nameError, addressError }: FieldsProps) {
   return (
     <div className="flex flex-col gap-3.5">
@@ -50,7 +49,7 @@ export function ClubInfoFields({ control, nameError, addressError }: FieldsProps
               onChange={(event) => field.onChange(event.target.value)}
               onBlur={field.onBlur}
               ref={field.ref}
-              className="min-h-24 resize-none rounded-xl px-4 py-3 text-sm leading-6"
+              className="min-h-24 resize-none rounded-(--ui-control-radius) px-4 py-3 text-sm leading-6"
             />
           )}
         />

@@ -78,7 +78,7 @@ export function InviteForm() {
   return (
     <form className="mt-4 flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
       <FormSection icon={IdCard} title="کد ملی هنرجو">
-        <p className="-mt-2 text-start text-[12px] font-medium leading-5 text-ink-muted">
+        <p className="-mt-2 text-start type-body text-ink-muted">
           کد ملی ۱۰ رقمی هنرجو را وارد کنید؛ دعوت نامه برای پروفایل موجود او در سامانه ارسال می شود
         </p>
 
@@ -93,7 +93,7 @@ export function InviteForm() {
             placeholder={toPersianDigits("0012345678")}
             value={toPersianDigits(nationalCode)}
             onChange={(event) => setNationalCode(digitsOnly(event.target.value, 10))}
-            className="h-12 rounded-xl px-4 text-center text-sm font-bold tracking-widest"
+            className="h-12 rounded-(--ui-control-radius) px-4 text-center text-sm font-bold tracking-widest"
           />
         </AuthField>
       </FormSection>
@@ -105,7 +105,7 @@ export function InviteForm() {
             <Button
               variant="link"
               size="sm"
-              className="h-auto p-0 text-[12px] font-semibold text-accent-ink"
+              className="h-auto p-0 type-caption font-bold text-accent-ink"
               render={<Link href="/coach/invitations" />}
               nativeButton={false}
             >
@@ -116,11 +116,11 @@ export function InviteForm() {
         <Card className="gap-0 p-0">
           {recent.isLoading && !recent.data ? (
             <div className="flex flex-col gap-2 p-4">
-              <Skeleton className="h-10 rounded-xl" />
-              <Skeleton className="h-10 rounded-xl" />
+              <Skeleton className="h-10 rounded-[var(--ui-control-radius)]" />
+              <Skeleton className="h-10 rounded-[var(--ui-control-radius)]" />
             </div>
           ) : recentInvitations.length === 0 ? (
-            <p className="p-4 text-center text-[12px] font-semibold text-ink-muted">هنوز دعوت نامه ای ارسال نکرده اید</p>
+            <p className="p-4 text-center type-body text-ink-muted">هنوز دعوت نامه ای ارسال نکرده اید</p>
           ) : (
             recentInvitations.map((invitation, index) => {
               const meta = INVITATION_STATUS_META[invitation.status];
@@ -133,8 +133,8 @@ export function InviteForm() {
                 >
                   <PersonAvatar name={invitation.student?.fullName ?? invitation.nationalCode} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-extrabold text-ink">{invitation.student?.fullName ?? "هنرجوی بدون حساب"}</p>
-                    <p className="mt-0.5 truncate text-[12px] font-medium text-ink-subtle">
+                    <p className="truncate type-body-strong text-ink-body">{invitation.student?.fullName ?? "هنرجوی بدون حساب"}</p>
+                    <p className="mt-0.5 truncate type-caption text-ink-subtle">
                       کد ملی <span dir="ltr">{toPersianDigits(invitation.nationalCode)}</span> · ارسال: {toJalaliDate(invitation.createdAt)}
                     </p>
                   </div>
@@ -149,8 +149,8 @@ export function InviteForm() {
         </Card>
       </section>
 
-      <Card className="gap-2 bg-muted/50 p-3.5 text-[12px] leading-5 text-ink-muted ring-0">
-        <p className="font-bold text-ink-body">روند دعوت نامه چگونه است؟</p>
+      <Card className="gap-2 bg-muted/50 p-3.5 type-caption leading-5 text-ink-muted ring-0">
+        <p className="type-caption font-bold text-ink-body">روند دعوت نامه چگونه است؟</p>
         {FLOW_NOTES.map((note) => (
           <p key={note.text} className="flex items-start gap-1.5">
             <note.icon className={cn("mt-0.5 size-3.5 shrink-0", note.tone)} aria-hidden="true" />
@@ -161,7 +161,7 @@ export function InviteForm() {
 
       <Button
         variant="outline"
-        className="h-11 w-full rounded-xl text-[12px] font-semibold"
+        className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
         render={<Link href="/coach/students/new" />}
         nativeButton={false}
       >
@@ -172,7 +172,12 @@ export function InviteForm() {
       <AuthFormError message={message} />
 
       <ActionDock>
-        <Button type="submit" variant="brand" className="h-12 w-full rounded-xl text-[12px] font-semibold" loading={send.isMutating}>
+        <Button
+          type="submit"
+          variant="brand"
+          className="h-12 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
+          loading={send.isMutating}
+        >
           <Send data-icon="inline-start" aria-hidden="true" />
           {send.isMutating ? "در حال ارسال..." : "ارسال دعوت نامه"}
         </Button>

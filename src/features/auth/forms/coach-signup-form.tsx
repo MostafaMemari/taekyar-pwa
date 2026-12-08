@@ -94,8 +94,10 @@ export function CoachSignupForm() {
 
         <div className="mt-6 flex flex-1 flex-col">
           <div className="flex items-center gap-2">
-            <AuthPageTitle className="text-[22px] leading-8">مشخصات حرفه ای</AuthPageTitle>
-            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[12px] font-bold text-ink-subtle">اختیاری</span>
+            <AuthPageTitle>مشخصات حرفه ای</AuthPageTitle>
+            <span className="shrink-0 rounded-(--ui-badge-radius) bg-muted px-2 py-0.5 type-caption font-bold text-ink-subtle">
+              اختیاری
+            </span>
           </div>
           <AuthPageLead>همه اختیاری؛ بعداً از پروفایل تکمیل کنید</AuthPageLead>
 
@@ -138,10 +140,10 @@ export function CoachSignupForm() {
 
             <div className="cta-dock mt-6">
               <div className="flex items-center gap-2">
-                <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={() => goTo(0)}>
+                <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={() => goTo(0)}>
                   بازگشت
                 </Button>
-                <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold">
+                <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold">
                   <span>ثبت و دریافت کد تایید</span>
                 </Button>
               </div>
@@ -150,7 +152,7 @@ export function CoachSignupForm() {
             <Link
               href="/signup/mobile?role=coach"
               onClick={() => finish(form.getValues())}
-              className="mt-3 block text-center text-[12px] font-bold text-ink-subtle"
+              className="mt-3 block text-center type-caption font-bold text-ink-subtle"
             >
               رد کردن (بعداً تکمیل می کنم)
             </Link>
@@ -165,9 +167,9 @@ export function CoachSignupForm() {
       <Stepper steps={STEPS} current={0} label="مراحل ثبت نام مربی" />
 
       <div className="mt-6 flex flex-1 flex-col">
-        <AuthPageTitle className="text-[22px] leading-8">مشخصات مربی</AuthPageTitle>
+        <AuthPageTitle>مشخصات مربی</AuthPageTitle>
         <AuthPageLead>
-          برای ساخت حساب مربی، <b className="font-extrabold text-ink-body">همه موارد اجباری</b> است
+          برای ساخت حساب مربی، <b className="font-bold text-ink-body">همه موارد اجباری</b> است
         </AuthPageLead>
 
         <form
@@ -179,7 +181,6 @@ export function CoachSignupForm() {
           noValidate
         >
           <StepOneFields
-            // RHF control is invariant; the step-one subset is structurally safe.
             control={form.control as unknown as Control<StepOneForm>}
             errors={form.formState.errors}
             withBirthDate={false}
@@ -190,10 +191,15 @@ export function CoachSignupForm() {
 
           <div className="cta-dock mt-6">
             <div className="flex items-center gap-2">
-              <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={leaveSignup}>
+              <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={leaveSignup}>
                 بازگشت
               </Button>
-              <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={checking}>
+              <Button
+                type="submit"
+                variant="brand"
+                className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+                loading={checking}
+              >
                 <span>{checking ? "در حال بررسی..." : "مرحله بعد"}</span>
               </Button>
             </div>

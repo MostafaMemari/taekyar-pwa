@@ -8,7 +8,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SessionTime } from "@/features/coach/components/session-time";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useSessions, useStudentSessions } from "@/features/coach/hooks/use-sessions";
@@ -17,12 +17,10 @@ import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 
-const LIST_CLASS = "max-h-56 overflow-y-auto no-scrollbar rounded-xl border border-[var(--line-2)]";
+const LIST_CLASS = "max-h-56 overflow-y-auto no-scrollbar rounded-(--ui-control-radius) border border-[var(--line-2)]";
 const ROW_CLASS = "flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-start transition-colors hover:bg-muted/50";
 const ROW_SELECTED_CLASS = "bg-brand-50 text-accent-ink";
 
-// Enrolls one fixed student: the coach drills from clubs down to sessions; sessions the student
-// already attends render ticked and untouchable.
 export function StudentSessionEnrollForm({
   studentId,
   clubId,
@@ -30,7 +28,6 @@ export function StudentSessionEnrollForm({
   onDone,
 }: {
   studentId: string;
-  // Null shows the club list; a club id shows its sessions.
   clubId: string | null;
   onPickClub: (clubId: string | null) => void;
   onDone: () => void;
@@ -70,11 +67,11 @@ export function StudentSessionEnrollForm({
           {!clubs || !data ? (
             <div className="flex flex-col gap-2 p-2.5">
               {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-11 w-full rounded-lg" />
+                <Skeleton key={row} className="h-11 w-full rounded-[var(--ui-badge-radius)]" />
               ))}
             </div>
           ) : clubRecords.length === 0 ? (
-            <p className="p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">باشگاه فعالی ثبت نشده است</p>
+            <p className="p-3 text-center type-body text-ink-subtle">باشگاه فعالی ثبت نشده است</p>
           ) : (
             clubRecords.map((club) => {
               const count = sessions.filter((session) => session.clubId === club.id).length;
@@ -90,8 +87,8 @@ export function StudentSessionEnrollForm({
                   }}
                 >
                   <span className="min-w-0 flex-1">
-                    <b className="block truncate text-[13px] font-extrabold text-ink-body">{club.name}</b>
-                    <span className="mt-0.5 block text-[12px] font-medium text-ink-muted">
+                    <b className="block truncate type-body-strong text-ink-body">{club.name}</b>
+                    <span className="mt-0.5 block type-caption text-ink-muted">
                       {count > 0 ? `${toPersianDigits(String(count))} سانس` : "بدون سانس فعال"}
                     </span>
                   </span>
@@ -111,11 +108,11 @@ export function StudentSessionEnrollForm({
         {!clubs || !data || joined === undefined ? (
           <div className="flex flex-col gap-2 p-2.5">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-11 w-full rounded-lg" />
+              <Skeleton key={row} className="h-11 w-full rounded-[var(--ui-badge-radius)]" />
             ))}
           </div>
         ) : clubSessions.length === 0 ? (
-          <p className="p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">کلاس فعالی برای افزودن ثبت نشده است</p>
+          <p className="p-3 text-center type-body text-ink-subtle">کلاس فعالی برای افزودن ثبت نشده است</p>
         ) : (
           clubSessions.map((session) => {
             const isJoined = joinedIds.has(session.id);
@@ -131,14 +128,14 @@ export function StudentSessionEnrollForm({
                 className={cn(ROW_CLASS, (isJoined || isSelected) && ROW_SELECTED_CLASS)}
               >
                 <span className="min-w-0 flex-1">
-                  <b className="block truncate text-[13px] font-extrabold text-ink-body">{session.name}</b>
-                  <span className="mt-0.5 block truncate text-[12px] font-medium text-ink-muted">
+                  <b className="block truncate type-body-strong text-ink-body">{session.name}</b>
+                  <span className="mt-0.5 block truncate type-caption text-ink-muted">
                     {weekDayLabels(session.weekDays).join(" · ")} · <SessionTime start={session.startTime} end={session.endTime} />
                   </span>
                 </span>
                 {isJoined ? (
                   <>
-                    <span className="shrink-0 text-[11px] font-bold text-accent-ink">عضو</span>
+                    <span className="shrink-0 type-micro text-accent-ink">عضو</span>
                     <Check className="size-4 shrink-0 text-accent-ink" aria-hidden="true" />
                   </>
                 ) : isSelected ? (
@@ -156,7 +153,7 @@ export function StudentSessionEnrollForm({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           disabled={!picked}
           loading={save.isMutating}
           onClick={() => void submit()}

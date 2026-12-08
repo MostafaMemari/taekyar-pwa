@@ -15,11 +15,11 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useDeleteWeightClass, useSaveWeightClass } from "@/features/admin/hooks/use-weight-class-mutations";
-import type { WeightClassRecord } from "@/features/admin/lib/admin-api";
+import type { WeightClassRecord } from "@/features/admin/types";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
-import type { AgeCategoryRecord } from "@/features/coach/lib/student-api";
 import { AGE_CATEGORY_LABELS, type AgeCategoryName } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { decimalOnly, digitsOnly, toLatinDigits, toPersianDigits } from "@/lib/digits";
 
@@ -44,7 +44,6 @@ const weightClassFormSchema = z
 
 type WeightClassFormValues = z.infer<typeof weightClassFormSchema>;
 
-// Taekwondo convention: the lower bound counts, the upper bound is the next class's territory.
 const emptyWeightClassForm: WeightClassFormValues = {
   ageCategoryId: "",
   gender: "MALE",
@@ -61,7 +60,6 @@ const GENDER_OPTIONS = [
   { value: "FEMALE", label: "بانوان" },
 ] as const;
 
-// Whether the athlete standing exactly on the boundary weight belongs to this class or the next one.
 const START_BOUNDARY_OPTIONS = [
   { value: "in", label: "از همین وزن" },
   { value: "out", label: "بعد از این وزن" },
@@ -169,17 +167,17 @@ export function WeightClassSaveSheet({
     >
       {confirmDelete && weightClass ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
             با حذف این رده، محاسبه خودکار وزن برای آن دیگر انجام نمی شود
           </p>
 
-          {deleteError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{deleteError}</p> : null}
+          {deleteError ? <p className="pt-2 type-caption font-bold text-danger">{deleteError}</p> : null}
 
           <SheetActions className="mt-3" onSecondary={() => setConfirmDelete(false)} secondaryDisabled={deletePending}>
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -221,10 +219,14 @@ export function WeightClassSaveSheet({
                     }}
                     variant="segmented"
                     spacing={1}
-                    className="w-full rounded-full bg-muted p-1"
+                    className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {GENDER_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
+                      <ToggleGroupItem
+                        key={option.value}
+                        value={option.value}
+                        className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+                      >
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -325,10 +327,14 @@ export function WeightClassSaveSheet({
                     }}
                     variant="segmented"
                     spacing={1}
-                    className="w-full rounded-full bg-muted p-1"
+                    className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {START_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-full text-[11px] font-bold">
+                      <ToggleGroupItem
+                        key={option.value}
+                        value={option.value}
+                        className="h-8 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
+                      >
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -349,10 +355,14 @@ export function WeightClassSaveSheet({
                     }}
                     variant="segmented"
                     spacing={1}
-                    className="w-full rounded-full bg-muted p-1"
+                    className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
                   >
                     {END_BOUNDARY_OPTIONS.map((option) => (
-                      <ToggleGroupItem key={option.value} value={option.value} className="h-8 flex-1 rounded-full text-[11px] font-bold">
+                      <ToggleGroupItem
+                        key={option.value}
+                        value={option.value}
+                        className="h-8 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
+                      >
                         {option.label}
                       </ToggleGroupItem>
                     ))}
@@ -368,7 +378,7 @@ export function WeightClassSaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >
@@ -380,7 +390,7 @@ export function WeightClassSaveSheet({
                 variant="ghost"
                 size="icon"
                 aria-label="حذف رده وزنی"
-                className="size-11 shrink-0 rounded-xl text-danger hover:bg-danger-soft"
+                className="size-11 shrink-0 rounded-(--ui-control-radius) text-danger hover:bg-danger-soft"
                 onClick={() => setConfirmDelete(true)}
               >
                 <Trash2 aria-hidden="true" />

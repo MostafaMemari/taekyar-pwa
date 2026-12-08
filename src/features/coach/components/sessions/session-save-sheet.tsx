@@ -28,16 +28,12 @@ export function SessionSaveSheet({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   sessionId?: string;
-  // Presets the club select for sessions opened from a club context; edit pins it through the record.
   clubId?: string;
 }) {
   const router = useRouter();
   const { data: session } = useSession(sessionId);
   const save = useSaveSession(sessionId);
-  // The time pickers swap views inside this sheet instead of stacking a second sheet on top of it.
   const [picker, setPicker] = useState<TimeField | null>(null);
-  // Clearing picker on close re-renders the tall form mid-exit, so the sheet visibly grows while
-  // sliding out; the view is read from this ref while closed and the state resets for the next open.
   const lastViewRef = useRef<TimeField | null>(null);
   if (picker) lastViewRef.current = picker;
 
@@ -53,7 +49,6 @@ export function SessionSaveSheet({
     defaultValues: emptySessionForm,
   });
 
-  // Refills once per open: edit waits for the record, create starts from the preset club.
   const filled = useRef(false);
 
   useEffect(() => {
@@ -79,7 +74,6 @@ export function SessionSaveSheet({
     }
   });
 
-  // While closed the last view stays on screen through the exit animation; opening always starts on the form.
   const view = open ? picker : lastViewRef.current;
 
   return (
@@ -91,7 +85,6 @@ export function SessionSaveSheet({
       description={view ? "ساعت برگزاری کلاس را انتخاب کنید" : "نام، باشگاه، روزها و ساعت برگزاری را وارد کنید"}
     >
       {view ? (
-        // Same soft entrance the quick sheet replays on view swaps — only this view, not the form.
         <div key={view} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
           <TimePicker
             embedded
@@ -126,7 +119,7 @@ export function SessionSaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >

@@ -53,17 +53,17 @@ function ReportSkeleton({ sessionId }: { sessionId: string }) {
             variant="ghost"
             size="icon"
             aria-label="بازگشت"
-            className="size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className="size-11 band-control text-white"
             render={<Link href={`/coach/sessions/${sessionId}`} />}
             nativeButton={false}
           >
             <ChevronRight aria-hidden="true" />
           </Button>
-          <span className="size-11 rounded-full border border-white/20 bg-white/10" aria-hidden="true" />
+          <span className="size-11 band-control" aria-hidden="true" />
         </div>
 
         <div className="mt-3 flex items-center gap-3.5">
-          <Skeleton className="size-16 shrink-0 rounded-2xl bg-white/20" />
+          <Skeleton className="size-16 shrink-0 rounded-[var(--ui-card-radius)] bg-white/20" />
           <div className="min-w-0 flex-1">
             <Skeleton className="h-5 w-1/2 bg-white/25" />
             <Skeleton className="mt-1.5 h-3 w-3/4 bg-white/15" />

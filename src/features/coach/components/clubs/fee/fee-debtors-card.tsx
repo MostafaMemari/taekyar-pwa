@@ -14,14 +14,8 @@ import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClub } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useFeeDebtors } from "@/features/coach/hooks/use-fee";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
-import {
-  currentFeeMonth,
-  type FeeDebtorFilters,
-  type FeeDebtorStatusFilter,
-  type FeeDebtors,
-  type FeeMonth,
-  feeMonthLabel,
-} from "@/features/coach/lib/fee-api";
+import { currentFeeMonth, feeMonthLabel } from "@/features/coach/lib/fee-api";
+import type { FeeDebtorFilters, FeeDebtorStatusFilter, FeeDebtors, FeeMonth } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { formatMoney, toPersianDigits } from "@/lib/digits";
 import { FeeDebtorsFiltersSheet } from "./fee-debtors-filters-sheet";
@@ -31,7 +25,6 @@ const SEARCH_DEBOUNCE_MS = 500;
 
 type DebtorRow = FeeDebtors["debtors"][number];
 
-// The debtor's first owed month presets the payment sheet; the backend formats it as "1405/08".
 function owedMonthOf(debtor: DebtorRow): FeeMonth {
   const [year, month] = debtor.firstUnpaidMonth.split("/");
   return { year: Number(year), month: Number(month) };
@@ -39,9 +32,9 @@ function owedMonthOf(debtor: DebtorRow): FeeMonth {
 
 function DebtorStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-muted/40 px-3 py-2">
-      <span className="block text-[11px] font-semibold text-ink-subtle">{label}</span>
-      <b className="mt-0.5 block text-[12px] font-extrabold tabular-nums text-ink-body">{value}</b>
+    <div className="rounded-[var(--ui-control-radius)] bg-muted px-3 py-2">
+      <span className="block type-micro text-ink-subtle">{label}</span>
+      <b className="mt-0.5 block type-body-strong tabular-nums text-ink-body">{value}</b>
     </div>
   );
 }
@@ -52,7 +45,6 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
 
   const { data: sessionData } = useSessions();
   const [status, setStatus] = useState("ALL");
-  // The everyday view is active members only; the filters sheet widens it when needed.
   const [membership, setMembership] = useState("active");
   const [minMonths, setMinMonths] = useState("1");
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -64,7 +56,6 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
 
   const clubSessions = (sessionData?.sessions ?? []).filter((session) => session.clubId === clubId && session.isActive);
 
-  // The URL keeps every keystroke; the request waits for a pause so the list does not refetch per character.
   useEffect(() => {
     const timer = setTimeout(() => setSearchTerm(search), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
@@ -76,12 +67,10 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
     ...(status !== "ALL" && { status: status as FeeDebtorStatusFilter }),
     ...(minMonths !== "1" && { minMonthsOwed: Number(minMonths) }),
     ...(searchTerm && { search: searchTerm }),
-    // The backend shows every membership when the param is absent, so the default must be sent explicitly.
     ...(membership !== "ALL" && { membershipStatus: membership as FeeDebtorFilters["membershipStatus"] }),
     ...(sessionId && { sessionId }),
   };
 
-  // The backend refuses debtors while no fee is set, so the request waits for the fee to exist.
   const { summary, debtors, hasMore, error, isLoading, isValidating, mutate, setSize } = useFeeDebtors(fee ? clubId : null, filters);
 
   const filterCount =
@@ -95,7 +84,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
         {(feeLoading || isLoading) && !summary ? (
           <div className="flex flex-col gap-2">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-6 w-full rounded-lg" />
+              <Skeleton key={row} className="h-6 w-full rounded-[var(--ui-badge-radius)]" />
             ))}
           </div>
         ) : feeError ? (
@@ -108,7 +97,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
             }}
           />
         ) : !fee ? (
-          <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
             برای محاسبه بدهکاران، ابتدا مبلغ شهریه را در بخش تنظیم شهریه ثبت کنید
           </p>
         ) : error ? (
@@ -126,16 +115,16 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
 
             <div className="border-t border-[var(--line-2)] pt-3">
               <div className="flex items-center gap-2">
-                <InputGroup className="h-11 min-w-0 flex-1 rounded-xl">
+                <InputGroup className="h-11 min-w-0 flex-1 rounded-(--ui-control-radius)">
                   <InputGroupInput
                     type="search"
                     placeholder="جستجوی نام هنرجو..."
                     aria-label="جستجوی هنرجو در بدهکاران"
-                    className="text-[13px]"
+                    className="text-start text-[length:var(--text-body)] focus:placeholder:text-transparent"
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                   />
-                  <InputGroupAddon align="inline-end">
+                  <InputGroupAddon align="inline-end" className="pe-3">
                     <Search className="size-4 text-ink-subtle" aria-hidden="true" />
                   </InputGroupAddon>
                 </InputGroup>
@@ -145,12 +134,12 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                   size="icon"
                   aria-label="فیلترها"
                   aria-haspopup="dialog"
-                  className="relative size-11 shrink-0 rounded-xl"
+                  className="relative size-11 shrink-0 rounded-(--ui-control-radius)"
                   onClick={() => setFiltersOpen(true)}
                 >
                   <ListFilter aria-hidden="true" />
                   {filterCount > 0 ? (
-                    <span className="absolute -top-1 -end-1 grid min-w-[16px] place-items-center rounded-full bg-brand-500 px-1 text-[12px] font-semibold leading-4 text-white tabular-nums">
+                    <span className="absolute -top-1 -end-1 grid min-w-[16px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro text-(--ui-brand-ink) tabular-nums">
                       {toPersianDigits(String(filterCount))}
                     </span>
                   ) : null}
@@ -165,20 +154,20 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                     {index > 0 ? <Separator /> : null}
                     <div className="py-2.5">
                       <div className="flex items-center gap-2">
-                        <b className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink-body">{debtor.fullName}</b>
+                        <b className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{debtor.fullName}</b>
                         {debtor.hasPartial ? <StatusBadge tone="warning">پرداخت ناقص</StatusBadge> : null}
                         {debtor.membershipActive ? <StatusBadge tone="success">فعال</StatusBadge> : <StatusBadge>غیرفعال</StatusBadge>}
-                        <b className="shrink-0 text-[12px] font-extrabold tabular-nums text-ink-body">{formatMoney(debtor.totalDebt)}</b>
+                        <b className="shrink-0 type-body-strong tabular-nums text-ink-body">{formatMoney(debtor.totalDebt)}</b>
                       </div>
                       <div className="mt-1.5 flex items-center gap-2">
-                        <span className="min-w-0 flex-1 truncate text-[12px] font-medium tabular-nums text-ink-subtle">
+                        <span className="min-w-0 flex-1 truncate type-caption tabular-nums text-ink-subtle">
                           اولین ماه بدهی {toPersianDigits(debtor.firstUnpaidMonth)} · {toPersianDigits(String(debtor.monthsOwed))} ماه
                         </span>
                         <Button
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="h-7 shrink-0 gap-1 rounded-lg px-2.5 text-[11px] font-bold"
+                          className="h-9 shrink-0 gap-1 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
                           onClick={() => {
                             setPayTarget(debtor);
                             setPayOpen(true);
@@ -188,21 +177,21 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                           ثبت پرداخت
                         </Button>
                       </div>
-                      <span className="mt-1 block truncate text-[11px] font-medium text-ink-subtle">
+                      <span className="mt-1 block truncate type-caption text-ink-subtle">
                         سانس: {debtor.sessionNames.length > 0 ? debtor.sessionNames.join(" · ") : "بدون سانس"}
                       </span>
                     </div>
                   </Fragment>
                 ))}
 
-                {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-xl" /> : null}
+                {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
                 <LoadMoreSentinel
                   disabled={!hasMore || isValidating || Boolean(error)}
                   onLoadMore={() => void setSize((current) => current + 1)}
                 />
               </div>
             ) : (
-              <p className="rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
                 {hasFilters ? "با این فیلترها هنرجویی پیدا نشد" : "بدهی معوقه ای برای این ماه وجود ندارد"}
               </p>
             )}
@@ -230,8 +219,6 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
         }}
       />
 
-      {/* Stays mounted so Base UI runs the slide animations; the last target is kept through the close
-          animation so the content does not swap while the sheet slides out. */}
       <FeePaymentSheet
         open={payOpen}
         onOpenChange={(open) => {

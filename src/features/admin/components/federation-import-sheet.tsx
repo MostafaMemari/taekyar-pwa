@@ -19,8 +19,6 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 
-// Values go to the federation scraper, so they must match the site's own dropdown texts
-// (DropDownList4 codes 76..82); a made-up option like «بین المللی» alone is rejected there.
 const COACHING_DEGREE_OPTIONS = [
   "درجه 3",
   "درجه 2",
@@ -31,8 +29,6 @@ const COACHING_DEGREE_OPTIONS = [
   "بین المللی درجه 1",
 ].map((value) => ({ value, label: toPersianDigits(value) }));
 
-// The federation province dropdown (DropDownList1): the UI sends the site code 23..54,
-// so no name/alias matching on the scraper side can miss.
 const FEDERATION_PROVINCE_OPTIONS = [
   { value: "23", label: "آذربایجان شرقی" },
   { value: "24", label: "آذربایجان غربی" },
@@ -209,7 +205,7 @@ export function FederationImportSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           loading={pending}
           onClick={() => void submit()}
         >

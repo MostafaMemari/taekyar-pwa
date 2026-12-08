@@ -15,7 +15,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void attempt; // the retry button bumps this to re-run the check
+    void attempt;
     let active = true;
 
     ensureAccessToken()
@@ -33,7 +33,6 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
       .catch((error) => {
         if (!active) return;
 
-        // A transient failure keeps the saved session; only a real 401 means login is needed.
         if (error instanceof ApiError && error.status === 401) router.replace("/login");
         else setFailed(true);
       });
@@ -47,7 +46,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
     return (
       <div className="grid min-h-dvh place-items-center">
         <div className="flex flex-col items-center gap-3 px-5 text-center">
-          <p className="text-[13px] font-semibold text-ink">اتصال به سرور برقرار نشد</p>
+          <p className="type-body-strong text-ink">اتصال به سرور برقرار نشد</p>
           <Button
             type="button"
             variant="outline"
@@ -66,7 +65,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
   if (!allowed) {
     return (
       <div className="grid min-h-dvh place-items-center">
-        <LogoMark className="size-14 rounded-2xl motion-safe:animate-pulse" />
+        <LogoMark className="size-14 rounded-(--ui-card-radius) motion-safe:animate-pulse" />
       </div>
     );
   }

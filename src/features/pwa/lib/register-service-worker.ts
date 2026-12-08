@@ -20,7 +20,6 @@ export function registerServiceWorker({ onUpdateReady }: { onUpdateReady: () => 
   const handleControllerChange = () => {
     if (!hadController || reloading) return;
 
-    // Only the tab that asked for activation reloads itself; other tabs keep their old worker and bundle.
     try {
       if (window.sessionStorage.getItem(INITIATOR_KEY) !== "1") return;
     } catch {
@@ -77,13 +76,11 @@ export async function activateWaitingServiceWorker(): Promise<boolean> {
   try {
     window.sessionStorage.setItem(INITIATOR_KEY, "1");
   } catch {
-    // A reload right after activation is the fallback path even without the marker.
   }
 
   const registration = await navigator.serviceWorker.getRegistration();
   const waiting = registration?.waiting;
 
-  // Another tab already activated it: this tab may reload onto the newer active worker.
   if (!waiting) return Boolean(registration?.active && navigator.serviceWorker.controller !== registration.active);
 
   return new Promise<boolean>((resolve) => {

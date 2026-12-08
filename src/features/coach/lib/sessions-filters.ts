@@ -1,10 +1,10 @@
 import { type inferParserType, parseAsArrayOf, parseAsString, parseAsStringEnum } from "nuqs";
-import { WEEK_DAY_ORDER, type WeekDay } from "@/features/coach/lib/coach-data";
+import { WEEK_DAY_ORDER } from "@/features/coach/lib/coach-data";
+import type { WeekDay } from "@/features/coach/types";
 
 export const SESSION_FILTER_STATUSES = ["ACTIVE", "INACTIVE", "ALL"] as const;
 export type SessionFilterStatus = (typeof SESSION_FILTER_STATUSES)[number];
 
-// The sessions list keeps filters in the URL like the students page; active-only is the everyday view.
 export const sessionFilterParsers = {
   status: parseAsStringEnum<SessionFilterStatus>([...SESSION_FILTER_STATUSES]).withDefault("ACTIVE"),
   club: parseAsString.withDefault(""),

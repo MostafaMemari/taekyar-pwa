@@ -1,16 +1,8 @@
 import useSWRMutation from "swr/mutation";
-import {
-  cancelFeePayment,
-  type FeeMonth,
-  type RecordFeePaymentInput,
-  recordFeePayment,
-  refundFeePayment,
-  saveClubFee,
-  setFeeSettlement,
-} from "@/features/coach/lib/fee-api";
+import { cancelFeePayment, recordFeePayment, refundFeePayment, saveClubFee, setFeeSettlement } from "@/features/coach/lib/fee-api";
+import type { FeeMonth, RecordFeePaymentInput } from "@/features/coach/types";
 import { revalidateResource } from "@/lib/api/swr";
 
-// Fee writes change the debtor math and each student's fee chip on the students list, so both branches revalidate.
 const revalidateFees = () => revalidateResource("fee");
 const revalidateStudents = () => revalidateResource("student");
 
@@ -33,7 +25,6 @@ export function useRecordFeePayment() {
   });
 }
 
-// The coach's settlement decision is a status write, so the same fee and student branches refresh.
 export function useSetFeeSettlement(clubId: string) {
   return useSWRMutation(
     ["fee", "settle"] as const,

@@ -21,7 +21,6 @@ type InstallState = {
   shownAt?: number;
 };
 
-// Capture before React mounts: Chrome fires beforeinstallprompt once per page load and will not repeat it.
 let deferredInstallEvent: BeforeInstallPromptEvent | null = null;
 
 if (typeof window !== "undefined") {
@@ -50,7 +49,6 @@ function writeState(patch: Partial<InstallState>) {
   try {
     window.localStorage.setItem(STATE_KEY, JSON.stringify({ ...readState(), ...patch }));
   } catch {
-    // Storage can be unavailable (private mode); the prompt simply behaves as not-dismissed next visit.
   }
 }
 
@@ -58,7 +56,6 @@ function isCoolingDown(state: InstallState): boolean {
   try {
     if (window.localStorage.getItem(LEGACY_DISMISSED_KEY) === "1") return true;
   } catch {
-    // Unreadable storage falls through to the timestamp check.
   }
 
   const last = Math.max(state.dismissedAt ?? 0, state.shownAt ?? 0);
@@ -81,7 +78,6 @@ async function acceptInstall(installEvent: BeforeInstallPromptEvent) {
     const choice = await installEvent.userChoice?.catch(() => null);
     if (choice?.outcome === "accepted") writeState({ installed: true });
   } catch {
-    // The deferred event was already consumed; our toast must not keep a dead install button.
   }
   toast.dismiss(INSTALL_TOAST_ID);
 }

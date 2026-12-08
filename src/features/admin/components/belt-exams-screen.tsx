@@ -15,9 +15,9 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
-import type { BeltExamRecord } from "@/features/coach/lib/exam-api";
 import { examFillPercent } from "@/features/coach/lib/exam-api";
 import { examBeltRangeOf } from "@/features/coach/lib/students-options";
+import type { BeltExamRecord } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { durationLabel, toJalaliDate } from "@/lib/jalali";
@@ -37,7 +37,6 @@ const EXAM_PHASE_META: Record<ExamPhase, { label: string; tone: "neutral" | "dan
   open: { label: "در حال ثبت نام", tone: "success", tile: "bg-success-soft text-success" },
 };
 
-// Day-level ISO strings keep the phase compare clean of timezone hour drift.
 function localIsoDate(date: Date) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
@@ -63,7 +62,6 @@ export function BeltExamsScreen() {
   const inView = (exams ?? []).filter((exam) =>
     view === "held" ? exam.eventDate.slice(0, 10) < todayIso : exam.eventDate.slice(0, 10) >= todayIso,
   );
-  // Order comes from the API (eventDate desc): newest dates on top, oldest at the bottom.
   const list = inView;
 
   const openCreate = () => {
@@ -85,7 +83,7 @@ export function BeltExamsScreen() {
           backHref="/admin"
           chip={
             exams ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
                 {toPersianDigits(String(list.length))} آزمون
               </span>
             ) : null
@@ -103,12 +101,12 @@ export function BeltExamsScreen() {
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
-          <ToggleGroupItem value="upcoming" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="upcoming" className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
             برگزار نشده
           </ToggleGroupItem>
-          <ToggleGroupItem value="held" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="held" className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
             برگزار شده
           </ToggleGroupItem>
         </ToggleGroup>
@@ -116,7 +114,7 @@ export function BeltExamsScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[88px] rounded-2xl" />
+              <Skeleton key={row} className="h-[88px] rounded-[var(--ui-card-radius)]" />
             ))}
           </div>
         ) : error ? (
@@ -124,13 +122,11 @@ export function BeltExamsScreen() {
         ) : list.length === 0 ? (
           <Empty className="min-h-[45dvh] border-none bg-transparent p-4">
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <Trophy aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle className="text-[14px] font-extrabold text-ink">
-                {view === "held" ? "هنوز آزمونی برگزار نشده است" : "دوره جدیدی اعلام نشده است"}
-              </EmptyTitle>
-              <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
+              <EmptyTitle className="text-ink">{view === "held" ? "هنوز آزمونی برگزار نشده است" : "دوره جدیدی اعلام نشده است"}</EmptyTitle>
+              <EmptyDescription className="text-ink-subtle">
                 {view === "held"
                   ? "آزمون هایی که برگزار شوند اینجا بایگانی می شوند"
                   : "اولین آزمون کمربند را ثبت کنید تا اینجا نمایش داده شود"}
@@ -142,12 +138,12 @@ export function BeltExamsScreen() {
         )}
       </CoachSheet>
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
+      <div className="fab-dock">
         <Button
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
           onClick={openCreate}
         >
           <Plus data-icon="inline-start" aria-hidden="true" />
@@ -166,7 +162,6 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
   const beltRange = examBeltRangeOf(exam.belts);
   const held = phase === "held";
   const percent = held ? 100 : examFillPercent(exam);
-  // Exact day gap between two pure dates; both sides parse as UTC midnights so no hour drift.
   const dayOf = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).getTime();
   const daysLeft = Math.round((dayOf(exam.eventDate) - dayOf(todayIso)) / DAY_MS);
   const today = new Date(`${todayIso}T00:00:00`);
@@ -174,19 +169,19 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
 
   return (
     <button type="button" onClick={() => onSelect(exam)} className="block w-full text-start transition duration-150 active:scale-[0.995]">
-      <Card className={cn("flex-row items-center gap-3 rounded-2xl px-3 py-3", held && "opacity-60")}>
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", meta.tile)} aria-hidden="true">
+      <Card className={cn("flex-row items-center gap-3 px-3 py-3", held && "opacity-60")}>
+        <span className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", meta.tile)} aria-hidden="true">
           <Trophy className="size-5" />
         </span>
 
         <span className="min-w-0 flex-1">
-          <b className="flex items-center gap-1.5 truncate text-[13px] font-extrabold text-ink">
+          <b className="flex items-center gap-1.5 truncate type-body-strong text-ink">
             <span className="truncate">{toPersianDigits(exam.name)}</span>
-            <StatusBadge tone={meta.tone} className="shrink-0 px-1.5 py-[3px] text-[11px]">
+            <StatusBadge tone={meta.tone} className="shrink-0 px-1.5 py-[3px]">
               {meta.label}
             </StatusBadge>
           </b>
-          <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-ink-subtle">
+          <span className="mt-1 flex flex-wrap items-center gap-x-2 type-caption text-ink-subtle">
             <span>دوره {toPersianDigits(String(exam.examNumber))}</span>
             {beltRange ? (
               <>
@@ -195,7 +190,7 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
               </>
             ) : null}
           </span>
-          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] font-medium tabular-nums text-ink-subtle">
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 type-caption tabular-nums text-ink-subtle">
             <span>ثبت نام تا {toPersianDigits(toJalaliDate(exam.registerDate))}</span>
             <span aria-hidden="true">·</span>
             <span>برگزاری {toPersianDigits(toJalaliDate(exam.eventDate))}</span>

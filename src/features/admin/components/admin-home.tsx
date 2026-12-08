@@ -65,11 +65,7 @@ export function AdminHome() {
         <AdminBand
           title="پنل مدیریت"
           icon={ShieldCheck}
-          chip={
-            <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white">
-              ادمین
-            </span>
-          }
+          chip={<span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white">ادمین</span>}
           action={
             <Button
               type="button"
@@ -78,7 +74,7 @@ export function AdminHome() {
               aria-label="خروج از حساب"
               disabled={pending}
               onClick={signOut}
-              className="size-11 shrink-0 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+              className="size-11 shrink-0 band-control text-white"
             >
               {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <LogOut aria-hidden="true" />}
             </Button>
@@ -92,14 +88,17 @@ export function AdminHome() {
 
           return (
             <Link key={section.href} href={section.href} className="block transition duration-150 active:scale-[0.995]">
-              <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
-                <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", section.tile)} aria-hidden="true">
+              <Card className="flex-row items-center gap-3 px-3 py-3">
+                <span
+                  className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", section.tile)}
+                  aria-hidden="true"
+                >
                   <Icon className="size-5" />
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <b className="block truncate text-[13px] font-extrabold text-ink">{section.title}</b>
-                  <span className="mt-0.5 block truncate text-[12px] font-semibold text-ink-subtle">{section.description}</span>
+                  <b className="block truncate type-body-strong text-ink">{section.title}</b>
+                  <span className="mt-0.5 block truncate type-caption text-ink-subtle">{section.description}</span>
                 </span>
 
                 <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />

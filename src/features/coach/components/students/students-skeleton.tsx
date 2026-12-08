@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function StudentRowSkeleton() {
   return (
-    <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
+    <Card className="flex-row items-center gap-3 px-3 py-3">
       <Skeleton className="size-10 shrink-0 rounded-full" />
       <div className="min-w-0 flex-1">
         <Skeleton className="h-3.5 w-32" />

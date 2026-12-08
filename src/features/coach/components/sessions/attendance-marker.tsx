@@ -11,20 +11,15 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
-import { SessionTime } from "@/features/coach/components/session-time";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendance, useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
 import { useSaveAttendance } from "@/features/coach/hooks/use-attendance-mutations";
 import { useSession } from "@/features/coach/hooks/use-sessions";
-import type { AttendanceItem } from "@/features/coach/lib/attendance-api";
-import {
-  nextSessionDate,
-  previousSessionDate,
-  snapToSessionDate,
-  WEEK_DAY_META,
-  type WeekDay,
-  weekDayOfDate,
-} from "@/features/coach/lib/coach-data";
+import { nextSessionDate, previousSessionDate, snapToSessionDate, WEEK_DAY_META, weekDayOfDate } from "@/features/coach/lib/coach-data";
+import type { AttendanceItem, WeekDay } from "@/features/coach/types";
+
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
@@ -40,20 +35,17 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
   const save = useSaveAttendance(sessionId);
   const { data: recordedDates } = useClassAttendanceDates(sessionId);
 
-  // Today is resolved after mount so a prerendered page never keeps the build date.
   useEffect(() => {
     if (!initialJalali) setDate(todayJalali());
   }, [initialJalali]);
 
   const weekDays: WeekDay[] = session.data?.weekDays ?? [];
   const isoDate = date ? toGregorianDate(date) : null;
-  // Attendance follows the class's real session days; a picked or opened non-class day snaps back to the latest one.
   const sessionDate = isoDate ? snapToSessionDate(isoDate, weekDays) : null;
   const roster = useClassAttendance(sessionId, sessionDate ?? "");
   const previousIso = sessionDate ? previousSessionDate(sessionDate, weekDays) : null;
   const nextIso = sessionDate ? nextSessionDate(sessionDate, weekDays) : null;
   const todayIso = toGregorianDate(todayJalali()) ?? "";
-  // The selected session date rides the ?date= query, so a refresh lands on the same session.
   const [queryDate, setQueryDate] = useQueryState("date", parseAsString);
   useEffect(() => {
     if (sessionDate && sessionDate !== queryDate) void setQueryDate(sessionDate);
@@ -77,7 +69,9 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
   if (sessionError || rosterError) {
     return (
       <>
-        <CoachPageHeader title="ثبت حضور و غیاب" backHref={`/coach/sessions/${sessionId}`} />
+        <div className={PAGE_ENTER}>
+          <CoachPageHeader title="ثبت حضور و غیاب" backHref={`/coach/sessions/${sessionId}`} />
+        </div>
         <ErrorState
           className="mt-4"
           title="خواندن لیست حضور و غیاب انجام نشد"
@@ -96,38 +90,39 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
   const shownDate = sessionDate ?? "";
   const hasUpcoming = nextIso !== null && nextIso <= todayIso;
   const clubName = session.data.club?.name ?? "باشگاه حذف شده";
-  // An inactive class (or one in an inactive club) records nothing.
   const operable = session.data.isActive && (session.data.club?.isActive ?? true);
   const total = roster.data.length;
 
   return (
     <>
-      <CoachPageHeader
-        title="ثبت حضور و غیاب"
-        subtitle={clubName}
-        backHref={`/coach/sessions/${sessionId}`}
-        action={
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="گزارش جلسه"
-            className="size-10 rounded-xl text-ink-body"
-            render={<Link href={`/coach/sessions/${sessionId}/report?date=${shownDate}`} />}
-            nativeButton={false}
-          >
-            <ClipboardList aria-hidden="true" />
-          </Button>
-        }
-      />
+      <div className={PAGE_ENTER}>
+        <CoachPageHeader
+          title="ثبت حضور و غیاب"
+          subtitle={clubName}
+          backHref={`/coach/sessions/${sessionId}`}
+          action={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="گزارش جلسه"
+              className="size-10 rounded-(--ui-control-radius) text-ink-body"
+              render={<Link href={`/coach/sessions/${sessionId}/report?date=${shownDate}`} />}
+              nativeButton={false}
+            >
+              <ClipboardList aria-hidden="true" />
+            </Button>
+          }
+        />
+      </div>
 
       <Card className="mt-4 gap-0 p-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-accent-ink">
+          <span className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
             <Zap className="size-[18px]" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block truncate text-[13px] font-extrabold text-ink">{session.data.name}</b>
-            <p className="mt-0.5 truncate text-[12px] text-ink-subtle">
+            <b className="block truncate type-body-strong text-ink">{session.data.name}</b>
+            <p className="mt-0.5 truncate type-caption text-ink-subtle">
               <SessionTime start={session.data.startTime} end={session.data.endTime} />
             </p>
           </div>
@@ -139,7 +134,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
 
         <div className="mt-3 border-t border-[var(--line-2)] pt-3">
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[12px] font-bold text-ink-subtle">
+            <span className="flex items-center gap-1.5 type-caption font-bold text-ink-subtle">
               <CalendarDays className="size-3.5" aria-hidden="true" />
               {WEEK_DAY_META[weekDayOfDate(shownDate)].label} · {toJalaliDate(shownDate)}
             </span>
@@ -148,7 +143,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 rounded-lg px-2.5 text-[11px] font-bold"
+                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
                 onClick={() => setDate(todayJalali())}
               >
                 امروز
@@ -157,7 +152,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 rounded-lg px-2.5 text-[11px] font-bold"
+                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
                 onClick={() => previousIso && setDate(toJalaliDate(previousIso))}
               >
                 جلسه قبل
@@ -166,7 +161,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 rounded-lg px-2.5 text-[11px] font-bold"
+                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
                 disabled={!hasUpcoming}
                 onClick={() => nextIso && setDate(toJalaliDate(nextIso))}
               >
@@ -185,18 +180,16 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
       </Card>
 
       {!operable ? (
-        <Alert className="mt-4 rounded-xl border-none bg-info-soft/60 p-3 text-start">
+        <Alert className="mt-4 rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
           <Info className="text-info" aria-hidden="true" />
-          <AlertDescription className="text-[12px] leading-5 text-ink-muted">
-            این کلاس غیرفعال است و امکان ثبت حضور و غیاب وجود ندارد
-          </AlertDescription>
+          <AlertDescription className="type-body text-ink-muted">این کلاس غیرفعال است و امکان ثبت حضور و غیاب وجود ندارد</AlertDescription>
         </Alert>
       ) : (
         <>
           {total === 0 ? (
-            <Alert className="mt-4 rounded-xl border-none bg-info-soft/60 p-3 text-start">
+            <Alert className="mt-4 rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
               <Info className="text-info" aria-hidden="true" />
-              <AlertDescription className="text-[12px] leading-5 text-ink-muted">
+              <AlertDescription className="type-body text-ink-muted">
                 هنوز هنرجویی در این کلاس ثبت نشده است. با «افزودن مهمان» می توانی حضور و غیاب این جلسه را ثبت کنی
               </AlertDescription>
             </Alert>

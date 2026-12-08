@@ -9,7 +9,7 @@ import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
 import { useWeightClassSuggestion } from "@/features/coach/hooks/use-weight-class";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
-import type { AgeCategoryRecord, StudentDetailRecord } from "@/features/coach/lib/student-api";
+import type { AgeCategoryRecord, StudentDetailRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { PROVINCES } from "@/lib/provinces";
@@ -19,8 +19,8 @@ const NOT_SET = "ثبت نشده";
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-h-10 items-center justify-between gap-3 border-b border-[var(--line-2)] px-4 last:border-b-0">
-      <dt className="shrink-0 text-[12px] font-medium text-ink-muted">{label}</dt>
-      <dd className="min-w-0 truncate text-[13px] font-bold text-ink">{children}</dd>
+      <dt className="shrink-0 type-caption text-ink-muted">{label}</dt>
+      <dd className="min-w-0 truncate type-body-strong text-ink">{children}</dd>
     </div>
   );
 }
@@ -34,9 +34,7 @@ function NationalCodeRow({ nationalCode }: { nationalCode: string }) {
       setCopied(true);
       toast.success("کد ملی کپی شد");
       setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // clipboard unavailable (insecure context); nothing to recover
-    }
+    } catch {}
   };
 
   return (
@@ -47,7 +45,7 @@ function NationalCodeRow({ nationalCode }: { nationalCode: string }) {
           type="button"
           aria-label="کپی کد ملی"
           onClick={() => void copy()}
-          className="grid size-6 place-items-center rounded-md text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
+          className="grid size-6 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
         >
           {copied ? <Check className="size-3.5 text-success" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
         </button>
@@ -76,7 +74,6 @@ function nextDayIso(iso: string) {
   return date.toISOString().slice(0, 10);
 }
 
-// Same bounds the backend uses to place a student in an age category: birthDate >= startDate && < endDate + 1 day.
 function ageCategoryForBirthDate(birthDate: string | null, categories: AgeCategoryRecord[]) {
   if (!birthDate) return null;
   const day = birthDate.slice(0, 10);

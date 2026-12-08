@@ -6,14 +6,14 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
 import { WEEK_DAY_META, WEEK_DAY_ORDER } from "@/features/coach/lib/coach-data";
 import { SESSION_FILTER_STATUSES, SESSION_STATUS_META, type SessionFilterStatus } from "@/features/coach/lib/sessions-filters";
+import type { ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 
 function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <h3 className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted">
+    <h3 className="flex items-center gap-1.5 type-section text-ink-muted">
       {icon}
       {children}
     </h3>
@@ -66,7 +66,7 @@ export function SessionsFiltersSheet({
                 if (selected) onStatusChange(selected);
               }}
               variant="outline"
-              size="sm"
+              size="lg"
               spacing={1.5}
               className="grid w-full grid-cols-3"
               aria-label="فیلتر وضعیت کلاس"
@@ -75,7 +75,7 @@ export function SessionsFiltersSheet({
                 <ToggleGroupItem
                   key={value}
                   value={value}
-                  className="h-9 rounded-xl text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="rounded-[var(--ui-control-radius)] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {SESSION_STATUS_META[value]}
                 </ToggleGroupItem>
@@ -93,7 +93,7 @@ export function SessionsFiltersSheet({
                 if (selected !== undefined) onClubChange(selected);
               }}
               variant="outline"
-              size="sm"
+              size="lg"
               spacing={1.5}
               className="flex w-full flex-wrap"
               aria-label="فیلتر باشگاه"
@@ -102,7 +102,7 @@ export function SessionsFiltersSheet({
                 <ToggleGroupItem
                   key={item.id || "all"}
                   value={item.id}
-                  className="h-9 gap-1 rounded-xl px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="gap-1 rounded-[var(--ui-control-radius)] px-2.5 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {item.name}
                 </ToggleGroupItem>
@@ -118,7 +118,7 @@ export function SessionsFiltersSheet({
               value={days}
               onValueChange={(next) => onDaysChange(next)}
               variant="outline"
-              size="sm"
+              size="lg"
               spacing={1.5}
               className="grid w-full grid-cols-4"
               aria-label="فیلتر روز برگزاری"
@@ -127,7 +127,7 @@ export function SessionsFiltersSheet({
                 <ToggleGroupItem
                   key={day}
                   value={day}
-                  className="h-9 rounded-xl text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="rounded-[var(--ui-control-radius)] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {WEEK_DAY_META[day].label}
                 </ToggleGroupItem>
@@ -149,7 +149,7 @@ export function SessionsFiltersSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => onOpenChange(false)}
         >
           {resultCount === undefined ? "نمایش نتایج" : `نمایش ${toPersianDigits(String(resultCount))} کلاس`}

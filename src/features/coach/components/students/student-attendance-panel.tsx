@@ -2,11 +2,11 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AttendanceBars } from "@/features/coach/components/attendance-bars";
-import { AttendanceRing } from "@/features/coach/components/attendance-ring";
-import { AttendanceStatusText } from "@/features/coach/components/attendance-status-text";
-import type { StudentAttendance } from "@/features/coach/lib/attendance-api";
+import { AttendanceBars } from "@/features/coach/components/attendance/attendance-bars";
+import { AttendanceRing } from "@/features/coach/components/attendance/attendance-ring";
+import { AttendanceStatusText } from "@/features/coach/components/attendance/attendance-status-text";
 import { attendanceRate, attendanceTotal } from "@/features/coach/lib/attendance-summary";
+import type { StudentAttendance } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDay } from "@/lib/jalali";
 
@@ -14,9 +14,9 @@ export function StudentAttendancePanel({ studentId, attendance }: { studentId: s
   if (!attendance) {
     return (
       <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال بارگذاری حضور و غیاب">
-        <Skeleton className="h-28 w-full rounded-2xl" />
+        <Skeleton className="h-28 w-full rounded-[var(--ui-card-radius)]" />
         {[0, 1, 2].map((row) => (
-          <Skeleton key={row} className="h-16 w-full rounded-xl" />
+          <Skeleton key={row} className="h-16 w-full rounded-[var(--ui-control-radius)]" />
         ))}
       </output>
     );
@@ -31,7 +31,7 @@ export function StudentAttendancePanel({ studentId, attendance }: { studentId: s
         <AttendanceBars counts={counts} className="min-w-0 flex-1" />
       </div>
 
-      <p className="mt-3 border-t border-[var(--line-2)] pt-2.5 text-center text-[12px] font-semibold text-ink-subtle">
+      <p className="mt-3 border-t border-[var(--line-2)] pt-2.5 text-center type-caption text-ink-subtle">
         مجموع: {toPersianDigits(String(attendanceTotal(counts)))} جلسه، غیبت {toPersianDigits(String(counts.absent))} · غیبت موجه{" "}
         {toPersianDigits(String(counts.excused))}
       </p>
@@ -41,8 +41,8 @@ export function StudentAttendancePanel({ studentId, attendance }: { studentId: s
           {records.slice(0, 4).map((record) => (
             <div key={record.id} className="flex items-center gap-3 border-b border-[var(--line-2)] py-2.5 last:border-b-0">
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[12.5px] font-bold text-ink">{record.classSession.name}</p>
-                <p className="mt-0.5 truncate text-[11px] text-ink-subtle">
+                <p className="truncate type-caption font-bold text-ink">{record.classSession.name}</p>
+                <p className="mt-0.5 truncate type-micro text-ink-subtle">
                   {record.classSession.club.name} · {toJalaliDay(record.sessionDate)}
                 </p>
               </div>
@@ -51,14 +51,14 @@ export function StudentAttendancePanel({ studentId, attendance }: { studentId: s
           ))}
         </div>
       ) : (
-        <p className="mt-3 rounded-xl bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+        <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center type-body text-ink-subtle">
           هنوز جلسه ای برای این هنرجو ثبت نشده است
         </p>
       )}
 
       <Button
         variant="outline"
-        className="mt-3 h-11 w-full rounded-xl text-[12px] font-bold"
+        className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
         render={<Link href={`/coach/students/${studentId}/attendance`} />}
         nativeButton={false}
       >

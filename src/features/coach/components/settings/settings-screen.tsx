@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, CalendarDays, ChevronLeft, Clock, Info, Languages, type LucideIcon, Moon, ShieldCheck, Sun } from "lucide-react";
+import { Bell, CalendarDays, ChevronLeft, Clock, Info, Languages, type LucideIcon, Monitor, Moon, ShieldCheck, Sun } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { LogoMark } from "@/components/shared/taekyar-mark";
@@ -15,7 +15,7 @@ import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
 import { toPersianDigits } from "@/lib/digits";
-import { ACCENT_SWATCH, ACCENTS } from "@/lib/theme";
+import { ACCENT_SWATCH, ACCENTS, type ThemeMode } from "@/lib/theme";
 import { useThemeStore } from "@/lib/theme-store";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +23,7 @@ function LinkRow({ href, icon: Icon, label, badge }: { href: string; icon: Lucid
   return (
     <Button
       variant="ghost"
-      className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-[12px] font-semibold text-ink-body hover:bg-muted/50"
+      className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-ink-body hover:bg-muted/50"
       render={<Link href={href} />}
       nativeButton={false}
     >
@@ -53,7 +53,7 @@ function InfoRow({
   ltr?: boolean;
 }) {
   return (
-    <div className="flex h-12 items-center gap-3 px-4 text-[12px] font-semibold text-ink-body">
+    <div className="flex h-12 items-center gap-3 px-4 type-body text-ink-body">
       <Icon className="text-ink-muted" aria-hidden="true" />
       <span className="flex-1 text-start">{label}</span>
       <StatusBadge tone={tone} className="shrink-0">
@@ -81,7 +81,7 @@ export function SettingsScreen() {
           action={
             <Button
               variant="link"
-              className="h-auto p-0 text-[12px] font-semibold text-accent-ink"
+              className="h-auto p-0 type-caption font-bold text-accent-ink"
               render={<Link href="/coach/settings/appearance" />}
               nativeButton={false}
             >
@@ -96,25 +96,29 @@ export function SettingsScreen() {
             aria-label="حالت نمایش"
             value={[mode]}
             onValueChange={(next) => {
-              const selected = next[0] as "light" | "dark" | undefined;
+              const selected = next[0] as ThemeMode | undefined;
               if (selected) setMode(selected);
             }}
             variant="segmented"
             spacing={1}
-            className="flex w-full rounded-xl bg-muted p-1"
+            className="flex w-full bg-muted p-1"
           >
-            <ToggleGroupItem value="light" className="h-9 flex-1 gap-1.5 rounded-lg text-[12px] font-semibold">
+            <ToggleGroupItem value="light" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
               <Sun aria-hidden="true" />
               روشن
             </ToggleGroupItem>
-            <ToggleGroupItem value="dark" className="h-9 flex-1 gap-1.5 rounded-lg text-[12px] font-semibold">
+            <ToggleGroupItem value="dark" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
               <Moon aria-hidden="true" />
               تاریک
+            </ToggleGroupItem>
+            <ToggleGroupItem value="system" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
+              <Monitor aria-hidden="true" />
+              سیستم
             </ToggleGroupItem>
           </ToggleGroup>
 
           <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[var(--line-2)] pt-3.5">
-            <span className="text-[12px] font-bold text-ink-subtle">رنگ اصلی</span>
+            <span className="type-caption font-bold text-ink-subtle">رنگ اصلی</span>
             <div className="flex items-center gap-2">
               {ACCENTS.map((option) => (
                 <button
@@ -151,7 +155,7 @@ export function SettingsScreen() {
           <Button
             type="button"
             variant="ghost"
-            className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-[12px] font-semibold text-ink-body hover:bg-muted/50"
+            className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-ink-body hover:bg-muted/50"
             onClick={() => setAboutOpen(true)}
           >
             <Info className="text-ink-muted" aria-hidden="true" />
@@ -176,20 +180,20 @@ export function SettingsScreen() {
         <LogoutButton />
       </Card>
 
-      <p className="mt-5 text-center text-[12px] font-semibold text-ink-subtle">تک یار · همیار تمرین تکواندو</p>
+      <p className="mt-5 text-center type-caption text-ink-subtle">تک یار · همیار تمرین تکواندو</p>
 
       <SheetFrame open={aboutOpen} onOpenChange={setAboutOpen} title="درباره تک یار" description="معرفی برنامه">
         <div className="flex flex-col items-center gap-3 py-2 text-center">
-          <LogoMark className="size-16 rounded-[22px]" />
+          <LogoMark className="size-16 rounded-(--ui-card-radius)" />
           <div>
-            <b className="block text-[15px] font-extrabold text-ink">تک یار</b>
-            <span className="mt-0.5 block text-[12px] font-semibold text-ink-subtle">همیار تمرین تکواندو: هنرجو، مربی، باشگاه</span>
+            <b className="block type-heading text-ink">تک یار</b>
+            <span className="mt-0.5 block type-caption text-ink-subtle">همیار تمرین تکواندو: هنرجو، مربی، باشگاه</span>
           </div>
           <div className="flex flex-wrap justify-center gap-1.5">
             <StatusBadge tone="brand">متصل به سرور</StatusBadge>
             <StatusBadge tone="neutral">فارسی و راست به چپ</StatusBadge>
           </div>
-          <p className="text-[12px] leading-6 text-ink-muted">
+          <p className="type-body text-ink-muted">
             این برنامه با حساب شما در سرور کار می کند؛ اطلاعات باشگاه، هنرجویان و جلسات از API خوانده می شود
           </p>
         </div>

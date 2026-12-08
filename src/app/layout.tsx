@@ -44,14 +44,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className="min-h-full antialiased">
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static constant that restores theme before paint */}
+
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SOURCE }} />
         <NuqsAdapter>
           <ThemeProvider>{children}</ThemeProvider>
           <OfflineBanner />
           <ServiceWorkerRegistration />
           <InstallAppPrompt />
-          <DingToaster position="top-center" />
+          <DingToaster />
         </NuqsAdapter>
       </body>
     </html>

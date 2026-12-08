@@ -8,7 +8,6 @@ import { FormSection } from "@/features/coach/components/form-section";
 import type { StudentFormValues } from "@/features/coach/lib/student-form-model";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
 
-// Insurance never comes from this form: the server registers it for exactly one year via PATCH /student/:id/insurance.
 export function StudentMembershipField({
   control,
   errors,
@@ -34,7 +33,7 @@ export function StudentMembershipField({
               onChange={(event) => field.onChange(digitsOnly(event.target.value, 4))}
               onBlur={field.onBlur}
               ref={field.ref}
-              className="h-12 rounded-xl px-3 text-center text-sm font-semibold"
+              className="h-12 rounded-(--ui-control-radius) px-3 text-center"
             />
           )}
         />

@@ -37,7 +37,7 @@ export function StudentPersonalFields({ control, errors, locked = false }: Field
                   onChange={(event) => field.onChange(digitsOnly(event.target.value, 11))}
                   onBlur={field.onBlur}
                   ref={field.ref}
-                  className="h-12 rounded-xl px-3 text-center text-sm font-semibold"
+                  className="h-12 rounded-(--ui-control-radius) px-3 text-center type-body-strong"
                 />
               )}
             />
@@ -60,7 +60,7 @@ export function StudentPersonalFields({ control, errors, locked = false }: Field
                   onChange={(event) => field.onChange(digitsOnly(event.target.value, 11))}
                   onBlur={field.onBlur}
                   ref={field.ref}
-                  className="h-12 rounded-xl px-3 text-center text-sm font-semibold"
+                  className="h-12 rounded-(--ui-control-radius) px-3 text-center type-body-strong"
                 />
               )}
             />
@@ -82,7 +82,7 @@ export function StudentPersonalFields({ control, errors, locked = false }: Field
                   onChange={(event) => field.onChange(event.target.value)}
                   onBlur={field.onBlur}
                   ref={field.ref}
-                  className="h-12 rounded-xl px-4 text-sm"
+                  className="h-12 rounded-(--ui-control-radius) px-4 text-sm"
                 />
               )}
             />
@@ -111,7 +111,7 @@ export function StudentPersonalFields({ control, errors, locked = false }: Field
                   onChange={(event) => field.onChange(digitsOnly(event.target.value, 10))}
                   onBlur={field.onBlur}
                   ref={field.ref}
-                  className="h-12 rounded-xl px-4 text-center text-sm font-bold tracking-widest"
+                  className="h-12 rounded-(--ui-control-radius) px-4 text-center text-sm font-bold tracking-widest"
                 />
               )}
             />
@@ -150,7 +150,7 @@ export function StudentPersonalFields({ control, errors, locked = false }: Field
                     onChange={(event) => field.onChange(event.target.value)}
                     onBlur={field.onBlur}
                     ref={field.ref}
-                    className="h-12 rounded-xl px-4 text-sm"
+                    className="h-12 rounded-(--ui-control-radius) px-4 text-sm"
                   />
                 )}
               />
@@ -175,7 +175,7 @@ export function StudentPersonalFields({ control, errors, locked = false }: Field
                     onChange={(event) => field.onChange(digitsOnly(event.target.value, 11))}
                     onBlur={field.onBlur}
                     ref={field.ref}
-                    className="h-12 rounded-xl px-3 text-center text-sm font-semibold"
+                    className="h-12 rounded-(--ui-control-radius) px-3 text-center type-body-strong"
                   />
                 )}
               />
@@ -198,7 +198,7 @@ export function StudentPersonalFields({ control, errors, locked = false }: Field
                     onChange={(event) => field.onChange(digitsOnly(event.target.value, 11))}
                     onBlur={field.onBlur}
                     ref={field.ref}
-                    className="h-12 rounded-xl px-3 text-center text-sm font-semibold"
+                    className="h-12 rounded-(--ui-control-radius) px-3 text-center type-body-strong"
                   />
                 )}
               />

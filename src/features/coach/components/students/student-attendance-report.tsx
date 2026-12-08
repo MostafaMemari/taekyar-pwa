@@ -11,10 +11,10 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { useStudentAttendanceFeed, useStudentAttendanceSummary } from "@/features/coach/hooks/use-attendance";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useStudent } from "@/features/coach/hooks/use-student";
-import type { StudentAttendanceEntry } from "@/features/coach/lib/attendance-api";
 import { attendanceTotal } from "@/features/coach/lib/attendance-summary";
-import { ATTENDANCE_META, type AttendanceStatus } from "@/features/coach/lib/coach-data";
+import { ATTENDANCE_META } from "@/features/coach/lib/coach-data";
 import { beltKeyOf } from "@/features/coach/lib/students-options";
+import type { AttendanceStatus, StudentAttendanceEntry } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDay, toJalaliMonth } from "@/lib/jalali";
@@ -52,7 +52,6 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   const feed = useStudentAttendanceFeed(studentId);
   const clubs = useStudentClubs(studentId);
 
-  // A filtered view must not hide rows sitting on unloaded pages, so the feed drains to the end.
   useEffect(() => {
     if (filter !== "ALL" && feed.hasMore && !feed.isValidating) void feed.setSize(feed.size + 1);
   }, [filter, feed.hasMore, feed.isValidating, feed.setSize, feed.size]);
@@ -78,9 +77,9 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   if (!student.data || !summary.data) {
     return (
       <CoachSheet className="flex flex-col gap-3">
-        <Skeleton className="h-28 w-full rounded-2xl" />
+        <Skeleton className="h-28 w-full rounded-[var(--ui-card-radius)]" />
         {[0, 1, 2].map((row) => (
-          <Skeleton key={row} className="h-16 w-full rounded-xl" />
+          <Skeleton key={row} className="h-16 w-full rounded-[var(--ui-control-radius)]" />
         ))}
       </CoachSheet>
     );
@@ -134,7 +133,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
             <ToggleGroupItem
               key={option.value}
               value={option.value}
-              className="h-8 rounded-full px-3.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+              className="h-8 rounded-(--ui-badge-radius) px-3.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
             >
               {option.label}
             </ToggleGroupItem>
@@ -145,7 +144,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
           <div className="flex flex-col gap-2.5">
             {groups.map((group) => (
               <section key={group.month}>
-                <h2 className="mb-2 mt-1 text-[12px] font-semibold text-ink-muted">{group.month}</h2>
+                <h2 className="mb-2 mt-1 type-caption font-bold text-ink-muted">{group.month}</h2>
                 <div className="flex flex-col gap-2.5">
                   {group.records.map((record) => (
                     <StudentAttendanceRecordCard
@@ -166,7 +165,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
               <Button
                 type="button"
                 variant="outline"
-                className="mt-3 h-11 w-full rounded-xl text-[12px] font-bold"
+                className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
                 disabled={feed.isValidating}
                 onClick={() => void feed.setSize(feed.size + 1)}
               >
@@ -177,11 +176,11 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
         ) : (
           <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
             <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <CalendarCheck2 aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle className="text-[14px] font-extrabold text-ink">رکوردی با این وضعیت یافت نشد</EmptyTitle>
-              <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">وضعیت دیگری را انتخاب کنید</EmptyDescription>
+              <EmptyTitle className="text-ink">رکوردی با این وضعیت یافت نشد</EmptyTitle>
+              <EmptyDescription className="text-ink-subtle">وضعیت دیگری را انتخاب کنید</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}

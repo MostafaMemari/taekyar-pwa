@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
+import type { ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,6 @@ export function ClubCard({
 }: {
   club: ClubRecord;
   studentCount?: number;
-  // Open the session/club sheets hosted by the directory instead of navigating to form routes.
   onAddSession: (club: ClubRecord) => void;
   onEdit: (club: ClubRecord) => void;
 }) {
@@ -34,20 +33,20 @@ export function ClubCard({
     <Card className="gap-0 p-0">
       <Link
         href={`/coach/clubs/${club.id}`}
-        className="flex items-center gap-3 rounded-t-xl p-4 pb-3 transition-colors active:bg-muted/40"
+        className="flex items-center gap-3 rounded-t-(--ui-card-radius) p-4 pb-3 transition-colors active:bg-muted/40"
         aria-label={`جزئیات ${club.name}`}
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-accent-ink">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
           <Landmark className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <b className="block truncate text-[14px] font-extrabold text-ink">{club.name}</b>
+          <b className="block truncate type-body-strong text-ink">{club.name}</b>
           <div className="mt-1 flex flex-wrap gap-1.5">
             <StatusBadge>{GENDER_META[club.gender].clubLabel}</StatusBadge>
             {club.isActive ? null : <StatusBadge tone="warning">غیرفعال</StatusBadge>}
           </div>
         </div>
-        <span className="text-[44px] font-extrabold leading-none text-brand-600/10" aria-hidden="true">
+        <span className="type-display leading-none text-brand-600/10" aria-hidden="true">
           {club.name.slice(0, 1)}
         </span>
       </Link>
@@ -55,13 +54,13 @@ export function ClubCard({
       <div className="grid grid-cols-2 border-y border-[var(--line-2)] bg-[var(--surface-2)]">
         {stats.map((stat, index) => (
           <div key={stat.label} className={cn("flex flex-col items-center py-2.5", index > 0 && "border-s border-[var(--line-2)]")}>
-            <b className="text-[14px] font-extrabold tabular-nums text-ink">{stat.value}</b>
-            <span className="mt-1 text-[12px] font-bold text-ink-subtle">{stat.label}</span>
+            <b className="type-numeric tabular-nums text-ink">{stat.value}</b>
+            <span className="mt-1 type-caption text-ink-subtle">{stat.label}</span>
           </div>
         ))}
       </div>
 
-      <div className="flex items-start gap-1.5 px-4 pt-3 text-[12px] leading-5 text-ink-subtle">
+      <div className="flex items-start gap-1.5 px-4 pt-3 type-caption text-ink-subtle">
         <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
         <span className="line-clamp-2">{club.address || "آدرس ثبت نشده"}</span>
       </div>
@@ -71,7 +70,7 @@ export function ClubCard({
           type="button"
           variant="brand"
           size="sm"
-          className="h-9 flex-1 rounded-xl text-[12px] font-semibold"
+          className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => onAddSession(club)}
         >
           <CalendarPlus data-icon="inline-start" aria-hidden="true" />
@@ -80,7 +79,7 @@ export function ClubCard({
         <Button
           variant="outline"
           size="sm"
-          className="h-9 flex-1 rounded-xl text-[12px] font-semibold"
+          className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
           render={<Link href={`/coach/clubs/${club.id}/fee`} />}
           nativeButton={false}
         >
@@ -91,7 +90,7 @@ export function ClubCard({
           type="button"
           variant="field"
           size="icon"
-          className="size-10 rounded-xl"
+          className="size-10 rounded-(--ui-control-radius)"
           aria-label={`مشخصات ${club.name}`}
           render={<Link href={`/coach/clubs/${club.id}`} />}
           nativeButton={false}
@@ -102,7 +101,7 @@ export function ClubCard({
           type="button"
           variant="field"
           size="icon"
-          className="size-10 rounded-xl"
+          className="size-10 rounded-(--ui-control-radius)"
           aria-label={`ویرایش ${club.name}`}
           onClick={() => onEdit(club)}
         >

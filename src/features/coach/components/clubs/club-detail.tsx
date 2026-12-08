@@ -14,7 +14,7 @@ import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { useClub, useClubStudentCount } from "@/features/coach/hooks/use-clubs";
 import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
+import type { ClubRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 import { AddClubStudentsSheet } from "./add-club-students-sheet";
@@ -77,9 +77,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
   const [editOpen, setEditOpen] = useState(false);
   const [sessionOpen, setSessionOpen] = useState(false);
   const [addStudentsOpen, setAddStudentsOpen] = useState(false);
-  // The tab lives in the URL, so a refresh or a shared link opens the same section.
   const [tab, setTab] = useQueryState("tab", parseAsStringEnum(CLUB_TABS).withDefault("classes"));
-  // An inactive club takes no new records; editing its info and cancelling payments stay allowed.
   const clubInactive = !club.isActive;
 
   return (
@@ -94,7 +92,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
             variant="ghost"
             size="icon"
             aria-label="عملیات بیشتر"
-            className="size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className="size-11 band-control text-white"
             onClick={() => setMenuOpen(true)}
           >
             <EllipsisVertical aria-hidden="true" />
@@ -104,7 +102,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
 
       <CoachSheet className={cn("flex flex-col gap-4 pb-44", PAGE_ENTER)}>
         {clubInactive ? (
-          <p className="rounded-xl bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 type-body text-ink-subtle">
             این باشگاه غیرفعال است و امکان ثبت کلاس، هنرجو یا شهریه وجود ندارد
           </p>
         ) : null}
@@ -118,12 +116,12 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full bg-muted p-1"
         >
-          <ToggleGroupItem value="classes" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="classes" className="h-9 flex-1 type-caption font-bold">
             کلاس های باشگاه
           </ToggleGroupItem>
-          <ToggleGroupItem value="members" className="h-9 flex-1 rounded-full text-[12px] font-bold">
+          <ToggleGroupItem value="members" className="h-9 flex-1 type-caption font-bold">
             هنرجویان باشگاه
           </ToggleGroupItem>
         </ToggleGroup>
@@ -145,13 +143,13 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
       <SessionSaveSheet open={sessionOpen} onOpenChange={setSessionOpen} clubId={club.id} />
       <AddClubStudentsSheet open={addStudentsOpen} onOpenChange={setAddStudentsOpen} clubId={club.id} clubGender={club.gender} />
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center">
+      <div className="fab-dock">
         {tab === "classes" ? (
           <div className="pointer-events-auto grid w-full max-w-md grid-cols-2 gap-3 px-4">
             <Button
               type="button"
               variant="brand"
-              className="h-12 gap-2 rounded-full text-[13px] font-bold active:scale-95"
+              className="h-12 gap-2 rounded-full type-body-strong active:scale-95"
               onClick={() => setSessionOpen(true)}
               disabled={clubInactive}
             >
@@ -160,7 +158,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
             </Button>
             <Button
               variant="outline"
-              className="h-12 gap-2 rounded-full text-[13px] font-bold active:scale-95"
+              className="h-12 gap-2 rounded-full type-body-strong active:scale-95"
               render={<Link href={`/coach/clubs/${club.id}/fee`} />}
               nativeButton={false}
             >
@@ -173,7 +171,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
             type="button"
             variant="brand"
             aria-haspopup="dialog"
-            className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+            className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong active:scale-95"
             onClick={() => setAddStudentsOpen(true)}
             disabled={clubInactive}
           >

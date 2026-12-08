@@ -5,7 +5,7 @@ function SessionCardSkeleton() {
   return (
     <Card className="gap-0 p-4">
       <div className="flex items-start gap-3">
-        <Skeleton className="size-10 shrink-0 rounded-xl" />
+        <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">

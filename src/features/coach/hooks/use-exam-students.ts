@@ -1,10 +1,10 @@
 import useSWR from "swr";
-import { fetchStudents, type StudentFeedQuery } from "@/features/coach/lib/student-api";
+import { fetchStudents } from "@/features/coach/lib/student-api";
+import type { StudentFeedQuery } from "@/features/coach/types";
 import { swrReadOptions } from "@/lib/api/swr";
 
 export type ExamStudentRecord = { fullName: string; membershipYear: number | null };
 
-// The backend caps take at 100, so «همه» walks the pages until the list is exhausted.
 async function fetchExamStudents(query: StudentFeedQuery, limit: number | null): Promise<ExamStudentRecord[]> {
   const records: ExamStudentRecord[] = [];
   let page = 1;

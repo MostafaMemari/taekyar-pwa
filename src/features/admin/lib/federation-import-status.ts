@@ -1,4 +1,4 @@
-import type { FederationImportStatus } from "@/features/admin/lib/admin-api";
+import type { FederationImportStatus } from "@/features/admin/types";
 
 export const FEDERATION_IMPORT_POLL_MS = 2_000;
 export const FEDERATION_IMPORT_JOB_TTL_MS = 60 * 60 * 1_000;

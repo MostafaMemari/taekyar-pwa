@@ -32,7 +32,7 @@ export function OtpInput({ length = OTP_LENGTH, value, onChange, onComplete }: O
             // biome-ignore lint/suspicious/noArrayIndexKey: slots are positional by definition
             key={index}
             index={index}
-            className="size-12 rounded-xl border text-xl font-extrabold first:rounded-xl last:rounded-xl"
+            className="size-12 rounded-(--ui-control-radius) border type-numeric first:rounded-(--ui-control-radius) last:rounded-(--ui-control-radius)"
           />
         ))}
       </InputOTPGroup>

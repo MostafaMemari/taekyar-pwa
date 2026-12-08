@@ -7,11 +7,11 @@ import { useThemeStore } from "@/lib/theme-store";
 import { cn } from "@/lib/utils";
 
 export function ThemeSwitch({ className }: { className?: string }) {
-  const mode = useThemeStore((state) => state.mode);
+  const resolvedMode = useThemeStore((state) => state.resolvedMode);
   const accent = useThemeStore((state) => state.accent);
   const toggleMode = useThemeStore((state) => state.toggleMode);
   const setAccent = useThemeStore((state) => state.setAccent);
-  const isDark = mode === "dark";
+  const isDark = resolvedMode === "dark";
 
   return (
     <div className={cn("flex items-center gap-2", className)}>

@@ -39,7 +39,7 @@ export function DashboardTodayClasses() {
           <Button
             variant="link"
             size="sm"
-            className="h-9 text-[12px] font-semibold text-accent-ink"
+            className="h-9 type-caption font-bold text-accent-ink"
             render={<Link href="/coach/sessions" />}
             nativeButton={false}
           >
@@ -49,7 +49,7 @@ export function DashboardTodayClasses() {
       />
 
       {isLoading && !data ? (
-        <Skeleton className="h-28 rounded-2xl" />
+        <Skeleton className="h-28 rounded-[var(--ui-card-radius)]" />
       ) : error ? (
         <Card className="gap-0 p-0">
           <ErrorState
@@ -62,10 +62,10 @@ export function DashboardTodayClasses() {
       ) : today.length === 0 ? (
         <Card className="gap-0 p-0">
           <div className="flex flex-col items-center gap-2 px-4 py-5">
-            <span className="grid size-11 place-items-center rounded-full bg-muted text-ink-muted">
+            <span className="grid size-11 place-items-center rounded-(--ui-control-radius) bg-muted text-ink-muted">
               <CalendarX2 className="size-5" aria-hidden="true" />
             </span>
-            <p className="text-center text-[12px] font-medium text-ink-subtle">امروز کلاسی ندارید</p>
+            <p className="text-center type-caption text-ink-subtle">امروز کلاسی ندارید</p>
           </div>
         </Card>
       ) : (

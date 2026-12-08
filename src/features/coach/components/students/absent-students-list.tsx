@@ -17,14 +17,15 @@ import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useAbsentStudents } from "@/features/coach/hooks/use-attendance";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
-import { STUDENT_FEE_STATUSES, type StudentFeeStatus } from "@/features/coach/lib/students-options";
+import { STUDENT_FEE_STATUSES } from "@/features/coach/lib/students-options";
+import type { StudentFeeStatus } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { AbsentStudentsFiltersSheet } from "./absent-filters-sheet";
 
 const THRESHOLDS = [1, 2, 3];
 
-const BAND_CIRCLE = "relative size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20";
+const BAND_CIRCLE = "relative size-11 band-control text-white";
 
 const absentFilterParsers = {
   min: parseAsInteger.withDefault(2),
@@ -50,7 +51,7 @@ export function AbsentStudentsList() {
           subtitle="غیبت های غیرموجه در ۳۰ روز اخیر"
           chip={
             data ? (
-              <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
                 {toPersianDigits(String(visible.length))} هنرجو
               </span>
             ) : null
@@ -67,7 +68,7 @@ export function AbsentStudentsList() {
             >
               <ListFilter aria-hidden="true" />
               {filterCount > 0 ? (
-                <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[12px] font-semibold leading-[18px] text-white tabular-nums">
+                <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
                   {toPersianDigits(String(filterCount))}
                 </span>
               ) : null}
@@ -86,10 +87,14 @@ export function AbsentStudentsList() {
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
           {THRESHOLDS.map((threshold) => (
-            <ToggleGroupItem key={threshold} value={String(threshold)} className="h-9 flex-1 rounded-full text-[12px] font-bold">
+            <ToggleGroupItem
+              key={threshold}
+              value={String(threshold)}
+              className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+            >
               {toPersianDigits(String(threshold))}+
             </ToggleGroupItem>
           ))}
@@ -97,18 +102,18 @@ export function AbsentStudentsList() {
 
         <div aria-busy={isLoading && !data} className="flex flex-col gap-2">
           {isLoading && !data ? (
-            [0, 1, 2].map((row) => <Skeleton key={row} className="h-[68px] w-full rounded-2xl" />)
+            [0, 1, 2].map((row) => <Skeleton key={row} className="h-[68px] w-full rounded-[var(--ui-card-radius)]" />)
           ) : error && !data ? (
             <ErrorState title="خواندن غیبت ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
           ) : visible.length === 0 ? (
             students.length === 0 ? (
               <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
                 <EmptyHeader>
-                  <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                  <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                     <CalendarX2 aria-hidden="true" />
                   </EmptyMedia>
-                  <EmptyTitle className="text-[14px] font-extrabold text-ink">در ۳۰ روز اخیر غیبتی با این شرط ثبت نشده</EmptyTitle>
-                  <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
+                  <EmptyTitle className="text-ink">در ۳۰ روز اخیر غیبتی با این شرط ثبت نشده</EmptyTitle>
+                  <EmptyDescription className="text-ink-subtle">
                     شرط کمتری را انتخاب کنید یا حضور و غیاب جلسه های اخیر را ثبت کنید
                   </EmptyDescription>
                 </EmptyHeader>
@@ -116,18 +121,18 @@ export function AbsentStudentsList() {
             ) : (
               <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
                 <EmptyHeader>
-                  <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-50 text-accent-ink">
+                  <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                     <CalendarX2 aria-hidden="true" />
                   </EmptyMedia>
-                  <EmptyTitle className="text-[14px] font-extrabold text-ink">با این فیلترها هنرجویی یافت نشد</EmptyTitle>
-                  <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">فیلتر باشگاه یا شهریه را بردارید</EmptyDescription>
+                  <EmptyTitle className="text-ink">با این فیلترها هنرجویی یافت نشد</EmptyTitle>
+                  <EmptyDescription className="text-ink-subtle">فیلتر باشگاه یا شهریه را بردارید</EmptyDescription>
                 </EmptyHeader>
                 <EmptyContent>
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="rounded-lg"
+                    className="rounded-(--ui-control-radius)"
                     onClick={() => void setFilters({ club: "", fee: null })}
                   >
                     پاک کردن فیلترها
@@ -142,20 +147,20 @@ export function AbsentStudentsList() {
                 href={`/coach/students/${student.studentId}`}
                 className="block transition duration-150 active:scale-[0.995]"
               >
-                <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
+                <Card className="flex-row items-center gap-3 px-3 py-3">
                   <PersonAvatar name={student.fullName} />
                   <span className="min-w-0 flex-1">
-                    <b className="block truncate text-[13px] font-extrabold text-ink">{student.fullName}</b>
+                    <b className="block truncate type-body-strong text-ink-body">{student.fullName}</b>
                     <span className="mt-1 flex min-w-0 items-center gap-1.5">
                       {student.clubName ? (
-                        <span className="flex min-w-0 items-center gap-1 text-[12px] font-medium text-ink-subtle">
+                        <span className="flex min-w-0 items-center gap-1 type-caption text-ink-subtle">
                           <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
                           <span className="truncate">{student.clubName}</span>
                         </span>
                       ) : null}
                     </span>
                   </span>
-                  <StatusBadge tone="danger" className="shrink-0 px-1.5 py-[3px] text-[12px]">
+                  <StatusBadge tone="danger" className="shrink-0 px-1.5 py-[3px]">
                     {toPersianDigits(String(student.absentCount))} غیبت
                   </StatusBadge>
                   <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />

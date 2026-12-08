@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
+import type { ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 
@@ -26,7 +26,7 @@ export function ClubBand({
       <CoachBandBar backHref={backHref} action={action} />
 
       <div className="mt-4 flex items-center gap-3.5">
-        <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/15 ring-1 ring-white/20">
+        <span className="band-tile grid size-16 shrink-0 place-items-center">
           <Landmark className="size-7" aria-hidden="true" />
         </span>
 

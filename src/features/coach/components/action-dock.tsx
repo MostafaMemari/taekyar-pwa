@@ -14,7 +14,7 @@ export function ActionDock({ children, className }: { children: ReactNode; class
         "fixed inset-x-0 z-30 mx-auto max-w-[var(--app-max-width)] px-4",
         isCoachFormRoute(pathname)
           ? "bottom-[calc(0.875rem+env(safe-area-inset-bottom))]"
-          : "bottom-[calc(5.9rem+env(safe-area-inset-bottom))]",
+          : "bottom-[calc(var(--dock-action)+env(safe-area-inset-bottom))]",
         className,
       )}
     >

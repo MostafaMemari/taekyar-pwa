@@ -1,8 +1,8 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
-import { removeClassAttendance, type SaveAttendanceInput, saveClassAttendance } from "@/features/coach/lib/attendance-api";
+import { removeClassAttendance, saveClassAttendance } from "@/features/coach/lib/attendance-api";
+import type { SaveAttendanceInput } from "@/features/coach/types";
 
-// A save changes the roster of one date, so the whole attendance branch is revalidated.
 const revalidateAttendance = () => mutate((key) => Array.isArray(key) && key[0] === "attendance");
 
 export function useSaveAttendance(classSessionId: string) {

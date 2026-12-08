@@ -2,68 +2,108 @@
 
 import { create } from "zustand";
 import {
+  ACCENTS,
   type AccentId,
   applyAccent,
+  applyDesignPreset,
   applyFont,
-  applyRadius,
+  applyTabBar,
   applyTheme,
+  DEFAULT_DESIGN_PRESET_ID,
+  DESIGN_PRESETS,
+  type DesignPresetId,
+  FONTS,
   type FontId,
-  RADII,
-  type RadiusId,
+  type ResolvedThemeMode,
+  resolveMode,
+  STORAGE_KEYS,
   type ThemeMode,
 } from "@/lib/theme";
 
 type ThemeState = {
   mode: ThemeMode;
+  resolvedMode: ResolvedThemeMode;
   accent: AccentId;
-  radius: RadiusId;
   font: FontId;
+  preset: DesignPresetId;
+  tabBar: boolean;
   setMode: (mode: ThemeMode) => void;
   toggleMode: () => void;
   setAccent: (accent: AccentId) => void;
-  setRadius: (radius: RadiusId) => void;
   setFont: (font: FontId) => void;
+  setPreset: (preset: DesignPresetId) => void;
+  setTabBar: (visible: boolean) => void;
   sync: () => void;
 };
 
-function readMode(): ThemeMode {
+function readModePreference(): ThemeMode {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEYS.theme);
+    if (stored === "light" || stored === "dark" || stored === "system") return stored;
+  } catch {}
+
+  return "system";
+}
+
+function readResolvedMode(): ResolvedThemeMode {
   return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function readAccent(): AccentId {
-  return (document.documentElement.getAttribute("data-accent") as AccentId | null) ?? "crimson";
-}
-
-function readRadius(): RadiusId {
-  const value = document.documentElement.style.getPropertyValue("--radius").trim();
-  return RADII.find((option) => option.value === value)?.id ?? "default";
+  const value = document.documentElement.getAttribute("data-accent") as AccentId | null;
+  return value && ACCENTS.some((option) => option.id === value) ? value : "crimson";
 }
 
 function readFont(): FontId {
-  return (document.documentElement.getAttribute("data-font") as FontId | null) ?? "vazirmatn";
+  const value = document.documentElement.getAttribute("data-font") as FontId | null;
+  return value && FONTS.some((option) => option.id === value) ? value : "vazirmatn";
+}
+
+function readPreset(): DesignPresetId {
+  const attribute = document.documentElement.getAttribute("data-preset");
+  const preset = DESIGN_PRESETS.find((option) => option.attribute !== null && option.attribute === attribute);
+  return preset?.id ?? DEFAULT_DESIGN_PRESET_ID;
+}
+
+function readTabBar(): boolean {
+  return document.documentElement.getAttribute("data-tabbar") !== "off";
 }
 
 export const useThemeStore = create<ThemeState>((set, get) => ({
-  mode: "light",
+  mode: "system",
+  resolvedMode: "light",
   accent: "crimson",
-  radius: "default",
   font: "vazirmatn",
+  preset: DEFAULT_DESIGN_PRESET_ID,
+  tabBar: true,
   setMode: (mode) => {
     applyTheme(mode);
-    set({ mode });
+    set({ mode, resolvedMode: resolveMode(mode) });
   },
-  toggleMode: () => get().setMode(readMode() === "dark" ? "light" : "dark"),
+  toggleMode: () => get().setMode(get().resolvedMode === "dark" ? "light" : "dark"),
   setAccent: (accent) => {
     applyAccent(accent);
     set({ accent });
-  },
-  setRadius: (radius) => {
-    applyRadius(radius);
-    set({ radius });
   },
   setFont: (font) => {
     applyFont(font);
     set({ font });
   },
-  sync: () => set({ mode: readMode(), accent: readAccent(), radius: readRadius(), font: readFont() }),
+  setPreset: (preset) => {
+    applyDesignPreset(preset);
+    set({ preset });
+  },
+  setTabBar: (visible) => {
+    applyTabBar(visible);
+    set({ tabBar: visible });
+  },
+  sync: () =>
+    set({
+      mode: readModePreference(),
+      resolvedMode: readResolvedMode(),
+      accent: readAccent(),
+      font: readFont(),
+      preset: readPreset(),
+      tabBar: readTabBar(),
+    }),
 }));

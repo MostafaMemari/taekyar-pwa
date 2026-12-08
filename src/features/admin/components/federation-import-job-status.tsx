@@ -7,7 +7,7 @@ import { toast } from "@/components/ding-toaster";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
 import { useFederationImportJob } from "@/features/admin/hooks/use-federation-mutations";
-import type { FederationImportStatus } from "@/features/admin/lib/admin-api";
+import type { FederationImportStatus } from "@/features/admin/types";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
@@ -67,15 +67,18 @@ export function FederationImportJobStatus({ jobId }: { jobId: string }) {
   return (
     <Card className="gap-0 p-0" aria-label={`وضعیت job ${jobId}`}>
       <div className="flex items-start gap-3 p-4 pb-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-info-soft text-info" aria-hidden="true">
+        <span
+          className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-info-soft text-info"
+          aria-hidden="true"
+        >
           <Download className="size-5" />
         </span>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-[14px] font-extrabold text-ink">{status?.coach?.fullName ?? "کار ورود از فدراسیون"}</p>
-              <p className="mt-1 text-[12px] font-semibold text-ink-subtle">{phaseLabel}</p>
+              <p className="truncate type-body-strong text-ink">{status?.coach?.fullName ?? "کار ورود از فدراسیون"}</p>
+              <p className="mt-1 type-caption text-ink-subtle">{phaseLabel}</p>
             </div>
 
             <StatusBadge tone={statusMeta.tone} className="shrink-0">
@@ -83,8 +86,8 @@ export function FederationImportJobStatus({ jobId }: { jobId: string }) {
             </StatusBadge>
           </div>
 
-          <p className="mt-2 text-[11px] font-medium text-ink-muted">شناسه پیگیری</p>
-          <p dir="ltr" className="mt-0.5 break-all text-start font-mono text-[11px] leading-5 text-ink-muted">
+          <p className="mt-2 type-micro text-ink-muted">شناسه پیگیری</p>
+          <p dir="ltr" className="mt-0.5 break-all text-start font-mono type-micro text-ink-muted">
             {jobId}
           </p>
         </div>
@@ -93,15 +96,15 @@ export function FederationImportJobStatus({ jobId }: { jobId: string }) {
       {status ? (
         <dl className="grid grid-cols-2 border-y border-[var(--line-2)] bg-[var(--surface-2)]">
           <div className="flex flex-col-reverse items-center py-3">
-            <dt className="mt-1 text-[12px] font-bold text-ink-subtle">صفحات</dt>
-            <dd className="text-[14px] font-extrabold tabular-nums text-ink">
+            <dt className="mt-1 type-caption font-bold text-ink-subtle">صفحات</dt>
+            <dd className="type-body-strong tabular-nums text-ink">
               {toPersianDigits(String(status.pagesFetched))}
               {status.totalPages !== null ? ` از ${toPersianDigits(String(status.totalPages))}` : ""}
             </dd>
           </div>
           <div className="flex flex-col-reverse items-center border-s border-[var(--line-2)] py-3">
-            <dt className="mt-1 text-[12px] font-bold text-ink-subtle">ردیف های جمع آوری شده</dt>
-            <dd className="text-[14px] font-extrabold tabular-nums text-ink">{toPersianDigits(String(status.itemsCollected))}</dd>
+            <dt className="mt-1 type-caption font-bold text-ink-subtle">ردیف های جمع آوری شده</dt>
+            <dd className="type-body-strong tabular-nums text-ink">{toPersianDigits(String(status.itemsCollected))}</dd>
           </div>
         </dl>
       ) : null}
@@ -109,7 +112,7 @@ export function FederationImportJobStatus({ jobId }: { jobId: string }) {
       {status?.result || error ? (
         <div className="flex flex-col gap-3 px-4 py-3">
           {status?.result ? (
-            <p className="text-[12px] font-semibold text-ink-body">
+            <p className="type-body text-ink-body">
               از {toPersianDigits(String(status.result.fetched))} ردیف، {toPersianDigits(String(status.result.accepted))} هنرجو ثبت شد
             </p>
           ) : null}
@@ -117,7 +120,7 @@ export function FederationImportJobStatus({ jobId }: { jobId: string }) {
           {error ? (
             <Alert variant="destructive" className="bg-destructive/10">
               <CircleAlert aria-hidden="true" />
-              <AlertDescription className="text-[12px]">{error}</AlertDescription>
+              <AlertDescription className="type-caption">{error}</AlertDescription>
             </Alert>
           ) : null}
         </div>

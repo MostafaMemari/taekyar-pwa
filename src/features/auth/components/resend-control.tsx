@@ -83,7 +83,7 @@ export function ResendControl({ mobile, fromSignup, onError }: ResendControlProp
   return (
     <div className="mt-5 text-center">
       {secondsLeft > 0 ? (
-        <p className="text-[12px] font-semibold text-ink-subtle" aria-live="polite">
+        <p className="type-caption text-ink-subtle" aria-live="polite">
           ارسال مجدد تا {formatCountdown(secondsLeft)}
         </p>
       ) : (
@@ -91,7 +91,7 @@ export function ResendControl({ mobile, fromSignup, onError }: ResendControlProp
           type="button"
           variant="link"
           size="sm"
-          className="h-auto p-0 text-[12px] font-bold text-accent-ink"
+          className="h-auto p-0 type-caption font-bold text-accent-ink"
           loading={resending}
           onClick={resend}
         >

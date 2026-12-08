@@ -23,9 +23,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
   const router = useRouter();
   const { data: fee, error, isLoading, mutate } = useClubFee(clubId);
   const save = useSaveClubFee();
-  // Stays null until the coach types, so the stored amount shows through untouched.
   const [amount, setAmount] = useState<string | null>(null);
-  // null keeps the API default: a new rate starts in the current month.
   const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
   const effective = feeMonthOfValue(effectiveChoice);
   const current = currentFeeMonth();
@@ -50,7 +48,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
       <SectionHeading title="تنظیم شهریه" />
       <Card className="flex flex-col gap-3 p-4">
         {isLoading && !fee ? (
-          <Skeleton className="h-12 w-full rounded-xl" />
+          <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
         ) : error ? (
           <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : (
@@ -69,7 +67,7 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
                 </div>
                 <Button
                   variant="brand"
-                  className="h-12 shrink-0 rounded-xl px-4 text-[12px] font-extrabold"
+                  className="h-12 shrink-0 rounded-(--ui-control-radius) px-4 type-caption font-bold"
                   disabled={!canSave}
                   loading={save.isMutating}
                   onClick={() => void submit()}
@@ -87,12 +85,10 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
               maxMonth={current}
             />
             {fee ? null : (
-              <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
-                شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود
-              </p>
+              <p className="type-body text-ink-subtle">شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود</p>
             )}
             {fee ? (
-              <p className="text-[12px] font-semibold leading-5 text-ink-subtle">
+              <p className="type-body text-ink-subtle">
                 {feeRateState(fee) === "scheduled"
                   ? `نرخ جدید از ${toJalaliDate(fee.effectiveFrom)} اعمال می شود`
                   : feeRateState(fee) === "stale"

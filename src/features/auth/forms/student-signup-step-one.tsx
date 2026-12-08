@@ -20,7 +20,7 @@ export function StudentSignupStepOne({ form, onNext, onBack, checking }: Student
       title="اطلاعات پایه"
       lead={
         <>
-          برای ساخت پروفایل هنرجو، <b className="font-extrabold text-ink-body">همه موارد اجباری</b> است
+          برای ساخت پروفایل هنرجو، <b className="font-bold text-ink-body">همه موارد اجباری</b> است
         </>
       }
     >
@@ -33,7 +33,6 @@ export function StudentSignupStepOne({ form, onNext, onBack, checking }: Student
         noValidate
       >
         <StepOneFields
-          // RHF control is invariant; the step-one subset is structurally safe.
           control={form.control as unknown as Control<StepOneForm>}
           errors={form.formState.errors}
           withBirthDate
@@ -43,10 +42,15 @@ export function StudentSignupStepOne({ form, onNext, onBack, checking }: Student
 
         <div className="cta-dock mt-6">
           <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" className="h-11 flex-1 rounded-xl" onClick={onBack}>
+            <Button type="button" variant="outline" className="h-11 flex-1 rounded-(--ui-control-radius)" onClick={onBack}>
               بازگشت
             </Button>
-            <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-xl text-[12px] font-bold" loading={checking}>
+            <Button
+              type="submit"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              loading={checking}
+            >
               <span>{checking ? "در حال بررسی..." : "مرحله بعد"}</span>
             </Button>
           </div>

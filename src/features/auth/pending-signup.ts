@@ -1,5 +1,5 @@
-import type { CoachSignupData, StudentSignupData } from "@/features/auth/api";
 import type { CoachSignupValues, StudentSignupForm } from "@/features/auth/schemas";
+import type { CoachSignupData, StudentSignupData } from "@/features/auth/types";
 
 export type PendingSignup =
   | { kind: "student"; studentData: StudentSignupData; mobile?: string }

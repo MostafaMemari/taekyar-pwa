@@ -8,8 +8,6 @@ import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
-import type { AgeCategoryRecord } from "@/features/coach/lib/student-api";
 import {
   AGE_CATEGORY_LABELS,
   type AgeCategoryName,
@@ -21,9 +19,9 @@ import {
   INSURANCE_STATUSES,
   STUDENT_FEE_STATUSES,
   type StudentBeltApiName,
-  type StudentFeeStatus,
-  type StudentInsuranceStatus,
 } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord, ClubRecord, StudentFeeStatus, StudentInsuranceStatus } from "@/features/coach/types";
+
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { beltDotStyle, STUDENT_BELT_GROUPS, type StudentBeltKey } from "@/lib/student-belts";
@@ -34,14 +32,13 @@ const BELT_GROUP_HINTS: Record<string, string> = {
   dan: "کمربند مشکی",
 };
 
-// The product's six-division ladder: شکوفه→BLOSSOM, خردسالان→YOUTH, … پیشکسوت (ULTRA) stays out of the filter.
 const FILTER_AGE_NAMES: AgeCategoryName[] = ["BLOSSOM", "YOUTH", "CADET", "JUNIOR", "YOUNG", "SENIOR"];
 
 type FilterTab = "belt" | "age" | "cover" | "club";
 
 function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <h3 className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted">
+    <h3 className="flex items-center gap-1.5 type-section text-ink-muted">
       {icon}
       {children}
     </h3>
@@ -122,14 +119,18 @@ export function StudentsFiltersSheet({
           }}
           variant="segmented"
           spacing={1}
-          className="w-full rounded-full bg-muted p-1"
+          className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
           aria-label="دسته بندی فیلتر"
         >
           {tabs.map((item) => (
-            <ToggleGroupItem key={item.id} value={item.id} className="group h-9 flex-1 gap-1 rounded-full px-1.5 text-[11px] font-bold">
+            <ToggleGroupItem
+              key={item.id}
+              value={item.id}
+              className="group h-9 flex-1 gap-1 rounded-(--ui-tab-radius) px-1.5 type-micro font-bold"
+            >
               {item.label}
               {item.count > 0 ? (
-                <span className="rounded-full bg-brand-50 px-1 text-[9px] font-bold text-accent-ink group-aria-pressed:bg-white/90 tabular-nums">
+                <span className="rounded-(--ui-badge-radius) bg-brand-50 px-1 type-micro font-bold text-accent-ink group-aria-pressed:bg-white group-aria-pressed:text-(--ui-brand-deep) tabular-nums">
                   {toPersianDigits(String(item.count))}
                 </span>
               ) : null}
@@ -148,9 +149,9 @@ export function StudentsFiltersSheet({
 
                 return (
                   <div key={beltGroup.value} className="flex flex-col gap-1.5">
-                    <p className="flex items-baseline gap-1.5 text-[12px] font-bold text-ink">
+                    <p className="flex items-baseline gap-1.5 type-caption font-bold text-ink">
                       {beltGroup.label}
-                      <span className="text-[11px] font-medium text-ink-subtle">· {BELT_GROUP_HINTS[beltGroup.value]}</span>
+                      <span className="type-micro font-medium text-ink-subtle">· {BELT_GROUP_HINTS[beltGroup.value]}</span>
                     </p>
 
                     <ToggleGroup
@@ -170,7 +171,7 @@ export function StudentsFiltersSheet({
                         <ToggleGroupItem
                           key={option.value}
                           value={option.value}
-                          className="h-9 gap-1 rounded-xl px-1 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                          className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-1 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                         >
                           <span
                             className="size-2.5 shrink-0 rounded-full ring-1 ring-black/10"
@@ -198,7 +199,7 @@ export function StudentsFiltersSheet({
                 icon={Medal}
                 itemGap
               />
-              <p className="text-[12px] font-medium leading-5 text-ink-subtle">
+              <p className="type-caption leading-5 text-ink-subtle">
                 {selectedExam
                   ? [examBeltRangeOf(selectedExam.belts), `برگزاری ${toJalaliDate(selectedExam.eventDate)}`].filter(Boolean).join(" · ")
                   : "با انتخاب آزمون، فقط هنرجوهای واجد شرایط همان دوره نشان داده می شود"}
@@ -209,7 +210,7 @@ export function StudentsFiltersSheet({
           <section className="flex flex-col gap-2">
             <SectionTitle icon={<CalendarRange className="size-3.5" aria-hidden="true" />}>
               رده سنی
-              <span className="text-[11px] font-medium text-ink-subtle">· سال تولد</span>
+              <span className="type-micro font-medium text-ink-subtle">· سال تولد</span>
             </SectionTitle>
 
             <ToggleGroup
@@ -232,10 +233,10 @@ export function StudentsFiltersSheet({
                   <ToggleGroupItem
                     key={name}
                     value={name}
-                    className="h-11 flex-col justify-center gap-0.5 rounded-xl px-1 text-[11px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                    className="h-11 flex-col justify-center gap-0.5 rounded-[var(--ui-control-radius)] px-1 type-micro font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                   >
                     <span>{AGE_CATEGORY_LABELS[name]}</span>
-                    {range ? <span className="text-[10px] font-medium text-ink-subtle tabular-nums">{range}</span> : null}
+                    {range ? <span className="type-micro font-medium text-ink-subtle tabular-nums">{range}</span> : null}
                   </ToggleGroupItem>
                 );
               })}
@@ -264,7 +265,7 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={value}
                       value={value}
-                      className="h-9 justify-start gap-1.5 rounded-xl px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                      className="h-9 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                     >
                       <Icon className="size-4" aria-hidden="true" />
                       {meta.label}
@@ -294,7 +295,7 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={option.value || "all"}
                       value={option.value}
-                      className="h-9 rounded-xl text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                      className="h-9 rounded-[var(--ui-control-radius)] type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                     >
                       {option.label}
                     </ToggleGroupItem>
@@ -307,7 +308,7 @@ export function StudentsFiltersSheet({
           <div className="flex flex-col gap-3">
             <SectionTitle icon={<Landmark className="size-3.5" aria-hidden="true" />}>
               باشگاه
-              <span className="text-[11px] font-medium text-ink-subtle">
+              <span className="type-micro font-medium text-ink-subtle">
                 {selectedClubs.length > 0
                   ? `· ${toPersianDigits(String(selectedClubs.length))} انتخاب شده`
                   : "· بدون انتخاب یعنی همه باشگاه ها"}
@@ -328,7 +329,7 @@ export function StudentsFiltersSheet({
                 <ToggleGroupItem
                   key={item.id}
                   value={item.id}
-                  className="h-10 justify-start gap-1.5 rounded-xl px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-10 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{item.name}</span>
@@ -337,9 +338,9 @@ export function StudentsFiltersSheet({
             </ToggleGroup>
 
             {clubs.length === 0 ? (
-              <p className="text-[12px] font-medium text-ink-subtle">هنوز باشگاهی ثبت نشده است</p>
+              <p className="type-caption text-ink-subtle">هنوز باشگاهی ثبت نشده است</p>
             ) : (
-              <p className="text-[12px] font-medium text-ink-subtle">فقط هنرجوهای عضو فعال این باشگاه ها</p>
+              <p className="type-caption text-ink-subtle">فقط هنرجوهای عضو فعال این باشگاه ها</p>
             )}
           </div>
         )}
@@ -357,7 +358,7 @@ export function StudentsFiltersSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => onOpenChange(false)}
         >
           {resultCount === undefined ? (

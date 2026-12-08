@@ -13,7 +13,6 @@ import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useCreateStudent, useUpdateStudent } from "@/features/coach/hooks/use-student-mutations";
 import { clubBillingWindow, feeMonthOfValue } from "@/features/coach/lib/fee-api";
-import type { StudentDetailRecord } from "@/features/coach/lib/student-api";
 import {
   emptyStudentForm,
   type StudentFormValues,
@@ -23,6 +22,7 @@ import {
   studentFormToInput,
   studentFormToUpdateInput,
 } from "@/features/coach/lib/student-form-model";
+import type { StudentDetailRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { StudentEnrollFields } from "./student-enroll-fields";
 import { StudentMembershipField } from "./student-membership-field";
@@ -55,7 +55,6 @@ export function StudentForm({
     defaultValues: student ? studentDetailToForm(student) : emptyStudentForm,
   });
 
-  // The billing month belongs to a direct club membership; enrolling in a class leaves it to the backend.
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const enrollClubId = useWatch({ control, name: "clubId" });
   const enrollSessionId = useWatch({ control, name: "sessionId" });
@@ -74,8 +73,6 @@ export function StudentForm({
       const studentId = await create.trigger(studentFormToInput(values));
       toast.success("هنرجو ثبت شد");
 
-      // The student already exists, so an enrollment failure only toasts; blocking here would
-      // invite a resubmit that the backend rejects as a duplicate national code.
       if (values.clubId) {
         const billing = values.sessionId ? undefined : (feeMonthOfValue(billingChoice) ?? undefined);
         try {

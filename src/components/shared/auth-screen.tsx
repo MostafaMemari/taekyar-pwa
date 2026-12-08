@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { AuthBrandHeader } from "@/components/shared/auth-brand-header";
 import { Button } from "@/components/ui/button";
+import { backToPreviousPage } from "@/features/auth/leave-signup";
 import { cn } from "@/lib/utils";
 
 type AuthScreenProps = {
@@ -31,10 +32,7 @@ export function AuthScreen({ subtitle, backHref, trailing, showHeader = true, ch
               size="icon"
               className="size-10 rounded-full"
               aria-label="بازگشت"
-              onClick={() => {
-                if (window.history.length > 1) router.back();
-                else router.push(backHref);
-              }}
+              onClick={() => backToPreviousPage(router, backHref)}
             >
               <ChevronRight data-icon="inline-start" aria-hidden="true" />
             </Button>
@@ -44,7 +42,7 @@ export function AuthScreen({ subtitle, backHref, trailing, showHeader = true, ch
 
         <div className={cn("flex flex-1 flex-col", showHeader ? "mt-9" : null, contentClassName)}>{children}</div>
 
-        {footer ? <div className="mt-auto pt-10 text-center text-[12px] text-ink-subtle">{footer}</div> : null}
+        {footer ? <div className="mt-auto pt-10 text-center type-caption text-ink-subtle">{footer}</div> : null}
       </section>
     </main>
   );

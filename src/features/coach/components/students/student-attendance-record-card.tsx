@@ -1,7 +1,7 @@
 import { CalendarDays } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { AttendanceStatusText } from "@/features/coach/components/attendance-status-text";
-import type { AttendanceStatus } from "@/features/coach/lib/coach-data";
+import { AttendanceStatusText } from "@/features/coach/components/attendance/attendance-status-text";
+import type { AttendanceStatus } from "@/features/coach/types";
 
 export function StudentAttendanceRecordCard({
   sessionName,
@@ -21,18 +21,18 @@ export function StudentAttendanceRecordCard({
   return (
     <Card className="flex-row items-center gap-3 p-3">
       {showIcon ? (
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-ink-muted">
+        <span className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-muted text-ink-muted">
           <CalendarDays className="size-[18px]" aria-hidden="true" />
         </span>
       ) : null}
 
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[13px] font-bold text-ink">{sessionName}</p>
-        <p className="mt-0.5 truncate text-[12px] text-ink-subtle">
+        <p className="truncate type-body-strong text-ink">{sessionName}</p>
+        <p className="mt-0.5 truncate type-caption text-ink-subtle">
           {clubName} · {date}
         </p>
         {note ? (
-          <p className="mt-1 truncate text-[12px] text-ink-subtle">
+          <p className="mt-1 truncate type-caption text-ink-subtle">
             <span className="font-bold">یادداشت:</span> {note}
           </p>
         ) : null}

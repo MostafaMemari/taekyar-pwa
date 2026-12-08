@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord } from "@/features/coach/types";
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 

@@ -1,5 +1,6 @@
 import useSWRMutation from "swr/mutation";
-import { deleteWeightClass, saveWeightClass, type WeightClassInput } from "@/features/admin/lib/admin-api";
+import { deleteWeightClass, saveWeightClass } from "@/features/admin/lib/admin-api";
+import type { WeightClassInput } from "@/features/admin/types";
 import { revalidateResource } from "@/lib/api/swr";
 
 export function useSaveWeightClass(id: string | null) {

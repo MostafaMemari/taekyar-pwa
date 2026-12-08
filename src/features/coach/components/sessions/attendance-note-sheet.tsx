@@ -49,18 +49,18 @@ export function AttendanceNoteSheet({
   return (
     <SheetFrame open={open} onOpenChange={onOpenChange} title="توضیح حضور و غیاب" description={`ثبت توضیح برای ${studentName}`}>
       <div className="flex flex-col gap-4 pt-3">
-        <div className="flex items-center gap-2.5 rounded-2xl bg-muted/70 px-3 py-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-accent-ink">
+        <div className="flex items-center gap-2.5 rounded-(--ui-card-radius) bg-muted/70 px-3 py-2.5">
+          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
             <StickyNote className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block truncate text-[12px] font-semibold text-ink">{studentName}</b>
-            <span className="mt-0.5 block text-[12px] font-semibold text-ink-subtle">دلیل یا توضیح این وضعیت را ثبت کنید</span>
+            <b className="block truncate type-body-strong text-ink">{studentName}</b>
+            <span className="mt-0.5 block type-caption text-ink-subtle">دلیل یا توضیح این وضعیت را ثبت کنید</span>
           </div>
         </div>
 
         <div>
-          <span className="text-[12px] font-semibold text-ink-body">دلیل پیشنهادی</span>
+          <span className="type-caption font-bold text-ink-body">دلیل پیشنهادی</span>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {REASONS.map((reason) => (
               <Button
@@ -68,7 +68,7 @@ export function AttendanceNoteSheet({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-full px-3 text-[12px] font-bold"
+                className="h-8 rounded-full px-3 type-caption font-bold"
                 onClick={() => appendReason(reason)}
               >
                 {reason}
@@ -79,7 +79,7 @@ export function AttendanceNoteSheet({
 
         <FieldGroup>
           <Field>
-            <FieldLabel className="text-[12px] font-semibold text-ink-body" htmlFor="attendance-note">
+            <FieldLabel className="text-ink-body" htmlFor="attendance-note">
               توضیح تکمیلی
             </FieldLabel>
             <Textarea
@@ -89,16 +89,21 @@ export function AttendanceNoteSheet({
               value={value}
               onChange={(event) => setValue(event.target.value)}
               placeholder="مثلا: ۱۵ دقیقه دیر رسید و بخش گرم کردن را از دست داد"
-              className="min-h-24 resize-none text-[12px]"
+              className="min-h-24 resize-none"
             />
           </Field>
         </FieldGroup>
 
         <div className="flex items-center gap-2">
-          <Button type="button" variant="brand" className="h-11 flex-1 rounded-xl text-[12px] font-semibold" onClick={save}>
+          <Button type="button" variant="brand" className="h-11 flex-1 rounded-(--ui-control-radius) type-caption font-bold" onClick={save}>
             ثبت توضیح
           </Button>
-          <Button type="button" variant="outline" className="h-11 rounded-xl px-4 text-[12px]" onClick={clear}>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 rounded-(--ui-control-radius) px-4 type-caption font-bold"
+            onClick={clear}
+          >
             حذف
           </Button>
         </div>

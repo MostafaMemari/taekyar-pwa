@@ -1,6 +1,6 @@
 import useSWR from "swr";
-import type { Gender } from "@/features/coach/lib/coach-data";
 import { calculateWeightClass } from "@/features/coach/lib/weight-class-api";
+import type { Gender } from "@/features/coach/types";
 import { swrReadOptions } from "@/lib/api/swr";
 
 export function useWeightClassSuggestion(input: { ageCategoryId: string; gender: Gender; weightKg: number } | null) {

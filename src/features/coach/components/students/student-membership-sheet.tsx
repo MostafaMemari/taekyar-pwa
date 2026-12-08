@@ -3,7 +3,6 @@
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StudentMembershipForm } from "./student-membership-form";
 
-// One membership-renewal confirmation shared by the panels and the quick-info sheet.
 export function StudentMembershipSheet({
   open,
   onOpenChange,

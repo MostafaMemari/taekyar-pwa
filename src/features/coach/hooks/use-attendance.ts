@@ -2,15 +2,14 @@ import { useEffect } from "react";
 import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import {
-  type AbsentStudentsQuery,
   fetchAbsentStudents,
   fetchClassAttendance,
   fetchClassAttendanceDates,
   fetchStudentAttendance,
   fetchStudentAttendancePage,
   fetchStudentAttendanceSummary,
-  type StudentAttendanceEntry,
 } from "@/features/coach/lib/attendance-api";
+import type { AbsentStudentsQuery, StudentAttendanceEntry } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 export function useClassAttendance(classSessionId: string, date: string) {
@@ -35,7 +34,6 @@ export function useStudentAttendanceSummary(studentId: string) {
 
 type StudentAttendancePage = { data: StudentAttendanceEntry[]; pager?: { page: number; totalPages: number } };
 
-// Endless history for the report screen; refreshes itself when the attendance resource is revalidated.
 export function useStudentAttendanceFeed(studentId: string) {
   const feed = useSWRInfinite(
     (index, previous: StudentAttendancePage | undefined) => {
@@ -50,7 +48,6 @@ export function useStudentAttendanceFeed(studentId: string) {
   const lastPage = pages[pages.length - 1];
   const hasMore = Boolean(lastPage?.data.length && (!lastPage.pager || lastPage.pager.page < lastPage.pager.totalPages));
 
-  // Filter mutates skip infinite keys, so the feed refreshes itself when the attendance resource is revalidated.
   useEffect(() => subscribeResource("attendance", () => feed.mutate()), [feed.mutate]);
 
   return {
@@ -66,7 +63,6 @@ export function useAbsentStudents(query: AbsentStudentsQuery) {
     swrReadOptions,
   );
 
-  // The debtor badge rides the fee state, so the report refreshes with the student resource.
   useEffect(() => subscribeResource("student", () => swr.mutate()), [swr.mutate]);
 
   return swr;

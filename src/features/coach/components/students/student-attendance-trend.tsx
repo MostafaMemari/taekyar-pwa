@@ -2,8 +2,8 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Card } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { SectionHeading } from "@/features/coach/components/section-heading";
-import type { StudentAttendanceEntry } from "@/features/coach/lib/attendance-api";
 import { ATTENDANCE_META } from "@/features/coach/lib/coach-data";
+import type { StudentAttendanceEntry } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliMonth, toJalaliMonthName } from "@/lib/jalali";
 
@@ -34,7 +34,7 @@ export function StudentAttendanceTrend({ records }: { records: StudentAttendance
 
   return (
     <section>
-      <SectionHeading title="روند حضور و غیاب" action={<span className="text-[12px] font-bold text-ink-subtle">۶ ماه اخیر</span>} />
+      <SectionHeading title="روند حضور و غیاب" action={<span className="type-caption text-ink-subtle">۶ ماه اخیر</span>} />
       <Card className="gap-0 p-4">
         <ChartContainer config={chartConfig} className="mx-auto h-44 w-full">
           <BarChart data={data} accessibilityLayer={false} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>

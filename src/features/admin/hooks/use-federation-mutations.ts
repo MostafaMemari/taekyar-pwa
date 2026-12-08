@@ -1,19 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
-import {
-  type FederationImportInput,
-  type FederationImportStatus,
-  fetchFederationImportStatus,
-  importCoachStudents,
-  syncCoachStudents,
-} from "@/features/admin/lib/admin-api";
+import { fetchFederationImportStatus, importCoachStudents, syncCoachStudents } from "@/features/admin/lib/admin-api";
 import {
   FEDERATION_IMPORT_POLL_MS,
   parseFederationImportJobs,
   type StoredFederationImportJob,
   shouldPollFederationImport,
 } from "@/features/admin/lib/federation-import-status";
+import type { FederationImportInput, FederationImportStatus } from "@/features/admin/types";
 import { getSession } from "@/features/auth/session";
 import { ApiError } from "@/lib/api/client";
 import { revalidateResource, swrReadOptions } from "@/lib/api/swr";

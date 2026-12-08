@@ -61,7 +61,6 @@ export function CoachProfileForm() {
     defaultValues: emptyCoachProfileForm,
   });
 
-  // Revalidating the profile while the coach types must not overwrite what they entered, so the form is filled once.
   const filled = useRef(false);
 
   useEffect(() => {
@@ -93,8 +92,8 @@ export function CoachProfileForm() {
         <form className="mt-4 flex flex-col gap-4" onSubmit={submit} noValidate>
           {isLoading && !profile ? (
             <>
-              <Skeleton className="h-64 rounded-2xl" />
-              <Skeleton className="h-52 rounded-2xl" />
+              <Skeleton className="h-64 rounded-[var(--ui-card-radius)]" />
+              <Skeleton className="h-52 rounded-[var(--ui-card-radius)]" />
             </>
           ) : (
             <>
@@ -105,9 +104,7 @@ export function CoachProfileForm() {
                 pending={uploadImage.isMutating}
                 onSelectFile={(file) => void uploadImage.trigger(file)}
               />
-              {uploadImage.error ? (
-                <p className="text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(uploadImage.error)}</p>
-              ) : null}
+              {uploadImage.error ? <p className="type-caption font-bold text-danger">{apiErrorMessage(uploadImage.error)}</p> : null}
 
               <FormSection icon={User} title="مشخصات فردی">
                 <AuthField label="نام و نام خانوادگی" htmlFor="fullName" required error={errors.fullName?.message}>

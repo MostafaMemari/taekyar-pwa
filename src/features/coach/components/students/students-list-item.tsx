@@ -3,7 +3,6 @@ import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Card } from "@/components/ui/card";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/lib/student-api";
 import {
   AGE_CATEGORY_LABELS,
   ageCategoryOf,
@@ -12,6 +11,7 @@ import {
   INSURANCE_META,
   insuranceStatusOf,
 } from "@/features/coach/lib/students-options";
+import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
@@ -44,7 +44,6 @@ export function StudentsListItem({
   const beltName = student.currentBelt?.belt.name;
   const belt = beltName ? getStudentBeltMeta(beltKeyOf(beltName)) : null;
 
-  // The avatar wears the student's belt: a two-tone ring for poom ranks, solid for the rest.
   const beltRing = belt
     ? { background: `linear-gradient(to bottom, ${belt.color} 50%, ${belt.bottomColor ?? belt.color} 50%)` }
     : undefined;
@@ -55,7 +54,7 @@ export function StudentsListItem({
       onClick={() => onSelect(student)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >
-      <Card className="flex-row items-center gap-3 rounded-2xl px-3 py-3">
+      <Card className="flex-row items-center gap-3 px-3 py-3">
         <span className="relative shrink-0 rounded-full p-[2.5px]" style={beltRing}>
           <PersonAvatar name={student.fullName} className="ring-2 ring-card" />
           {student.userId ? (
@@ -66,20 +65,20 @@ export function StudentsListItem({
         </span>
 
         <span className="min-w-0 flex-1">
-          <b className="block truncate text-[13px] font-extrabold text-ink">{student.fullName}</b>
+          <b className="block truncate type-body-strong text-ink-body">{student.fullName}</b>
 
           <span className="mt-1.5 flex min-w-0 flex-wrap items-center gap-1.5">
             {ageCategory ? (
-              <StatusBadge tone="neutral" className="shrink-0 gap-0.5 px-1.5 py-[2px] text-[10px] [&>svg]:size-2.5!">
+              <StatusBadge tone="neutral" className="shrink-0 gap-0.5 px-1.5 py-[2px] [&>svg]:size-2.5!">
                 {AGE_CATEGORY_LABELS[ageCategory]}
               </StatusBadge>
             ) : null}
-            <StatusBadge tone={insuranceMeta.tone} className="shrink-0 gap-0.5 px-1.5 py-[2px] text-[10px] [&>svg]:size-2.5!">
+            <StatusBadge tone={insuranceMeta.tone} className="shrink-0 gap-0.5 px-1.5 py-[2px] [&>svg]:size-2.5!">
               <InsuranceIcon className="size-2.5" aria-hidden="true" />
               {insuranceLabel}
             </StatusBadge>
             {feeMeta && FeeIcon ? (
-              <StatusBadge tone={feeMeta.tone} className="shrink-0 gap-0.5 px-1.5 py-[2px] text-[10px] [&>svg]:size-2.5!">
+              <StatusBadge tone={feeMeta.tone} className="shrink-0 gap-0.5 px-1.5 py-[2px] [&>svg]:size-2.5!">
                 <FeeIcon className="size-2.5" aria-hidden="true" />
                 {student.feeStatus === "OWED" ? "بدهکار" : "تسویه"}
               </StatusBadge>
@@ -96,10 +95,10 @@ export function StudentsListItem({
               stripes={belt.stripeCount}
               className="size-auto w-12"
             />
-            <span className="text-[12px] leading-none font-semibold text-ink-muted">{belt.label}</span>
+            <span className="type-caption font-bold text-ink-muted">{belt.label}</span>
           </span>
         ) : (
-          <span className="flex w-14 shrink-0 items-center justify-center text-center text-[12px] leading-4 font-bold text-ink-subtle">
+          <span className="flex w-14 shrink-0 items-center justify-center text-center type-caption font-bold text-ink-subtle">
             بدون کمربند
           </span>
         )}

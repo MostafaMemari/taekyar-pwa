@@ -10,7 +10,6 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -19,9 +18,10 @@ import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { StatusBadge } from "@/features/coach/components/status-badge";
+import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useSession, useSessionStudentsFeed } from "@/features/coach/hooks/use-sessions";
-import type { ClassSessionRecord } from "@/features/coach/lib/session-api";
+import type { ClassSessionRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
@@ -68,7 +68,6 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const [removeTarget, setRemoveTarget] = useState<{ studentId: string; name: string } | null>(null);
   const removeStudent = useRemoveSessionStudent(session.id);
   const clubName = session.club?.name ?? "باشگاه حذف شده";
-  // An inactive class (or one in an inactive club) records nothing.
   const sessionOperable = session.isActive && (session.club?.isActive ?? true);
   const members = (session.students ?? []).map((membership) => ({
     studentId: membership.studentId,
@@ -84,7 +83,6 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
     rosterFilter === "all" ? true : rosterFilter === "active" ? member.clubActive : !member.clubActive,
   );
 
-  // Filtered views must not hide rows that sit on unloaded pages, so the feed drains to the end.
   useEffect(() => {
     if (rosterFilter !== "all" && studentsFeed.hasMore && !studentsFeed.isValidating) void studentsFeed.setSize(studentsFeed.size + 1);
   }, [rosterFilter, studentsFeed.hasMore, studentsFeed.isValidating, studentsFeed.size, studentsFeed.setSize]);
@@ -116,7 +114,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
             variant="ghost"
             size="icon"
             aria-label="عملیات بیشتر"
-            className="size-11 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className="size-11 band-control text-white"
             onClick={() => setMenuOpen(true)}
           >
             <EllipsisVertical aria-hidden="true" />
@@ -128,7 +126,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         <div className="grid grid-cols-2 gap-3">
           <Button
             variant="brand"
-            className="h-11 rounded-xl text-[12px] font-semibold"
+            className="h-11 rounded-(--ui-control-radius) type-caption font-bold"
             render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
             nativeButton={false}
             disabled={!sessionOperable}
@@ -138,7 +136,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
           </Button>
           <Button
             variant="outline"
-            className="h-11 rounded-xl text-[12px] font-semibold"
+            className="h-11 rounded-(--ui-control-radius) type-caption font-bold"
             render={<Link href={`/coach/sessions/${session.id}/report`} />}
             nativeButton={false}
           >
@@ -148,7 +146,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         </div>
 
         {!sessionOperable ? (
-          <p className="rounded-xl bg-muted/60 p-3 text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 type-body text-ink-subtle">
             این کلاس غیرفعال است و امکان ثبت حضور و غیاب یا افزودن هنرجو وجود ندارد
           </p>
         ) : null}
@@ -165,7 +163,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-8 rounded-lg px-2.5 text-[12px] font-bold"
+                  className="h-8 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
                   onClick={() => setAddOpen(true)}
                   disabled={!sessionOperable}
                 >
@@ -184,32 +182,21 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
             />
           ) : (
             <>
-              <ToggleGroup
-                aria-label="فیلتر هنرجویان کلاس"
-                value={[rosterFilter]}
-                onValueChange={(next) => {
-                  const selected = next[0];
-                  if (selected) setRosterFilter(selected as "active" | "inactive" | "all");
-                }}
-                variant="segmented"
-                spacing={1}
-                className="w-full rounded-full bg-muted p-1"
-              >
-                {[
-                  { value: "active", label: "فعال" },
-                  { value: "inactive", label: "غیرفعال" },
-                  { value: "all", label: "همه" },
-                ].map((option) => (
-                  <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-full text-[12px] font-bold">
-                    {option.label}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
+              <StatusFilterChips
+                label="فیلتر هنرجویان کلاس"
+                value={rosterFilter}
+                onChange={(next) => setRosterFilter(next as "active" | "inactive" | "all")}
+                options={[
+                  { value: "active", label: "فعال", count: activeCount },
+                  { value: "inactive", label: "غیرفعال", count: inactiveCount },
+                  { value: "all", label: "همه", count: members.length },
+                ]}
+              />
 
               {studentsFeed.isLoading && studentsFeed.members.length === 0 ? (
                 <Card className="mt-3 gap-0 px-4 py-1">
                   {[0, 1, 2].map((index) => (
-                    <Skeleton key={index} className="h-14 my-1 rounded-xl" />
+                    <Skeleton key={index} className="h-14 my-1 rounded-[var(--ui-control-radius)]" />
                   ))}
                 </Card>
               ) : visibleStudents.length === 0 ? (
@@ -240,7 +227,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                     <Button
                       type="button"
                       variant="outline"
-                      className="mt-3 h-11 w-full rounded-xl text-[12px] font-bold"
+                      className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
                       disabled={studentsFeed.isValidating}
                       onClick={() => void studentsFeed.setSize(studentsFeed.size + 1)}
                     >
@@ -275,18 +262,16 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         title="حذف از کلاس"
         description={removeTarget?.name ?? ""}
       >
-        <p className="rounded-xl bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
 
-        {removeStudent.error ? (
-          <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(removeStudent.error)}</p>
-        ) : null}
+        {removeStudent.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeStudent.error)}</p> : null}
 
         <SheetActions onSecondary={() => setRemoveTarget(null)} secondaryDisabled={removeStudent.isMutating}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-xl text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void applyRemove()}
             loading={removeStudent.isMutating}
           >

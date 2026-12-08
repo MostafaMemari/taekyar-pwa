@@ -11,8 +11,6 @@ function findOfflineHtml() {
   const legacyPath = join(SERVER_DIR, "app", OFFLINE_HTML);
   if (existsSync(legacyPath)) return legacyPath;
 
-  // With a deployment adapter (Vercel sets NEXT_ADAPTER_PATH), Next 16 writes
-  // prerendered pages under .next/server/route-cache instead of .next/server/app.
   const match = readdirSync(SERVER_DIR, { recursive: true, encoding: "utf8" }).find((file) => file.endsWith(OFFLINE_HTML));
   if (!match) throw new Error(`Prerendered ${OFFLINE_HTML} was not found under ${SERVER_DIR}`);
   return join(SERVER_DIR, match);

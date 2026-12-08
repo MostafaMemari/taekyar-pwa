@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ClubRecord } from "@/features/coach/lib/club-api";
+import type { ClubRecord } from "@/features/coach/types";
 
 export const clubFormSchema = z.object({
   name: z.string().trim().min(2, "نام باشگاه باید حداقل ۲ حرف باشد").max(80, "نام باشگاه بیش از حد طولانی است"),

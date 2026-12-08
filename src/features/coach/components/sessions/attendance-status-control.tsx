@@ -1,7 +1,8 @@
 "use client";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { ATTENDANCE_META, type AttendanceStatus } from "@/features/coach/lib/coach-data";
+import { ATTENDANCE_META } from "@/features/coach/lib/coach-data";
+import type { AttendanceStatus } from "@/features/coach/types";
 import { cn } from "@/lib/utils";
 
 const STATUS_VALUES: AttendanceStatus[] = ["PRESENT", "LATE", "ABSENT", "EXCUSED"];
@@ -31,14 +32,14 @@ export function AttendanceStatusControl({
         if (selected) onChange(selected);
       }}
       spacing={1}
-      className="mt-3 flex w-full rounded-xl bg-muted p-1"
+      className="mt-3 flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1"
     >
       {STATUS_VALUES.map((status) => (
         <ToggleGroupItem
           key={status}
           value={status}
           className={cn(
-            "h-9 min-w-0 flex-1 rounded-lg text-[12px] font-semibold text-ink-muted transition active:scale-[0.97]",
+            "h-9 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold text-ink-muted transition active:scale-[0.97]",
             ACTIVE_CLASS[status],
           )}
         >

@@ -1,23 +1,5 @@
 import { authRequest, authRequestWithMeta } from "@/features/auth/api";
-import type { Gender } from "@/features/coach/lib/coach-data";
-import type { FeeMonth } from "@/features/coach/lib/fee-api";
-
-export type ClubRecord = {
-  id: string;
-  coachId: string;
-  name: string;
-  gender: Gender;
-  imageKey: string | null;
-  address: string | null;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type ClubInput = {
-  name: string;
-  address: string | null;
-};
+import type { ClubInput, ClubMemberRecord, ClubMembershipRecord, ClubMembersPage, ClubRecord, FeeMonth } from "@/features/coach/types";
 
 type ClubResponse = { club: ClubRecord };
 
@@ -34,19 +16,6 @@ export function fetchClub(id: string): Promise<ClubRecord> {
   return authRequest<ClubRecord>(`club/${id}`);
 }
 
-export type ClubMembershipRecord = {
-  id: string;
-  clubId: string;
-  studentId: string;
-  joinedAt: string;
-  isActive: boolean;
-  removedAt: string | null;
-  updatedAt: string;
-  // First day of the month this membership bills from; null means no billing window at all.
-  billingStart?: string | null;
-  club: ClubRecord;
-};
-
 export function fetchStudentClubs(studentId: string): Promise<ClubMembershipRecord[]> {
   return authRequest<ClubMembershipRecord[]>(`club/by-student/${studentId}`);
 }
@@ -57,7 +26,6 @@ export function fetchClubStudentCount(id: string): Promise<number> {
   );
 }
 
-// shortcut: GET /club returns no member count, so one club costs one extra request; collapse to one call when the backend adds counts.
 export function fetchClubStudentTotals(ids: string[]): Promise<Record<string, number>> {
   return Promise.all(ids.map(async (id) => [id, await fetchClubStudentCount(id)] as const)).then(Object.fromEntries);
 }
@@ -77,15 +45,6 @@ export function addStudentToClub(id: string, studentId: string, billing?: FeeMon
   }).then(() => undefined);
 }
 
-export type ClubMemberRecord = {
-  id: string;
-  studentId: string;
-  joinedAt: string;
-  isActive: boolean;
-  student: { id: string; fullName: string };
-};
-
-// shortcut: one page of 100 members feeds the member panels and pickers; add paging when a club outgrows it.
 export function fetchClubMembers(id: string, search?: string): Promise<ClubMemberRecord[]> {
   const query = new URLSearchParams({ page: "1", take: "100" });
   if (search) query.set("search", search);
@@ -93,9 +52,6 @@ export function fetchClubMembers(id: string, search?: string): Promise<ClubMembe
   return authRequestWithMeta<ClubMemberRecord[]>(`club/${id}/students?${query.toString()}`).then(({ data }) => data);
 }
 
-export type ClubMembersPage = { members: ClubMemberRecord[]; total: number };
-
-// Paged member feed for the club screen; the backend filters by isActive natively.
 export const CLUB_MEMBERS_PAGE_SIZE = 10;
 
 export function fetchClubMembersPage(id: string, page: number, isActive: boolean | undefined): Promise<ClubMembersPage> {
