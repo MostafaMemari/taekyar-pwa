@@ -38,8 +38,8 @@ export function SortStudentsSheet({
                 <option.icon className="size-5" aria-hidden="true" />
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <b className="block text-[13px] font-extrabold text-ink">{option.label}</b>
-                <span className="text-[12px] font-medium text-ink-subtle">{option.description}</span>
+                <b className="block type-body-strong text-ink-body">{option.label}</b>
+                <span className="type-caption text-ink-subtle">{option.description}</span>
               </span>
               <RadioGroupItem value={option.key} />
             </Label>
@@ -47,7 +47,7 @@ export function SortStudentsSheet({
         </RadioGroup>
 
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-semibold text-ink-muted">جهت مرتب سازی</span>
+          <span className="type-section text-ink-muted">جهت مرتب سازی</span>
           <ToggleGroup
             value={[sortDirection]}
             onValueChange={(next) => onDirectionChange((next[0] ?? "desc") as StudentSortDirection)}
@@ -57,14 +57,14 @@ export function SortStudentsSheet({
             className="w-full"
             aria-label="جهت مرتب سازی"
           >
-            <ToggleGroupItem value="desc" className="h-9 flex-1 rounded-(--ui-control-radius) text-[12px] font-bold">
+            <ToggleGroupItem value="desc" className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold">
               نزولی
             </ToggleGroupItem>
-            <ToggleGroupItem value="asc" className="h-9 flex-1 rounded-(--ui-control-radius) text-[12px] font-bold">
+            <ToggleGroupItem value="asc" className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold">
               صعودی
             </ToggleGroupItem>
           </ToggleGroup>
-          <p className="text-[12px] font-medium leading-5 text-ink-subtle">نزولی: از جدید به قدیم · صعودی: از قدیم به جدید</p>
+          <p className="type-caption leading-5 text-ink-subtle">نزولی: از جدید به قدیم · صعودی: از قدیم به جدید</p>
         </div>
       </div>
     </SheetFrame>

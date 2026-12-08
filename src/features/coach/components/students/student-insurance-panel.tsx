@@ -58,7 +58,7 @@ export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: s
             <Icon className="size-5" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block text-[13px] font-extrabold text-ink">{expiryDate ? `اعتبار تا ${toJalaliDate(expiryDate)}` : "ثبت نشده"}</b>
+            <b className="block type-body-strong text-ink">{expiryDate ? `اعتبار تا ${toJalaliDate(expiryDate)}` : "ثبت نشده"}</b>
           </div>
         </div>
 
@@ -76,14 +76,14 @@ export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: s
           </div>
         ) : null}
 
-        {renewed ? <p className="mt-2 text-[12px] font-bold text-success">بیمه ثبت و تا یک سال آینده معتبر شد</p> : null}
+        {renewed ? <p className="mt-2 type-caption font-bold text-success">بیمه ثبت و تا یک سال آینده معتبر شد</p> : null}
 
         {expiryDate ? (
           <div className="mt-3 grid grid-cols-2 gap-2">
             <Button
               type="button"
               variant="outline"
-              className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
               onClick={() => {
                 setRenewed(false);
                 setOpen(true);
@@ -94,7 +94,7 @@ export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: s
             <Button
               type="button"
               variant="ghost"
-              className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold text-danger hover:bg-danger-soft/60"
+              className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold text-danger hover:bg-danger-soft/60"
               onClick={() => setDeleteOpen(true)}
             >
               حذف بیمه
@@ -104,7 +104,7 @@ export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: s
           <Button
             type="button"
             variant="outline"
-            className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => {
               setRenewed(false);
               setOpen(true);
@@ -117,14 +117,14 @@ export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: s
         <StudentInsuranceSheet open={open} onOpenChange={setOpen} studentId={studentId} hasInsurance={Boolean(expiryDate)} />
 
         <SheetFrame open={deleteOpen} onOpenChange={setDeleteOpen} title="حذف بیمه ورزشی" description="تایید حذف بیمه هنرجو">
-          <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
             با حذف، بیمه این هنرجو از پرونده برداشته می شود و در آمار و فیلترها بدون بیمه محسوب می شود. این کار قابل بازگشت نیست
           </p>
           <AuthFormError message={remove.error ? apiErrorMessage(remove.error) : ""} />
           <SheetActions onSecondary={() => setDeleteOpen(false)}>
             <Button
               variant="destructive"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={remove.isMutating}
               onClick={() => void confirmRemove()}
             >

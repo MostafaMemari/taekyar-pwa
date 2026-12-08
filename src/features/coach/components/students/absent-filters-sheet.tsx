@@ -13,7 +13,7 @@ import { toPersianDigits } from "@/lib/digits";
 
 function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   return (
-    <h3 className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted">
+    <h3 className="flex items-center gap-1.5 type-section text-ink-muted">
       {icon}
       {children}
     </h3>
@@ -70,7 +70,7 @@ export function AbsentStudentsFiltersSheet({
               <ToggleGroupItem
                 key={item.id || "all"}
                 value={item.id}
-                className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-2.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-2.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
               >
                 {item.name}
               </ToggleGroupItem>
@@ -98,7 +98,7 @@ export function AbsentStudentsFiltersSheet({
                 <ToggleGroupItem
                   key={option.value || "all"}
                   value={option.value}
-                  className="h-9 rounded-[var(--ui-control-radius)] text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-9 rounded-[var(--ui-control-radius)] type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
                 >
                   {option.label}
                 </ToggleGroupItem>
@@ -120,7 +120,7 @@ export function AbsentStudentsFiltersSheet({
         <Button
           type="button"
           variant="brand"
-          className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => onOpenChange(false)}
         >
           {resultCount === undefined ? "نمایش نتایج" : `نمایش ${toPersianDigits(String(resultCount))} هنرجو`}

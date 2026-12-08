@@ -31,7 +31,7 @@ export function StudentBand({
 
       <div className="mt-4 flex items-center gap-3.5">
         <Avatar className="band-avatar size-16 shrink-0">
-          <AvatarFallback className="bg-transparent text-xl font-extrabold text-white">{fullName.slice(0, 1)}</AvatarFallback>
+          <AvatarFallback className="bg-transparent type-heading text-white">{fullName.slice(0, 1)}</AvatarFallback>
         </Avatar>
 
         <div className="min-w-0 flex-1">

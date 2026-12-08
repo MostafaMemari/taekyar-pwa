@@ -159,8 +159,8 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <Card className="mt-4 flex-row items-center gap-3 p-3">
           <PersonAvatar name={profile.fullName} className="size-12" fallbackClassName="text-base" />
           <div className="min-w-0 flex-1">
-            <b className="block truncate text-[14px] font-extrabold text-ink">{profile.fullName}</b>
-            <span className="mt-1 flex flex-wrap items-center gap-2 text-[12px] font-medium text-ink-subtle">
+            <b className="block truncate type-body-strong text-ink">{profile.fullName}</b>
+            <span className="mt-1 flex flex-wrap items-center gap-2 type-caption text-ink-subtle">
               <span>کد ملی {toPersianDigits(profile.nationalCode)}</span>
               <span className="text-ink-subtle" aria-hidden="true">
                 •
@@ -179,7 +179,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
 
         <Card className="mt-3 gap-0 p-4">
           <div className="flex items-center justify-between gap-2">
-            <b className="text-[13px] font-extrabold text-ink">کمربند بعدی</b>
+            <b className="type-body-strong text-ink">کمربند بعدی</b>
             <StatusBadge tone="neutral">
               <Hourglass aria-hidden="true" />
               در انتظار موعد
@@ -197,19 +197,19 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                   className="w-20 shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[15px] font-extrabold text-ink">{nextMeta.label}</p>
-                  <p className="mt-0.5 text-[12px] font-medium leading-5 text-ink-subtle">{beltAssignDescription(nextKey)}</p>
+                  <p className="type-section text-ink">{nextMeta.label}</p>
+                  <p className="mt-0.5 type-caption text-ink-subtle">{beltAssignDescription(nextKey)}</p>
                 </div>
               </div>
 
               {nextDate !== null && target !== null ? (
                 <div className="mt-4 border-t border-[var(--line-2)] pt-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted">
+                    <span className="inline-flex items-center gap-1.5 type-caption font-bold text-ink-muted">
                       <Hourglass className="size-3.5" aria-hidden="true" />
                       زمان تا موعد
                     </span>
-                    <b className="text-[12px] font-bold text-ink">{durationLabel(new Date(), target)} مانده</b>
+                    <b className="type-caption font-bold text-ink">{durationLabel(new Date(), target)} مانده</b>
                   </div>
 
                   <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[var(--line-2)]">
@@ -219,7 +219,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                     />
                   </div>
 
-                  <p className="mt-2 text-[12px] font-medium text-ink-subtle">در دسترس از {toJalaliDate(nextDate)}</p>
+                  <p className="mt-2 type-caption text-ink-subtle">در دسترس از {toJalaliDate(nextDate)}</p>
                 </div>
               ) : null}
             </>
@@ -229,7 +229,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <Button
           type="button"
           variant="outline"
-          className="mt-3 w-full rounded-(--ui-control-radius) text-[12px] font-semibold"
+          className="mt-3 w-full rounded-(--ui-control-radius) type-caption font-bold"
           render={<Link href={`/coach/students/${studentId}`} />}
           nativeButton={false}
         >
@@ -267,8 +267,8 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <Card className="flex-row items-center gap-3 p-3">
           <PersonAvatar name={profile.fullName} className="size-12" fallbackClassName="text-base" />
           <div className="min-w-0 flex-1">
-            <b className="block truncate text-[14px] font-extrabold text-ink">{profile.fullName}</b>
-            <span className="mt-1 flex flex-wrap items-center gap-2 text-[12px] font-medium text-ink-subtle">
+            <b className="block truncate type-body-strong text-ink">{profile.fullName}</b>
+            <span className="mt-1 flex flex-wrap items-center gap-2 type-caption text-ink-subtle">
               <span>کد ملی {toPersianDigits(profile.nationalCode)}</span>
               <span className="text-ink-subtle" aria-hidden="true">
                 •
@@ -286,7 +286,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         </Card>
 
         <FormSection icon={TrendingUp} title="کمربند بعدی" tone="amber">
-          <p className="-mt-2 text-start text-[12px] font-medium leading-5 text-ink-muted">
+          <p className="-mt-2 text-start type-body text-ink-muted">
             کمربند بعدی هنرجو بر اساس کمربند فعلی و رده سنی او تعیین می شود و تنها همین کمربند قابل ثبت است
           </p>
 
@@ -300,14 +300,14 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                 className="size-auto w-24 shrink-0"
               />
               <div className="min-w-0 flex-1 text-start">
-                <b className="block text-[14px] font-extrabold text-ink">{nextMeta.label}</b>
-                <p className="mt-1 text-[12px] font-medium leading-5 text-ink-subtle">{beltAssignDescription(nextKey)}</p>
+                <b className="block type-body-strong text-ink">{nextMeta.label}</b>
+                <p className="mt-1 type-body text-ink-subtle">{beltAssignDescription(nextKey)}</p>
               </div>
             </Card>
           ) : (
             <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
               <Info className="text-info" aria-hidden="true" />
-              <AlertDescription className="text-[12px] leading-5 text-ink-muted">
+              <AlertDescription className="type-body text-ink-muted">
                 {current
                   ? "این هنرجو در بالاترین کمربند ممکن است و کمربند بعدی برای او تعریف نشده است"
                   : "برای این هنرجو کمربند فعلی ثبت نشده است، بنابراین کمربند بعدی قابل تعیین نیست"}
@@ -339,7 +339,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
               ) : upcomingExam ? (
                 <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
                   <Info className="text-info" aria-hidden="true" />
-                  <AlertDescription className="text-[12px] leading-5 text-ink-muted">
+                  <AlertDescription className="type-body text-ink-muted">
                     آزمون دوره {toPersianDigits(String(upcomingExam.examNumber))} برای این کمربند اعلام شده ولی هنوز برگزار نشده است ·
                     برگزاری {toJalaliDate(upcomingExam.eventDate)}
                   </AlertDescription>
@@ -347,7 +347,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
               ) : (
                 <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
                   <Info className="text-info" aria-hidden="true" />
-                  <AlertDescription className="text-[12px] leading-5 text-ink-muted">
+                  <AlertDescription className="type-body text-ink-muted">
                     هنوز آزمون برگزار شده ای برای این کمربند ثبت نشده است
                   </AlertDescription>
                 </Alert>
@@ -367,7 +367,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
             </AuthField>
           )}
 
-          <Card className="gap-2 bg-muted/50 p-3.5 text-[12px] leading-5 text-ink-muted ring-0">
+          <Card className="gap-2 bg-muted/50 p-3.5 type-body text-ink-muted ring-0">
             <p className="flex items-start gap-1.5">
               <Info className="mt-0.5 size-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
               <span>

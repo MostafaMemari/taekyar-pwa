@@ -109,8 +109,8 @@ export function StudentSportsFields({ control, errors, mode }: FieldsProps) {
         <>
           <div className="flex items-center justify-between gap-3 rounded-(--ui-control-radius) border border-border bg-field p-3.5">
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] font-medium text-ink-subtle">کمربند فعلی</p>
-              <p className="mt-1 text-[13px] font-extrabold text-ink">{belt?.label ?? "ثبت نشده"}</p>
+              <p className="type-caption text-ink-subtle">کمربند فعلی</p>
+              <p className="mt-1 type-body-strong text-ink">{belt?.label ?? "ثبت نشده"}</p>
             </div>
             {belt ? (
               <BeltStrip
@@ -123,7 +123,7 @@ export function StudentSportsFields({ control, errors, mode }: FieldsProps) {
             ) : null}
           </div>
 
-          <p className="text-start text-[12px] font-medium leading-5 text-ink-muted">
+          <p className="text-start type-caption text-ink-muted">
             برای تغییر کمربند از دکمه «اختصاص کمربند» در تب اطلاعات پرونده استفاده کنید. قد و وزن جدید را با «ثبت اندازه گیری» در مشخصات
             هنرجو ثبت کنید
           </p>

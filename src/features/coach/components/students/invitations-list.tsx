@@ -31,10 +31,10 @@ export function InvitationsList() {
       <div className="grid grid-cols-3 gap-2.5">
         {SUMMARY.map((item) => (
           <Card key={item.status} className="items-center gap-1 p-3 text-center">
-            <b className={cn("text-[19px] font-extrabold leading-none tabular-nums", item.tone)}>
+            <b className={cn("type-numeric leading-none tabular-nums", item.tone)}>
               {data ? toPersianDigits(String(invitations.filter((invitation) => invitation.status === item.status).length)) : ""}
             </b>
-            <span className="text-[12px] font-bold text-ink-subtle">{item.label}</span>
+            <span className="type-caption font-bold text-ink-subtle">{item.label}</span>
           </Card>
         ))}
       </div>
@@ -48,9 +48,7 @@ export function InvitationsList() {
           ))}
         </div>
       ) : invitations.length === 0 ? (
-        <Card className="rounded-(--ui-card-radius) px-4 py-6 text-center text-[12px] font-semibold text-ink-muted">
-          هنوز دعوت نامه ای ارسال نکرده اید
-        </Card>
+        <Card className="rounded-(--ui-card-radius) px-4 py-6 text-center type-body text-ink-muted">هنوز دعوت نامه ای ارسال نکرده اید</Card>
       ) : (
         <div className="flex flex-col gap-2.5">
           {invitations.map((invitation) => {
@@ -63,19 +61,19 @@ export function InvitationsList() {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <b className="truncate text-[13px] font-extrabold text-ink">{invitation.student?.fullName ?? "هنرجوی بدون حساب"}</b>
+                    <b className="truncate type-body-strong text-ink-body">{invitation.student?.fullName ?? "هنرجوی بدون حساب"}</b>
                     <StatusBadge tone={meta.tone} className="shrink-0">
                       <Icon aria-hidden="true" />
                       {meta.label}
                     </StatusBadge>
                   </div>
 
-                  <p className="mt-1 flex items-center gap-1.5 text-[12px] text-ink-subtle">
+                  <p className="mt-1 flex items-center gap-1.5 type-caption text-ink-subtle">
                     <IdCard className="size-3 shrink-0" aria-hidden="true" />
                     کد ملی <span dir="ltr">{toPersianDigits(invitation.nationalCode)}</span>
                   </p>
 
-                  <p className="mt-0.5 text-[12px] text-ink-subtle">
+                  <p className="mt-0.5 type-caption text-ink-subtle">
                     ارسال: {toJalaliDate(invitation.createdAt)}
                     {invitation.respondedAt ? ` · پاسخ: ${toJalaliDate(invitation.respondedAt)}` : null}
                   </p>
@@ -88,7 +86,7 @@ export function InvitationsList() {
 
       <Button
         variant="outline"
-        className="mt-2 h-12 w-full rounded-(--ui-control-radius) border-dashed text-[12px] font-semibold text-ink-muted"
+        className="mt-2 h-12 w-full rounded-(--ui-control-radius) border-dashed type-caption font-bold text-ink-muted"
         render={<Link href="/coach/students/invite" />}
         nativeButton={false}
       >
@@ -96,7 +94,7 @@ export function InvitationsList() {
         دعوت نامه جدید
       </Button>
 
-      <p className="text-center text-[12px] font-medium leading-5 text-ink-subtle">
+      <p className="text-center type-caption leading-5 text-ink-subtle">
         برای دعوت مجدد هنرجویی که دعوت نامه اش رد شده، همان کد ملی را دوباره ثبت کنید
       </p>
     </div>

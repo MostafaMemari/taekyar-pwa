@@ -44,9 +44,7 @@ export function StudentFeePanel({
     return (
       <section>
         <SectionHeading title="شهریه" />
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
-          هنرجو عضو هیچ باشگاهی نیست
-        </p>
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">هنرجو عضو هیچ باشگاهی نیست</p>
       </section>
     );
   }
@@ -86,7 +84,7 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
         <Skeleton className="h-24 rounded-[var(--ui-card-radius)]" />
       ) : periods.length === 0 ? (
         <Card className="gap-0 px-4 py-1">
-          <p className="py-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">شهریه ای برای این باشگاه ثبت نشده است</p>
+          <p className="py-3 text-center type-body text-ink-subtle">شهریه ای برای این باشگاه ثبت نشده است</p>
         </Card>
       ) : (
         <Card className="gap-0 px-4 py-1">
@@ -104,13 +102,13 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
                 {index > 0 ? <Separator /> : null}
                 <div className="flex items-center gap-3 py-2.5">
                   <span className="min-w-0 flex-1">
-                    <b className="flex items-center gap-1.5 truncate text-[12px] font-semibold text-ink-body">
+                    <b className="flex items-center gap-1.5 truncate type-body-strong text-ink-body">
                       <span className="truncate">{feeMonthLabel(feeMonthOfDate(period.periodStart))}</span>
-                      <StatusBadge tone={meta.tone} className="shrink-0 px-1.5 py-[3px] text-[11px]">
+                      <StatusBadge tone={meta.tone} className="shrink-0 px-1.5 py-[3px]">
                         {meta.label}
                       </StatusBadge>
                     </b>
-                    <span className="mt-0.5 block truncate text-[12px] font-medium tabular-nums text-ink-subtle">
+                    <span className="mt-0.5 block truncate type-caption tabular-nums text-ink-subtle">
                       {period.expectedAmount !== null
                         ? `شهریه ماهانه: ${formatMoney(period.expectedAmount)} · پرداخت شده: ${formatMoney(period.paidAmount)}`
                         : `پرداخت شده: ${formatMoney(period.paidAmount)}`}
@@ -121,7 +119,7 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-8 shrink-0 rounded-(--ui-control-radius) px-2.5 text-[11px] font-bold"
+                      className="h-8 shrink-0 rounded-(--ui-control-radius) px-2.5 type-micro"
                       loading={settlement.isMutating}
                       onClick={() => void changeSettlement(period, !manualSettled)}
                     >
@@ -136,12 +134,12 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
           <Separator />
 
           <div className="flex items-center justify-between gap-3 py-2.5">
-            <b className="text-[12px] font-extrabold text-ink-body">پرداخت ها</b>
+            <b className="type-caption font-bold text-ink-body">پرداخت ها</b>
             {payments.length > 0 ? <StatusBadge>{toPersianDigits(String(payments.length))} پرداخت</StatusBadge> : null}
           </div>
 
           {payments.length === 0 ? (
-            <p className="pb-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">پرداختی ثبت نشده است</p>
+            <p className="pb-3 text-center type-body text-ink-subtle">پرداختی ثبت نشده است</p>
           ) : (
             payments.map((payment, index) => {
               const voided = payment.status === "CONFIRMED" ? null : FEE_PAYMENT_VOID_META[payment.status];
@@ -152,21 +150,21 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
                   {index > 0 ? <Separator /> : null}
                   <div className={cn("flex items-center gap-3 py-2.5", voided && "opacity-55")}>
                     <span className="min-w-0 flex-1">
-                      <b className="flex items-center gap-1.5 truncate text-[12px] font-semibold text-ink-body">
+                      <b className="flex items-center gap-1.5 truncate type-body-strong text-ink-body">
                         <span className="truncate">{feeMonthLabel(feeMonthOfDate(payment.period.periodStart))}</span>
                         {voided ? (
-                          <StatusBadge tone={voided.tone} className="shrink-0 px-1.5 py-[3px] text-[11px]">
+                          <StatusBadge tone={voided.tone} className="shrink-0 px-1.5 py-[3px]">
                             {voided.label}
                           </StatusBadge>
                         ) : null}
                       </b>
-                      <span className="mt-0.5 block truncate text-[12px] font-medium tabular-nums text-ink-subtle">
+                      <span className="mt-0.5 block truncate type-caption tabular-nums text-ink-subtle">
                         {toJalaliDateTime(payment.paidAt)}
                         {payment.note ? ` · ${payment.note}` : ""}
                         {reason ? ` · ${reason}` : ""}
                       </span>
                     </span>
-                    <b className="shrink-0 text-[12px] font-extrabold tabular-nums text-ink-body">{formatMoney(payment.amount)}</b>
+                    <b className="shrink-0 type-caption font-bold tabular-nums text-ink-body">{formatMoney(payment.amount)}</b>
                   </div>
                 </Fragment>
               );

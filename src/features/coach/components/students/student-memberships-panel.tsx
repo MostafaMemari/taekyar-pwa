@@ -65,8 +65,8 @@ function MembershipCard({
           <Landmark className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-bold text-ink">{membership.club.name}</p>
-          <p className="mt-0.5 truncate text-[12px] text-ink-subtle">
+          <p className="truncate type-body-strong text-ink">{membership.club.name}</p>
+          <p className="mt-0.5 truncate type-caption text-ink-subtle">
             {membership.isActive
               ? `عضویت از ${toJalaliMonth(membership.joinedAt)}`
               : `عضویت از ${toJalaliMonth(membership.joinedAt)} · خروج ${toJalaliMonth(membership.removedAt ?? membership.joinedAt)}`}
@@ -83,19 +83,19 @@ function MembershipCard({
         </div>
       ) : clubClasses.length > 0 ? (
         <div className="mt-3 border-t border-[var(--line-2)] pt-3">
-          <span className="text-[11px] font-bold text-ink-subtle">کلاس ها</span>
+          <span className="type-micro text-ink-subtle">کلاس ها</span>
           <div className="mt-2 flex flex-col gap-2">
             {clubClasses.map((session) => (
               <div key={session.id} className="flex items-center gap-2.5 rounded-[var(--ui-control-radius)] bg-muted/50 px-3 py-2">
                 <span className="min-w-0 flex-1">
-                  <b className="block truncate text-[12px] font-bold text-ink">{session.name}</b>
-                  <span className="mt-0.5 block truncate text-[11px] font-medium text-ink-muted">
+                  <b className="block truncate type-caption font-bold text-ink">{session.name}</b>
+                  <span className="mt-0.5 block truncate type-micro text-ink-muted">
                     {weekDayLabels(session.weekDays).join(" · ")} · <SessionTime start={session.startTime} end={session.endTime} />
                   </span>
                 </span>
                 <button
                   type="button"
-                  className="shrink-0 text-[11px] font-bold text-danger transition-colors hover:text-danger/80"
+                  className="shrink-0 type-micro text-danger transition-colors hover:text-danger/80"
                   onClick={() => onRemoveSession(session)}
                 >
                   حذف
@@ -105,7 +105,7 @@ function MembershipCard({
           </div>
         </div>
       ) : (
-        <p className="mt-3 border-t border-[var(--line-2)] pt-3 text-[12px] font-medium leading-5 text-ink-subtle">
+        <p className="mt-3 border-t border-[var(--line-2)] pt-3 type-caption text-ink-subtle">
           این هنرجو در هیچ کلاسی از این باشگاه ثبت نشده است
         </p>
       )}
@@ -116,7 +116,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="outline"
-              className="h-10 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold"
               onClick={onEnroll}
             >
               ثبت نام در کلاس
@@ -124,7 +124,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="ghost"
-              className="h-10 w-full rounded-(--ui-control-radius) text-[12px] font-bold text-danger hover:bg-danger-soft/60"
+              className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold text-danger hover:bg-danger-soft/60"
               onClick={onRemoveClub}
             >
               حذف از باشگاه
@@ -132,7 +132,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="outline"
-              className="col-span-2 h-10 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="col-span-2 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold"
               onClick={onBillingEdit}
             >
               اصلاح ماه شروع محاسبه شهریه
@@ -142,7 +142,7 @@ function MembershipCard({
           <Button
             type="button"
             variant="outline"
-            className="col-span-2 h-10 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="col-span-2 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold"
             disabled={statusMutating}
             onClick={onReactivate}
           >
@@ -319,21 +319,21 @@ export function StudentMembershipsPanel({
   return (
     <div className="flex flex-col gap-4">
       {memberships.length === 0 ? (
-        <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
           این هنرجو هنوز در باشگاهی ثبت نشده است
         </p>
       ) : null}
 
       {activeMemberships.length > 0 ? (
         <section className="flex flex-col gap-2.5">
-          <span className="text-[11px] font-bold text-ink-subtle">عضویت های فعال</span>
+          <span className="type-micro text-ink-subtle">عضویت های فعال</span>
           {activeMemberships.map(renderMembership)}
         </section>
       ) : null}
 
       {pastMemberships.length > 0 ? (
         <section className="flex flex-col gap-2.5">
-          <span className="text-[11px] font-bold text-ink-subtle">سوابق عضویت</span>
+          <span className="type-micro text-ink-subtle">سوابق عضویت</span>
           {pastMemberships.map(renderMembership)}
         </section>
       ) : null}
@@ -341,7 +341,7 @@ export function StudentMembershipsPanel({
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-semibold"
+        className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
         onClick={() => setAddOpen(true)}
       >
         افزودن به باشگاه
@@ -383,7 +383,7 @@ export function StudentMembershipsPanel({
                 loading={rates === undefined}
                 hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
               />
-              <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
                 {rateWindow
                   ? `عضویت ${addClubTarget.name} از ماه انتخاب شده در محاسبات شهریه لحاظ می شود؛ ماه های قبل از آن بدهی نیستند`
                   : "شهریه این باشگاه تعیین نشده است؛ عضویت ثبت می شود اما شروع محاسبه شهریه ندارد"}
@@ -392,7 +392,7 @@ export function StudentMembershipsPanel({
               <Button
                 type="button"
                 variant="brand"
-                className="h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+                className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
                 loading={joinClub.isMutating}
                 onClick={() => void joinClubNow(addClubTarget.id)}
               >
@@ -400,7 +400,7 @@ export function StudentMembershipsPanel({
               </Button>
             </div>
           ) : joinableClubs.length === 0 ? (
-            <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+            <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
               باشگاه فعالی برای افزودن وجود ندارد
             </p>
           ) : (
@@ -418,7 +418,7 @@ export function StudentMembershipsPanel({
                   <span className="grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) bg-info-soft text-info">
                     <Landmark className="size-4" aria-hidden="true" />
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[13px] font-extrabold text-ink-body">{club.name}</span>
+                  <span className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{club.name}</span>
                   <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
                 </button>
               ))}
@@ -460,14 +460,14 @@ export function StudentMembershipsPanel({
       </SheetFrame>
 
       <SheetFrame open={removeSessionOpen} onOpenChange={setRemoveSessionOpen} title="حذف از کلاس" description={removeSession?.name ?? ""}>
-        <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
         <AuthFormError message={leaveSession.error ? apiErrorMessage(leaveSession.error) : ""} />
         <SheetActions onSecondary={() => setRemoveSessionOpen(false)}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             loading={leaveSession.isMutating}
             onClick={() => void removeSessionNow()}
           >
@@ -487,7 +487,7 @@ export function StudentMembershipsPanel({
         description={monthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : (reactivateTarget?.club.name ?? "")}
       >
         <div className={monthOpen ? "hidden" : ""}>
-          <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
             بازگشت، یک دوره عضویت تازه است؛ ماه های فاصله تا امروز بدهی محسوب نمی شوند و سوابق مالی دوره قبل باقی می ماند
           </p>
           <BillingMonthSelect
@@ -503,7 +503,7 @@ export function StudentMembershipsPanel({
           <SheetActions onSecondary={() => setReactivateTarget(null)} secondaryDisabled={setMemberStatus.isMutating}>
             <Button
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={setMemberStatus.isMutating}
               onClick={() => void reactivateNow()}
             >
@@ -552,7 +552,7 @@ export function StudentMembershipsPanel({
           <SheetActions onSecondary={() => setBillingEditTarget(null)} secondaryDisabled={setBillingStart.isMutating}>
             <Button
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               disabled={!billingChoice || !rateWindow}
               loading={setBillingStart.isMutating}
               onClick={() => void billingEditNow()}
@@ -582,7 +582,7 @@ export function StudentMembershipsPanel({
         title="حذف از باشگاه"
         description={removeClubTarget?.club.name ?? ""}
       >
-        <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           با حذف، ثبت نام های این هنرجو در کلاس های این باشگاه هم پاک می شود. اگر سابقه شهریه یا حضور و غیاب در این باشگاه داشته باشد، عضویت
           حذف نمی شود و فقط می توان آن را غیرفعال کرد
         </p>
@@ -591,7 +591,7 @@ export function StudentMembershipsPanel({
           {removeClubBlocked ? (
             <Button
               variant="destructive"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={setMemberStatus.isMutating}
               onClick={() => void deactivateNow()}
             >
@@ -600,7 +600,7 @@ export function StudentMembershipsPanel({
           ) : (
             <Button
               variant="destructive"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={removeClub.isMutating}
               onClick={() => void removeClubNow()}
             >

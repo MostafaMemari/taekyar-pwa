@@ -59,7 +59,7 @@ export function StudentDetailActions({
               {index > 0 ? <Separator /> : null}
               <Button
                 variant="ghost"
-                className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-[12px] font-semibold text-ink-body hover:bg-muted/50"
+                className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 type-body-strong text-ink-body hover:bg-muted/50"
                 render={<Link href={action.href(studentId)} />}
                 nativeButton={false}
               >
@@ -78,11 +78,14 @@ export function StudentDetailActions({
             <Trash2 className="size-4" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
-            <b className="block text-[13px] font-extrabold text-destructive">حذف پروفایل</b>
-            <p className="mt-1 text-[12px] leading-5 text-ink-muted">
-              با حذف پروفایل، تمام سابقه حضور و غیاب و کمربند این هنرجو نیز حذف می شود
-            </p>
-            <Button variant="destructive" size="sm" className="mt-3 rounded-(--ui-control-radius) text-[12px] font-semibold" onClick={openDelete}>
+            <b className="block type-body-strong text-destructive">حذف پروفایل</b>
+            <p className="mt-1 type-body text-ink-muted">با حذف پروفایل، تمام سابقه حضور و غیاب و کمربند این هنرجو نیز حذف می شود</p>
+            <Button
+              variant="destructive"
+              size="sm"
+              className="mt-3 rounded-(--ui-control-radius) type-caption font-bold"
+              onClick={openDelete}
+            >
               حذف پروفایل
             </Button>
           </div>
@@ -106,14 +109,14 @@ export function StudentDetailActions({
       </SheetFrame>
 
       <SheetFrame open={deleteOpen} onOpenChange={setDeleteOpen} title="حذف پروفایل" description="تایید حذف پروفایل هنرجو">
-        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+        <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           با حذف پروفایل {fullName}، تمام سابقه حضور و غیاب و کمربند او نیز حذف می شود. این کار قابل بازگشت نیست
         </p>
         <AuthFormError message={remove.error ? apiErrorMessage(remove.error) : ""} />
         <SheetActions onSecondary={() => setDeleteOpen(false)}>
           <Button
             variant="destructive"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             loading={remove.isMutating}
             onClick={() => void confirmDelete()}
           >

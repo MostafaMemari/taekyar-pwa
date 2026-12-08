@@ -25,7 +25,7 @@ export function StudentPhotoFields({ control, mode, photo }: FieldsProps) {
         pending={photo?.pending}
         onSelectFile={photo?.onSelectFile}
       />
-      {photo?.error ? <p className="text-[12px] font-bold leading-5 text-danger">{photo.error}</p> : null}
+      {photo?.error ? <p className="type-caption font-bold text-danger">{photo.error}</p> : null}
 
       {mode === "edit" ? (
         <AuthField

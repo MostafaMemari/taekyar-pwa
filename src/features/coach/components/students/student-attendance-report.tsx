@@ -133,7 +133,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
             <ToggleGroupItem
               key={option.value}
               value={option.value}
-              className="h-8 rounded-(--ui-badge-radius) px-3.5 text-[12px] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+              className="h-8 rounded-(--ui-badge-radius) px-3.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
             >
               {option.label}
             </ToggleGroupItem>
@@ -144,7 +144,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
           <div className="flex flex-col gap-2.5">
             {groups.map((group) => (
               <section key={group.month}>
-                <h2 className="mb-2 mt-1 text-[12px] font-semibold text-ink-muted">{group.month}</h2>
+                <h2 className="mb-2 mt-1 type-caption font-bold text-ink-muted">{group.month}</h2>
                 <div className="flex flex-col gap-2.5">
                   {group.records.map((record) => (
                     <StudentAttendanceRecordCard
@@ -165,7 +165,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
               <Button
                 type="button"
                 variant="outline"
-                className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+                className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
                 disabled={feed.isValidating}
                 onClick={() => void feed.setSize(feed.size + 1)}
               >
@@ -179,8 +179,8 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
               <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <CalendarCheck2 aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle className="text-[14px] font-extrabold text-ink">رکوردی با این وضعیت یافت نشد</EmptyTitle>
-              <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">وضعیت دیگری را انتخاب کنید</EmptyDescription>
+              <EmptyTitle className="text-ink">رکوردی با این وضعیت یافت نشد</EmptyTitle>
+              <EmptyDescription className="text-ink-subtle">وضعیت دیگری را انتخاب کنید</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}

@@ -97,7 +97,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
             ).map((series) => (
               <span
                 key={series.label}
-                className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 text-[11px] font-bold text-ink"
+                className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 type-micro text-ink"
               >
                 <span className="size-2 rounded-full" style={{ background: series.color }} aria-hidden="true" />
                 {series.label}
@@ -116,7 +116,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
         ) : null}
 
         {metrics.error ? (
-          <p className="mt-2 text-[12px] font-bold leading-5 text-danger">{apiErrorMessage(metrics.error)}</p>
+          <p className="mt-2 type-caption font-bold text-danger">{apiErrorMessage(metrics.error)}</p>
         ) : !records ? (
           <output
             className={latest ? "mt-3 flex flex-col gap-2" : "flex flex-col gap-2"}
@@ -220,21 +220,19 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
             </AreaChart>
           </ChartContainer>
         ) : latest ? (
-          <p className="mt-2 text-[12px] font-medium leading-5 text-ink-subtle">
-            با ثبت اندازه گیری های بعدی، روند قد و وزن اینجا رسم می شود
-          </p>
+          <p className="mt-2 type-caption text-ink-subtle">با ثبت اندازه گیری های بعدی، روند قد و وزن اینجا رسم می شود</p>
         ) : (
-          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center text-[12px] font-semibold leading-5 text-ink-subtle">
+          <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 text-center type-body text-ink-subtle">
             هنوز اندازه گیری ای برای این هنرجو ثبت نشده است
           </p>
         )}
 
-        {saved ? <p className="mt-2 text-[12px] font-bold text-success">اندازه گیری جدید ثبت شد</p> : null}
+        {saved ? <p className="mt-2 type-caption font-bold text-success">اندازه گیری جدید ثبت شد</p> : null}
 
         <Button
           type="button"
           variant="outline"
-          className="mt-3 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+          className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
           onClick={openForm}
         >
           ثبت اندازه گیری
@@ -286,7 +284,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
         <SheetActions onSecondary={() => setOpen(false)}>
           <Button
             variant="brand"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             loading={add.isMutating}
             onClick={() => void submit()}
           >

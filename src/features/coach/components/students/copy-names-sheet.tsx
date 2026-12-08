@@ -74,7 +74,7 @@ export function CopyNamesSheet({
             type="button"
             variant={limit === option ? "brand" : "outline"}
             size="sm"
-            className="h-9 rounded-(--ui-control-radius) px-3.5 text-[12px] font-bold"
+            className="h-9 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
             onClick={() => setLimit(option)}
           >
             {option === null ? "همه" : toPersianDigits(String(option))}
@@ -84,7 +84,7 @@ export function CopyNamesSheet({
           type="button"
           variant={withCharge ? "brand" : "outline"}
           size="sm"
-          className="h-9 gap-1.5 rounded-(--ui-control-radius) px-3.5 text-[12px] font-bold"
+          className="h-9 gap-1.5 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
           onClick={() => setWithCharge((current) => !current)}
           aria-pressed={withCharge}
         >
@@ -94,7 +94,7 @@ export function CopyNamesSheet({
       </div>
 
       {students.error ? (
-        <p className="text-[12px] font-bold leading-5 text-danger">
+        <p className="type-caption font-bold leading-5 text-danger">
           {students.error instanceof Error ? students.error.message : "خواندن فهرست انجام نشد"}
         </p>
       ) : students.isLoading && !students.data ? (
@@ -105,18 +105,18 @@ export function CopyNamesSheet({
         </div>
       ) : (
         <div className="max-h-44 overflow-y-auto no-scrollbar">
-          <pre className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 font-sans text-start text-[12px] leading-5 whitespace-pre-wrap text-ink-body">
+          <pre className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 font-sans text-start type-caption leading-5 whitespace-pre-wrap text-ink-body">
             {text}
           </pre>
         </div>
       )}
 
-      {copyError ? <p className="text-[12px] font-bold leading-5 text-danger">کپی انجام نشد. دسترسی کلیپ بورد را بررسی کن</p> : null}
+      {copyError ? <p className="type-caption font-bold leading-5 text-danger">کپی انجام نشد. دسترسی کلیپ بورد را بررسی کن</p> : null}
 
       <Button
         type="button"
         variant="brand"
-        className="h-11 w-full rounded-(--ui-control-radius) text-[13px] font-extrabold"
+        className="h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
         onClick={() => void copy()}
         disabled={students.isLoading || !students.data || copied}
       >

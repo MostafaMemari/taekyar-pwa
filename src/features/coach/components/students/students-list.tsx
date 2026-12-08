@@ -35,10 +35,8 @@ export function StudentsList({
           <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
             {hasFilters ? <SearchX aria-hidden="true" /> : <Users aria-hidden="true" />}
           </EmptyMedia>
-          <EmptyTitle className="text-[14px] font-extrabold text-ink">
-            {hasFilters ? "هنرجویی با این فیلترها پیدا نشد" : "هنوز هنرجویی ثبت نشده"}
-          </EmptyTitle>
-          <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
+          <EmptyTitle className="text-ink">{hasFilters ? "هنرجویی با این فیلترها پیدا نشد" : "هنوز هنرجویی ثبت نشده"}</EmptyTitle>
+          <EmptyDescription className="text-ink-subtle">
             {hasFilters ? "ترکیب فیلترها یا عبارت جستجو را تغییر دهید" : "اولین هنرجو را با فرم ثبت نام یا ارسال دعوت نامه اضافه کنید"}
           </EmptyDescription>
         </EmptyHeader>

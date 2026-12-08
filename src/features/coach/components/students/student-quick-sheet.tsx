@@ -41,12 +41,12 @@ const VIEW_META: Record<Exclude<QuickView, "info">, { title: string; description
 
 function Stat({ label, chip, className, children }: { label: string; chip?: ReactNode; className?: string; children: ReactNode }) {
   return (
-    <div className={cn("min-w-0 rounded-[var(--ui-control-radius)] bg-muted/40 px-3 py-2", className)}>
-      <span className="flex items-center justify-between gap-1.5">
-        <span className="min-w-0 truncate text-[11px] font-medium text-ink-muted">{label}</span>
-        {chip ? <span className="shrink-0">{chip}</span> : null}
+    <div className={cn("min-w-0 rounded-[var(--ui-control-radius)] bg-muted px-3 py-2", className)}>
+      <span className="flex min-h-5 items-center justify-between gap-1.5">
+        <span className="min-w-0 truncate type-micro font-medium text-ink-muted">{label}</span>
+        {chip ? <span className="flex shrink-0">{chip}</span> : null}
       </span>
-      <span className="mt-1 flex min-h-5 items-center text-[13px] font-bold text-ink">{children}</span>
+      <span className="mt-1 flex min-h-5 items-center type-body-strong text-ink">{children}</span>
     </div>
   );
 }
@@ -225,7 +225,7 @@ export function StudentQuickSheet({
                 label="تاریخ تولد"
                 chip={
                   ageCategory ? (
-                    <StatusBadge tone="neutral" className="h-5 px-2 py-0 text-[10px]">
+                    <StatusBadge tone="neutral" className="h-5 px-2 py-0">
                       {AGE_CATEGORY_LABELS[ageCategory]}
                     </StatusBadge>
                   ) : null
@@ -236,7 +236,7 @@ export function StudentQuickSheet({
               <Stat
                 label="تاریخ بیمه"
                 chip={
-                  <StatusBadge tone={insuranceMeta.tone} className="h-5 px-2 py-0 text-[10px]">
+                  <StatusBadge tone={insuranceMeta.tone} className="h-5 px-2 py-0">
                     {insuranceMeta.shortLabel}
                   </StatusBadge>
                 }
@@ -250,11 +250,11 @@ export function StudentQuickSheet({
                 chip={
                   membershipDue !== null ? (
                     membershipDue === 0 ? (
-                      <StatusBadge tone="success" className="h-5 px-2 py-0 text-[10px]">
+                      <StatusBadge tone="success" className="h-5 px-2 py-0">
                         معتبر
                       </StatusBadge>
                     ) : (
-                      <StatusBadge tone="warning" className="h-5 px-2 py-0 text-[10px]">
+                      <StatusBadge tone="warning" className="h-5 px-2 py-0">
                         {toPersianDigits(String(membershipDue))} سال شارژ
                       </StatusBadge>
                     )
@@ -272,7 +272,7 @@ export function StudentQuickSheet({
             </div>
 
             {belt ? (
-              <div className="chip-surface flex items-center gap-3 px-3 py-2">
+              <div className="flex items-center gap-3 rounded-(--ui-control-radius) bg-muted px-3 py-2">
                 <BeltStrip
                   color={belt.color}
                   bottomColor={belt.bottomColor}
@@ -281,15 +281,15 @@ export function StudentQuickSheet({
                   className="size-auto w-10 shrink-0"
                 />
                 <span className="min-w-0 flex-1">
-                  <b className="block text-[13px] font-extrabold text-ink">{belt.label}</b>
-                  {beltDates ? <span className="mt-0.5 block truncate text-[11px] font-medium text-ink-muted">{beltDates}</span> : null}
+                  <b className="block type-body-strong text-ink-body">{belt.label}</b>
+                  {beltDates ? <span className="mt-0.5 block truncate type-micro font-medium text-ink-muted">{beltDates}</span> : null}
                 </span>
                 {examDue ? (
-                  <StatusBadge tone="danger" className="h-5 shrink-0 px-2 py-0 text-[10px]">
+                  <StatusBadge tone="danger" className="h-5 shrink-0 px-2 py-0">
                     وقت آزمون رسیده
                   </StatusBadge>
                 ) : examSoon ? (
-                  <StatusBadge tone="warning" className="h-5 shrink-0 px-2 py-0 text-[10px]">
+                  <StatusBadge tone="warning" className="h-5 shrink-0 px-2 py-0">
                     نزدیک آزمون
                   </StatusBadge>
                 ) : null}
@@ -298,7 +298,7 @@ export function StudentQuickSheet({
 
             <Button
               variant="brand"
-              className="mt-2 h-11 w-full rounded-(--ui-control-radius) text-[12px]"
+              className="mt-2 h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
               render={<Link href={`/coach/students/${student?.id ?? ""}`} />}
               nativeButton={false}
             >

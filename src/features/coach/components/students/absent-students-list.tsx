@@ -51,7 +51,7 @@ export function AbsentStudentsList() {
           subtitle="غیبت های غیرموجه در ۳۰ روز اخیر"
           chip={
             data ? (
-              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
                 {toPersianDigits(String(visible.length))} هنرجو
               </span>
             ) : null
@@ -68,7 +68,7 @@ export function AbsentStudentsList() {
             >
               <ListFilter aria-hidden="true" />
               {filterCount > 0 ? (
-                <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 text-[12px] font-semibold leading-[18px] text-(--ui-brand-ink) tabular-nums">
+                <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
                   {toPersianDigits(String(filterCount))}
                 </span>
               ) : null}
@@ -93,7 +93,7 @@ export function AbsentStudentsList() {
             <ToggleGroupItem
               key={threshold}
               value={String(threshold)}
-              className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold"
+              className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
             >
               {toPersianDigits(String(threshold))}+
             </ToggleGroupItem>
@@ -112,8 +112,8 @@ export function AbsentStudentsList() {
                   <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                     <CalendarX2 aria-hidden="true" />
                   </EmptyMedia>
-                  <EmptyTitle className="text-[14px] font-extrabold text-ink">در ۳۰ روز اخیر غیبتی با این شرط ثبت نشده</EmptyTitle>
-                  <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">
+                  <EmptyTitle className="text-ink">در ۳۰ روز اخیر غیبتی با این شرط ثبت نشده</EmptyTitle>
+                  <EmptyDescription className="text-ink-subtle">
                     شرط کمتری را انتخاب کنید یا حضور و غیاب جلسه های اخیر را ثبت کنید
                   </EmptyDescription>
                 </EmptyHeader>
@@ -124,8 +124,8 @@ export function AbsentStudentsList() {
                   <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                     <CalendarX2 aria-hidden="true" />
                   </EmptyMedia>
-                  <EmptyTitle className="text-[14px] font-extrabold text-ink">با این فیلترها هنرجویی یافت نشد</EmptyTitle>
-                  <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">فیلتر باشگاه یا شهریه را بردارید</EmptyDescription>
+                  <EmptyTitle className="text-ink">با این فیلترها هنرجویی یافت نشد</EmptyTitle>
+                  <EmptyDescription className="text-ink-subtle">فیلتر باشگاه یا شهریه را بردارید</EmptyDescription>
                 </EmptyHeader>
                 <EmptyContent>
                   <Button
@@ -150,17 +150,17 @@ export function AbsentStudentsList() {
                 <Card className="flex-row items-center gap-3 px-3 py-3">
                   <PersonAvatar name={student.fullName} />
                   <span className="min-w-0 flex-1">
-                    <b className="block truncate text-[13px] font-extrabold text-ink">{student.fullName}</b>
+                    <b className="block truncate type-body-strong text-ink-body">{student.fullName}</b>
                     <span className="mt-1 flex min-w-0 items-center gap-1.5">
                       {student.clubName ? (
-                        <span className="flex min-w-0 items-center gap-1 text-[12px] font-medium text-ink-subtle">
+                        <span className="flex min-w-0 items-center gap-1 type-caption text-ink-subtle">
                           <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
                           <span className="truncate">{student.clubName}</span>
                         </span>
                       ) : null}
                     </span>
                   </span>
-                  <StatusBadge tone="danger" className="shrink-0 px-1.5 py-[3px] text-[12px]">
+                  <StatusBadge tone="danger" className="shrink-0 px-1.5 py-[3px]">
                     {toPersianDigits(String(student.absentCount))} غیبت
                   </StatusBadge>
                   <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />

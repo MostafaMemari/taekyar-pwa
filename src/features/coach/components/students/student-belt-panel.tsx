@@ -30,7 +30,7 @@ export function StudentBeltPanel({
       <section>
         <SectionHeading title="کمربند و ارتقا" />
         <Card className="gap-0 p-4">
-          <p className="text-[12px] leading-5 text-ink-subtle">هنوز کمربندی برای این هنرجو ثبت نشده است</p>
+          <p className="text-ink-subtle">هنوز کمربندی برای این هنرجو ثبت نشده است</p>
         </Card>
       </section>
     );
@@ -84,9 +84,9 @@ export function StudentBeltPanel({
             className="w-24 shrink-0"
           />
           <div className="min-w-0 flex-1">
-            <span className="block text-[12px] font-medium text-ink-muted">کمربند فعلی</span>
-            <p className="mt-0.5 text-[15px] font-extrabold text-ink">{belt.label}</p>
-            <p className="mt-0.5 text-[12px] font-medium text-ink-subtle">دریافت {toJalaliDate(assignment.beltDate)}</p>
+            <span className="block type-caption text-ink-muted">کمربند فعلی</span>
+            <p className="mt-0.5 type-section text-ink">{belt.label}</p>
+            <p className="mt-0.5 type-caption text-ink-subtle">دریافت {toJalaliDate(assignment.beltDate)}</p>
           </div>
         </div>
 
@@ -95,12 +95,10 @@ export function StudentBeltPanel({
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="size-2.5 shrink-0 rounded-full ring-2 ring-ink/10" style={beltDotStyle(nextKey)} aria-hidden="true" />
-                <b className="truncate text-[13px] font-bold text-ink">{nextMeta.label}</b>
-                <span className="shrink-0 text-[12px] font-medium text-ink-subtle">کمربند بعدی</span>
+                <b className="truncate type-body-strong text-ink">{nextMeta.label}</b>
+                <span className="shrink-0 type-caption text-ink-subtle">کمربند بعدی</span>
               </span>
-              <span
-                className={isDue ? "shrink-0 text-[12px] font-semibold text-danger" : "shrink-0 text-[12px] font-semibold text-ink-muted"}
-              >
+              <span className={isDue ? "shrink-0 type-caption font-bold text-danger" : "shrink-0 type-caption font-bold text-ink-muted"}>
                 {target === null ? "بدون موعد" : isDue ? `${durationLabel(target, today)} گذشته` : `${durationLabel(today, target)} مانده`}
               </span>
             </div>
@@ -115,7 +113,7 @@ export function StudentBeltPanel({
               />
             </div>
 
-            <p className="mt-2 text-[12px] font-medium text-ink-subtle">
+            <p className="mt-2 type-caption text-ink-subtle">
               {nextDate === null
                 ? "موعد کمربند بعدی هنوز محاسبه نشده است"
                 : isDue
@@ -125,37 +123,35 @@ export function StudentBeltPanel({
 
             {nextIsFederation && !examsLoading ? (
               <div className="mt-3 border-t border-[var(--line-2)] pt-3">
-                <span className="flex items-center gap-1.5 text-[12px] font-semibold text-ink-muted">
+                <span className="flex items-center gap-1.5 type-caption font-bold text-ink-muted">
                   <Landmark className="size-3.5" aria-hidden="true" />
                   آزمون فدراسیون
                 </span>
                 {federationExam ? (
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="min-w-0 truncate text-[12px] font-medium text-ink-body">
+                    <span className="min-w-0 truncate type-caption text-ink-body">
                       دوره {toPersianDigits(String(federationExam.examNumber))} · برگزاری {toJalaliDate(federationExam.eventDate)}
                     </span>
-                    <b className="shrink-0 text-[12px] font-bold text-accent-ink">
+                    <b className="shrink-0 type-caption font-bold text-accent-ink">
                       {new Date(federationExam.eventDate).getTime() - Date.now() <= DAY_MS
                         ? "امروز"
                         : `${durationLabel(today, new Date(federationExam.eventDate))} مانده`}
                     </b>
                   </div>
                 ) : (
-                  <p className="mt-1.5 text-[12px] font-medium text-ink-subtle">دوره ای بعد از موعد ارتقا برای این کمربند اعلام نشده است</p>
+                  <p className="mt-1.5 type-caption text-ink-subtle">دوره ای بعد از موعد ارتقا برای این کمربند اعلام نشده است</p>
                 )}
               </div>
             ) : null}
           </div>
         ) : (
-          <p className="mt-3 border-t border-[var(--line-2)] pt-3 text-[12px] font-medium text-ink-subtle">
-            این هنرجو بالاترین کمربند را گرفته است
-          </p>
+          <p className="mt-3 border-t border-[var(--line-2)] pt-3 type-caption text-ink-subtle">این هنرجو بالاترین کمربند را گرفته است</p>
         )}
 
         {nextKey !== null && isBeltAssignmentOpen(assignment) ? (
           <Button
             variant="outline"
-            className="mt-4 h-11 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+            className="mt-4 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
             render={<Link href={`/coach/students/${studentId}/belt`} />}
             nativeButton={false}
           >

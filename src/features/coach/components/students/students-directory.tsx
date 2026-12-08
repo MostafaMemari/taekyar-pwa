@@ -115,7 +115,7 @@ export function StudentsDirectory() {
           icon={Users}
           chip={
             stats ? (
-              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
                 {toPersianDigits(String(stats.total))} هنرجو
               </span>
             ) : null
@@ -159,7 +159,7 @@ export function StudentsDirectory() {
               aria-label="جستجوی هنرجو"
               className={cn(
                 "text-start focus:placeholder:text-transparent",
-                searchStuck ? undefined : "text-white placeholder:text-white/60",
+                searchStuck ? "placeholder:text-ink-subtle" : "text-white placeholder:text-white",
               )}
               value={filters.q}
               onChange={(event) => void setFilters({ q: event.target.value })}
@@ -195,7 +195,7 @@ export function StudentsDirectory() {
           >
             <ListFilter aria-hidden="true" />
             {filterCount > 0 ? (
-              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 text-[12px] font-semibold leading-[18px] text-(--ui-brand-ink) tabular-nums">
+              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
                 {toPersianDigits(String(filterCount))}
               </span>
             ) : null}
@@ -244,8 +244,8 @@ export function StudentsDirectory() {
               <Copy className="size-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 text-start">
-              <b className="block truncate text-[13px] font-bold">{copyContext.title}</b>
-              <span className="text-[11px] font-medium text-ink-subtle">فهرست آماده کپی برای اطلاع رسانی</span>
+              <b className="block truncate type-body-strong">{copyContext.title}</b>
+              <span className="type-caption text-ink-subtle">فهرست آماده کپی برای اطلاع رسانی</span>
             </span>
             <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
           </Button>
@@ -341,7 +341,7 @@ export function StudentsDirectory() {
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
           onClick={() => setAddOpen(true)}
         >
           <UserPlus data-icon="inline-start" aria-hidden="true" />

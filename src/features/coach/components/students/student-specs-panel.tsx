@@ -19,8 +19,8 @@ const NOT_SET = "ثبت نشده";
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-h-10 items-center justify-between gap-3 border-b border-[var(--line-2)] px-4 last:border-b-0">
-      <dt className="shrink-0 text-[12px] font-medium text-ink-muted">{label}</dt>
-      <dd className="min-w-0 truncate text-[13px] font-bold text-ink">{children}</dd>
+      <dt className="shrink-0 type-caption text-ink-muted">{label}</dt>
+      <dd className="min-w-0 truncate type-body-strong text-ink">{children}</dd>
     </div>
   );
 }
