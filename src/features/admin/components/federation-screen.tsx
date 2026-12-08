@@ -72,8 +72,8 @@ export function FederationScreen() {
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <b className="block truncate text-[13px] font-extrabold text-ink">{action.title}</b>
-                  <span className="mt-0.5 block truncate text-[12px] font-semibold text-ink-subtle">{action.description}</span>
+                  <b className="block truncate type-body-strong text-ink">{action.title}</b>
+                  <span className="mt-0.5 block truncate type-caption text-ink-subtle">{action.description}</span>
                 </span>
 
                 <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />

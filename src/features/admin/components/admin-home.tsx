@@ -65,7 +65,7 @@ export function AdminHome() {
         <AdminBand
           title="پنل مدیریت"
           icon={ShieldCheck}
-          chip={<span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white">ادمین</span>}
+          chip={<span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white">ادمین</span>}
           action={
             <Button
               type="button"
@@ -97,8 +97,8 @@ export function AdminHome() {
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <b className="block truncate text-[13px] font-extrabold text-ink">{section.title}</b>
-                  <span className="mt-0.5 block truncate text-[12px] font-semibold text-ink-subtle">{section.description}</span>
+                  <b className="block truncate type-body-strong text-ink">{section.title}</b>
+                  <span className="mt-0.5 block truncate type-caption text-ink-subtle">{section.description}</span>
                 </span>
 
                 <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />

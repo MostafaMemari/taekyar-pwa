@@ -44,7 +44,7 @@ export function BeltsScreen() {
           backHref="/admin"
           chip={
             belts ? (
-              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
                 {toPersianDigits(String(belts.length))} کمربند
               </span>
             ) : null
@@ -62,7 +62,7 @@ export function BeltsScreen() {
         ) : error ? (
           <ErrorState title="خواندن کمربندها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : belts && belts.length === 0 ? (
-          <p className="py-10 text-center text-[12px] font-medium text-ink-subtle">هنوز کمربندی ثبت نشده است</p>
+          <p className="py-10 text-center type-caption text-ink-subtle">هنوز کمربندی ثبت نشده است</p>
         ) : (
           belts?.map((belt) => <BeltRow key={belt.id} belt={belt} onSelect={openEdit} />)
         )}
@@ -73,7 +73,7 @@ export function BeltsScreen() {
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
           onClick={openCreate}
         >
           <Plus data-icon="inline-start" aria-hidden="true" />
@@ -97,8 +97,8 @@ function BeltRow({ belt, onSelect }: { belt: BeltRecord; onSelect: (belt: BeltRe
         </span>
 
         <span className="min-w-0 flex-1">
-          <b className="block truncate text-[13px] font-extrabold text-ink">{meta.label}</b>
-          <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-ink-subtle">
+          <b className="block truncate type-body-strong text-ink">{meta.label}</b>
+          <span className="mt-1 flex flex-wrap items-center gap-x-2 type-caption text-ink-subtle">
             <span>سطح {toPersianDigits(String(belt.level))}</span>
             <span aria-hidden="true">·</span>
             <span>{belt.durationMonth ? `${toPersianDigits(String(belt.durationMonth))} ماه` : "بدون بازه"}</span>

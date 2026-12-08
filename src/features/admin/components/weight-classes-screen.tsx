@@ -94,7 +94,7 @@ export function WeightClassesScreen() {
           backHref="/admin"
           chip={
             data ? (
-              <span className="shrink-0 band-control px-2.5 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
                 {toPersianDigits(String(weightClasses.length))} رده
               </span>
             ) : null
@@ -118,7 +118,11 @@ export function WeightClassesScreen() {
           className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
           {GENDER_FILTERS.map((option) => (
-            <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
+            <ToggleGroupItem
+              key={option.value}
+              value={option.value}
+              className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+            >
               {option.label}
             </ToggleGroupItem>
           ))}
@@ -138,8 +142,8 @@ export function WeightClassesScreen() {
               <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
                 <Scale aria-hidden="true" />
               </EmptyMedia>
-              <EmptyTitle className="text-[14px] font-extrabold text-ink">برای این جنسیت رده وزنی ثبت نشده است</EmptyTitle>
-              <EmptyDescription className="text-[12px] leading-5 text-ink-subtle">رده وزنی جدیدی برای آن ثبت کنید</EmptyDescription>
+              <EmptyTitle className="text-ink">برای این جنسیت رده وزنی ثبت نشده است</EmptyTitle>
+              <EmptyDescription className="text-ink-subtle">رده وزنی جدیدی برای آن ثبت کنید</EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : (
@@ -163,8 +167,8 @@ export function WeightClassesScreen() {
                     </span>
 
                     <span className="min-w-0 flex-1">
-                      <b className="block truncate text-[13px] font-extrabold text-ink">{group.label}</b>
-                      <span className="mt-0.5 block text-[12px] font-semibold text-ink-subtle">
+                      <b className="block truncate type-body-strong text-ink">{group.label}</b>
+                      <span className="mt-0.5 block type-caption text-ink-subtle">
                         {toPersianDigits(String(group.entries.length))} رده وزنی
                       </span>
                     </span>
@@ -195,7 +199,7 @@ export function WeightClassesScreen() {
           type="button"
           variant="brand"
           aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 text-[13px] font-bold active:scale-95"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
           onClick={openCreate}
         >
           <Plus data-icon="inline-start" aria-hidden="true" />
@@ -220,8 +224,8 @@ function WeightClassRow({ entry, onSelect }: { entry: WeightClassRecord; onSelec
         </span>
 
         <span className="min-w-0 flex-1">
-          <b className="block truncate text-[13px] font-extrabold text-ink">{toPersianDigits(entry.label)}</b>
-          <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-ink-subtle">
+          <b className="block truncate type-body-strong text-ink">{toPersianDigits(entry.label)}</b>
+          <span className="mt-1 flex flex-wrap items-center gap-x-2 type-caption text-ink-subtle">
             <span>{GENDER_LABELS[entry.gender]}</span>
             <span aria-hidden="true">·</span>
             <span>{weightRangeOf(entry)}</span>

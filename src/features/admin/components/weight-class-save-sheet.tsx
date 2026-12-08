@@ -167,17 +167,17 @@ export function WeightClassSaveSheet({
     >
       {confirmDelete && weightClass ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
             با حذف این رده، محاسبه خودکار وزن برای آن دیگر انجام نمی شود
           </p>
 
-          {deleteError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{deleteError}</p> : null}
+          {deleteError ? <p className="pt-2 type-caption font-bold text-danger">{deleteError}</p> : null}
 
           <SheetActions className="mt-3" onSecondary={() => setConfirmDelete(false)} secondaryDisabled={deletePending}>
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -225,7 +225,7 @@ export function WeightClassSaveSheet({
                       <ToggleGroupItem
                         key={option.value}
                         value={option.value}
-                        className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold"
+                        className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
                       >
                         {option.label}
                       </ToggleGroupItem>
@@ -333,7 +333,7 @@ export function WeightClassSaveSheet({
                       <ToggleGroupItem
                         key={option.value}
                         value={option.value}
-                        className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold"
+                        className="h-8 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
                       >
                         {option.label}
                       </ToggleGroupItem>
@@ -361,7 +361,7 @@ export function WeightClassSaveSheet({
                       <ToggleGroupItem
                         key={option.value}
                         value={option.value}
-                        className="h-8 flex-1 rounded-(--ui-tab-radius) text-[11px] font-bold"
+                        className="h-8 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
                       >
                         {option.label}
                       </ToggleGroupItem>
@@ -378,7 +378,7 @@ export function WeightClassSaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >

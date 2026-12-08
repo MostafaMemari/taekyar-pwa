@@ -150,17 +150,17 @@ export function AgeCategorySaveSheet({
         </div>
       ) : confirmDelete && category ? (
         <div key="delete" className="animate-in fade-in duration-200">
-          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 text-[12px] leading-5 text-ink-muted">
+          <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
             رده ای که به هنرجویی تعلق گرفته باشد حذف نمی شود
           </p>
 
-          {deleteError ? <p className="pt-2 text-[12px] font-bold leading-5 text-danger">{deleteError}</p> : null}
+          {deleteError ? <p className="pt-2 type-caption font-bold text-danger">{deleteError}</p> : null}
 
           <SheetActions className="mt-3" onSecondary={() => setConfirmDelete(false)} secondaryDisabled={deletePending}>
             <Button
               type="button"
               variant="destructive"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={deletePending}
               onClick={() => void applyDelete()}
             >
@@ -234,7 +234,7 @@ export function AgeCategorySaveSheet({
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
               onClick={() => void submit()}
             >

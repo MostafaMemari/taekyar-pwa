@@ -43,7 +43,7 @@ export function AdminBand({
             <h1 className="page-title min-w-0 truncate">{title}</h1>
             {chip}
           </span>
-          {subtitle ? <p className="truncate text-[12px] font-medium leading-5 text-white/70">{subtitle}</p> : null}
+          {subtitle ? <p className="truncate type-caption text-white">{subtitle}</p> : null}
         </span>
       </div>
 
