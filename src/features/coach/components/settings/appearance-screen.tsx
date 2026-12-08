@@ -5,7 +5,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { ThemePreview } from "@/features/coach/components/settings/theme-preview";
-import { ACCENT_SWATCH, ACCENTS, DESIGN_PRESET_SWATCH, DESIGN_PRESETS, FONTS, RADII, type ThemeMode } from "@/lib/theme";
+import { toPersianDigits } from "@/lib/digits";
+import { ACCENT_SWATCH, ACCENTS, DESIGN_PRESETS, FONTS, type ThemeMode } from "@/lib/theme";
 import { useThemeStore } from "@/lib/theme-store";
 import { cn } from "@/lib/utils";
 
@@ -18,11 +19,9 @@ const MODES: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
 export function AppearanceScreen() {
   const mode = useThemeStore((state) => state.mode);
   const accent = useThemeStore((state) => state.accent);
-  const radius = useThemeStore((state) => state.radius);
   const font = useThemeStore((state) => state.font);
   const setMode = useThemeStore((state) => state.setMode);
   const setAccent = useThemeStore((state) => state.setAccent);
-  const setRadius = useThemeStore((state) => state.setRadius);
   const setFont = useThemeStore((state) => state.setFont);
   const preset = useThemeStore((state) => state.preset);
   const setPreset = useThemeStore((state) => state.setPreset);
@@ -34,12 +33,15 @@ export function AppearanceScreen() {
       <CoachPageHeader title="نمایش و رنگ" backHref="/coach/settings" />
 
       <section className="mt-5">
-        <SectionHeading title="پیش نمایش زنده" action={<span className="text-[12px] font-bold text-ink-subtle">تعاملی</span>} />
+        <SectionHeading title="پیش نمایش زنده" action={<span className="type-caption font-bold text-ink-subtle">تعاملی</span>} />
         <ThemePreview />
       </section>
 
       <section className="mt-7">
-        <SectionHeading title="سیستم طراحی" action={<span className="text-[12px] font-bold text-ink-subtle">۵ سبک</span>} />
+        <SectionHeading
+          title="سیستم طراحی"
+          action={<span className="type-caption font-bold text-ink-subtle">{toPersianDigits(String(DESIGN_PRESETS.length))} سبک</span>}
+        />
         <div className="grid grid-cols-2 gap-3">
           {DESIGN_PRESETS.map((option) => {
             const active = preset === option.id;
@@ -51,7 +53,7 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setPreset(option.id)}
                 className={cn(
-                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 text-[12px] font-semibold transition-colors",
+                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 type-caption transition-colors",
                   active
                     ? "border-brand-600 bg-brand-50 text-accent-ink"
                     : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
@@ -64,11 +66,11 @@ export function AppearanceScreen() {
                 ) : null}
                 <span
                   className="size-7 rounded-full ring-2 ring-white/70 ring-offset-1 ring-offset-transparent"
-                  style={{ background: DESIGN_PRESET_SWATCH[option.id] }}
+                  style={{ background: option.swatch }}
                   aria-hidden="true"
                 />
                 <span>{option.label}</span>
-                <span className="text-[10px] font-medium text-ink-subtle">{option.hint}</span>
+                <span className="type-micro text-ink-subtle">{option.hint}</span>
               </button>
             );
           })}
@@ -89,7 +91,7 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setMode(option.value)}
                 className={cn(
-                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 text-[12px] font-semibold transition-colors",
+                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 type-caption transition-colors",
                   active
                     ? "border-brand-600 bg-brand-50 text-accent-ink"
                     : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
@@ -111,7 +113,7 @@ export function AppearanceScreen() {
       </section>
 
       <section className="mt-7">
-        <SectionHeading title="رنگ اصلی" action={<span className="text-[12px] font-bold text-ink-subtle">۵ رنگ</span>} />
+        <SectionHeading title="رنگ اصلی" action={<span className="type-caption font-bold text-ink-subtle">۵ رنگ</span>} />
         <div className="grid grid-cols-3 gap-3">
           {ACCENTS.map((option) => {
             const active = accent === option.id;
@@ -123,7 +125,7 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setAccent(option.id)}
                 className={cn(
-                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 text-[12px] font-semibold transition-colors",
+                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 type-caption transition-colors",
                   active
                     ? "border-brand-600 bg-brand-50 text-accent-ink"
                     : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
@@ -147,44 +149,7 @@ export function AppearanceScreen() {
       </section>
 
       <section className="mt-7">
-        <SectionHeading title="گردی گوشه ها" action={<span className="text-[12px] font-bold text-ink-subtle">۳ سطح</span>} />
-        <div className="grid grid-cols-3 gap-3">
-          {RADII.map((option) => {
-            const active = radius === option.id;
-
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setRadius(option.id)}
-                className={cn(
-                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 text-[12px] font-semibold transition-colors",
-                  active
-                    ? "border-brand-600 bg-brand-50 text-accent-ink"
-                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
-                )}
-              >
-                <span
-                  className={cn("h-7 w-12 border-2", active ? "border-brand-600 bg-brand-100" : "border-(--ui-card-border) bg-muted")}
-                  style={{ borderRadius: `calc(${option.value} * 1.4)` }}
-                  aria-hidden="true"
-                />
-                <span className="flex items-center gap-1">
-                  {active ? <Check className="size-3.5" aria-hidden="true" /> : null}
-                  {option.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-[11px] font-medium text-ink-subtle">
-          سبک انتخابی گردی پیش فرض خودش را دارد · انتخاب دستی آن را جایگزین می کند
-        </p>
-      </section>
-
-      <section className="mt-7">
-        <SectionHeading title="تایپوگرافی" action={<span className="text-[12px] font-bold text-ink-subtle">۲ فونت</span>} />
+        <SectionHeading title="تایپوگرافی" action={<span className="type-caption font-bold text-ink-subtle">۲ فونت</span>} />
         <div className="grid grid-cols-2 gap-3">
           {FONTS.map((option) => {
             const active = font === option.id;
@@ -196,7 +161,7 @@ export function AppearanceScreen() {
                 aria-pressed={active}
                 onClick={() => setFont(option.id)}
                 className={cn(
-                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 text-[12px] font-semibold transition-colors",
+                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 type-caption transition-colors",
                   active
                     ? "border-brand-600 bg-brand-50 text-accent-ink"
                     : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
@@ -204,7 +169,7 @@ export function AppearanceScreen() {
               >
                 <span
                   className={cn(
-                    "grid h-9 place-items-center rounded-[var(--ui-control-radius)] px-4 text-[16px] font-bold",
+                    "grid h-9 place-items-center rounded-[var(--ui-control-radius)] px-4 type-heading",
                     active ? "bg-brand-100 text-ink" : "bg-muted text-ink-muted",
                   )}
                   style={{ fontFamily: `"${option.family}", sans-serif` }}
@@ -234,14 +199,14 @@ export function AppearanceScreen() {
           spacing={1}
           className="w-full bg-muted p-1"
         >
-          <ToggleGroupItem value="show" className="h-9 flex-1 text-[12px] font-bold">
+          <ToggleGroupItem value="show" className="h-9 flex-1 text-[length:var(--text-caption)] font-bold">
             نمایش
           </ToggleGroupItem>
-          <ToggleGroupItem value="hide" className="h-9 flex-1 text-[12px] font-bold">
+          <ToggleGroupItem value="hide" className="h-9 flex-1 text-[length:var(--text-caption)] font-bold">
             پنهان
           </ToggleGroupItem>
         </ToggleGroup>
-        <p className="mt-2 text-[11px] font-medium text-ink-subtle">با پنهان شدن نوار، دکمه های شناور پایین صفحه می نشینند</p>
+        <p className="mt-2 type-micro text-ink-subtle">با پنهان شدن نوار، دکمه های شناور پایین صفحه می نشینند</p>
       </section>
 
       <div className="mt-7 flex items-start gap-3 rounded-(--ui-card-radius) bg-brand-50 p-3.5">
@@ -249,10 +214,8 @@ export function AppearanceScreen() {
           <Info className="size-4" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
-          <b className="block text-[13px] font-extrabold text-accent-ink">ذخیره سازی محلی</b>
-          <p className="mt-1 text-[12px] leading-5 text-ink-body">
-            انتخاب شما روی همین دستگاه نگه داشته می شود و در همه صفحه ها اعمال می شود
-          </p>
+          <b className="block type-body-strong text-accent-ink">ذخیره سازی محلی</b>
+          <p className="mt-1 type-body text-ink-body">انتخاب شما روی همین دستگاه نگه داشته می شود و در همه صفحه ها اعمال می شود</p>
         </div>
       </div>
     </main>

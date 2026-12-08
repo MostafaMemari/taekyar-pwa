@@ -7,6 +7,7 @@
     "build": "next build && serwist build serwist.config.mts",
     "start": "next start",
     "lint": "biome check",
+    "guard:ui": "node scripts/check-ui-standards.mjs",
     "format": "biome format --write"
   },
   "dependencies": {

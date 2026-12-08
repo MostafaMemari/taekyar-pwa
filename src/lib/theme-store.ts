@@ -7,15 +7,13 @@ import {
   applyAccent,
   applyDesignPreset,
   applyFont,
-  applyRadius,
   applyTabBar,
   applyTheme,
+  DEFAULT_DESIGN_PRESET_ID,
   DESIGN_PRESETS,
   type DesignPresetId,
   FONTS,
   type FontId,
-  RADII,
-  type RadiusId,
   type ResolvedThemeMode,
   resolveMode,
   STORAGE_KEYS,
@@ -26,14 +24,12 @@ type ThemeState = {
   mode: ThemeMode;
   resolvedMode: ResolvedThemeMode;
   accent: AccentId;
-  radius: RadiusId | null;
   font: FontId;
   preset: DesignPresetId;
   tabBar: boolean;
   setMode: (mode: ThemeMode) => void;
   toggleMode: () => void;
   setAccent: (accent: AccentId) => void;
-  setRadius: (radius: RadiusId) => void;
   setFont: (font: FontId) => void;
   setPreset: (preset: DesignPresetId) => void;
   setTabBar: (visible: boolean) => void;
@@ -58,22 +54,15 @@ function readAccent(): AccentId {
   return value && ACCENTS.some((option) => option.id === value) ? value : "crimson";
 }
 
-function readRadius(): RadiusId | null {
-  const inline = document.documentElement.style.getPropertyValue("--radius").trim();
-  if (inline) return RADII.find((option) => option.value === inline)?.id ?? null;
-
-  const effective = window.getComputedStyle(document.documentElement).getPropertyValue("--radius").trim();
-  return RADII.find((option) => option.value === effective)?.id ?? null;
-}
-
 function readFont(): FontId {
   const value = document.documentElement.getAttribute("data-font") as FontId | null;
   return value && FONTS.some((option) => option.id === value) ? value : "vazirmatn";
 }
 
 function readPreset(): DesignPresetId {
-  const value = document.documentElement.getAttribute("data-preset") as DesignPresetId | null;
-  return value && DESIGN_PRESETS.some((option) => option.id === value) ? value : "graphite";
+  const attribute = document.documentElement.getAttribute("data-preset");
+  const preset = DESIGN_PRESETS.find((option) => option.attribute !== null && option.attribute === attribute);
+  return preset?.id ?? DEFAULT_DESIGN_PRESET_ID;
 }
 
 function readTabBar(): boolean {
@@ -84,9 +73,8 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   mode: "system",
   resolvedMode: "light",
   accent: "crimson",
-  radius: "default",
   font: "vazirmatn",
-  preset: "graphite",
+  preset: DEFAULT_DESIGN_PRESET_ID,
   tabBar: true,
   setMode: (mode) => {
     applyTheme(mode);
@@ -97,17 +85,13 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
     applyAccent(accent);
     set({ accent });
   },
-  setRadius: (radius) => {
-    applyRadius(radius);
-    set({ radius });
-  },
   setFont: (font) => {
     applyFont(font);
     set({ font });
   },
   setPreset: (preset) => {
     applyDesignPreset(preset);
-    set({ preset, radius: readRadius() });
+    set({ preset });
   },
   setTabBar: (visible) => {
     applyTabBar(visible);
@@ -118,7 +102,6 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
       mode: readModePreference(),
       resolvedMode: readResolvedMode(),
       accent: readAccent(),
-      radius: readRadius(),
       font: readFont(),
       preset: readPreset(),
       tabBar: readTabBar(),

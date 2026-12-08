@@ -13,6 +13,7 @@ import { CoachBand } from "@/features/coach/components/coach-band";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
+import { getStudentBeltMeta } from "@/lib/student-belts";
 import { cn } from "@/lib/utils";
 
 const PREVIEW_TABS = [
@@ -31,6 +32,8 @@ const CLUB_OPTIONS = [
   { value: "sepideh", label: "باشگاه سپیده" },
   { value: "aria", label: "باشگاه آریا" },
 ];
+
+const SAMPLE_BELT = getStudentBeltMeta("dan-2");
 
 const CLUB_STATS = [
   { value: "۲۴", label: "هنرجو" },
@@ -53,7 +56,7 @@ export function ThemePreview() {
             </span>
             <div className="min-w-0">
               <h3 className="page-title truncate">باشگاه سپیده</h3>
-              <p className="truncate text-[11px] font-medium text-white/70">۲۴ هنرجو · سالن ۲</p>
+              <p className="truncate type-caption text-white">۲۴ هنرجو · سالن ۲</p>
             </div>
           </div>
           <span className="meta-glass shrink-0">
@@ -70,8 +73,8 @@ export function ThemePreview() {
       <div className="-mt-6 rounded-t-(--ui-sheet-radius) px-3.5 pt-4 pb-3.5">
         <Card className="gap-3">
           <CardHeader>
-            <CardTitle className="text-[13px]">کلاس امروز</CardTitle>
-            <CardDescription className="text-[11px]">کاتا · ۱۸:۳۰ تا ۲۰:۰۰</CardDescription>
+            <CardTitle>کلاس امروز</CardTitle>
+            <CardDescription>کاتا · ۱۸:۳۰ تا ۲۰:۰۰</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
             <Button type="button" variant="brand" size="sm">
@@ -84,7 +87,7 @@ export function ThemePreview() {
         </Card>
 
         <div className="mt-3">
-          <p className="mb-2 text-[11px] font-bold text-ink-subtle">دکمه ها</p>
+          <p className="mb-2 type-micro text-ink-subtle">دکمه ها</p>
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" variant="brand" size="sm">
               اصلی
@@ -139,7 +142,11 @@ export function ThemePreview() {
           className="mt-3 w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
           {PREVIEW_TABS.map((option) => (
-            <ToggleGroupItem key={option.value} value={option.value} className="h-9 flex-1 rounded-(--ui-tab-radius) text-[12px] font-bold">
+            <ToggleGroupItem
+              key={option.value}
+              value={option.value}
+              className="h-9 flex-1 rounded-(--ui-tab-radius) text-[length:var(--text-caption)] font-bold"
+            >
               {option.label}
             </ToggleGroupItem>
           ))}
@@ -166,23 +173,29 @@ export function ThemePreview() {
         <Card className="mt-3 flex-row items-center gap-3 px-3 py-3">
           <PersonAvatar name="امیرحسین رضایی" />
           <div className="min-w-0 flex-1">
-            <b className="block truncate text-[13px] font-extrabold text-ink">امیرحسین رضایی</b>
+            <b className="block truncate type-body-strong text-ink">امیرحسین رضایی</b>
             <div className="mt-1 flex flex-wrap gap-1">
               <StatusBadge tone="success">بیمه فعال</StatusBadge>
               <StatusBadge tone="warning">شهریه</StatusBadge>
             </div>
           </div>
           <div className="flex w-14 shrink-0 flex-col items-center gap-1">
-            <BeltStrip color="#111827" stripes={2} className="size-auto w-12" />
-            <span className="text-[11px] font-semibold text-ink-muted">دان ۲</span>
+            <BeltStrip
+              color={SAMPLE_BELT.color}
+              bottomColor={SAMPLE_BELT.bottomColor}
+              outline={SAMPLE_BELT.outline}
+              stripes={SAMPLE_BELT.stripeCount}
+              className="size-auto w-12"
+            />
+            <span className="type-micro text-ink-muted">{SAMPLE_BELT.label}</span>
           </div>
         </Card>
 
         <div className="mt-3 grid grid-cols-3 gap-2">
           {CLUB_STATS.map((stat) => (
             <Card key={stat.label} size="sm" className="items-center gap-0.5 py-2.5">
-              <span className="text-[19px] font-extrabold leading-6 text-ink">{stat.value}</span>
-              <span className="text-[10px] font-semibold text-ink-subtle">{stat.label}</span>
+              <span className="type-numeric text-ink">{stat.value}</span>
+              <span className="type-micro text-ink-subtle">{stat.label}</span>
             </Card>
           ))}
         </div>
@@ -190,7 +203,7 @@ export function ThemePreview() {
         <Button
           type="button"
           variant="outline"
-          className="mt-3 h-10 w-full rounded-(--ui-control-radius) text-[12px] font-bold"
+          className="mt-3 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => setSheetOpen(true)}
         >
           <Plus data-icon="inline-start" aria-hidden="true" />
@@ -204,8 +217,8 @@ export function ThemePreview() {
           <Card size="sm" className="flex-row items-center gap-3 px-3 py-3">
             <PersonAvatar name="امیرحسین رضایی" />
             <div className="min-w-0 flex-1">
-              <b className="block truncate text-[13px] font-extrabold text-ink">امیرحسین رضایی</b>
-              <span className="mt-0.5 block text-[11px] font-semibold text-ink-subtle">دان ۲</span>
+              <b className="block truncate type-body-strong text-ink">امیرحسین رضایی</b>
+              <span className="mt-0.5 block type-micro text-ink-subtle">{SAMPLE_BELT.label}</span>
             </div>
             <StatusBadge tone="success">حاضر</StatusBadge>
           </Card>
@@ -221,7 +234,7 @@ export function ThemePreview() {
             <Button
               type="button"
               variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) text-[12px] font-bold"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               onClick={() => setSheetOpen(false)}
             >
               ثبت

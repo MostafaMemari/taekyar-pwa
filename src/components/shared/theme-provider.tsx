@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect } from "react";
-import { applyTheme } from "@/lib/theme";
+import { applyTheme, validateDesignPresets } from "@/lib/theme";
 import { useThemeStore } from "@/lib/theme-store";
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -9,6 +9,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     sync();
+
+    if (process.env.NODE_ENV !== "production") {
+      const issues = validateDesignPresets();
+      if (issues.length > 0) console.error("[theme] incomplete design preset tokens", issues);
+    }
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const handleSystemChange = () => {
