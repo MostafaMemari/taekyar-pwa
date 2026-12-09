@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpDown, CalendarX2, ChevronLeft, Copy, ListFilter, UserPlus, Users } from "lucide-react";
+import { ArrowUpDown, CalendarX2, ChevronLeft, Copy, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 import { useQueryStates } from "nuqs";
 import { useEffect, useState } from "react";
@@ -10,7 +10,9 @@ import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { BAND_CIRCLE, CoachSearchRow, STUCK_CIRCLE } from "@/features/coach/components/coach-search-row";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { CreateFab } from "@/features/coach/components/create-fab";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { FilterCircleButton } from "@/features/coach/components/filter-circle-button";
 import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
@@ -129,22 +131,7 @@ export function StudentsDirectory() {
       >
         {(stuck) => (
           <>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="فیلترها"
-              aria-haspopup="dialog"
-              className={cn("relative", stuck ? STUCK_CIRCLE : BAND_CIRCLE)}
-              onClick={() => setFiltersOpen(true)}
-            >
-              <ListFilter aria-hidden="true" />
-              {filterCount > 0 ? (
-                <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
-                  {toPersianDigits(String(filterCount))}
-                </span>
-              ) : null}
-            </Button>
+            <FilterCircleButton count={filterCount} onClick={() => setFiltersOpen(true)} stuck={stuck} />
 
             <Button
               type="button"
@@ -282,18 +269,7 @@ export function StudentsDirectory() {
         />
       </CoachSheet>
 
-      <div className="fab-dock">
-        <Button
-          type="button"
-          variant="brand"
-          aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
-          onClick={() => setAddOpen(true)}
-        >
-          <UserPlus data-icon="inline-start" aria-hidden="true" />
-          هنرجو جدید
-        </Button>
-      </div>
+      <CreateFab label="هنرجو جدید" icon={UserPlus} onClick={() => setAddOpen(true)} />
     </>
   );
 }

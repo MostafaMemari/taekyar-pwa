@@ -1,24 +1,13 @@
 "use client";
 
 import { CalendarDays, Landmark } from "lucide-react";
-import type { ReactNode } from "react";
-import { SheetActions } from "@/components/shared/sheet-actions";
-import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
+import { FilterSheetActions } from "@/features/coach/components/filter-sheet-actions";
+import { FilterSheetSection } from "@/features/coach/components/filter-sheet-section";
 import { WEEK_DAY_META, WEEK_DAY_ORDER } from "@/features/coach/lib/coach-data";
 import { SESSION_FILTER_STATUSES, SESSION_STATUS_META, type SessionFilterStatus } from "@/features/coach/lib/sessions-filters";
 import type { ClubRecord } from "@/features/coach/types";
-import { toPersianDigits } from "@/lib/digits";
-
-function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <h3 className="flex items-center gap-1.5 type-section text-ink-muted">
-      {icon}
-      {children}
-    </h3>
-  );
-}
 
 export function SessionsFiltersSheet({
   open,
@@ -56,105 +45,76 @@ export function SessionsFiltersSheet({
     >
       <div className="mt-3 max-h-[60vh] overflow-y-auto no-scrollbar">
         <div className="flex flex-col gap-5 pb-1">
-          <section className="flex flex-col gap-2">
-            <SectionTitle icon={<span className="size-3 rounded-full bg-brand-500" aria-hidden="true" />}>وضعیت کلاس</SectionTitle>
-
+          <FilterSheetSection icon={<span className="size-3 rounded-full bg-brand-500" aria-hidden="true" />} title="وضعیت کلاس">
             <ToggleGroup
               value={[status]}
               onValueChange={(next) => {
                 const selected = next[0] as SessionFilterStatus | undefined;
                 if (selected) onStatusChange(selected);
               }}
-              variant="outline"
+              variant="filter"
               size="lg"
               spacing={1.5}
               className="grid w-full grid-cols-3"
               aria-label="فیلتر وضعیت کلاس"
             >
               {SESSION_FILTER_STATUSES.map((value) => (
-                <ToggleGroupItem
-                  key={value}
-                  value={value}
-                  className="rounded-[var(--ui-control-radius)] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-                >
+                <ToggleGroupItem key={value} value={value} className="rounded-[var(--ui-control-radius)]">
                   {SESSION_STATUS_META[value]}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
-          </section>
+          </FilterSheetSection>
 
-          <section className="flex flex-col gap-2">
-            <SectionTitle icon={<Landmark className="size-3.5" aria-hidden="true" />}>باشگاه</SectionTitle>
-
+          <FilterSheetSection icon={<Landmark className="size-3.5" aria-hidden="true" />} title="باشگاه">
             <ToggleGroup
               value={club ? [club] : [""]}
               onValueChange={(next) => {
                 const selected = next[0];
                 if (selected !== undefined) onClubChange(selected);
               }}
-              variant="outline"
+              variant="filter"
               size="lg"
               spacing={1.5}
               className="flex w-full flex-wrap"
               aria-label="فیلتر باشگاه"
             >
               {[{ id: "", name: "همه" }, ...clubs].map((item) => (
-                <ToggleGroupItem
-                  key={item.id || "all"}
-                  value={item.id}
-                  className="gap-1 rounded-[var(--ui-control-radius)] px-2.5 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-                >
+                <ToggleGroupItem key={item.id || "all"} value={item.id} className="gap-1 rounded-[var(--ui-control-radius)] px-2.5">
                   {item.name}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
-          </section>
+          </FilterSheetSection>
 
-          <section className="flex flex-col gap-2">
-            <SectionTitle icon={<CalendarDays className="size-3.5" aria-hidden="true" />}>روز برگزاری</SectionTitle>
-
+          <FilterSheetSection icon={<CalendarDays className="size-3.5" aria-hidden="true" />} title="روز برگزاری">
             <ToggleGroup
               multiple
               value={days}
-              onValueChange={(next) => onDaysChange(next)}
-              variant="outline"
+              onValueChange={onDaysChange}
+              variant="filter"
               size="lg"
               spacing={1.5}
               className="grid w-full grid-cols-4"
               aria-label="فیلتر روز برگزاری"
             >
               {WEEK_DAY_ORDER.map((day) => (
-                <ToggleGroupItem
-                  key={day}
-                  value={day}
-                  className="rounded-[var(--ui-control-radius)] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-                >
+                <ToggleGroupItem key={day} value={day} className="rounded-[var(--ui-control-radius)]">
                   {WEEK_DAY_META[day].label}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
-          </section>
+          </FilterSheetSection>
         </div>
       </div>
 
-      <SheetActions
-        className="mt-4"
-        secondaryLabel="پاک کردن"
-        secondaryDisabled={activeCount === 0}
-        onSecondary={() => {
-          onClear();
-          onOpenChange(false);
-        }}
-      >
-        <Button
-          type="button"
-          variant="brand"
-          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-          onClick={() => onOpenChange(false)}
-        >
-          {resultCount === undefined ? "نمایش نتایج" : `نمایش ${toPersianDigits(String(resultCount))} کلاس`}
-        </Button>
-      </SheetActions>
+      <FilterSheetActions
+        activeCount={activeCount}
+        resultCount={resultCount}
+        noun="کلاس"
+        onClear={onClear}
+        onClose={() => onOpenChange(false)}
+      />
     </SheetFrame>
   );
 }

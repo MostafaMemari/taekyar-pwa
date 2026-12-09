@@ -1,29 +1,23 @@
 "use client";
 
-import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import { ErrorState } from "@/features/coach/components/error-state";
-import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
-import { StudentPickerRow } from "@/features/coach/components/student-picker-row";
+import { StudentPickerSheetBody } from "@/features/coach/components/student-picker-sheet-body";
 import { useAddClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembers } from "@/features/coach/hooks/use-clubs";
+import { useDebouncedSearch } from "@/features/coach/hooks/use-debounced-search";
 import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
 import { clubBillingWindow, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import type { Gender } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
-
-const SEARCH_DEBOUNCE_MS = 500;
 
 export function AddClubStudentsSheet({
   open,
@@ -37,19 +31,13 @@ export function AddClubStudentsSheet({
   clubGender?: Gender;
 }) {
   const router = useRouter();
-  const [search, setSearch] = useState("");
-  const [term, setTerm] = useState("");
+  const { search, setSearch, term, reset } = useDebouncedSearch();
   const [selected, setSelected] = useState<string[]>([]);
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const [picker, setPicker] = useState(false);
   const lastViewRef = useRef(false);
   if (picker) lastViewRef.current = true;
   const view = open ? picker : lastViewRef.current;
-
-  useEffect(() => {
-    const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [search]);
 
   const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed({
     search: term || undefined,
@@ -68,8 +56,8 @@ export function AddClubStudentsSheet({
   }, [error, hasMore, isLoading, isValidating, open, setSize, visible.length]);
 
   const close = () => {
-    setSearch("");
-    setTerm("");
+    reset();
+    setSelected([]);
     add.reset();
     onOpenChange(false);
   };
@@ -114,60 +102,26 @@ export function AddClubStudentsSheet({
           />
         </div>
       ) : (
-        <div className="mt-3 flex flex-col gap-3">
-          {students.length > 0 || term ? (
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-subtle"
-                aria-hidden="true"
-              />
-              <Input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="جستجوی نام یا کد ملی"
-                aria-label="جستجوی نام یا کد ملی"
-                className="h-11 rounded-(--ui-control-radius) ps-10"
-              />
-            </div>
-          ) : null}
-
-          <div className="h-[50vh] overflow-y-auto no-scrollbar">
-            {isLoading ? (
-              <div className="flex flex-col gap-2">
-                {[0, 1, 2].map((row) => (
-                  <Skeleton key={row} className="h-14 w-full rounded-[var(--ui-control-radius)]" />
-                ))}
-              </div>
-            ) : error ? (
-              <ErrorState title="خواندن هنرجویان انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
-            ) : students.length === 0 ? (
-              <p className="rounded-[var(--ui-control-radius)] bg-muted p-4 text-center type-body text-ink-muted">
-                {term ? "هنرجویی با این نام پیدا نشد" : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید"}
-              </p>
-            ) : visible.length === 0 ? (
-              <p className="rounded-[var(--ui-control-radius)] bg-muted p-4 text-center type-body text-ink-muted">
-                هنرجوی دیگری برای افزودن نمانده است
-              </p>
-            ) : (
-              <div className="flex flex-col gap-2">
-                {visible.map((student) => (
-                  <StudentPickerRow
-                    key={student.id}
-                    name={student.fullName}
-                    selected={selected.includes(student.id)}
-                    onToggle={() => toggle(student.id)}
-                  />
-                ))}
-
-                {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
-                <LoadMoreSentinel
-                  disabled={!hasMore || isValidating || Boolean(error)}
-                  onLoadMore={() => void setSize((current) => current + 1)}
-                />
-              </div>
-            )}
-          </div>
-
+        <StudentPickerSheetBody
+          entries={visible.map((student) => ({ id: student.id, name: student.fullName }))}
+          search={search}
+          onSearchChange={setSearch}
+          selectedIds={selected}
+          onToggle={toggle}
+          isLoading={isLoading}
+          errorMessage={error ? apiErrorMessage(error) : undefined}
+          onRetry={() => void mutate()}
+          emptyMessage={
+            students.length === 0
+              ? term
+                ? "هنرجویی با این نام پیدا نشد"
+                : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید"
+              : "هنرجوی دیگری برای افزودن نمانده است"
+          }
+          hasMore={hasMore}
+          isLoadingMore={isValidating}
+          onLoadMore={() => void setSize((current) => current + 1)}
+        >
           <BillingMonthSelect
             value={billingChoice}
             onValueChange={setBillingChoice}
@@ -191,7 +145,7 @@ export function AddClubStudentsSheet({
               {add.isMutating ? "در حال افزودن..." : `افزودن ${toPersianDigits(String(selected.length))} هنرجو`}
             </Button>
           </SheetActions>
-        </div>
+        </StudentPickerSheetBody>
       )}
     </SheetFrame>
   );

@@ -1,12 +1,12 @@
 "use client";
 
-import { Award, CalendarRange, Landmark, Loader2, Medal, ShieldCheck, Trophy, Wallet } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { Award, CalendarRange, Landmark, Medal, ShieldCheck, Trophy, Wallet } from "lucide-react";
+import { useState } from "react";
 import { AuthSelect } from "@/components/shared/auth-select";
-import { SheetActions } from "@/components/shared/sheet-actions";
-import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
+import { FilterSheetActions } from "@/features/coach/components/filter-sheet-actions";
+import { FilterSheetSection } from "@/features/coach/components/filter-sheet-section";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
 import {
   AGE_CATEGORY_LABELS,
@@ -35,15 +35,6 @@ const BELT_GROUP_HINTS: Record<string, string> = {
 const FILTER_AGE_NAMES: AgeCategoryName[] = ["BLOSSOM", "YOUTH", "CADET", "JUNIOR", "YOUNG", "SENIOR"];
 
 type FilterTab = "belt" | "age" | "cover" | "club";
-
-function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <h3 className="flex items-center gap-1.5 type-section text-ink-muted">
-      {icon}
-      {children}
-    </h3>
-  );
-}
 
 export function StudentsFiltersSheet({
   open,
@@ -140,9 +131,7 @@ export function StudentsFiltersSheet({
 
         {tab === "belt" ? (
           <div className="flex flex-col gap-5">
-            <section className="flex flex-col gap-3">
-              <SectionTitle icon={<Award className="size-3.5" aria-hidden="true" />}>کمربند</SectionTitle>
-
+            <FilterSheetSection icon={<Award className="size-3.5" aria-hidden="true" />} title="کمربند">
               {STUDENT_BELT_GROUPS.map((beltGroup) => {
                 const groupKeys = beltGroup.options.map((option) => option.value);
                 const groupSelection = selectedBelts.filter((key) => groupKeys.includes(key));
@@ -161,7 +150,7 @@ export function StudentsFiltersSheet({
                         const rest = selectedBelts.filter((key) => !groupKeys.includes(key));
                         onBeltsChange([...rest, ...next].map((value) => beltApiName(value as StudentBeltKey)));
                       }}
-                      variant="outline"
+                      variant="filter"
                       size="sm"
                       spacing={1.5}
                       className="grid w-full grid-cols-5"
@@ -171,7 +160,7 @@ export function StudentsFiltersSheet({
                         <ToggleGroupItem
                           key={option.value}
                           value={option.value}
-                          className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-1 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                          className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-1 type-caption"
                         >
                           <span
                             className="size-2.5 shrink-0 rounded-full ring-1 ring-black/10"
@@ -185,11 +174,9 @@ export function StudentsFiltersSheet({
                   </div>
                 );
               })}
-            </section>
+            </FilterSheetSection>
 
-            <section className="flex flex-col gap-2">
-              <SectionTitle icon={<Trophy className="size-3.5" aria-hidden="true" />}>آزمون کمربند</SectionTitle>
-
+            <FilterSheetSection icon={<Trophy className="size-3.5" aria-hidden="true" />} title="آزمون کمربند">
               <AuthSelect
                 id="examFilter"
                 value={exam || null}
@@ -204,20 +191,15 @@ export function StudentsFiltersSheet({
                   ? [examBeltRangeOf(selectedExam.belts), `برگزاری ${toJalaliDate(selectedExam.eventDate)}`].filter(Boolean).join(" · ")
                   : "با انتخاب آزمون، فقط هنرجوهای واجد شرایط همان دوره نشان داده می شود"}
               </p>
-            </section>
+            </FilterSheetSection>
           </div>
         ) : tab === "age" ? (
-          <section className="flex flex-col gap-2">
-            <SectionTitle icon={<CalendarRange className="size-3.5" aria-hidden="true" />}>
-              رده سنی
-              <span className="type-micro font-medium text-ink-subtle">· سال تولد</span>
-            </SectionTitle>
-
+          <FilterSheetSection icon={<CalendarRange className="size-3.5" aria-hidden="true" />} title="رده سنی" hint="· سال تولد">
             <ToggleGroup
               multiple
               value={ages}
               onValueChange={(next) => onAgesChange(next as AgeCategoryName[])}
-              variant="outline"
+              variant="filter"
               size="sm"
               spacing={1.5}
               className="grid w-full grid-cols-3"
@@ -233,7 +215,7 @@ export function StudentsFiltersSheet({
                   <ToggleGroupItem
                     key={name}
                     value={name}
-                    className="h-11 flex-col justify-center gap-0.5 rounded-[var(--ui-control-radius)] px-1 type-micro font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                    className="h-11 flex-col justify-center gap-0.5 rounded-[var(--ui-control-radius)] px-1 type-micro"
                   >
                     <span>{AGE_CATEGORY_LABELS[name]}</span>
                     {range ? <span className="type-micro font-medium text-ink-subtle tabular-nums">{range}</span> : null}
@@ -241,17 +223,15 @@ export function StudentsFiltersSheet({
                 );
               })}
             </ToggleGroup>
-          </section>
+          </FilterSheetSection>
         ) : tab === "cover" ? (
           <div className="flex flex-col gap-5">
-            <section className="flex flex-col gap-2">
-              <SectionTitle icon={<ShieldCheck className="size-3.5" aria-hidden="true" />}>وضعیت بیمه</SectionTitle>
-
+            <FilterSheetSection icon={<ShieldCheck className="size-3.5" aria-hidden="true" />} title="وضعیت بیمه">
               <ToggleGroup
                 multiple
                 value={insurances}
                 onValueChange={(next) => onInsurancesChange(next as StudentInsuranceStatus[])}
-                variant="outline"
+                variant="filter"
                 size="sm"
                 spacing={1.5}
                 className="grid w-full grid-cols-2"
@@ -265,7 +245,7 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={value}
                       value={value}
-                      className="h-9 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                      className="h-9 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
                     >
                       <Icon className="size-4" aria-hidden="true" />
                       {meta.label}
@@ -273,18 +253,16 @@ export function StudentsFiltersSheet({
                   );
                 })}
               </ToggleGroup>
-            </section>
+            </FilterSheetSection>
 
-            <section className="flex flex-col gap-2">
-              <SectionTitle icon={<Wallet className="size-3.5" aria-hidden="true" />}>وضعیت شهریه</SectionTitle>
-
+            <FilterSheetSection icon={<Wallet className="size-3.5" aria-hidden="true" />} title="وضعیت شهریه">
               <ToggleGroup
                 value={[fee ?? ""]}
                 onValueChange={(next) => {
                   const selected = next[0] as "" | StudentFeeStatus | undefined;
                   if (selected !== undefined) onFeeChange(selected);
                 }}
-                variant="outline"
+                variant="filter"
                 size="sm"
                 spacing={1.5}
                 className="grid w-full grid-cols-3"
@@ -295,82 +273,66 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={option.value || "all"}
                       value={option.value}
-                      className="h-9 rounded-[var(--ui-control-radius)] type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                      className="h-9 rounded-[var(--ui-control-radius)] type-caption"
                     >
                       {option.label}
                     </ToggleGroupItem>
                   ),
                 )}
               </ToggleGroup>
-            </section>
+            </FilterSheetSection>
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            <SectionTitle icon={<Landmark className="size-3.5" aria-hidden="true" />}>
-              باشگاه
-              <span className="type-micro font-medium text-ink-subtle">
-                {selectedClubs.length > 0
+            <FilterSheetSection
+              icon={<Landmark className="size-3.5" aria-hidden="true" />}
+              title="باشگاه"
+              hint={
+                selectedClubs.length > 0
                   ? `· ${toPersianDigits(String(selectedClubs.length))} انتخاب شده`
-                  : "· بدون انتخاب یعنی همه باشگاه ها"}
-              </span>
-            </SectionTitle>
-
-            <ToggleGroup
-              multiple
-              value={selectedClubs}
-              onValueChange={onClubsChange}
-              variant="outline"
-              size="sm"
-              spacing={1.5}
-              className="grid w-full grid-cols-2"
-              aria-label="فیلتر باشگاه"
+                  : "· بدون انتخاب یعنی همه باشگاه ها"
+              }
             >
-              {clubs.map((item) => (
-                <ToggleGroupItem
-                  key={item.id}
-                  value={item.id}
-                  className="h-10 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-                >
-                  <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{item.name}</span>
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+              <ToggleGroup
+                multiple
+                value={selectedClubs}
+                onValueChange={onClubsChange}
+                variant="filter"
+                size="sm"
+                spacing={1.5}
+                className="grid w-full grid-cols-2"
+                aria-label="فیلتر باشگاه"
+              >
+                {clubs.map((item) => (
+                  <ToggleGroupItem
+                    key={item.id}
+                    value={item.id}
+                    className="h-10 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
+                  >
+                    <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{item.name}</span>
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
 
-            {clubs.length === 0 ? (
-              <p className="type-caption text-ink-subtle">هنوز باشگاهی ثبت نشده است</p>
-            ) : (
-              <p className="type-caption text-ink-subtle">فقط هنرجوهای عضو فعال این باشگاه ها</p>
-            )}
+              {clubs.length === 0 ? (
+                <p className="type-caption text-ink-subtle">هنوز باشگاهی ثبت نشده است</p>
+              ) : (
+                <p className="type-caption text-ink-subtle">فقط هنرجوهای عضو فعال این باشگاه ها</p>
+              )}
+            </FilterSheetSection>
           </div>
         )}
       </div>
 
-      <SheetActions
-        className="mt-4"
-        secondaryLabel="پاک کردن"
-        secondaryDisabled={activeCount === 0}
-        onSecondary={() => {
-          onClear();
-          onOpenChange(false);
-        }}
-      >
-        <Button
-          type="button"
-          variant="brand"
-          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-          onClick={() => onOpenChange(false)}
-        >
-          {resultCount === undefined ? (
-            <>
-              <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" />
-              نمایش نتایج
-            </>
-          ) : (
-            `نمایش ${toPersianDigits(String(resultCount))} هنرجو`
-          )}
-        </Button>
-      </SheetActions>
+      <FilterSheetActions
+        activeCount={activeCount}
+        resultCount={resultCount}
+        noun="هنرجو"
+        loading={resultCount === undefined}
+        onClear={onClear}
+        onClose={() => onOpenChange(false)}
+      />
     </SheetFrame>
   );
 }

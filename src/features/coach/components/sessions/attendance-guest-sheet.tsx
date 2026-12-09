@@ -1,20 +1,14 @@
 "use client";
 
-import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import { ErrorState } from "@/features/coach/components/error-state";
-import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
-import { StudentPickerRow } from "@/features/coach/components/student-picker-row";
+import { StudentPickerSheetBody } from "@/features/coach/components/student-picker-sheet-body";
+import { useDebouncedSearch } from "@/features/coach/hooks/use-debounced-search";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
-
-const SEARCH_DEBOUNCE_MS = 500;
 
 export function AttendanceGuestSheet({
   open,
@@ -27,14 +21,8 @@ export function AttendanceGuestSheet({
   excludeIds: Set<string>;
   onConfirm: (picked: Array<{ id: string; fullName: string }>) => void;
 }) {
-  const [search, setSearch] = useState("");
-  const [term, setTerm] = useState("");
+  const { search, setSearch, term, reset } = useDebouncedSearch();
   const [selected, setSelected] = useState<string[]>([]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setTerm(search.trim()), SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [search]);
 
   const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed({
     search: term || undefined,
@@ -42,8 +30,8 @@ export function AttendanceGuestSheet({
   });
 
   const close = () => {
-    setSearch("");
-    setTerm("");
+    reset();
+    setSelected([]);
     onOpenChange(false);
   };
 
@@ -58,60 +46,26 @@ export function AttendanceGuestSheet({
       title="افزودن هنرجوی مهمان"
       description="هنرجوهای خودت که عضو این کلاس نیستند را برای این جلسه انتخاب کن"
     >
-      <div className="mt-3 flex flex-col gap-3">
-        {students.length > 0 || term ? (
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-subtle"
-              aria-hidden="true"
-            />
-            <Input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="جستجوی نام یا کد ملی"
-              aria-label="جستجوی نام یا کد ملی"
-              className="h-11 rounded-(--ui-control-radius) ps-10"
-            />
-          </div>
-        ) : null}
-
-        <div className="h-[50vh] overflow-y-auto no-scrollbar">
-          {isLoading ? (
-            <div className="flex flex-col gap-2">
-              {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-14 w-full rounded-[var(--ui-control-radius)]" />
-              ))}
-            </div>
-          ) : error ? (
-            <ErrorState title="خواندن هنرجویان انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
-          ) : students.length === 0 ? (
-            <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-4 text-center type-body text-ink-subtle">
-              {term
-                ? "هنرجویی با این نام یا کد ملی پیدا نشد"
-                : excludeIds.size > 0
-                  ? "هنرجوی دیگری برای افزودن نمانده است"
-                  : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید"}
-            </p>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {students.map((student) => (
-                <StudentPickerRow
-                  key={student.id}
-                  name={student.fullName}
-                  selected={selected.includes(student.id)}
-                  onToggle={() => toggle(student.id)}
-                />
-              ))}
-
-              {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
-              <LoadMoreSentinel
-                disabled={!hasMore || isValidating || Boolean(error)}
-                onLoadMore={() => void setSize((current) => current + 1)}
-              />
-            </div>
-          )}
-        </div>
-
+      <StudentPickerSheetBody
+        entries={students.map((student) => ({ id: student.id, name: student.fullName }))}
+        search={search}
+        onSearchChange={setSearch}
+        selectedIds={selected}
+        onToggle={toggle}
+        isLoading={isLoading}
+        errorMessage={error ? apiErrorMessage(error) : undefined}
+        onRetry={() => void mutate()}
+        emptyMessage={
+          term
+            ? "هنرجویی با این نام یا کد ملی پیدا نشد"
+            : excludeIds.size > 0
+              ? "هنرجوی دیگری برای افزودن نمانده است"
+              : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید"
+        }
+        hasMore={hasMore}
+        isLoadingMore={isValidating}
+        onLoadMore={() => void setSize((current) => current + 1)}
+      >
         <SheetActions secondaryLabel="بستن" onSecondary={close}>
           <Button
             type="button"
@@ -127,7 +81,7 @@ export function AttendanceGuestSheet({
             افزودن {toPersianDigits(String(selected.length))} مهمان
           </Button>
         </SheetActions>
-      </div>
+      </StudentPickerSheetBody>
     </SheetFrame>
   );
 }

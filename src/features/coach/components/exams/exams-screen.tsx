@@ -3,13 +3,13 @@
 import { CalendarDays, MapPin, Medal, Trophy } from "lucide-react";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
 import { examFillPercent } from "@/features/coach/lib/exam-api";
@@ -140,17 +140,11 @@ export function ExamsScreen() {
               <ExamRowSkeleton />
             </div>
           ) : exams.length === 0 ? (
-            <Empty className="min-h-[45dvh] border-none bg-transparent p-6">
-              <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                  <Trophy aria-hidden="true" />
-                </EmptyMedia>
-                <EmptyTitle className="text-ink">آزمون فدراسیونی ثبت نشده است</EmptyTitle>
-                <EmptyDescription className="text-ink-subtle">
-                  آزمون هایی که فدراسیون اعلام کند با شمارش معکوس اینجا می آیند
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
+            <RouteEmpty
+              icon={Trophy}
+              title="آزمون فدراسیونی ثبت نشده است"
+              description="آزمون هایی که فدراسیون اعلام کند با شمارش معکوس اینجا می آیند"
+            />
           ) : (
             <ul>
               {exams.map((exam, index) => (

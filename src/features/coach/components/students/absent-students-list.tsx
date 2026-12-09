@@ -1,19 +1,20 @@
 "use client";
 
-import { CalendarX2, ChevronLeft, Landmark, ListFilter } from "lucide-react";
+import { CalendarX2, ChevronLeft, Landmark } from "lucide-react";
 import Link from "next/link";
 import { parseAsInteger, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { FilterCircleButton } from "@/features/coach/components/filter-circle-button";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useAbsentStudents } from "@/features/coach/hooks/use-attendance";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
@@ -24,8 +25,6 @@ import { toPersianDigits } from "@/lib/digits";
 import { AbsentStudentsFiltersSheet } from "./absent-filters-sheet";
 
 const THRESHOLDS = [1, 2, 3];
-
-const BAND_CIRCLE = "relative size-11 band-control text-white";
 
 const absentFilterParsers = {
   min: parseAsInteger.withDefault(2),
@@ -56,24 +55,7 @@ export function AbsentStudentsList() {
               </span>
             ) : null
           }
-          action={
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="فیلترها"
-              aria-haspopup="dialog"
-              className={BAND_CIRCLE}
-              onClick={() => setFiltersOpen(true)}
-            >
-              <ListFilter aria-hidden="true" />
-              {filterCount > 0 ? (
-                <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
-                  {toPersianDigits(String(filterCount))}
-                </span>
-              ) : null}
-            </Button>
-          }
+          action={<FilterCircleButton count={filterCount} onClick={() => setFiltersOpen(true)} />}
         />
       </CoachBand>
 
@@ -107,27 +89,17 @@ export function AbsentStudentsList() {
             <ErrorState title="خواندن غیبت ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
           ) : visible.length === 0 ? (
             students.length === 0 ? (
-              <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
-                <EmptyHeader>
-                  <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                    <CalendarX2 aria-hidden="true" />
-                  </EmptyMedia>
-                  <EmptyTitle className="text-ink">در ۳۰ روز اخیر غیبتی با این شرط ثبت نشده</EmptyTitle>
-                  <EmptyDescription className="text-ink-subtle">
-                    شرط کمتری را انتخاب کنید یا حضور و غیاب جلسه های اخیر را ثبت کنید
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
+              <RouteEmpty
+                icon={CalendarX2}
+                title="در ۳۰ روز اخیر غیبتی با این شرط ثبت نشده"
+                description="شرط کمتری را انتخاب کنید یا حضور و غیاب جلسه های اخیر را ثبت کنید"
+              />
             ) : (
-              <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
-                <EmptyHeader>
-                  <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                    <CalendarX2 aria-hidden="true" />
-                  </EmptyMedia>
-                  <EmptyTitle className="text-ink">با این فیلترها هنرجویی یافت نشد</EmptyTitle>
-                  <EmptyDescription className="text-ink-subtle">فیلتر باشگاه یا شهریه را بردارید</EmptyDescription>
-                </EmptyHeader>
-                <EmptyContent>
+              <RouteEmpty
+                icon={CalendarX2}
+                title="با این فیلترها هنرجویی یافت نشد"
+                description="فیلتر باشگاه یا شهریه را بردارید"
+                action={
                   <Button
                     type="button"
                     variant="outline"
@@ -137,8 +109,8 @@ export function AbsentStudentsList() {
                   >
                     پاک کردن فیلترها
                   </Button>
-                </EmptyContent>
-              </Empty>
+                }
+              />
             )
           ) : (
             visible.map((student) => (

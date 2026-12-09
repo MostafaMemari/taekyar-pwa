@@ -1,21 +1,18 @@
 "use client";
 
-import { Bell, ChevronLeft, type LucideIcon, Palette, Pencil, Settings, ShieldCheck } from "lucide-react";
-import Link from "next/link";
+import { Bell, type LucideIcon, Palette, Pencil, Settings, ShieldCheck } from "lucide-react";
 import { Fragment } from "react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LogoutButton } from "@/features/auth/components/logout-button";
-import { CoachBand } from "@/features/coach/components/coach-band";
-import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { DetailBand } from "@/features/coach/components/detail-band";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { MenuLinkRow } from "@/features/coach/components/menu-link-row";
 import { SectionHeading } from "@/features/coach/components/section-heading";
-import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useCoachProfile } from "@/features/coach/hooks/use-coach-profile";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
 import { coachBeltLabel, GENDER_META } from "@/features/coach/lib/coach-data";
@@ -34,26 +31,6 @@ const MENU_ITEMS: { icon: LucideIcon; label: string; href: string }[] = [
   { icon: Palette, label: "نمایش و رنگ", href: "/coach/settings/appearance" },
   { icon: Settings, label: "تنظیمات", href: "/coach/settings" },
 ];
-
-function MenuRow({ icon: Icon, label, href, badge }: { icon: LucideIcon; label: string; href: string; badge?: string }) {
-  return (
-    <Button
-      variant="ghost"
-      className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-ink-body hover:bg-muted/50"
-      render={<Link href={href} />}
-      nativeButton={false}
-    >
-      <Icon className="text-ink-muted" aria-hidden="true" />
-      <span className="flex-1 text-start">{label}</span>
-      {badge ? (
-        <StatusBadge tone="brand" className="shrink-0">
-          {badge}
-        </StatusBadge>
-      ) : null}
-      <ChevronLeft className="text-ink-subtle" aria-hidden="true" />
-    </Button>
-  );
-}
 
 export function CoachProfile() {
   const { data: profile, error, isLoading, mutate } = useCoachProfile();
@@ -93,40 +70,36 @@ export function CoachProfile() {
 
   return (
     <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachBand>
-        <CoachBandBar />
-
-        <div className="mt-4 flex items-center gap-3.5">
+      <DetailBand
+        title={profile.fullName}
+        subtitle={toPersianDigits(profile.mobile)}
+        subtitleDir="ltr"
+        avatar={
           <Avatar className="band-avatar size-16 shrink-0">
             {imageUrlOf(profile.imageKey) ? <AvatarImage src={imageUrlOf(profile.imageKey) ?? undefined} alt="عکس مربی" /> : null}
             <AvatarFallback className="bg-transparent text-xl font-bold text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
           </Avatar>
-
-          <div className="min-w-0 flex-1">
-            <h1 className="page-title truncate">{profile.fullName}</h1>
-            <p className="mt-0.5 type-caption text-white" dir="ltr">
-              {toPersianDigits(profile.mobile)}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {beltKey ? (
-                <span className="meta-glass">
-                  {belt ? (
-                    <BeltStrip
-                      color={belt.color}
-                      bottomColor={belt.bottomColor}
-                      outline="rgba(255,255,255,0.32)"
-                      stripes={belt.stripeCount}
-                      className="w-9 shrink-0"
-                    />
-                  ) : null}
-                  {coachBeltLabel(beltKey)}
-                </span>
-              ) : null}
-              <span className="meta-glass">{province}</span>
-            </div>
-          </div>
-        </div>
-      </CoachBand>
+        }
+        meta={
+          <>
+            {beltKey ? (
+              <span className="meta-glass">
+                {belt ? (
+                  <BeltStrip
+                    color={belt.color}
+                    bottomColor={belt.bottomColor}
+                    outline="rgba(255,255,255,0.32)"
+                    stripes={belt.stripeCount}
+                    className="w-9 shrink-0"
+                  />
+                ) : null}
+                {coachBeltLabel(beltKey)}
+              </span>
+            ) : null}
+            <span className="meta-glass">{province}</span>
+          </>
+        }
+      />
 
       <CoachSheet className="flex flex-col gap-5">
         <section>
@@ -165,7 +138,7 @@ export function CoachProfile() {
             {MENU_ITEMS.map((item, index) => (
               <Fragment key={item.label}>
                 {index > 0 ? <Separator /> : null}
-                <MenuRow
+                <MenuLinkRow
                   icon={item.icon}
                   label={item.label}
                   href={item.href}

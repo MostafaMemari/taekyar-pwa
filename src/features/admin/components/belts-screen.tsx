@@ -1,15 +1,15 @@
 "use client";
 
-import { Award, ChevronLeft, Plus } from "lucide-react";
+import { Award, ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AdminBand } from "@/features/admin/components/admin-band";
 import { BeltSaveSheet } from "@/features/admin/components/belt-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
+import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { CreateFab } from "@/features/coach/components/create-fab";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useBelts } from "@/features/coach/hooks/use-belts";
@@ -38,10 +38,11 @@ export function BeltsScreen() {
   return (
     <main>
       <CoachBand className={PAGE_ENTER}>
-        <AdminBand
+        <CoachBandBar
           title="کمربندها"
           icon={Award}
           backHref="/admin"
+          bell={false}
           chip={
             belts ? (
               <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
@@ -68,18 +69,7 @@ export function BeltsScreen() {
         )}
       </CoachSheet>
 
-      <div className="fab-dock">
-        <Button
-          type="button"
-          variant="brand"
-          aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
-          onClick={openCreate}
-        >
-          <Plus data-icon="inline-start" aria-hidden="true" />
-          کمربند جدید
-        </Button>
-      </div>
+      <CreateFab label="کمربند جدید" onClick={openCreate} />
 
       <BeltSaveSheet open={sheetOpen} onOpenChange={setSheetOpen} belt={editing} />
     </main>

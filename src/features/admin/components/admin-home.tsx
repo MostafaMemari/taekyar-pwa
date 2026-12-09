@@ -1,14 +1,13 @@
 "use client";
 
-import { Award, CalendarRange, ChevronLeft, Globe, Loader2, LogOut, Scale, ShieldCheck, Trophy } from "lucide-react";
-import Link from "next/link";
+import { Award, CalendarRange, Globe, Loader2, LogOut, Scale, ShieldCheck, Trophy } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { AdminBand } from "@/features/admin/components/admin-band";
+import { AdminMenuCard } from "@/features/admin/components/admin-menu-card";
 import { logoutSession } from "@/features/auth/api";
 import { CoachBand } from "@/features/coach/components/coach-band";
+import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { cn } from "@/lib/utils";
@@ -62,9 +61,10 @@ export function AdminHome() {
   return (
     <main>
       <CoachBand className={PAGE_ENTER}>
-        <AdminBand
+        <CoachBandBar
           title="پنل مدیریت"
           icon={ShieldCheck}
+          bell={false}
           chip={<span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white">ادمین</span>}
           action={
             <Button
@@ -83,29 +83,16 @@ export function AdminHome() {
       </CoachBand>
 
       <CoachSheet className={cn("flex flex-col gap-2.5", PAGE_ENTER)}>
-        {sections.map((section) => {
-          const Icon = section.icon;
-
-          return (
-            <Link key={section.href} href={section.href} className="block transition duration-150 active:scale-[0.995]">
-              <Card className="flex-row items-center gap-3 px-3 py-3">
-                <span
-                  className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", section.tile)}
-                  aria-hidden="true"
-                >
-                  <Icon className="size-5" />
-                </span>
-
-                <span className="min-w-0 flex-1">
-                  <b className="block truncate type-body-strong text-ink">{section.title}</b>
-                  <span className="mt-0.5 block truncate type-caption text-ink-subtle">{section.description}</span>
-                </span>
-
-                <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
-              </Card>
-            </Link>
-          );
-        })}
+        {sections.map((section) => (
+          <AdminMenuCard
+            key={section.href}
+            icon={section.icon}
+            title={section.title}
+            description={section.description}
+            tile={section.tile}
+            href={section.href}
+          />
+        ))}
       </CoachSheet>
     </main>
   );

@@ -22,7 +22,7 @@ export function StatusFilterChips({
         const selected = next[0];
         if (selected) onChange(selected);
       }}
-      variant="outline"
+      variant="filter"
       spacing={1.5}
       className="w-fit flex-wrap"
     >
@@ -30,7 +30,7 @@ export function StatusFilterChips({
         <ToggleGroupItem
           key={option.value}
           value={option.value}
-          className="h-8 gap-1 rounded-(--ui-badge-radius) px-3 text-[length:var(--text-micro)] font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+          className="h-8 gap-1 rounded-(--ui-badge-radius) px-3 text-[length:var(--text-micro)]"
         >
           {option.label}
           <span className="type-micro opacity-60 tabular-nums">{toPersianDigits(String(option.count))}</span>

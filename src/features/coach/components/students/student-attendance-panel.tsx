@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AttendanceBars } from "@/features/coach/components/attendance/attendance-bars";
-import { AttendanceRing } from "@/features/coach/components/attendance/attendance-ring";
+import { AttendanceMeter } from "@/features/coach/components/attendance/attendance-meter";
 import { AttendanceStatusText } from "@/features/coach/components/attendance/attendance-status-text";
-import { attendanceRate, attendanceTotal } from "@/features/coach/lib/attendance-summary";
+import { attendanceTotal } from "@/features/coach/lib/attendance-summary";
 import type { StudentAttendance } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDay } from "@/lib/jalali";
@@ -26,10 +25,7 @@ export function StudentAttendancePanel({ studentId, attendance }: { studentId: s
 
   return (
     <Card className="gap-0 p-4">
-      <div className="flex items-center gap-4">
-        <AttendanceRing percent={attendanceRate(counts)} size={64} />
-        <AttendanceBars counts={counts} className="min-w-0 flex-1" />
-      </div>
+      <AttendanceMeter counts={counts} />
 
       <p className="mt-3 border-t border-[var(--line-2)] pt-2.5 text-center type-caption text-ink-subtle">
         مجموع: {toPersianDigits(String(attendanceTotal(counts)))} جلسه، غیبت {toPersianDigits(String(counts.absent))} · غیبت موجه{" "}

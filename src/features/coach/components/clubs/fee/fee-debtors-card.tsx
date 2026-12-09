@@ -1,7 +1,7 @@
 "use client";
 
 import { Banknote, ListFilter, Search } from "lucide-react";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
@@ -12,6 +12,7 @@ import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClub } from "@/features/coach/hooks/use-clubs";
+import { useDebouncedSearch } from "@/features/coach/hooks/use-debounced-search";
 import { useClubFee, useFeeDebtors } from "@/features/coach/hooks/use-fee";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
 import { currentFeeMonth, feeMonthLabel } from "@/features/coach/lib/fee-api";
@@ -20,8 +21,6 @@ import { apiErrorMessage } from "@/lib/api/client";
 import { formatMoney, toPersianDigits } from "@/lib/digits";
 import { FeeDebtorsFiltersSheet } from "./fee-debtors-filters-sheet";
 import { FeePaymentSheet } from "./fee-payment-sheet";
-
-const SEARCH_DEBOUNCE_MS = 500;
 
 type DebtorRow = FeeDebtors["debtors"][number];
 
@@ -48,18 +47,12 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
   const [membership, setMembership] = useState("active");
   const [minMonths, setMinMonths] = useState("1");
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
-  const [searchTerm, setSearchTerm] = useState("");
+  const { search, setSearch, term: searchTerm } = useDebouncedSearch();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [payTarget, setPayTarget] = useState<DebtorRow | null>(null);
   const [payOpen, setPayOpen] = useState(false);
 
   const clubSessions = (sessionData?.sessions ?? []).filter((session) => session.isActive);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setSearchTerm(search), SEARCH_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [search]);
 
   const filters: FeeDebtorFilters = {
     year: month.year,

@@ -3,14 +3,13 @@ import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { AttendanceBars } from "@/features/coach/components/attendance/attendance-bars";
-import { AttendanceRing } from "@/features/coach/components/attendance/attendance-ring";
+import { AttendanceMeter } from "@/features/coach/components/attendance/attendance-meter";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
-import { type AttendanceCounts, attendanceRate, attendanceTotal } from "@/features/coach/lib/attendance-summary";
+import { type AttendanceCounts, attendanceTotal } from "@/features/coach/lib/attendance-summary";
 import type { ClassAttendanceEntry, ClassSessionRecord } from "@/features/coach/types";
 
 import { toPersianDigits } from "@/lib/digits";
@@ -45,7 +44,6 @@ export function SessionReport({
   }
 
   const marked = attendanceTotal(counts);
-  const rate = attendanceRate(counts);
   const notes = entries.filter((entry) => entry.attendance?.note);
   const clubName = session.club?.name ?? "باشگاه حذف شده";
 
@@ -90,12 +88,7 @@ export function SessionReport({
             recorded={recordedDates}
           />
 
-          <div className="mt-4 flex items-center gap-4 border-t border-[var(--line-2)] pt-4">
-            <AttendanceRing percent={rate} />
-            <div className="min-w-0 flex-1">
-              <AttendanceBars counts={counts} />
-            </div>
-          </div>
+          <AttendanceMeter counts={counts} className="mt-4 border-t border-[var(--line-2)] pt-4" />
           <p className="mt-3 border-t border-[var(--line-2)] pt-2.5 text-center type-caption text-ink-subtle">
             {toPersianDigits(String(marked))} از {toPersianDigits(String(entries.length))} هنرجو برای این تاریخ ثبت شده
           </p>

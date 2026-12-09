@@ -1,17 +1,17 @@
 "use client";
 
-import { CalendarRange, ChevronLeft, Plus } from "lucide-react";
+import { CalendarRange, ChevronLeft } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AdminBand } from "@/features/admin/components/admin-band";
 import { AgeCategorySaveSheet } from "@/features/admin/components/age-category-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
+import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { CreateFab } from "@/features/coach/components/create-fab";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
 import { AGE_CATEGORY_LABELS, type AgeCategoryName } from "@/features/coach/lib/students-options";
 import type { AgeCategoryRecord } from "@/features/coach/types";
@@ -38,10 +38,11 @@ export function AgeCategoriesScreen() {
   return (
     <main>
       <CoachBand className={PAGE_ENTER}>
-        <AdminBand
+        <CoachBandBar
           title="رده های سنی"
           icon={CalendarRange}
           backHref="/admin"
+          bell={false}
           chip={
             categories ? (
               <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
@@ -62,32 +63,13 @@ export function AgeCategoriesScreen() {
         ) : error ? (
           <ErrorState title="خواندن رده های سنی انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : categories && categories.length === 0 ? (
-          <Empty className="min-h-[45dvh] border-none bg-transparent p-4">
-            <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                <CalendarRange aria-hidden="true" />
-              </EmptyMedia>
-              <EmptyTitle className="text-ink">هنوز رده سنی ثبت نشده است</EmptyTitle>
-              <EmptyDescription className="text-ink-subtle">اولین رده سنی را با بازه تاریخ تولد ثبت کنید</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
+          <RouteEmpty icon={CalendarRange} title="هنوز رده سنی ثبت نشده است" description="اولین رده سنی را با بازه تاریخ تولد ثبت کنید" />
         ) : (
           categories?.map((category) => <AgeCategoryRow key={category.id} category={category} onSelect={openEdit} />)
         )}
       </CoachSheet>
 
-      <div className="fab-dock">
-        <Button
-          type="button"
-          variant="brand"
-          aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
-          onClick={openCreate}
-        >
-          <Plus data-icon="inline-start" aria-hidden="true" />
-          رده سنی جدید
-        </Button>
-      </div>
+      <CreateFab label="رده سنی جدید" onClick={openCreate} />
 
       <AgeCategorySaveSheet open={sheetOpen} onOpenChange={setSheetOpen} category={editing} />
     </main>

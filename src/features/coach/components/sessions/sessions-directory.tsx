@@ -1,17 +1,19 @@
 "use client";
 
-import { CalendarDays, Landmark, ListFilter, Plus } from "lucide-react";
+import { CalendarDays, Landmark } from "lucide-react";
 import { useQueryStates } from "nuqs";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
-import { BAND_CIRCLE, CoachSearchRow, STUCK_CIRCLE } from "@/features/coach/components/coach-search-row";
+import { CoachSearchRow } from "@/features/coach/components/coach-search-row";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { CreateFab } from "@/features/coach/components/create-fab";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { FilterCircleButton } from "@/features/coach/components/filter-circle-button";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { SessionsFiltersSheet } from "@/features/coach/components/sessions/sessions-filters-sheet";
@@ -95,24 +97,7 @@ export function SessionsDirectory() {
       </CoachBand>
 
       <CoachSearchRow value={query} onValueChange={setQuery} placeholder="جستجوی نام کلاس یا باشگاه..." ariaLabel="جستجوی کلاس">
-        {(stuck) => (
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="فیلترها"
-            aria-haspopup="dialog"
-            className={cn("relative", stuck ? STUCK_CIRCLE : BAND_CIRCLE)}
-            onClick={() => setFiltersOpen(true)}
-          >
-            <ListFilter aria-hidden="true" />
-            {filterCount > 0 ? (
-              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
-                {toPersianDigits(String(filterCount))}
-              </span>
-            ) : null}
-          </Button>
-        )}
+        {(stuck) => <FilterCircleButton count={filterCount} onClick={() => setFiltersOpen(true)} stuck={stuck} />}
       </CoachSearchRow>
 
       <CoachSheet className={cn("flex flex-col gap-4 pb-44", PAGE_ENTER)}>
@@ -124,15 +109,11 @@ export function SessionsDirectory() {
           ) : null}
 
           {isReady && sessions.length === 0 ? (
-            <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
-              <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                  <CalendarDays aria-hidden="true" />
-                </EmptyMedia>
-                <EmptyTitle className="text-ink">هنوز کلاسی ثبت نشده</EmptyTitle>
-                <EmptyDescription className="text-ink-subtle">برای هر باشگاه، یک کلاس با روزها و ساعت برگزاری بسازید</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
+            <RouteEmpty
+              icon={CalendarDays}
+              title="هنوز کلاسی ثبت نشده"
+              description="برای هر باشگاه، یک کلاس با روزها و ساعت برگزاری بسازید"
+            />
           ) : null}
 
           {isReady && visible.length > 0 ? (
@@ -165,20 +146,16 @@ export function SessionsDirectory() {
           ) : null}
 
           {isReady && sessions.length > 0 && visible.length === 0 ? (
-            <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
-              <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                  <CalendarDays aria-hidden="true" />
-                </EmptyMedia>
-                <EmptyTitle className="text-ink">کلاسی یافت نشد</EmptyTitle>
-                <EmptyDescription className="text-ink-subtle">وضعیت، باشگاه یا روز برگزاری دیگری را انتخاب کنید</EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
+            <RouteEmpty
+              icon={CalendarDays}
+              title="کلاسی یافت نشد"
+              description="وضعیت، باشگاه یا روز برگزاری دیگری را انتخاب کنید"
+              action={
                 <Button type="button" variant="outline" size="sm" className="rounded-(--ui-control-radius)" onClick={reset}>
                   پاک کردن فیلترها
                 </Button>
-              </EmptyContent>
-            </Empty>
+              }
+            />
           ) : null}
 
           <SessionsFiltersSheet
@@ -199,18 +176,7 @@ export function SessionsDirectory() {
         </div>
       </CoachSheet>
 
-      <div className="fab-dock">
-        <Button
-          type="button"
-          variant="brand"
-          aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong active:scale-95"
-          onClick={() => setCreateOpen(true)}
-        >
-          <Plus data-icon="inline-start" aria-hidden="true" />
-          کلاس جدید
-        </Button>
-      </div>
+      <CreateFab label="کلاس جدید" onClick={() => setCreateOpen(true)} />
     </>
   );
 }

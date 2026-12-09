@@ -3,7 +3,7 @@
 import { SearchX, Users } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { StudentQuickSheet } from "./student-quick-sheet";
 import { StudentsListItem } from "./students-list-item";
@@ -30,24 +30,20 @@ export function StudentsList({
 
   if (students.length === 0) {
     return (
-      <Empty role="status" className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
-        <EmptyHeader>
-          <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-            {hasFilters ? <SearchX aria-hidden="true" /> : <Users aria-hidden="true" />}
-          </EmptyMedia>
-          <EmptyTitle className="text-ink">{hasFilters ? "هنرجویی با این فیلترها پیدا نشد" : "هنوز هنرجویی ثبت نشده"}</EmptyTitle>
-          <EmptyDescription className="text-ink-subtle">
-            {hasFilters ? "ترکیب فیلترها یا عبارت جستجو را تغییر دهید" : "اولین هنرجو را با فرم ثبت نام یا ارسال دعوت نامه اضافه کنید"}
-          </EmptyDescription>
-        </EmptyHeader>
-        {hasFilters ? (
-          <EmptyContent>
+      <RouteEmpty
+        icon={hasFilters ? SearchX : Users}
+        title={hasFilters ? "هنرجویی با این فیلترها پیدا نشد" : "هنوز هنرجویی ثبت نشده"}
+        description={
+          hasFilters ? "ترکیب فیلترها یا عبارت جستجو را تغییر دهید" : "اولین هنرجو را با فرم ثبت نام یا ارسال دعوت نامه اضافه کنید"
+        }
+        action={
+          hasFilters ? (
             <Button type="button" variant="outline" size="sm" className="rounded-(--ui-control-radius)" onClick={onClear}>
               پاک کردن فیلترها
             </Button>
-          </EmptyContent>
-        ) : null}
-      </Empty>
+          ) : undefined
+        }
+      />
     );
   }
 

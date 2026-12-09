@@ -199,7 +199,12 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                       entries={visibleStudents.map((member) => ({
                         studentId: member.studentId,
                         name: member.name,
-                        subline: member.clubActive ? `عضویت از ${toJalaliDate(member.joinedAt)}` : "عضویت باشگاه غیرفعال است",
+                        subline: `عضویت از ${toJalaliDate(member.joinedAt)}`,
+                        badge: (
+                          <StatusBadge tone={member.clubActive ? "success" : "neutral"} className="shrink-0">
+                            {member.clubActive ? "فعال" : "غیرفعال"}
+                          </StatusBadge>
+                        ),
                       }))}
                       linkStudents
                       onRemove={(entry) => {
@@ -219,7 +224,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                       description="فیلتر دیگری را انتخاب کنید"
                     />
                   )}
-                  {studentsFeed.hasMore && filterCount > 0 ? (
+                  {studentsFeed.hasMore && visibleStudents.length < filterCount ? (
                     <Button
                       type="button"
                       variant="outline"

@@ -1,7 +1,6 @@
 "use client";
 
 import { RotateCcw, Trash2, UserMinus, Users } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState } from "react";
 import { toast } from "@/components/ding-toaster";
@@ -12,16 +11,17 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
-import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
+import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
+import { StudentRow } from "@/features/coach/components/student-row";
 import { useChangeClubMemberStatus, useRemoveClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembersFeed } from "@/features/coach/hooks/use-clubs";
 import type { ClubMemberRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliDate } from "@/lib/jalali";
 
-export function ClubMembers({ clubId }: { clubId: string }) {
+export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCount: number }) {
   const router = useRouter();
 
   const feed = useClubMembersFeed(clubId, undefined);
@@ -31,8 +31,15 @@ export function ClubMembers({ clubId }: { clubId: string }) {
   const [statusTarget, setStatusTarget] = useState<ClubMemberRecord | null>(null);
   const [removeTarget, setRemoveTarget] = useState<ClubMemberRecord | null>(null);
   const removeBlocked = removeMember.error instanceof ApiError && removeMember.error.status === 400;
+  const [rosterFilter, setRosterFilter] = useState<"active" | "inactive" | "all">("active");
 
   const members = feed.members;
+  const totalCount = feed.total;
+  const inactiveCount = Math.max(totalCount - activeCount, 0);
+  const visibleMembers = members.filter((member) =>
+    rosterFilter === "all" ? true : rosterFilter === "active" ? member.isActive : !member.isActive,
+  );
+  const filterCount = rosterFilter === "all" ? totalCount : rosterFilter === "active" ? activeCount : inactiveCount;
 
   const openStatusConfirm = (member: ClubMemberRecord) => {
     changeStatus.reset();
@@ -89,67 +96,69 @@ export function ClubMembers({ clubId }: { clubId: string }) {
             <Skeleton key={index} className="h-14 rounded-[var(--ui-control-radius)]" />
           ))}
         </div>
-      ) : members.length === 0 ? (
+      ) : totalCount === 0 ? (
         <SectionEmpty icon={Users} title="هنوز هنرجویی به این باشگاه اضافه نشده" description="با دکمه افزودن هنرجو اولین عضو را ثبت کنید" />
       ) : (
         <>
-          <Card className="gap-0 px-4 py-1">
-            {members.map((member, index) => (
-              <Fragment key={member.id}>
-                {index > 0 ? <Separator /> : null}
-                <div className="flex items-center">
-                  <Link href={`/coach/students/${member.studentId}?from=/coach/clubs/${clubId}`} className="min-w-0 flex-1">
-                    <span className="flex items-center gap-3 py-2.5">
-                      <PersonAvatar
-                        name={member.student.fullName}
-                        className="size-9"
-                        fallbackClassName="text-[length:var(--text-caption)]"
-                      />
-                      <span className="min-w-0 flex-1">
-                        <b className="block truncate type-body-strong text-ink-body">{member.student.fullName}</b>
-                        <span className="mt-0.5 block truncate type-caption tabular-nums text-ink-subtle">
-                          عضویت از {toJalaliDate(member.joinedAt)}
-                        </span>
-                      </span>
+          <StatusFilterChips
+            label="فیلتر هنرجویان باشگاه"
+            value={rosterFilter}
+            onChange={(next) => setRosterFilter(next as "active" | "inactive" | "all")}
+            options={[
+              { value: "active", label: "فعال", count: activeCount },
+              { value: "inactive", label: "غیرفعال", count: inactiveCount },
+              { value: "all", label: "همه", count: totalCount },
+            ]}
+          />
+
+          {visibleMembers.length > 0 ? (
+            <Card className="mt-3 gap-0 px-4 py-1">
+              {visibleMembers.map((member, index) => (
+                <Fragment key={member.id}>
+                  {index > 0 ? <Separator /> : null}
+                  <StudentRow
+                    name={member.student.fullName}
+                    subline={`عضویت از ${toJalaliDate(member.joinedAt)}`}
+                    href={`/coach/students/${member.studentId}?from=/coach/clubs/${clubId}`}
+                    badge={
                       <StatusBadge tone={member.isActive ? "success" : "neutral"} className="shrink-0">
                         {member.isActive ? "فعال" : "غیرفعال"}
                       </StatusBadge>
-                    </span>
-                  </Link>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="relative size-8 shrink-0 rounded-(--ui-control-radius) text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-(--ui-control-radius) after:content-['']"
-                    aria-label={
-                      member.isActive ? `غیرفعال کردن عضویت ${member.student.fullName}` : `فعال کردن عضویت ${member.student.fullName}`
                     }
-                    onClick={() => openStatusConfirm(member)}
-                  >
-                    {member.isActive ? (
-                      <UserMinus className="size-4" aria-hidden="true" />
-                    ) : (
-                      <RotateCcw className="size-4" aria-hidden="true" />
-                    )}
-                  </Button>
-                  {member.isActive ? (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="relative size-8 shrink-0 rounded-(--ui-control-radius) text-ink-subtle hover:bg-danger-soft hover:text-danger after:absolute after:-inset-1.5 after:rounded-(--ui-control-radius) after:content-['']"
-                      aria-label={`حذف ${member.student.fullName} از باشگاه`}
-                      onClick={() => openRemoveConfirm(member)}
-                    >
-                      <Trash2 className="size-4" aria-hidden="true" />
-                    </Button>
-                  ) : null}
-                </div>
-              </Fragment>
-            ))}
-          </Card>
+                    actions={[
+                      {
+                        icon: member.isActive ? UserMinus : RotateCcw,
+                        label: member.isActive
+                          ? `غیرفعال کردن عضویت ${member.student.fullName}`
+                          : `فعال کردن عضویت ${member.student.fullName}`,
+                        onClick: () => openStatusConfirm(member),
+                        tone: "danger",
+                      },
+                      ...(member.isActive
+                        ? [
+                            {
+                              icon: Trash2,
+                              label: `حذف ${member.student.fullName} از باشگاه`,
+                              onClick: () => openRemoveConfirm(member),
+                              tone: "danger" as const,
+                            },
+                          ]
+                        : []),
+                    ]}
+                  />
+                </Fragment>
+              ))}
+            </Card>
+          ) : feed.hasMore && filterCount > 0 ? null : (
+            <SectionEmpty
+              className="mt-3"
+              icon={Users}
+              title={rosterFilter === "inactive" ? "هنرجوی غیرفعالی در این باشگاه نیست" : "هنرجوی فعالی در این باشگاه نیست"}
+              description="فیلتر دیگری را انتخاب کنید"
+            />
+          )}
 
-          {feed.hasMore ? (
+          {feed.hasMore && visibleMembers.length < filterCount ? (
             <Button
               type="button"
               variant="outline"

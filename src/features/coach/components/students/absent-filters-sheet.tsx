@@ -1,24 +1,12 @@
 "use client";
 
 import { Landmark, Wallet } from "lucide-react";
-import type { ReactNode } from "react";
-import { SheetActions } from "@/components/shared/sheet-actions";
-import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
+import { FilterSheetActions } from "@/features/coach/components/filter-sheet-actions";
+import { FilterSheetSection } from "@/features/coach/components/filter-sheet-section";
 import { FEE_META, STUDENT_FEE_STATUSES } from "@/features/coach/lib/students-options";
 import type { ClubRecord, StudentFeeStatus } from "@/features/coach/types";
-
-import { toPersianDigits } from "@/lib/digits";
-
-function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <h3 className="flex items-center gap-1.5 type-section text-ink-muted">
-      {icon}
-      {children}
-    </h3>
-  );
-}
 
 export function AbsentStudentsFiltersSheet({
   open,
@@ -51,16 +39,14 @@ export function AbsentStudentsFiltersSheet({
       description="باشگاه و وضعیت شهریه را برای محدود کردن فهرست انتخاب کنید"
     >
       <div className="mt-3 flex flex-col gap-5 pb-1">
-        <section className="flex flex-col gap-2">
-          <SectionTitle icon={<Landmark className="size-3.5" aria-hidden="true" />}>باشگاه</SectionTitle>
-
+        <FilterSheetSection icon={<Landmark className="size-3.5" aria-hidden="true" />} title="باشگاه">
           <ToggleGroup
             value={club ? [club] : [""]}
             onValueChange={(next) => {
               const selected = next[0];
               if (selected !== undefined) onClubChange(selected);
             }}
-            variant="outline"
+            variant="filter"
             size="sm"
             spacing={1.5}
             className="flex w-full flex-wrap"
@@ -70,24 +56,22 @@ export function AbsentStudentsFiltersSheet({
               <ToggleGroupItem
                 key={item.id || "all"}
                 value={item.id}
-                className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-2.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
               >
                 {item.name}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-        </section>
+        </FilterSheetSection>
 
-        <section className="flex flex-col gap-2">
-          <SectionTitle icon={<Wallet className="size-3.5" aria-hidden="true" />}>وضعیت شهریه</SectionTitle>
-
+        <FilterSheetSection icon={<Wallet className="size-3.5" aria-hidden="true" />} title="وضعیت شهریه">
           <ToggleGroup
             value={[fee ?? ""]}
             onValueChange={(next) => {
               const selected = next[0] as "" | StudentFeeStatus | undefined;
               if (selected !== undefined) onFeeChange(selected);
             }}
-            variant="outline"
+            variant="filter"
             size="sm"
             spacing={1.5}
             className="grid w-full grid-cols-3"
@@ -98,34 +82,23 @@ export function AbsentStudentsFiltersSheet({
                 <ToggleGroupItem
                   key={option.value || "all"}
                   value={option.value}
-                  className="h-9 rounded-[var(--ui-control-radius)] type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
+                  className="h-9 rounded-[var(--ui-control-radius)] type-caption"
                 >
                   {option.label}
                 </ToggleGroupItem>
               ),
             )}
           </ToggleGroup>
-        </section>
+        </FilterSheetSection>
       </div>
 
-      <SheetActions
-        className="mt-4"
-        secondaryLabel="پاک کردن"
-        secondaryDisabled={activeCount === 0}
-        onSecondary={() => {
-          onClear();
-          onOpenChange(false);
-        }}
-      >
-        <Button
-          type="button"
-          variant="brand"
-          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-          onClick={() => onOpenChange(false)}
-        >
-          {resultCount === undefined ? "نمایش نتایج" : `نمایش ${toPersianDigits(String(resultCount))} هنرجو`}
-        </Button>
-      </SheetActions>
+      <FilterSheetActions
+        activeCount={activeCount}
+        resultCount={resultCount}
+        noun="هنرجو"
+        onClear={onClear}
+        onClose={() => onOpenChange(false)}
+      />
     </SheetFrame>
   );
 }

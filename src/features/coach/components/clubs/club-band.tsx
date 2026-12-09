@@ -1,8 +1,7 @@
 import { Landmark } from "lucide-react";
 import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CoachBand } from "@/features/coach/components/coach-band";
-import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
+import { DetailBand } from "@/features/coach/components/detail-band";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
 import type { ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
@@ -22,25 +21,21 @@ export function ClubBand({
   className?: string;
 }) {
   return (
-    <CoachBand className={className}>
-      <CoachBandBar backHref={backHref} action={action} />
-
-      <div className="mt-4 flex items-center gap-3.5">
-        <span className="band-tile grid size-16 shrink-0 place-items-center">
-          <Landmark className="size-7" aria-hidden="true" />
-        </span>
-
-        <div className="min-w-0 flex-1">
-          <h1 className="page-title truncate">{club.name}</h1>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            <span className="meta-glass">{GENDER_META[club.gender].clubLabel}</span>
-            <span className="meta-glass">
-              {studentCount === undefined ? <Skeleton className="h-3 w-7 bg-white/25" /> : toPersianDigits(String(studentCount))} هنرجو
-            </span>
-            <span className="meta-glass">ثبت {toJalaliDate(club.createdAt)}</span>
-          </div>
-        </div>
-      </div>
-    </CoachBand>
+    <DetailBand
+      title={club.name}
+      icon={Landmark}
+      backHref={backHref}
+      action={action}
+      className={className}
+      meta={
+        <>
+          <span className="meta-glass">{GENDER_META[club.gender].clubLabel}</span>
+          <span className="meta-glass">
+            {studentCount === undefined ? <Skeleton className="h-3 w-7 bg-white/25" /> : toPersianDigits(String(studentCount))} هنرجو
+          </span>
+          <span className="meta-glass">ثبت {toJalaliDate(club.createdAt)}</span>
+        </>
+      }
+    />
   );
 }

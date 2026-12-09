@@ -1,18 +1,18 @@
 "use client";
 
-import { ChevronLeft, Plus, Trophy } from "lucide-react";
+import { ChevronLeft, Trophy } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { AdminBand } from "@/features/admin/components/admin-band";
 import { BeltExamSaveSheet } from "@/features/admin/components/belt-exam-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
+import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { CreateFab } from "@/features/coach/components/create-fab";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
 import { examFillPercent } from "@/features/coach/lib/exam-api";
@@ -77,10 +77,11 @@ export function BeltExamsScreen() {
   return (
     <main>
       <CoachBand className={PAGE_ENTER}>
-        <AdminBand
+        <CoachBandBar
           title="آزمون های کمربند"
           icon={Trophy}
           backHref="/admin"
+          bell={false}
           chip={
             exams ? (
               <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
@@ -120,36 +121,19 @@ export function BeltExamsScreen() {
         ) : error ? (
           <ErrorState title="خواندن آزمون ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : list.length === 0 ? (
-          <Empty className="min-h-[45dvh] border-none bg-transparent p-4">
-            <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                <Trophy aria-hidden="true" />
-              </EmptyMedia>
-              <EmptyTitle className="text-ink">{view === "held" ? "هنوز آزمونی برگزار نشده است" : "دوره جدیدی اعلام نشده است"}</EmptyTitle>
-              <EmptyDescription className="text-ink-subtle">
-                {view === "held"
-                  ? "آزمون هایی که برگزار شوند اینجا بایگانی می شوند"
-                  : "اولین آزمون کمربند را ثبت کنید تا اینجا نمایش داده شود"}
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
+          <RouteEmpty
+            icon={Trophy}
+            title={view === "held" ? "هنوز آزمونی برگزار نشده است" : "دوره جدیدی اعلام نشده است"}
+            description={
+              view === "held" ? "آزمون هایی که برگزار شوند اینجا بایگانی می شوند" : "اولین آزمون کمربند را ثبت کنید تا اینجا نمایش داده شود"
+            }
+          />
         ) : (
           list.map((exam) => <BeltExamRow key={exam.id} exam={exam} todayIso={todayIso} onSelect={openEdit} />)
         )}
       </CoachSheet>
 
-      <div className="fab-dock">
-        <Button
-          type="button"
-          variant="brand"
-          aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
-          onClick={openCreate}
-        >
-          <Plus data-icon="inline-start" aria-hidden="true" />
-          آزمون جدید
-        </Button>
-      </div>
+      <CreateFab label="آزمون جدید" onClick={openCreate} />
 
       <BeltExamSaveSheet open={sheetOpen} onOpenChange={setSheetOpen} exam={editing} />
     </main>

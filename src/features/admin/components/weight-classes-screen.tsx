@@ -1,20 +1,20 @@
 "use client";
 
-import { CalendarRange, ChevronDown, ChevronLeft, Plus, Scale } from "lucide-react";
+import { CalendarRange, ChevronDown, ChevronLeft, Scale } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { AdminBand } from "@/features/admin/components/admin-band";
 import { WeightClassSaveSheet } from "@/features/admin/components/weight-class-save-sheet";
 import { useWeightClasses } from "@/features/admin/hooks/use-weight-classes";
 import type { WeightClassRecord } from "@/features/admin/types";
 import { CoachBand } from "@/features/coach/components/coach-band";
+import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { CreateFab } from "@/features/coach/components/create-fab";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
 import { AGE_CATEGORY_LABELS, AGE_CATEGORY_NAMES, type AgeCategoryName } from "@/features/coach/lib/students-options";
 import type { AgeCategoryRecord, Gender } from "@/features/coach/types";
@@ -88,10 +88,11 @@ export function WeightClassesScreen() {
   return (
     <main>
       <CoachBand className={PAGE_ENTER}>
-        <AdminBand
+        <CoachBandBar
           title="رده های وزنی"
           icon={Scale}
           backHref="/admin"
+          bell={false}
           chip={
             data ? (
               <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
@@ -137,15 +138,7 @@ export function WeightClassesScreen() {
         ) : error ? (
           <ErrorState title="خواندن رده های وزنی انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : weightClasses.length === 0 ? (
-          <Empty className="min-h-[45dvh] border-none bg-transparent p-4">
-            <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                <Scale aria-hidden="true" />
-              </EmptyMedia>
-              <EmptyTitle className="text-ink">برای این جنسیت رده وزنی ثبت نشده است</EmptyTitle>
-              <EmptyDescription className="text-ink-subtle">رده وزنی جدیدی برای آن ثبت کنید</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
+          <RouteEmpty icon={Scale} title="برای این جنسیت رده وزنی ثبت نشده است" description="رده وزنی جدیدی برای آن ثبت کنید" />
         ) : (
           groups.map((group) => {
             const expanded = expandedCategoryId === group.categoryId;
@@ -194,18 +187,7 @@ export function WeightClassesScreen() {
         )}
       </CoachSheet>
 
-      <div className="fab-dock">
-        <Button
-          type="button"
-          variant="brand"
-          aria-haspopup="dialog"
-          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
-          onClick={openCreate}
-        >
-          <Plus data-icon="inline-start" aria-hidden="true" />
-          رده وزنی جدید
-        </Button>
-      </div>
+      <CreateFab label="رده وزنی جدید" onClick={openCreate} />
 
       <WeightClassSaveSheet open={sheetOpen} onOpenChange={setSheetOpen} weightClass={editing} />
     </main>

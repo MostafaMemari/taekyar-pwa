@@ -13,6 +13,7 @@ import {
 } from "@/features/coach/lib/students-options";
 import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
+import { imageUrlOf } from "@/lib/images";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
 
@@ -53,7 +54,7 @@ export function StudentsListItem({
     >
       <Card className="flex-row items-center gap-3 px-3 py-3">
         <span className="relative shrink-0">
-          <PersonAvatar name={student.fullName} belt={beltKey} className="ring-2 ring-card" />
+          <PersonAvatar name={student.fullName} belt={beltKey} src={imageUrlOf(student.imageKey)} className="ring-2 ring-card" />
           {student.userId ? (
             <span className="absolute -bottom-0.5 -end-0.5 grid size-[18px] place-items-center rounded-full bg-card">
               <BadgeCheck className="size-4 fill-sky-600 text-white" aria-hidden="true" />

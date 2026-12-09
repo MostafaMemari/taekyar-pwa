@@ -12,6 +12,7 @@ export function CoachBandBar({
   chip,
   action,
   icon,
+  bell = true,
 }: {
   backHref?: string;
   title?: string;
@@ -19,6 +20,7 @@ export function CoachBandBar({
   chip?: ReactNode;
   action?: ReactNode;
   icon?: LucideIcon;
+  bell?: boolean;
 }) {
   const Icon = icon;
 
@@ -56,7 +58,7 @@ export function CoachBandBar({
 
       <div className="flex shrink-0 items-center gap-2">
         {action}
-        <CoachBell />
+        {bell ? <CoachBell /> : null}
       </div>
     </div>
   );

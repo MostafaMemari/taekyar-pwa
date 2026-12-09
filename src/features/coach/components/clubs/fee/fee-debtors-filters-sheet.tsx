@@ -2,10 +2,10 @@
 
 import { CalendarDays } from "lucide-react";
 import { AuthSelect } from "@/components/shared/auth-select";
-import { SheetActions } from "@/components/shared/sheet-actions";
-import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
+import { FilterSheetActions } from "@/features/coach/components/filter-sheet-actions";
+import { FilterSheetSection } from "@/features/coach/components/filter-sheet-section";
 
 export function FeeDebtorsFiltersSheet({
   open,
@@ -45,12 +45,11 @@ export function FeeDebtorsFiltersSheet({
       description="وضعیت بدهی، عضویت و تعداد ماه بدهی را برای محدود کردن فهرست انتخاب کنید"
     >
       <div className="mt-3 flex flex-col gap-5">
-        <section className="flex flex-col gap-2">
-          <h3 className="type-section text-ink-muted">وضعیت بدهی</h3>
+        <FilterSheetSection title="وضعیت بدهی">
           <ToggleGroup
             value={status ? [status] : []}
             onValueChange={(next) => onStatusChange(next[0] ?? "ALL")}
-            variant="outline"
+            variant="filter"
             size="lg"
             spacing={1.5}
             className="grid w-full grid-cols-3"
@@ -61,23 +60,18 @@ export function FeeDebtorsFiltersSheet({
               { value: "UNPAID", label: "پرداخت نشده" },
               { value: "PARTIAL", label: "ناقص" },
             ].map((option) => (
-              <ToggleGroupItem
-                key={option.value}
-                value={option.value}
-                className="rounded-[var(--ui-control-radius)] px-1 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-              >
+              <ToggleGroupItem key={option.value} value={option.value} className="rounded-[var(--ui-control-radius)] px-1">
                 {option.label}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-        </section>
+        </FilterSheetSection>
 
-        <section className="flex flex-col gap-2">
-          <h3 className="type-section text-ink-muted">وضعیت عضویت</h3>
+        <FilterSheetSection title="وضعیت عضویت">
           <ToggleGroup
             value={membership ? [membership] : []}
             onValueChange={(next) => onMembershipChange(next[0] ?? "ALL")}
-            variant="outline"
+            variant="filter"
             size="lg"
             spacing={1.5}
             className="grid w-full grid-cols-3"
@@ -88,19 +82,14 @@ export function FeeDebtorsFiltersSheet({
               { value: "active", label: "فعال" },
               { value: "inactive", label: "غیرفعال" },
             ].map((option) => (
-              <ToggleGroupItem
-                key={option.value}
-                value={option.value}
-                className="rounded-[var(--ui-control-radius)] px-1 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-              >
+              <ToggleGroupItem key={option.value} value={option.value} className="rounded-[var(--ui-control-radius)] px-1">
                 {option.label}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-        </section>
+        </FilterSheetSection>
 
-        <section className="flex flex-col gap-2">
-          <h3 className="type-section text-ink-muted">سانس</h3>
+        <FilterSheetSection title="سانس">
           <AuthSelect
             id="debtorSession"
             icon={CalendarDays}
@@ -109,14 +98,13 @@ export function FeeDebtorsFiltersSheet({
             onValueChange={(value) => onSessionChange(value === "ALL" ? null : value)}
             options={[{ value: "ALL", label: "همه سانس ها" }, ...sessions.map((session) => ({ value: session.id, label: session.name }))]}
           />
-        </section>
+        </FilterSheetSection>
 
-        <section className="flex flex-col gap-2">
-          <h3 className="type-section text-ink-muted">حداقل بدهی</h3>
+        <FilterSheetSection title="حداقل بدهی">
           <ToggleGroup
             value={minMonths ? [minMonths] : []}
             onValueChange={(next) => onMinMonthsChange(next[0] ?? "1")}
-            variant="outline"
+            variant="filter"
             size="lg"
             spacing={1.5}
             className="grid w-full grid-cols-2"
@@ -128,36 +116,15 @@ export function FeeDebtorsFiltersSheet({
               { value: "3", label: "۳+ ماه" },
               { value: "6", label: "۶+ ماه" },
             ].map((option) => (
-              <ToggleGroupItem
-                key={option.value}
-                value={option.value}
-                className="rounded-[var(--ui-control-radius)] px-1 font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-              >
+              <ToggleGroupItem key={option.value} value={option.value} className="rounded-[var(--ui-control-radius)] px-1">
                 {option.label}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-        </section>
+        </FilterSheetSection>
       </div>
 
-      <SheetActions
-        className="mt-4"
-        secondaryLabel="پاک کردن"
-        secondaryDisabled={activeCount === 0}
-        onSecondary={() => {
-          onClear();
-          onOpenChange(false);
-        }}
-      >
-        <Button
-          type="button"
-          variant="brand"
-          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-          onClick={() => onOpenChange(false)}
-        >
-          نمایش نتایج
-        </Button>
-      </SheetActions>
+      <FilterSheetActions activeCount={activeCount} noun="بدهکار" onClear={onClear} onClose={() => onOpenChange(false)} />
     </SheetFrame>
   );
 }

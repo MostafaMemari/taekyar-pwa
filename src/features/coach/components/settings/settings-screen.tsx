@@ -11,6 +11,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
+import { MenuLinkRow } from "@/features/coach/components/menu-link-row";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
@@ -18,26 +19,6 @@ import { toPersianDigits } from "@/lib/digits";
 import { ACCENT_SWATCH, ACCENTS, type ThemeMode } from "@/lib/theme";
 import { useThemeStore } from "@/lib/theme-store";
 import { cn } from "@/lib/utils";
-
-function LinkRow({ href, icon: Icon, label, badge }: { href: string; icon: LucideIcon; label: string; badge?: string }) {
-  return (
-    <Button
-      variant="ghost"
-      className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-ink-body hover:bg-muted/50"
-      render={<Link href={href} />}
-      nativeButton={false}
-    >
-      <Icon className="text-ink-muted" aria-hidden="true" />
-      <span className="flex-1 text-start">{label}</span>
-      {badge ? (
-        <StatusBadge tone="brand" className="shrink-0">
-          {badge}
-        </StatusBadge>
-      ) : null}
-      <ChevronLeft className="text-ink-subtle" aria-hidden="true" />
-    </Button>
-  );
-}
 
 function InfoRow({
   icon: Icon,
@@ -143,25 +124,16 @@ export function SettingsScreen() {
       <section className="mt-6">
         <SectionHeading title="حساب و امنیت" />
         <Card className="gap-0 overflow-hidden p-0">
-          <LinkRow href="/coach/settings/security" icon={ShieldCheck} label="نشست ها و امنیت" />
+          <MenuLinkRow href="/coach/settings/security" icon={ShieldCheck} label="نشست ها و امنیت" />
           <Separator />
-          <LinkRow
+          <MenuLinkRow
             href="/coach/notifications"
             icon={Bell}
             label="اعلان ها"
             badge={unread ? `${toPersianDigits(String(unread))} خوانده نشده` : undefined}
           />
           <Separator />
-          <Button
-            type="button"
-            variant="ghost"
-            className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 text-ink-body hover:bg-muted/50"
-            onClick={() => setAboutOpen(true)}
-          >
-            <Info className="text-ink-muted" aria-hidden="true" />
-            <span className="flex-1 text-start">درباره تک یار</span>
-            <ChevronLeft className="text-ink-subtle" aria-hidden="true" />
-          </Button>
+          <MenuLinkRow icon={Info} label="درباره تک یار" onClick={() => setAboutOpen(true)} />
         </Card>
       </section>
 

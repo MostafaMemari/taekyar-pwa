@@ -99,6 +99,7 @@ export function StudentDetail({ studentId }: { studentId: string }) {
       <StudentBand
         fullName={profile.fullName}
         belt={belt}
+        imageKey={profile.imageKey}
         clubName={clubName}
         backHref={backHref}
         meta={<span className="meta-glass">{profile.userId ? "دارای حساب کاربری" : "بدون حساب کاربری"}</span>}

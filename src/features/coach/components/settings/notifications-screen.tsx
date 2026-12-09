@@ -6,10 +6,10 @@ import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { useMarkAllNotificationsRead, useMarkNotificationRead } from "@/features/coach/hooks/use-notification-mutations";
 import { useNotifications } from "@/features/coach/hooks/use-notifications";
 import type { NotificationRecord, NotificationType } from "@/features/coach/types";
@@ -173,23 +173,13 @@ export function NotificationsScreen() {
           ))}
         </div>
       ) : visible.length === 0 ? (
-        <Empty role="status" className="mt-4 min-h-[45dvh] border-none bg-transparent p-4">
-          <EmptyHeader>
-            <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-              <Bell aria-hidden="true" />
-            </EmptyMedia>
-            <EmptyTitle className="text-ink">
-              {filter === "all"
-                ? "هنوز اعلانی دریافت نشده"
-                : filter === "unread"
-                  ? "همه اعلان ها خوانده شده اند"
-                  : "اعلانی در این دسته نیست"}
-            </EmptyTitle>
-            <EmptyDescription className="text-ink-subtle">
-              {filter === "all" ? "اعلان های بیمه، عکس پرونده و کمربند اینجا می آیند" : "فیلتر دیگری را امتحان کنید"}
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <RouteEmpty
+          icon={Bell}
+          title={
+            filter === "all" ? "هنوز اعلانی دریافت نشده" : filter === "unread" ? "همه اعلان ها خوانده شده اند" : "اعلانی در این دسته نیست"
+          }
+          description={filter === "all" ? "اعلان های بیمه، عکس پرونده و کمربند اینجا می آیند" : "فیلتر دیگری را امتحان کنید"}
+        />
       ) : (
         <div className="mt-4 flex flex-col gap-2.5">
           {visible.map((notification) => (

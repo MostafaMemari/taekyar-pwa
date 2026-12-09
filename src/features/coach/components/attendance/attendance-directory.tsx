@@ -1,12 +1,12 @@
 "use client";
 
 import { ClipboardCheck } from "lucide-react";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
 import { SessionsSkeleton } from "@/features/coach/components/sessions/sessions-skeleton";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
@@ -40,15 +40,11 @@ export function AttendanceDirectory() {
           ) : null}
 
           {isReady && visible.length === 0 ? (
-            <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-6">
-              <EmptyHeader>
-                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                  <ClipboardCheck aria-hidden="true" />
-                </EmptyMedia>
-                <EmptyTitle className="text-ink">کلاس فعالی برای ثبت حضور نیست</EmptyTitle>
-                <EmptyDescription className="text-ink-subtle">یک کلاس در باشگاه فعال بسازید تا حضور و غیاب آن را ثبت کنید</EmptyDescription>
-              </EmptyHeader>
-            </Empty>
+            <RouteEmpty
+              icon={ClipboardCheck}
+              title="کلاس فعالی برای ثبت حضور نیست"
+              description="یک کلاس در باشگاه فعال بسازید تا حضور و غیاب آن را ثبت کنید"
+            />
           ) : null}
 
           {isReady && visible.length > 0 ? (

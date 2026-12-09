@@ -3,11 +3,11 @@
 import { CalendarCheck2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { useStudentAttendanceFeed, useStudentAttendanceSummary } from "@/features/coach/hooks/use-attendance";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useStudent } from "@/features/coach/hooks/use-student";
@@ -98,6 +98,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
       <StudentBand
         fullName={profile.fullName}
         belt={belt}
+        imageKey={profile.imageKey}
         clubName={clubs.data?.[0]?.club.name ?? null}
         backHref={`/coach/students/${studentId}`}
         chip="گزارش حضور و غیاب"
@@ -125,16 +126,12 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
             const selected = next[0] as AttendanceFilter | undefined;
             if (selected) setFilter(selected);
           }}
-          variant="outline"
+          variant="filter"
           spacing={2}
           className="w-full flex-wrap"
         >
           {FILTERS.map((option) => (
-            <ToggleGroupItem
-              key={option.value}
-              value={option.value}
-              className="h-8 rounded-(--ui-badge-radius) px-3.5 type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-            >
+            <ToggleGroupItem key={option.value} value={option.value} className="h-8 rounded-(--ui-badge-radius) px-3.5 type-caption">
               {option.label}
             </ToggleGroupItem>
           ))}
@@ -174,15 +171,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
             ) : null}
           </div>
         ) : (
-          <Empty className="mt-2 min-h-[45dvh] border-none bg-transparent p-6">
-            <EmptyHeader>
-              <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-                <CalendarCheck2 aria-hidden="true" />
-              </EmptyMedia>
-              <EmptyTitle className="text-ink">رکوردی با این وضعیت یافت نشد</EmptyTitle>
-              <EmptyDescription className="text-ink-subtle">وضعیت دیگری را انتخاب کنید</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
+          <RouteEmpty icon={CalendarCheck2} title="رکوردی با این وضعیت یافت نشد" description="وضعیت دیگری را انتخاب کنید" />
         )}
       </CoachSheet>
     </main>

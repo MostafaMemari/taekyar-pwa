@@ -313,18 +313,14 @@ export function BeltExamSaveSheet({
                     multiple
                     value={field.value}
                     onValueChange={(next) => field.onChange(next as Gender[])}
-                    variant="outline"
+                    variant="filter"
                     size="sm"
                     spacing={1.5}
                     className="grid w-full grid-cols-2"
                     aria-label="جنسیت آزمون"
                   >
                     {GENDERS.map((gender) => (
-                      <ToggleGroupItem
-                        key={gender}
-                        value={gender}
-                        className="h-10 gap-1.5 rounded-[var(--ui-control-radius)] type-caption font-bold aria-pressed:border-primary/35 aria-pressed:bg-brand-50 aria-pressed:text-accent-ink"
-                      >
+                      <ToggleGroupItem key={gender} value={gender} className="h-10 gap-1.5 rounded-[var(--ui-control-radius)] type-caption">
                         <Users className="size-3.5" aria-hidden="true" />
                         {GENDER_META[gender].clubLabel}
                       </ToggleGroupItem>
