@@ -42,11 +42,8 @@ export function StudentsListItem({
 
   const ageCategory = ageCategoryOf(student.birthDate, ageCategories);
   const beltName = student.currentBelt?.belt.name;
-  const belt = beltName ? getStudentBeltMeta(beltKeyOf(beltName)) : null;
-
-  const beltRing = belt
-    ? { background: `linear-gradient(to bottom, ${belt.color} 50%, ${belt.bottomColor ?? belt.color} 50%)` }
-    : undefined;
+  const beltKey = beltName ? beltKeyOf(beltName) : null;
+  const belt = beltKey ? getStudentBeltMeta(beltKey) : null;
 
   return (
     <button
@@ -55,8 +52,8 @@ export function StudentsListItem({
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >
       <Card className="flex-row items-center gap-3 px-3 py-3">
-        <span className="relative shrink-0 rounded-full p-[2.5px]" style={beltRing}>
-          <PersonAvatar name={student.fullName} className="ring-2 ring-card" />
+        <span className="relative shrink-0">
+          <PersonAvatar name={student.fullName} belt={beltKey} className="ring-2 ring-card" />
           {student.userId ? (
             <span className="absolute -bottom-0.5 -end-0.5 grid size-[18px] place-items-center rounded-full bg-card">
               <BadgeCheck className="size-4 fill-sky-600 text-white" aria-hidden="true" />

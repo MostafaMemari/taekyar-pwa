@@ -157,7 +157,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <CoachPageHeader title="تخصیص کمربند" subtitle={profile.fullName} backHref={`/coach/students/${studentId}`} />
 
         <Card className="mt-4 flex-row items-center gap-3 p-3">
-          <PersonAvatar name={profile.fullName} className="size-12" fallbackClassName="text-base" />
+          <PersonAvatar name={profile.fullName} belt={currentKey} className="size-12" fallbackClassName="text-base" />
           <div className="min-w-0 flex-1">
             <b className="block truncate type-body-strong text-ink">{profile.fullName}</b>
             <span className="mt-1 flex flex-wrap items-center gap-2 type-caption text-ink-subtle">
@@ -265,7 +265,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
 
       <form className="mt-4 flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
         <Card className="flex-row items-center gap-3 p-3">
-          <PersonAvatar name={profile.fullName} className="size-12" fallbackClassName="text-base" />
+          <PersonAvatar name={profile.fullName} belt={currentKey} className="size-12" fallbackClassName="text-base" />
           <div className="min-w-0 flex-1">
             <b className="block truncate type-body-strong text-ink">{profile.fullName}</b>
             <span className="mt-1 flex flex-wrap items-center gap-2 type-caption text-ink-subtle">

@@ -97,6 +97,42 @@ export function beltDotStyle(belt: StudentBeltKey) {
   return { background: `linear-gradient(to bottom, ${meta.color} 50%, ${meta.bottomColor} 50%)` };
 }
 
+export function beltAvatarStyle(belt: StudentBeltKey) {
+  const meta = getStudentBeltMeta(belt);
+
+  if (belt === "white") {
+    return {
+      background: "linear-gradient(170deg, #ffffff 0%, #e8ecf1 58%, #cbd5e1 100%)",
+      color: "#334155",
+      boxShadow: "inset 0 0 0 1px rgb(15 23 42 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.9)",
+    };
+  }
+
+  if (belt === "yellow") {
+    return {
+      background: "linear-gradient(170deg, #fde68a 0%, #fbbf24 55%, #f59e0b 100%)",
+      color: "#422006",
+      boxShadow: "inset 0 0 0 1px rgb(120 53 15 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.55)",
+    };
+  }
+
+  // Deepen the belt color so the white monogram clears AA on every rank, and split poom/dan
+  // the way the real belt is: black above, red below.
+  const top = `color-mix(in oklab, ${meta.color} 56%, #0f172a)`;
+  const bottom = meta.bottomColor
+    ? `color-mix(in oklab, ${meta.bottomColor} 54%, #0f172a)`
+    : `color-mix(in oklab, ${meta.color} 42%, #0f172a)`;
+  const sheen = "linear-gradient(145deg, rgb(255 255 255 / 0.20) 0%, rgb(255 255 255 / 0) 46%)";
+
+  return {
+    background: `${sheen}, ${
+      meta.bottomColor ? `linear-gradient(180deg, ${top} 0 52%, ${bottom} 52% 100%)` : `linear-gradient(170deg, ${top} 0%, ${bottom} 100%)`
+    }`,
+    color: "#ffffff",
+    boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.3)",
+  };
+}
+
 const COLOR_PROGRESSION: Partial<Record<StudentBeltKey, StudentBeltKey>> = {
   white: "yellow",
   yellow: "green",
