@@ -1,13 +1,14 @@
 "use client";
 
-import { CalendarDays, Landmark, ListFilter, Plus, Search, X } from "lucide-react";
+import { CalendarDays, Landmark, ListFilter, Plus } from "lucide-react";
 import { useQueryStates } from "nuqs";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
+import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
+import { BAND_CIRCLE, CoachSearchRow, STUCK_CIRCLE } from "@/features/coach/components/coach-search-row";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
@@ -15,6 +16,7 @@ import { SessionCard } from "@/features/coach/components/sessions/session-card";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { SessionsFiltersSheet } from "@/features/coach/components/sessions/sessions-filters-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
+import { useDebouncedIds } from "@/features/coach/hooks/use-debounced-ids";
 import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
 import { activeClubIds, weekDayLabels } from "@/features/coach/lib/coach-data";
 import { activeSessionFilterCount, sessionFilterParsers } from "@/features/coach/lib/sessions-filters";
@@ -24,35 +26,15 @@ import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 import { SessionsSkeleton } from "./sessions-skeleton";
 
-const BAND_CIRCLE = "size-11 band-control text-white";
-
-const STUCK_CIRCLE = "size-11 rounded-[var(--ui-badge-radius)] border bg-background text-ink hover:bg-muted";
-
 export function SessionsDirectory() {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useQueryStates(sessionFilterParsers);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
-  const [searchStuck, setSearchStuck] = useState(false);
-  const searchRowRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const node = searchRowRef.current;
-      if (node) setSearchStuck(node.getBoundingClientRect().top <= 0.5);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const { data, error, isLoading, mutate } = useSessions();
   const { data: clubData } = useClubs();
   const sessions = data?.sessions ?? [];
-  const { data: counts, error: countsError, mutate: mutateCounts } = useSessionStudentCounts(sessions.map((session) => session.id));
-
-  const readError = error ?? countsError;
-  const isReady = Boolean(data) && !readError;
   const clubNames = new Map((clubData?.clubs ?? []).map((club) => [club.id, club.name]));
   const activeIds = activeClubIds(clubData?.clubs);
 
@@ -71,6 +53,12 @@ export function SessionsDirectory() {
 
     return haystack.includes(normalizedQuery);
   });
+
+  const countIds = useDebouncedIds(visible.map((session) => session.id));
+  const { data: counts, error: countsError, mutate: mutateCounts } = useSessionStudentCounts(countIds);
+
+  const readError = error ?? countsError;
+  const isReady = Boolean(data) && !readError;
 
   const reset = () => {
     setQuery("");
@@ -99,64 +87,29 @@ export function SessionsDirectory() {
   return (
     <>
       <CoachBand className={PAGE_ENTER}>
-        <CoachBandBar title="کلاس ها" icon={CalendarDays} />
+        <CoachBandBar
+          title="کلاس ها"
+          icon={CalendarDays}
+          chip={
+            <span className="inline-flex shrink-0 items-center gap-1 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
+              {data ? toPersianDigits(String(visible.length)) : <Skeleton className="h-2.5 w-5 bg-white/30" />}
+              کلاس
+            </span>
+          }
+        />
 
         <div className="h-16" />
       </CoachBand>
 
-      <div ref={searchRowRef} className={cn("sticky top-0 z-30 -mt-26 px-4 pb-9", PAGE_ENTER)}>
-        <div
-          className={cn(
-            "flex items-center gap-2 rounded-(--ui-badge-radius) py-2 transition-[background-color,box-shadow,border-radius,margin] duration-200",
-            searchStuck &&
-              "-mx-4 rounded-b-(--ui-badge-radius) rounded-t-none bg-[var(--canvas)]/90 px-4 shadow-[0_12px_28px_-24px_rgba(16,18,26,0.55)] backdrop-blur-md",
-          )}
-        >
-          <InputGroup
-            className={cn(
-              "band-search h-12 min-w-0 flex-1 rounded-[var(--ui-badge-radius)]",
-              searchStuck ? "bg-background" : "band-capsule",
-            )}
-          >
-            <InputGroupInput
-              type="search"
-              autoComplete="off"
-              placeholder="جستجوی نام کلاس یا باشگاه..."
-              aria-label="جستجوی کلاس"
-              className={cn(
-                "text-start focus:placeholder:text-transparent",
-                searchStuck ? "placeholder:text-ink-subtle" : "text-white placeholder:text-white",
-              )}
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            <InputGroupAddon align="inline-end" className="pe-4">
-              <InputGroupButton
-                size="icon-xs"
-                aria-label="پاک کردن جستجو"
-                aria-hidden={query ? undefined : true}
-                tabIndex={query ? undefined : -1}
-                onClick={() => setQuery("")}
-                onMouseDown={(event) => event.preventDefault()}
-                className={cn(
-                  "rounded-[var(--ui-badge-radius)]",
-                  !query && "invisible",
-                  searchStuck ? "text-ink-subtle" : "text-white/70 hover:bg-[var(--band-control-bg-hover)] hover:text-white",
-                )}
-              >
-                <X aria-hidden="true" />
-              </InputGroupButton>
-              <Search className={cn("size-4", searchStuck ? "text-ink-subtle" : "text-white/70")} aria-hidden="true" />
-            </InputGroupAddon>
-          </InputGroup>
-
+      <CoachSearchRow value={query} onValueChange={setQuery} placeholder="جستجوی نام کلاس یا باشگاه..." ariaLabel="جستجوی کلاس">
+        {(stuck) => (
           <Button
             type="button"
             variant="ghost"
             size="icon"
             aria-label="فیلترها"
             aria-haspopup="dialog"
-            className={cn("relative", searchStuck ? STUCK_CIRCLE : BAND_CIRCLE)}
+            className={cn("relative", stuck ? STUCK_CIRCLE : BAND_CIRCLE)}
             onClick={() => setFiltersOpen(true)}
           >
             <ListFilter aria-hidden="true" />
@@ -166,8 +119,8 @@ export function SessionsDirectory() {
               </span>
             ) : null}
           </Button>
-        </div>
-      </div>
+        )}
+      </CoachSearchRow>
 
       <CoachSheet className={cn("flex flex-col gap-4 pb-44", PAGE_ENTER)}>
         <div aria-busy={isLoading && !readError}>

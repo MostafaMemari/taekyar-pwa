@@ -1,14 +1,14 @@
 "use client";
 
-import { ArrowUpDown, CalendarX2, ChevronLeft, Copy, ListFilter, Search, UserPlus, Users, X } from "lucide-react";
+import { ArrowUpDown, CalendarX2, ChevronLeft, Copy, ListFilter, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 import { useQueryStates } from "nuqs";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
+import { BAND_CIRCLE, CoachSearchRow, STUCK_CIRCLE } from "@/features/coach/components/coach-search-row";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
@@ -40,10 +40,6 @@ import { StudentsSkeleton } from "./students-skeleton";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
-const BAND_CIRCLE = "size-11 band-control text-white";
-
-const STUCK_CIRCLE = "size-11 rounded-[var(--ui-badge-radius)] border bg-background text-ink hover:bg-muted";
-
 export function StudentsDirectory() {
   const [filters, setFilters] = useQueryStates(studentFilterParsers);
   const [searchTerm, setSearchTerm] = useState(filters.q);
@@ -51,23 +47,11 @@ export function StudentsDirectory() {
   const [sortOpen, setSortOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [copyOpen, setCopyOpen] = useState(false);
-  const [searchStuck, setSearchStuck] = useState(false);
-  const searchRowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setSearchTerm(filters.q), SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [filters.q]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const node = searchRowRef.current;
-      if (node) setSearchStuck(node.getBoundingClientRect().top <= 0.5);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const feedQuery = toStudentQuery(filters, searchTerm);
   const { data, students, total, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed(feedQuery);
@@ -114,11 +98,10 @@ export function StudentsDirectory() {
           title="هنرجویان"
           icon={Users}
           chip={
-            stats ? (
-              <span className="shrink-0 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
-                {toPersianDigits(String(stats.total))} هنرجو
-              </span>
-            ) : null
+            <span className="inline-flex shrink-0 items-center gap-1 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
+              {total === undefined ? <Skeleton className="h-2.5 w-5 bg-white/30" /> : toPersianDigits(String(total))}
+              هنرجو
+            </span>
           }
           action={
             <Button
@@ -138,83 +121,46 @@ export function StudentsDirectory() {
         <div className="h-16" />
       </CoachBand>
 
-      <div ref={searchRowRef} className={cn("sticky top-0 z-30 -mt-26 px-4 pb-9", PAGE_ENTER)}>
-        <div
-          className={cn(
-            "flex items-center gap-2 rounded-(--ui-badge-radius) py-2 transition-[background-color,box-shadow,border-radius,margin] duration-200",
-            searchStuck &&
-              "-mx-4 rounded-b-(--ui-badge-radius) rounded-t-none bg-[var(--canvas)]/90 px-4 shadow-[0_12px_28px_-24px_rgba(16,18,26,0.55)] backdrop-blur-md",
-          )}
-        >
-          <InputGroup
-            className={cn(
-              "band-search h-12 min-w-0 flex-1 rounded-[var(--ui-badge-radius)]",
-              searchStuck ? "bg-background" : "band-capsule",
-            )}
-          >
-            <InputGroupInput
-              type="search"
-              autoComplete="off"
-              placeholder="جستجو با نام یا کد ملی..."
-              aria-label="جستجوی هنرجو"
-              className={cn(
-                "text-start focus:placeholder:text-transparent",
-                searchStuck ? "placeholder:text-ink-subtle" : "text-white placeholder:text-white",
-              )}
-              value={filters.q}
-              onChange={(event) => void setFilters({ q: event.target.value })}
-            />
-            <InputGroupAddon align="inline-end" className="pe-4">
-              <InputGroupButton
-                size="icon-xs"
-                aria-label="پاک کردن جستجو"
-                aria-hidden={filters.q ? undefined : true}
-                tabIndex={filters.q ? undefined : -1}
-                onClick={() => void setFilters({ q: "" })}
-                onMouseDown={(event) => event.preventDefault()}
-                className={cn(
-                  "rounded-[var(--ui-badge-radius)]",
-                  !filters.q && "invisible",
-                  searchStuck ? "text-ink-subtle" : "text-white/70 hover:bg-[var(--band-control-bg-hover)] hover:text-white",
-                )}
-              >
-                <X aria-hidden="true" />
-              </InputGroupButton>
-              <Search className={cn("size-4", searchStuck ? "text-ink-subtle" : "text-white/70")} aria-hidden="true" />
-            </InputGroupAddon>
-          </InputGroup>
+      <CoachSearchRow
+        value={filters.q}
+        onValueChange={(value) => void setFilters({ q: value })}
+        placeholder="جستجو با نام یا کد ملی..."
+        ariaLabel="جستجوی هنرجو"
+      >
+        {(stuck) => (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="فیلترها"
+              aria-haspopup="dialog"
+              className={cn("relative", stuck ? STUCK_CIRCLE : BAND_CIRCLE)}
+              onClick={() => setFiltersOpen(true)}
+            >
+              <ListFilter aria-hidden="true" />
+              {filterCount > 0 ? (
+                <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
+                  {toPersianDigits(String(filterCount))}
+                </span>
+              ) : null}
+            </Button>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="فیلترها"
-            aria-haspopup="dialog"
-            className={cn("relative", searchStuck ? STUCK_CIRCLE : BAND_CIRCLE)}
-            onClick={() => setFiltersOpen(true)}
-          >
-            <ListFilter aria-hidden="true" />
-            {filterCount > 0 ? (
-              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
-                {toPersianDigits(String(filterCount))}
-              </span>
-            ) : null}
-          </Button>
-
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="مرتب سازی"
-            aria-haspopup="dialog"
-            className={cn("relative", searchStuck ? STUCK_CIRCLE : BAND_CIRCLE)}
-            onClick={() => setSortOpen(true)}
-          >
-            <ArrowUpDown aria-hidden="true" />
-            {sortActive ? <span className="absolute end-2 top-2 size-1.5 rounded-full bg-brand-500" aria-hidden="true" /> : null}
-          </Button>
-        </div>
-      </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="مرتب سازی"
+              aria-haspopup="dialog"
+              className={cn("relative", stuck ? STUCK_CIRCLE : BAND_CIRCLE)}
+              onClick={() => setSortOpen(true)}
+            >
+              <ArrowUpDown aria-hidden="true" />
+              {sortActive ? <span className="absolute end-2 top-2 size-1.5 rounded-full bg-brand-500" aria-hidden="true" /> : null}
+            </Button>
+          </>
+        )}
+      </CoachSearchRow>
 
       <CoachSheet className={cn("flex flex-col gap-3 pb-44", PAGE_ENTER)}>
         <StudentsActiveFilters

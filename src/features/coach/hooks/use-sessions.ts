@@ -62,5 +62,7 @@ export function useSessionStudentCount(id: string) {
 }
 
 export function useSessionStudentCounts(sessionIds: string[]) {
-  return useSWR(sessionKeys.counts(sessionIds), () => fetchSessionStudentTotals(sessionIds), swrReadOptions);
+  const ids = [...new Set(sessionIds)];
+
+  return useSWR(sessionKeys.counts(ids), () => fetchSessionStudentTotals(ids), swrReadOptions);
 }

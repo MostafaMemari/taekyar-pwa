@@ -1,51 +1,63 @@
 "use client";
 
-import { Landmark, Plus, SearchX } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { Landmark, ListFilter, Plus } from "lucide-react";
+import { useQueryStates } from "nuqs";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
+import { BAND_CIRCLE, CoachSearchRow, STUCK_CIRCLE } from "@/features/coach/components/coach-search-row";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
-import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
-import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
 import { useClubStudentCounts, useClubs } from "@/features/coach/hooks/use-clubs";
+import { useDebouncedIds } from "@/features/coach/hooks/use-debounced-ids";
+import { activeClubFilterCount, clubFilterParsers } from "@/features/coach/lib/club-filters";
 import { apiErrorMessage } from "@/lib/api/client";
-import { toPersianDigits } from "@/lib/digits";
+import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 import { ClubCard } from "./club-card";
 import { ClubSaveSheet } from "./club-save-sheet";
+import { ClubsFiltersSheet } from "./clubs-filters-sheet";
 import { ClubsSkeleton } from "./clubs-skeleton";
 
-function GlassStat({ value, label }: { value: ReactNode; label: string }) {
-  return (
-    <span className="band-tile flex flex-1 flex-col items-center px-2 py-1.5">
-      <b className="type-numeric leading-none tabular-nums">{value}</b>
-      <span className="mt-1 type-caption text-white">{label}</span>
-    </span>
-  );
-}
-
 export function ClubsDirectory() {
-  const { data, error, isLoading, mutate } = useClubs();
-  const { data: counts, error: countsError, mutate: mutateCounts } = useClubStudentCounts((data?.clubs ?? []).map((club) => club.id));
-
-  const clubs = data?.clubs ?? [];
-  const readError = error ?? countsError;
-  const isReady = Boolean(data) && !readError;
-  const studentTotal = Object.values(counts ?? {}).reduce((sum, count) => sum + count, 0);
-
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useQueryStates(clubFilterParsers);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [clubSheetOpen, setClubSheetOpen] = useState(false);
   const [clubSheetId, setClubSheetId] = useState<string | null>(null);
   const [sessionSheetOpen, setSessionSheetOpen] = useState(false);
   const [sessionSheetClubId, setSessionSheetClubId] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState<"all" | "active" | "inactive">("active");
-  const activeClubs = clubs.filter((club) => club.isActive).length;
-  const visibleClubs = clubs.filter((club) => (statusFilter === "all" ? true : statusFilter === "active" ? club.isActive : !club.isActive));
+
+  const { data, error, isLoading, mutate } = useClubs();
+  const clubs = data?.clubs ?? [];
+
+  const normalizedQuery = toLatinDigits(query).trim().toLowerCase();
+  const filterCount = activeClubFilterCount(filters);
+
+  const visibleClubs = clubs.filter((club) => {
+    if (filters.status !== "ALL" && (filters.status === "ACTIVE") !== club.isActive) return false;
+    if (!normalizedQuery) return true;
+
+    return toLatinDigits(`${club.name} ${club.address ?? ""}`)
+      .toLowerCase()
+      .includes(normalizedQuery);
+  });
+
+  const countIds = useDebouncedIds(visibleClubs.map((club) => club.id));
+  const { data: counts, error: countsError, mutate: mutateCounts } = useClubStudentCounts(countIds);
+
+  const readError = error ?? countsError;
+  const isReady = Boolean(data) && !readError;
+
+  const reset = () => {
+    setQuery("");
+    void setFilters({ status: "ACTIVE" });
+  };
 
   const retry = () => {
     void mutate();
@@ -53,20 +65,42 @@ export function ClubsDirectory() {
   };
 
   return (
-    <main>
+    <>
       <CoachBand className={PAGE_ENTER}>
-        <CoachBandBar title="باشگاه های من" icon={Landmark} />
+        <CoachBandBar
+          title="باشگاه ها"
+          icon={Landmark}
+          chip={
+            <span className="inline-flex shrink-0 items-center gap-1 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
+              {data ? toPersianDigits(String(visibleClubs.length)) : <Skeleton className="h-2.5 w-5 bg-white/30" />}
+              باشگاه
+            </span>
+          }
+        />
 
-        <p className="mt-2 type-caption text-white">هر باشگاه، حضور و غیاب و کلاس بندی مستقل خودش را دارد</p>
-
-        <div className="mt-3 flex items-center gap-2.5">
-          <GlassStat value={data ? toPersianDigits(String(data.total)) : <Skeleton className="h-4 w-8 bg-white/25" />} label="باشگاه" />
-          <GlassStat
-            value={data && counts ? toPersianDigits(String(studentTotal)) : <Skeleton className="h-4 w-8 bg-white/25" />}
-            label="هنرجو"
-          />
-        </div>
+        <div className="h-16" />
       </CoachBand>
+
+      <CoachSearchRow value={query} onValueChange={setQuery} placeholder="جستجوی نام یا آدرس باشگاه..." ariaLabel="جستجوی باشگاه">
+        {(stuck) => (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="فیلترها"
+            aria-haspopup="dialog"
+            className={cn("relative", stuck ? STUCK_CIRCLE : BAND_CIRCLE)}
+            onClick={() => setFiltersOpen(true)}
+          >
+            <ListFilter aria-hidden="true" />
+            {filterCount > 0 ? (
+              <span className="absolute -top-1 -end-1 grid min-w-[18px] place-items-center rounded-full [background-image:var(--ui-brand-bg)] px-1 type-micro leading-[18px] text-(--ui-brand-ink) tabular-nums">
+                {toPersianDigits(String(filterCount))}
+              </span>
+            ) : null}
+          </Button>
+        )}
+      </CoachSearchRow>
 
       <CoachSheet className={cn("pb-44", PAGE_ENTER)}>
         <div aria-busy={isLoading && !readError}>
@@ -90,19 +124,8 @@ export function ClubsDirectory() {
             </Empty>
           ) : null}
 
-          {isReady ? (
-            <div className="mt-4 flex flex-col gap-3.5">
-              <StatusFilterChips
-                label="فیلتر وضعیت باشگاه"
-                value={statusFilter}
-                onChange={(next) => setStatusFilter(next as "all" | "active" | "inactive")}
-                options={[
-                  { value: "active", label: "فعال", count: activeClubs },
-                  { value: "inactive", label: "غیرفعال", count: clubs.length - activeClubs },
-                  { value: "all", label: "همه", count: clubs.length },
-                ]}
-              />
-
+          {isReady && visibleClubs.length > 0 ? (
+            <div className="mt-3 flex flex-col gap-3.5">
               {visibleClubs.map((club) => (
                 <ClubCard
                   key={club.id}
@@ -118,15 +141,37 @@ export function ClubsDirectory() {
                   }}
                 />
               ))}
-              {clubs.length > 0 && visibleClubs.length === 0 ? (
-                <SectionEmpty
-                  icon={SearchX}
-                  title={statusFilter === "active" ? "باشگاه فعالی وجود ندارد" : "باشگاه غیرفعالی وجود ندارد"}
-                  description="فیلتر دیگری را انتخاب کنید"
-                />
-              ) : null}
             </div>
           ) : null}
+
+          {isReady && clubs.length > 0 && visibleClubs.length === 0 ? (
+            <Empty className="mt-4 min-h-[45dvh] border-none bg-transparent p-4">
+              <EmptyHeader>
+                <EmptyMedia variant="icon" className="size-14 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
+                  <Landmark aria-hidden="true" />
+                </EmptyMedia>
+                <EmptyTitle className="text-ink">باشگاهی یافت نشد</EmptyTitle>
+                <EmptyDescription className="text-ink-subtle">وضعیت دیگری را انتخاب کنید یا عبارت جستجو را تغییر دهید</EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button type="button" variant="outline" size="sm" className="rounded-(--ui-control-radius)" onClick={reset}>
+                  پاک کردن فیلترها
+                </Button>
+              </EmptyContent>
+            </Empty>
+          ) : null}
+
+          <ClubsFiltersSheet
+            open={filtersOpen}
+            onOpenChange={setFiltersOpen}
+            status={filters.status}
+            resultCount={isReady ? visibleClubs.length : undefined}
+            onStatusChange={(value) => void setFilters({ status: value })}
+            onClear={() => void setFilters({ status: "ACTIVE" })}
+          />
+
+          <ClubSaveSheet open={clubSheetOpen} onOpenChange={setClubSheetOpen} clubId={clubSheetId ?? undefined} />
+          <SessionSaveSheet open={sessionSheetOpen} onOpenChange={setSessionSheetOpen} clubId={sessionSheetClubId ?? undefined} />
         </div>
       </CoachSheet>
 
@@ -145,9 +190,6 @@ export function ClubsDirectory() {
           باشگاه جدید
         </Button>
       </div>
-
-      <ClubSaveSheet open={clubSheetOpen} onOpenChange={setClubSheetOpen} clubId={clubSheetId ?? undefined} />
-      <SessionSaveSheet open={sessionSheetOpen} onOpenChange={setSessionSheetOpen} clubId={sessionSheetClubId ?? undefined} />
-    </main>
+    </>
   );
 }

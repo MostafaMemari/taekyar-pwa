@@ -19,13 +19,13 @@ export function AttendanceDirectory() {
   const { data, error, isLoading, mutate } = useSessions();
   const { data: clubData } = useClubs();
   const sessions = data?.sessions ?? [];
-  const { data: counts, error: countsError, mutate: mutateCounts } = useSessionStudentCounts(sessions.map((session) => session.id));
-
-  const readError = error ?? countsError;
-  const isReady = Boolean(data) && !readError;
   const clubNames = new Map((clubData?.clubs ?? []).map((club) => [club.id, club.name]));
   const activeIds = activeClubIds(clubData?.clubs);
   const visible = sessions.filter((session) => session.isActive && activeIds.has(session.clubId));
+  const { data: counts, error: countsError, mutate: mutateCounts } = useSessionStudentCounts(visible.map((session) => session.id));
+
+  const readError = error ?? countsError;
+  const isReady = Boolean(data) && !readError;
 
   const retry = () => {
     void mutate();

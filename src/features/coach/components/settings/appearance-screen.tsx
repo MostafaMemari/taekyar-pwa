@@ -4,7 +4,6 @@ import { Check, Info, Monitor, Moon, Sun } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { SectionHeading } from "@/features/coach/components/section-heading";
-import { ThemePreview } from "@/features/coach/components/settings/theme-preview";
 import { toPersianDigits } from "@/lib/digits";
 import { ACCENT_SWATCH, ACCENTS, DESIGN_PRESETS, FONTS, type ThemeMode } from "@/lib/theme";
 import { useThemeStore } from "@/lib/theme-store";
@@ -33,11 +32,6 @@ export function AppearanceScreen() {
       <CoachPageHeader title="نمایش و رنگ" backHref="/coach/settings" />
 
       <section className="mt-5">
-        <SectionHeading title="پیش نمایش زنده" action={<span className="type-caption font-bold text-ink-subtle">تعاملی</span>} />
-        <ThemePreview />
-      </section>
-
-      <section className="mt-7">
         <SectionHeading
           title="سیستم طراحی"
           action={<span className="type-caption font-bold text-ink-subtle">{toPersianDigits(String(DESIGN_PRESETS.length))} سبک</span>}

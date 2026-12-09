@@ -72,5 +72,7 @@ export function useClubMembersFeed(id: string, isActive: boolean | undefined) {
 }
 
 export function useClubStudentCounts(clubIds: string[]) {
-  return useSWR(clubKeys.counts(clubIds), () => fetchClubStudentTotals(clubIds), swrReadOptions);
+  const ids = [...new Set(clubIds)];
+
+  return useSWR(clubKeys.counts(ids), () => fetchClubStudentTotals(ids), swrReadOptions);
 }
