@@ -76,7 +76,7 @@ export function StudentQuickSheet({
   const [view, setView] = useState<QuickView>("info");
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const { data: memberships, isLoading: clubsLoading } = useStudentClubs(student?.id ?? "");
+  const { data: memberships, isLoading: clubsLoading } = useStudentClubs(view === "fee" ? (student?.id ?? "") : "");
   const { data: clubs } = useClubs();
 
   useEffect(() => {
