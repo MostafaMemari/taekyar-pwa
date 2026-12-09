@@ -291,10 +291,12 @@ export type ClassSessionRecord = {
   endTime: string;
   isActive: boolean;
   studentsCount?: number;
+  activeStudentsCount?: number;
+  inactiveStudentsCount?: number;
+  studentIds?: string[];
   createdAt: string;
   updatedAt: string;
   club?: ClassSessionClub;
-  students?: ClassSessionMember[];
 };
 
 export type ClassSessionInput = {

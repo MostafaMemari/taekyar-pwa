@@ -6,7 +6,7 @@ import type { FeeDebtorFilters, FeeDebtors, FeePaymentRecord } from "@/features/
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 export function useClubFee(clubId: string) {
-  return useSWR(["fee", "club", clubId] as const, ([, , id]) => fetchClubFee(id), swrReadOptions);
+  return useSWR(clubId ? (["fee", "club", clubId] as const) : null, ([, , id]) => fetchClubFee(id), swrReadOptions);
 }
 
 export function useClubFeeRates(clubId: string | null) {

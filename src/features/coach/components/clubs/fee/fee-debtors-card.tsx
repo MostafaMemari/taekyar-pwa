@@ -43,7 +43,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
   const { data: fee, error: feeError, isLoading: feeLoading, mutate: mutateFee } = useClubFee(clubId);
   const { data: club } = useClub(clubId);
 
-  const { data: sessionData } = useSessions();
+  const { data: sessionData } = useSessions(clubId);
   const [status, setStatus] = useState("ALL");
   const [membership, setMembership] = useState("active");
   const [minMonths, setMinMonths] = useState("1");
@@ -54,7 +54,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
   const [payTarget, setPayTarget] = useState<DebtorRow | null>(null);
   const [payOpen, setPayOpen] = useState(false);
 
-  const clubSessions = (sessionData?.sessions ?? []).filter((session) => session.clubId === clubId && session.isActive);
+  const clubSessions = (sessionData?.sessions ?? []).filter((session) => session.isActive);
 
   useEffect(() => {
     const timer = setTimeout(() => setSearchTerm(search), SEARCH_DEBOUNCE_MS);

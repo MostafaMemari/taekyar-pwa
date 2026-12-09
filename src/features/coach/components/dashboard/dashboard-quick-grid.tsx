@@ -23,7 +23,8 @@ const TILE =
 
 export function DashboardQuickGrid() {
   const [payOpen, setPayOpen] = useState(false);
-  const { data: clubData } = useClubs();
+  const [clubsEnabled, setClubsEnabled] = useState(false);
+  const { data: clubData } = useClubs(clubsEnabled);
 
   const tiles: { label: string; icon: typeof Users; tone: TileTone; href?: string; fee?: true }[] = [
     { label: "هنرجویان", icon: Users, tone: "danger", href: "/coach/students" },
@@ -57,7 +58,14 @@ export function DashboardQuickGrid() {
                   {tileBody}
                 </Link>
               ) : (
-                <button type="button" className={TILE} onClick={() => setPayOpen(true)}>
+                <button
+                  type="button"
+                  className={TILE}
+                  onClick={() => {
+                    setClubsEnabled(true);
+                    setPayOpen(true);
+                  }}
+                >
                   {tileBody}
                 </button>
               )}

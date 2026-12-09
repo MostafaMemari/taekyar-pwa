@@ -3,7 +3,7 @@
 import { ClipboardCheck, ClipboardList, EllipsisVertical, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { SheetActions } from "@/components/shared/sheet-actions";
@@ -69,23 +69,15 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const removeStudent = useRemoveSessionStudent(session.id);
   const clubName = session.club?.name ?? "باشگاه حذف شده";
   const sessionOperable = session.isActive && (session.club?.isActive ?? true);
-  const members = (session.students ?? []).map((membership) => ({
-    studentId: membership.studentId,
-    name: membership.student.fullName,
-    clubActive: membership.student.clubMemberships?.[0]?.isActive ?? true,
-  }));
   const studentsFeed = useSessionStudentsFeed(session.id);
   const [rosterFilter, setRosterFilter] = useState<"active" | "inactive" | "all">("active");
-  const activeCount = members.filter((member) => member.clubActive).length;
-  const inactiveCount = members.length - activeCount;
-  const rosterTotal = rosterFilter === "all" ? members.length : rosterFilter === "active" ? activeCount : inactiveCount;
+  const activeCount = session.activeStudentsCount ?? 0;
+  const inactiveCount = session.inactiveStudentsCount ?? 0;
+  const rosterTotal = session.studentsCount ?? studentsFeed.total;
   const visibleStudents = studentsFeed.members.filter((member) =>
     rosterFilter === "all" ? true : rosterFilter === "active" ? member.clubActive : !member.clubActive,
   );
-
-  useEffect(() => {
-    if (rosterFilter !== "all" && studentsFeed.hasMore && !studentsFeed.isValidating) void studentsFeed.setSize(studentsFeed.size + 1);
-  }, [rosterFilter, studentsFeed.hasMore, studentsFeed.isValidating, studentsFeed.size, studentsFeed.setSize]);
+  const filterCount = rosterFilter === "all" ? rosterTotal : rosterFilter === "active" ? activeCount : inactiveCount;
 
   const applyRemove = async () => {
     if (!removeTarget) return;
@@ -174,7 +166,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
             }
           />
 
-          {members.length === 0 ? (
+          {rosterTotal === 0 ? (
             <SectionEmpty
               icon={Users}
               title="هنوز هنرجویی در این کلاس ثبت نشده است"
@@ -189,7 +181,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 options={[
                   { value: "active", label: "فعال", count: activeCount },
                   { value: "inactive", label: "غیرفعال", count: inactiveCount },
-                  { value: "all", label: "همه", count: members.length },
+                  { value: "all", label: "همه", count: rosterTotal },
                 ]}
               />
 
@@ -199,31 +191,35 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                     <Skeleton key={index} className="h-14 my-1 rounded-[var(--ui-control-radius)]" />
                   ))}
                 </Card>
-              ) : visibleStudents.length === 0 ? (
-                <SectionEmpty
-                  icon={Users}
-                  className="mt-3"
-                  title={
-                    rosterFilter === "inactive" ? "هیچ هنرجویی با عضویت غیرفعال در این کلاس نیست" : "هنرجوی فعالی در این کلاس وجود ندارد"
-                  }
-                  description="فیلتر دیگری را انتخاب کنید"
-                />
               ) : (
                 <>
-                  <SessionRoster
-                    className="mt-3"
-                    entries={visibleStudents.map((member) => ({
-                      studentId: member.studentId,
-                      name: member.name,
-                      subline: member.clubActive ? `عضویت از ${toJalaliDate(member.joinedAt)}` : "عضویت باشگاه غیرفعال است",
-                    }))}
-                    linkStudents
-                    onRemove={(entry) => {
-                      removeStudent.reset();
-                      setRemoveTarget(entry);
-                    }}
-                  />
-                  {studentsFeed.hasMore ? (
+                  {visibleStudents.length > 0 ? (
+                    <SessionRoster
+                      className="mt-3"
+                      entries={visibleStudents.map((member) => ({
+                        studentId: member.studentId,
+                        name: member.name,
+                        subline: member.clubActive ? `عضویت از ${toJalaliDate(member.joinedAt)}` : "عضویت باشگاه غیرفعال است",
+                      }))}
+                      linkStudents
+                      onRemove={(entry) => {
+                        removeStudent.reset();
+                        setRemoveTarget(entry);
+                      }}
+                    />
+                  ) : studentsFeed.hasMore && filterCount > 0 ? null : (
+                    <SectionEmpty
+                      icon={Users}
+                      className="mt-3"
+                      title={
+                        rosterFilter === "inactive"
+                          ? "هیچ هنرجویی با عضویت غیرفعال در این کلاس نیست"
+                          : "هنرجوی فعالی در این کلاس وجود ندارد"
+                      }
+                      description="فیلتر دیگری را انتخاب کنید"
+                    />
+                  )}
+                  {studentsFeed.hasMore && filterCount > 0 ? (
                     <Button
                       type="button"
                       variant="outline"
@@ -249,7 +245,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         sessionId={session.id}
         clubId={session.clubId}
         clubGender={session.club?.gender}
-        existingStudentIds={members.map((member) => member.studentId)}
+        existingStudentIds={session.studentIds ?? []}
       />
 
       <SessionSaveSheet open={editOpen} onOpenChange={setEditOpen} sessionId={session.id} />

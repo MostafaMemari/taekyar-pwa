@@ -3,17 +3,18 @@
 import { EllipsisVertical } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { parseAsStringEnum, useQueryState } from "nuqs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
-import { useStudentAttendance } from "@/features/coach/hooks/use-attendance";
+import { useStudentAttendanceFeed, useStudentAttendanceSummary } from "@/features/coach/hooks/use-attendance";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useStudent } from "@/features/coach/hooks/use-student";
 import { beltKeyOf } from "@/features/coach/lib/students-options";
+import type { StudentAttendance } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { StudentBand } from "./student-band";
 import { StudentDetailActions } from "./student-detail-actions";
@@ -35,9 +36,29 @@ const TAB_LABELS: Record<(typeof STUDENT_DETAIL_TABS)[number], string> = {
 export function StudentDetail({ studentId }: { studentId: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tab, setTab] = useQueryState("tab", parseAsStringEnum(STUDENT_DETAIL_TABS).withDefault("info"));
+  const [visitedTabs, setVisitedTabs] = useState<Set<(typeof STUDENT_DETAIL_TABS)[number]>>(() => new Set([tab]));
+
+  useEffect(() => {
+    setVisitedTabs((current) => (current.has(tab) ? current : new Set(current).add(tab)));
+  }, [tab]);
+
+  const infoMounted = tab === "info" || visitedTabs.has("info");
+  const clubsMounted = tab === "clubs" || visitedTabs.has("clubs");
+  const feeMounted = tab === "fee" || visitedTabs.has("fee");
+  const specsMounted = tab === "specs" || visitedTabs.has("specs");
+
   const student = useStudent(studentId);
-  const attendance = useStudentAttendance(studentId);
-  const clubs = useStudentClubs(studentId);
+  const attendanceSummary = useStudentAttendanceSummary(infoMounted ? studentId : "");
+  const attendanceFeed = useStudentAttendanceFeed(infoMounted ? studentId : "");
+  const attendanceRecords = attendanceFeed.data?.flatMap((page) => page.data);
+  const attendance: StudentAttendance | undefined =
+    attendanceSummary.data && attendanceRecords ? { counts: attendanceSummary.data, records: attendanceRecords } : undefined;
+  const attendanceError = attendanceSummary.error ?? attendanceFeed.error;
+  const retryAttendance = () => {
+    void attendanceSummary.mutate();
+    void attendanceFeed.mutate();
+  };
+  const clubs = useStudentClubs(clubsMounted || feeMounted ? studentId : "");
   const from = useSearchParams().get("from");
   const backHref = from?.startsWith("/coach/") ? from : "/coach/students";
 
@@ -71,7 +92,7 @@ export function StudentDetail({ studentId }: { studentId: string }) {
 
   const profile = student.data;
   const belt = profile.currentBelt ? beltKeyOf(profile.currentBelt.belt.name) : null;
-  const clubName = clubs.data?.[0]?.club.name ?? null;
+  const clubName = clubs.data ? (clubs.data[0]?.club.name ?? null) : undefined;
 
   return (
     <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
@@ -113,32 +134,42 @@ export function StudentDetail({ studentId }: { studentId: string }) {
           ))}
         </ToggleGroup>
 
-        {tab === "info" ? (
-          <StudentInfoPanel
-            student={profile}
-            attendance={attendance.data}
-            attendanceError={attendance.error}
-            onAttendanceRetry={() => void attendance.mutate()}
-          />
+        {infoMounted ? (
+          <div className={tab === "info" ? "" : "hidden"}>
+            <StudentInfoPanel
+              student={profile}
+              attendance={attendance}
+              attendanceError={attendanceError}
+              onAttendanceRetry={retryAttendance}
+            />
+          </div>
         ) : null}
 
-        {tab === "clubs" ? (
-          clubs.error ? (
-            <ErrorState title="خواندن عضویت ها انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
-          ) : (
-            <StudentMembershipsPanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
-          )
+        {clubsMounted ? (
+          <div className={tab === "clubs" ? "" : "hidden"}>
+            {clubs.error ? (
+              <ErrorState title="خواندن عضویت ها انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
+            ) : (
+              <StudentMembershipsPanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
+            )}
+          </div>
         ) : null}
 
-        {tab === "fee" ? (
-          clubs.error ? (
-            <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
-          ) : (
-            <StudentFeePanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
-          )
+        {feeMounted ? (
+          <div className={tab === "fee" ? "" : "hidden"}>
+            {clubs.error ? (
+              <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
+            ) : (
+              <StudentFeePanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
+            )}
+          </div>
         ) : null}
 
-        {tab === "specs" ? <StudentSpecsPanel student={profile} /> : null}
+        {specsMounted ? (
+          <div className={tab === "specs" ? "" : "hidden"}>
+            <StudentSpecsPanel student={profile} />
+          </div>
+        ) : null}
 
         <StudentDetailActions studentId={studentId} fullName={profile.fullName} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} />
       </CoachSheet>

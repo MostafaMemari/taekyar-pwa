@@ -46,10 +46,13 @@ export function AddClassStudentsSheet({
     return () => clearTimeout(timer);
   }, [search]);
 
-  const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed({
-    search: term || undefined,
-    gender: clubGender,
-  });
+  const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed(
+    {
+      search: term || undefined,
+      gender: clubGender,
+    },
+    { enabled: open },
+  );
   const save = useAddStudentsToSession();
 
   const existing = new Set(existingStudentIds);

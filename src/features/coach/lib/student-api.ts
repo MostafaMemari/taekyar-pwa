@@ -92,14 +92,14 @@ function decimalText(value: string | number | null | undefined) {
 }
 
 export async function fetchStudent(id: string): Promise<StudentDetailRecord> {
-  const profile = await authRequest<Omit<StudentDetailRecord, "currentBelt" | "height" | "weight">>(`student/${id}`);
-  const listed = (await fetchStudents({ page: 1, take: 1, search: profile.nationalCode })).students[0];
+  const { metrics, ...profile } = await authRequest<Omit<StudentDetailRecord, "height" | "weight"> & { metrics?: StudentMetricRecord[] }>(
+    `student/${id}`,
+  );
 
   return {
     ...profile,
-    currentBelt: listed?.currentBelt ?? null,
-    height: decimalText(listed?.metrics[0]?.height),
-    weight: decimalText(listed?.metrics[0]?.weight),
+    height: decimalText(metrics?.[0]?.height),
+    weight: decimalText(metrics?.[0]?.weight),
   };
 }
 

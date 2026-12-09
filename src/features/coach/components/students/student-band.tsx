@@ -45,7 +45,7 @@ export function StudentBand({
               />
               {belt ? studentBeltLabel(belt) : "بدون کمربند"}
             </span>
-            <span className="meta-glass">{clubName ?? "بدون باشگاه"}</span>
+            {clubName !== undefined ? <span className="meta-glass">{clubName ?? "بدون باشگاه"}</span> : null}
             {meta}
           </div>
         </div>

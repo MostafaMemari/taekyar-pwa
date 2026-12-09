@@ -10,7 +10,7 @@ import { beltApiName, beltKeyOf, isBeltAssignmentOpen } from "@/features/coach/l
 import type { StudentBeltAssignment } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { durationLabel, toJalaliDate } from "@/lib/jalali";
-import { ageFromIso, beltDotStyle, getStudentBeltMeta, nextStudentBelt } from "@/lib/student-belts";
+import { ageFromIso, beltDotStyle, getStudentBeltMeta, nextStudentBelt, type StudentBeltKey } from "@/lib/student-belts";
 
 const DAY_MS = 86_400_000;
 
@@ -23,8 +23,6 @@ export function StudentBeltPanel({
   assignment: StudentBeltAssignment | null;
   birthDate: string | null;
 }) {
-  const exams = useBeltExams();
-
   if (!assignment) {
     return (
       <section>
@@ -55,17 +53,6 @@ export function StudentBeltPanel({
   const target = nextDate === null ? null : new Date(`${nextDate.slice(0, 10)}T00:00:00`);
 
   const nextIsFederation = nextKey !== null && (nextKey.startsWith("poom") || nextKey.startsWith("dan"));
-  const examsLoading = exams.isLoading && !exams.data;
-  const federationExam = nextIsFederation
-    ? ([...(exams.data ?? [])]
-        .filter(
-          (exam) =>
-            new Date(exam.eventDate).getTime() >= today.getTime() - DAY_MS &&
-            (nextDate === null || exam.eventDate.slice(0, 10) >= nextDate.slice(0, 10)) &&
-            (exam.belts ?? []).some((belt) => belt.name.toUpperCase() === beltApiName(nextKey)),
-        )
-        .sort((a, b) => a.eventDate.localeCompare(b.eventDate))[0] ?? null)
-    : null;
 
   return (
     <section>
@@ -121,28 +108,7 @@ export function StudentBeltPanel({
                   : `از ${toJalaliDate(nextDate)} در دسترس است`}
             </p>
 
-            {nextIsFederation && !examsLoading ? (
-              <div className="mt-3 border-t border-[var(--line-2)] pt-3">
-                <span className="flex items-center gap-1.5 type-caption font-bold text-ink-muted">
-                  <Landmark className="size-3.5" aria-hidden="true" />
-                  آزمون فدراسیون
-                </span>
-                {federationExam ? (
-                  <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="min-w-0 truncate type-caption text-ink-body">
-                      دوره {toPersianDigits(String(federationExam.examNumber))} · برگزاری {toJalaliDate(federationExam.eventDate)}
-                    </span>
-                    <b className="shrink-0 type-caption font-bold text-accent-ink">
-                      {new Date(federationExam.eventDate).getTime() - Date.now() <= DAY_MS
-                        ? "امروز"
-                        : `${durationLabel(today, new Date(federationExam.eventDate))} مانده`}
-                    </b>
-                  </div>
-                ) : (
-                  <p className="mt-1.5 type-caption text-ink-subtle">دوره ای بعد از موعد ارتقا برای این کمربند اعلام نشده است</p>
-                )}
-              </div>
-            ) : null}
+            {nextIsFederation && nextKey ? <FederationExamRow nextKey={nextKey} nextDate={nextDate} /> : null}
           </div>
         ) : (
           <p className="mt-3 border-t border-[var(--line-2)] pt-3 type-caption text-ink-subtle">این هنرجو بالاترین کمربند را گرفته است</p>
@@ -160,5 +126,45 @@ export function StudentBeltPanel({
         ) : null}
       </Card>
     </section>
+  );
+}
+
+function FederationExamRow({ nextKey, nextDate }: { nextKey: StudentBeltKey; nextDate: string | null }) {
+  const exams = useBeltExams();
+  const today = new Date();
+
+  if (exams.isLoading && !exams.data) return null;
+
+  const exam =
+    [...(exams.data ?? [])]
+      .filter(
+        (row) =>
+          new Date(row.eventDate).getTime() >= today.getTime() - DAY_MS &&
+          (nextDate === null || row.eventDate.slice(0, 10) >= nextDate.slice(0, 10)) &&
+          (row.belts ?? []).some((belt) => belt.name.toUpperCase() === beltApiName(nextKey)),
+      )
+      .sort((a, b) => a.eventDate.localeCompare(b.eventDate))[0] ?? null;
+
+  return (
+    <div className="mt-3 border-t border-[var(--line-2)] pt-3">
+      <span className="flex items-center gap-1.5 type-caption font-bold text-ink-muted">
+        <Landmark className="size-3.5" aria-hidden="true" />
+        آزمون فدراسیون
+      </span>
+      {exam ? (
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <span className="min-w-0 truncate type-caption text-ink-body">
+            دوره {toPersianDigits(String(exam.examNumber))} · برگزاری {toJalaliDate(exam.eventDate)}
+          </span>
+          <b className="shrink-0 type-caption font-bold text-accent-ink">
+            {new Date(exam.eventDate).getTime() - Date.now() <= DAY_MS
+              ? "امروز"
+              : `${durationLabel(today, new Date(exam.eventDate))} مانده`}
+          </b>
+        </div>
+      ) : (
+        <p className="mt-1.5 type-caption text-ink-subtle">دوره ای بعد از موعد ارتقا برای این کمربند اعلام نشده است</p>
+      )}
+    </div>
   );
 }

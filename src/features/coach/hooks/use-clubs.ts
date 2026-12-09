@@ -20,8 +20,8 @@ const clubKeys = {
   byStudent: (id: string) => ["club", "by-student", id] as const,
 };
 
-export function useClubs() {
-  return useSWR(clubKeys.list, fetchClubs, swrReadOptions);
+export function useClubs(enabled = true) {
+  return useSWR(enabled ? clubKeys.list : null, fetchClubs, swrReadOptions);
 }
 
 export function useClub(id?: string) {

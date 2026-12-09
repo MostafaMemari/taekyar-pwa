@@ -5,7 +5,6 @@ import type {
   AttendanceRecord,
   ClassAttendanceEntry,
   SaveAttendanceInput,
-  StudentAttendance,
   StudentAttendanceEntry,
   StudentAttendanceSummaryRecord,
 } from "@/features/coach/types";
@@ -27,13 +26,6 @@ export function fetchAbsentStudents({ minAbsences, clubId }: AbsentStudentsQuery
   if (clubId) params.set("clubId", clubId);
 
   return authRequest<{ students: AbsentStudentRecord[] }>(`attendance/coach/absent-students?${params}`).then((report) => report.students);
-}
-
-export function fetchStudentAttendance(studentId: string): Promise<StudentAttendance> {
-  return Promise.all([
-    authRequest<StudentAttendanceSummaryRecord>(`attendance/student/${studentId}/summary`),
-    authRequestWithMeta<StudentAttendanceEntry[]>(`attendance/student/${studentId}?page=1&take=100`),
-  ]).then(([counts, page]) => ({ counts, records: page.data }));
 }
 
 export function fetchStudentAttendanceSummary(studentId: string): Promise<StudentAttendanceSummaryRecord> {

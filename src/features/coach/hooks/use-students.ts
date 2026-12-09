@@ -4,14 +4,17 @@ import { fetchStudents, STUDENTS_PAGE_SIZE } from "@/features/coach/lib/student-
 import type { StudentFeedQuery } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
-export function useStudentsFeed(query: StudentFeedQuery) {
+export function useStudentsFeed(query: StudentFeedQuery, { enabled = true }: { enabled?: boolean } = {}) {
   const feed = useSWRInfinite(
     (index, previous) => {
+      if (!enabled) return null;
       if (previous && (previous.students.length === 0 || (previous.pager && previous.pager.page >= previous.pager.totalPages))) return null;
       return ["student", "list", { ...query, page: index + 1 }] as const;
     },
     ([, , params]) => fetchStudents({ ...params, take: STUDENTS_PAGE_SIZE }),
-    swrReadOptions,
+    // `setSize` should only fetch the page it was asked for. `mutate()` is unaffected: SWR marks it
+    // as forceRevalidateAll, so a student change still refreshes every loaded page.
+    { ...swrReadOptions, revalidateFirstPage: false },
   );
 
   useEffect(() => subscribeResource("student", () => feed.mutate()), [feed.mutate]);

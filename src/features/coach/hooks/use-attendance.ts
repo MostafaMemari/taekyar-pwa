@@ -5,7 +5,6 @@ import {
   fetchAbsentStudents,
   fetchClassAttendance,
   fetchClassAttendanceDates,
-  fetchStudentAttendance,
   fetchStudentAttendancePage,
   fetchStudentAttendanceSummary,
 } from "@/features/coach/lib/attendance-api";
@@ -24,12 +23,12 @@ export function useClassAttendanceDates(classSessionId: string) {
   return useSWR(["attendance", "class-dates", classSessionId] as const, ([, , id]) => fetchClassAttendanceDates(id), swrReadOptions);
 }
 
-export function useStudentAttendance(studentId: string) {
-  return useSWR(["attendance", "student", studentId] as const, ([, , id]) => fetchStudentAttendance(id), swrReadOptions);
-}
-
 export function useStudentAttendanceSummary(studentId: string) {
-  return useSWR(["attendance", "student-summary", studentId] as const, ([, , id]) => fetchStudentAttendanceSummary(id), swrReadOptions);
+  return useSWR(
+    studentId ? (["attendance", "student-summary", studentId] as const) : null,
+    ([, , id]) => fetchStudentAttendanceSummary(id),
+    swrReadOptions,
+  );
 }
 
 type StudentAttendancePage = { data: StudentAttendanceEntry[]; pager?: { page: number; totalPages: number } };
@@ -37,6 +36,7 @@ type StudentAttendancePage = { data: StudentAttendanceEntry[]; pager?: { page: n
 export function useStudentAttendanceFeed(studentId: string) {
   const feed = useSWRInfinite(
     (index, previous: StudentAttendancePage | undefined) => {
+      if (!studentId) return null;
       if (previous && (previous.data.length === 0 || (previous.pager && previous.pager.page >= previous.pager.totalPages))) return null;
       return ["attendance", "student-feed", studentId, index + 1] as const;
     },
