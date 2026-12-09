@@ -9,27 +9,20 @@ import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
 import { SessionsSkeleton } from "@/features/coach/components/sessions/sessions-skeleton";
-import { useClubs } from "@/features/coach/hooks/use-clubs";
-import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
-import { activeClubIds } from "@/features/coach/lib/coach-data";
+import { useSessions } from "@/features/coach/hooks/use-sessions";
 import { apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
 export function AttendanceDirectory() {
   const { data, error, isLoading, mutate } = useSessions();
-  const { data: clubData } = useClubs();
   const sessions = data?.sessions ?? [];
-  const clubNames = new Map((clubData?.clubs ?? []).map((club) => [club.id, club.name]));
-  const activeIds = activeClubIds(clubData?.clubs);
-  const visible = sessions.filter((session) => session.isActive && activeIds.has(session.clubId));
-  const { data: counts, error: countsError, mutate: mutateCounts } = useSessionStudentCounts(visible.map((session) => session.id));
+  const visible = sessions.filter((session) => session.isActive && (session.club?.isActive ?? true));
 
-  const readError = error ?? countsError;
+  const readError = error;
   const isReady = Boolean(data) && !readError;
 
   const retry = () => {
     void mutate();
-    void mutateCounts();
   };
 
   return (
@@ -64,8 +57,8 @@ export function AttendanceDirectory() {
                 <SessionCard
                   key={session.id}
                   session={session}
-                  clubName={clubNames.get(session.clubId) ?? "باشگاه حذف شده"}
-                  memberCount={counts?.[session.id]}
+                  clubName={session.club?.name ?? "باشگاه حذف شده"}
+                  memberCount={session.studentsCount}
                   canAttend
                 />
               ))}

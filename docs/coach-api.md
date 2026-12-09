@@ -649,12 +649,14 @@ COLOR | POOM | DAN
 | `sortBy` | enum | خیر | `createdAt`، `updatedAt`، `name` |
 | `sortDirection` | enum | خیر | `asc` یا `desc` |
 
-- پاسخ: آرایه `Club` همراه `meta.pager`.
-- تعداد کلاس و تعداد هنرجو در پاسخ نیست (بخش 11).
+- پاسخ: آرایه `Club` همراه `studentsCount` و `meta.pager`.
+- `studentsCount` تعداد عضویت های فعال باشگاه است (`ClubStudent.isActive = true`) و با `_count` در همان کوئری لیست محاسبه می شود؛ شمارش جداگانه ای لازم نیست.
 
 ### 6.3 `GET /club/:id`
 
 جزئیات باشگاه. فقط باشگاه خود مربی؛ در غیر این صورت `403`.
+
+- پاسخ همان `Club` لیست است و `studentsCount` (عضویت های فعال) را هم دارد.
 
 ### 6.4 `PATCH /club/:id`
 
@@ -802,8 +804,8 @@ COLOR | POOM | DAN
 | `sortBy` | enum | خیر | `createdAt`، `updatedAt`، `name`، `startTime` |
 | `sortDirection` | enum | خیر | `asc` یا `desc` |
 
-- پاسخ: آرایه `ClassSession` همراه `meta.pager`.
-- تعداد هنرجوها در پاسخ نیست.
+- پاسخ: آرایه `ClassSession` همراه `club: { id, name, isActive }`، `studentsCount` و `meta.pager`.
+- `studentsCount` تعداد ردیف های ثبت نام کلاس است (`ClassSessionStudent`؛ این جدول فیلد فعال/غیرفعال ندارد) و با `_count` در همان کوئری لیست محاسبه می شود.
 - فرانت یک صفحه `take=100` می خواند و «کلاس امروز» و جستجو را سمت کلاینت روی همان صفحه انجام می دهد؛ ارسال `weekDay` و `search` فقط وقتی لازم است که تعداد کلاس های مربی از ۱۰۰ بیشتر شود.
 
 ### 7.3 `GET /class-session/:id`
@@ -1136,7 +1138,7 @@ COLOR | POOM | DAN
 
 | صفحه | مسیر API | وضعیت داده فعلی |
 |---|---|---|
-| `/coach` داشبورد | `GET /class-session?page=1&take=100` (شمارش هر کلاس امروز از `GET /class-session/:id/students?take=1`)، `GET /club`، `GET /student/stats`، `GET /attendance/coach/summary`، `GET /attendance/coach/absent-students?minAbsences=2`، `GET /student-coach-invitation/sent` و `GET /belt-exam` | وصل؛ کلاس های امروز، کاشی ها، درصد و نمودار حضور دو هفته، خط «غیبت ها» وقتی هنرجویی ۲ غیبت یا بیشتر در ۳۰ روز اخیر دارد، دعوت نامه های در انتظار و آزمون های نزدیک از سرور |
+| `/coach` داشبورد | `GET /class-session?page=1&take=100`، `GET /club`، `GET /student/stats`، `GET /attendance/coach/summary`، `GET /attendance/coach/absent-students?minAbsences=2`، `GET /student-coach-invitation/sent` و `GET /belt-exam` | وصل؛ کلاس های امروز، کاشی ها، درصد و نمودار حضور دو هفته، خط «غیبت ها» وقتی هنرجویی ۲ غیبت یا بیشتر در ۳۰ روز اخیر دارد، دعوت نامه های در انتظار و آزمون های نزدیک از سرور |
 | `/coach/students` | `GET /student` و `GET /student/stats` | وصل؛ فیلتر باشگاه، کمربند، رده سنی، بیمه و شهریه و مرتب سازی در URL و آمار کارت ها از `GET /student/stats`؛ آیکون «غیبت ها» در هدر به صفحه `/coach/students/absences` می رود |
 | `/coach/students/absences` | `GET /attendance/coach/absent-students?minAbsences=&clubId=` (بخش 8.7) | وصل؛ بازه ۳۰ روز اخیر ثابت، فیلترها در URL با nuqs (سوییچ ۱+/۲+/۳+، چیپ باشگاه های فعال، چیپ وضعیت شهریه سمت کلاینت)، هر ردیف نام باشگاه و بج بدهکاری دارد و به پرونده هنرجو می رود |
 | `/coach/students/new` | `POST /student` | وصل؛ react-hook-form و zod، تبدیل تاریخ شمسی به میلادی؛ تاریخ بیمه در فرم ثبت وجود ندارد چون سرور آن را فقط از مسیر تمدید (بخش 4.10) ست می کند |
@@ -1146,11 +1148,11 @@ COLOR | POOM | DAN
 | `/coach/students/[id]/attendance` | `GET /attendance/student/:id/summary` و `GET /attendance/student/:id?page=1&take=100` | وصل؛ خلاصه از `summary` و رکوردها یک صفحه ۱۰۰ تایی، گروه بندی ماهانه و فیلتر وضعیت سمت کلاینت |
 | `/coach/students/invite` | `POST /student-coach-invitation` | وصل؛ ارسال با کد ملی و فهرست دعوت نامه های اخیر از `GET /student-coach-invitation/sent` |
 | `/coach/invitations` | `GET /student-coach-invitation/sent` | وصل؛ آمار و ردیف ها از سرور |
-| `/coach/clubs` | `GET /club` و `GET /club/:id/students?take=1` | وصل؛ شمارش هنرجو از `meta.pager.total`؛ ثبت و ویرایش باشگاه با شیت `club-save-sheet` روی همین صفحه و صفحه جزئیات انجام می شود و در شیت ثبت، فیلد اختیاری شهریه پس از موفق شدن `POST /club` با `PUT /club/:id/fee` ثبت می شود |
-| `/coach/clubs/[id]` | `GET /club/:id`، `GET /club/:id/students`، `GET /class-session` و `DELETE /club/:id` | وصل؛ کلاس های باشگاه از `GET /class-session` و شمارش هنرجوی هر کلاس از `GET /class-session/:id/students?take=1`؛ منوی عملیات در هدر «حذف باشگاه» را با SheetFrame تایید صدا می زند و رد شدن ۴۰۰ با دلیل داخل همان شیت نشان داده می شود |
+| `/coach/clubs` | `GET /club` | وصل؛ شمارش هنرجو از فیلد `studentsCount` همان پاسخ؛ ثبت و ویرایش باشگاه با شیت `club-save-sheet` روی همین صفحه و صفحه جزئیات انجام می شود و در شیت ثبت، فیلد اختیاری شهریه پس از موفق شدن `POST /club` با `PUT /club/:id/fee` ثبت می شود |
+| `/coach/clubs/[id]` | `GET /club/:id`، `GET /club/:id/students`، `GET /class-session?clubId=` و `DELETE /club/:id` | وصل؛ کلاس های باشگاه از `GET /class-session?clubId=` و تعداد هنرجوی باشگاه و هر کلاس از `studentsCount` همان پاسخ ها؛ منوی عملیات در هدر «حذف باشگاه» را با SheetFrame تایید صدا می زند و رد شدن ۴۰۰ با دلیل داخل همان شیت نشان داده می شود |
 | `/coach/clubs/[id]/fee` | `PUT /club/:id/fee`، `GET /club/:id/fee`، `GET /club/:id/fee/rates`، `POST /club/:id/fee/payments`، `GET /club/:id/fee/payments`، `PATCH /club/:clubId/fee/students/:studentId/settlement` و `GET /club/:id/fee/debtors` (بخش 6.11) | وصل؛ پرداخت قسطی است — فرم مبلغ و مانده ماه را از Snapshot دوره (`expectedAmount`/`paidAmount`) می خواند و فقط برای ماه بدون دوره از نرخ همان ماه، پس تغییر نرخ مبلغ ماه تاریخی را عوض نمی کند؛ مرجع وضعیت ماه ها `GET /club/:id/fee/students/:studentId` است نه فهرست پرداخت ها، پس ماه تسویه شده بدون پرداخت هم دیده می شود؛ سوییچ «تسویه شده / پرداخت ناقص» در حالت تسویه `settle: true` می فرستد و ثبت روی دوره `PAID` مسدود است؛ ماه های تسویه شده در انتخابگر ماه غیرفعال اند؛ بج هر ردیف فهرست پرداخت ها وضعیت دوره همان ماه را می گوید («تسویه شده» یا «پرداخت ناقص») و ردیف های بدهکار با قسط معوق بج «پرداخت ناقص» می گیرند |
 | `/coach/students/[id]` تب شهریه | `GET /club/:clubId/fee/students/:studentId` و `PATCH /club/:clubId/fee/students/:studentId/settlement` به ازای هر باشگاه هنرجو (بخش 6.11) | وصل؛ فهرست ماه ها با بج وضعیت (تسویه شده/پرداخت ناقص/بدهکار/بدون نرخ) و مبلغ دوره، برچسب «تسویه دستی» روی ماهی که مربی تسویه کرده، اکشن «تسویه ماه»/«برگشت» روی ماه های سررسید شده (ماه آینده فقط پیش پرداخت است) و فهرست کامل پرداخت ها با تاریخ و بج لغو/برگشت |
-| `/coach/sessions` | `GET /class-session` | وصل؛ نام باشگاه از `GET /club` و شمارش هنرجو از `GET /class-session/:id/students?take=1`؛ فیلترها (وضعیت با پیش فرض «فعال»، باشگاه، روز برگزاری) در URL با nuqs و از دکمه کنار جستجو؛ ثبت و ویرایش کلاس با شیت `session-save-sheet` روی فهرست کلاس ها، داشبورد، صفحه باشگاه و جزئیات کلاس انجام می شود |
+| `/coach/sessions` | `GET /class-session` | وصل؛ نام و وضعیت باشگاه و شمارش هنرجو از فیلدهای `club` و `studentsCount` همان پاسخ؛ فیلترها (وضعیت با پیش فرض «فعال»، باشگاه، روز برگزاری) در URL با nuqs و از دکمه کنار جستجو؛ ثبت و ویرایش کلاس با شیت `session-save-sheet` روی فهرست کلاس ها، داشبورد، صفحه باشگاه و جزئیات کلاس انجام می شود |
 | `/coach/sessions/[id]` | `GET /class-session/:id`، `POST /club/:id/students`، `POST /class-session/:id/students` و `DELETE /class-session/:id` | وصل؛ roster از `students[].student.fullName` در همان پاسخ؛ دکمه «افزودن» با شیت انتخاب هنرجو اول عضویت باشگاه و بعد عضویت کلاس را می نویسد؛ «حذف کلاس» با SheetFrame تایید است و رد شدن ۴۰۰ (سابقه حضور و غیاب) داخل شیت می آید |
 | `/coach/sessions/[id]/attendance` | `GET /attendance/class/:id/daily?date=`، `GET /class-session/:id` و `PUT /attendance/class/:id` | وصل؛ ناوبری «جلسه قبل/جلسه بعد» فقط روی روزهای برگزاری فعلی کلاس حرکت می کند و «جلسه بعد» تا امروز قفل می شود؛ تاریخ باز یا انتخابی که روز کلاس نیست به نزدیک ترین جلسه قبل برمی گردد و وضعیت/توضیح هر هنرجو از رکورد همان تاریخ می آید؛ ذخیره با `note: null` برای توضیح پاک شده |
 | `/coach/sessions/[id]/report` | `GET /attendance/class/:id?date=` و `GET /class-session/:id` | وصل؛ تاریخ از `?date=` و آمار روی رکوردهای ذخیره شده همان تاریخ |
@@ -1187,15 +1189,14 @@ COLOR | POOM | DAN
 - آزمون های کمربند نزدیک: `GET /belt-exam`
 - خلاصه دعوت نامه های در انتظار: `GET /student-coach-invitation/sent`
 
-- **وضعیت فرانت:** همه موارد بالا وصل هستند. تنها هزینه باقی مانده، چند درخواست موازی در بارگذاری داشبورد و شمارش هنرجوی هر کلاس با `?take=1` است.
+- **وضعیت فرانت:** همه موارد بالا وصل هستند. هزینه باقی مانده فقط چند درخواست موازی در بارگذاری داشبورد است؛ شمارش هنرجوی کلاس ها از `studentsCount` همان پاسخ `GET /class-session` می آید.
 
 ### 11.3 شمارش کلاس و هنرجوی باشگاه
 
-- `GET /club` تعداد کلاس و هنرجو را برنمی گرداند.
-- `GET /class-session` تعداد هنرجو را برنمی گرداند.
-- برای شمارش باید همه صفحات `GET /club/:id/students` و `GET /class-session?clubId=` خوانده شوند.
-- فرانت تا زمانی که این فیلد اضافه شود، برای هر باشگاه یک درخواست `GET /club/:id/students?take=1` و برای هر کلاس یک درخواست `GET /class-session/:id/students?take=1` می فرستد (N+1) و هر شمارش را در کلید Cache خودش نگه می دارد.
-- **پیشنهاد:** افزودن `_count` یا فیلدهای `classesCount` و `studentsCount` به پاسخ باشگاه و `studentsCount` به پاسخ کلاس.
+- `GET /club` و `GET /club/:id` فیلد `studentsCount` را دارند: تعداد عضویت های فعال باشگاه (`ClubStudent.isActive = true`)، محاسبه شده با `_count` در همان کوئری.
+- `GET /class-session` فیلد `studentsCount` (تعداد ثبت نامی های کلاس) و آبجکت `club: { id, name, isActive }` را دارد؛ هر دو در همان کوئری لیست خوانده می شوند.
+- تعداد کلاس های هر باشگاه هنوز در پاسخ باشگاه نیست؛ صفحه باشگاه کلاس هایش را با `GET /class-session?clubId=` می گیرد.
+- هیچ صفحه ای دیگر برای شمارش، درخواست per-row نمی فرستد. اگر شمارش جدیدی لازم شد، آن را به پاسخ همان لیست اضافه کنید (بخش «Request shape & query cost» در AGENTS.md بک اند).
 
 ### 11.4 آپلود و نمایش تصویر
 

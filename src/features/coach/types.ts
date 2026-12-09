@@ -73,6 +73,7 @@ export type ClubRecord = {
   imageKey: string | null;
   address: string | null;
   isActive: boolean;
+  studentsCount?: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -279,6 +280,8 @@ export type ClassSessionMember = {
   createdAt: string;
 };
 
+export type ClassSessionClub = Pick<ClubRecord, "id" | "name" | "isActive"> & Partial<ClubRecord>;
+
 export type ClassSessionRecord = {
   id: string;
   clubId: string;
@@ -287,9 +290,10 @@ export type ClassSessionRecord = {
   startTime: string;
   endTime: string;
   isActive: boolean;
+  studentsCount?: number;
   createdAt: string;
   updatedAt: string;
-  club?: ClubRecord;
+  club?: ClassSessionClub;
   students?: ClassSessionMember[];
 };
 

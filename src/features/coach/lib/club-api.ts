@@ -20,16 +20,6 @@ export function fetchStudentClubs(studentId: string): Promise<ClubMembershipReco
   return authRequest<ClubMembershipRecord[]>(`club/by-student/${studentId}`);
 }
 
-export function fetchClubStudentCount(id: string): Promise<number> {
-  return authRequestWithMeta<unknown[]>(`club/${id}/students?page=1&take=1&isActive=true`).then(
-    ({ pager, data }) => pager?.total ?? data.length,
-  );
-}
-
-export function fetchClubStudentTotals(ids: string[]): Promise<Record<string, number>> {
-  return Promise.all(ids.map(async (id) => [id, await fetchClubStudentCount(id)] as const)).then(Object.fromEntries);
-}
-
 export function createClub(input: ClubInput): Promise<ClubRecord> {
   return authRequest<ClubResponse>("club", { method: "post", json: input }).then((result) => result.club);
 }

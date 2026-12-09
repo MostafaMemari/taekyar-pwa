@@ -5,17 +5,7 @@ import { SessionCard } from "@/features/coach/components/sessions/session-card";
 import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
 import type { ClassSessionRecord } from "@/features/coach/types";
 
-export function ClubClasses({
-  clubName,
-  sessions,
-  memberCounts,
-  clubActive,
-}: {
-  clubName: string;
-  sessions: ClassSessionRecord[];
-  memberCounts?: Record<string, number>;
-  clubActive: boolean;
-}) {
+export function ClubClasses({ clubName, sessions, clubActive }: { clubName: string; sessions: ClassSessionRecord[]; clubActive: boolean }) {
   const [filter, setFilter] = useState<"all" | "active" | "inactive">("active");
   const activeCount = sessions.filter((session) => session.isActive).length;
   const visible = sessions.filter((session) => (filter === "all" ? true : filter === "active" ? session.isActive : !session.isActive));
@@ -50,7 +40,7 @@ export function ClubClasses({
               key={session.id}
               session={session}
               clubName={clubName}
-              memberCount={memberCounts?.[session.id]}
+              memberCount={session.studentsCount}
               canAttend={session.isActive && clubActive}
             />
           ))

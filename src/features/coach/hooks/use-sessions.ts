@@ -3,9 +3,7 @@ import useSWR from "swr";
 import useSWRInfinite from "swr/infinite";
 import {
   fetchSession,
-  fetchSessionStudentCount,
   fetchSessionStudentsPage,
-  fetchSessionStudentTotals,
   fetchSessions,
   fetchStudentSessions,
   SESSION_STUDENTS_PAGE_SIZE,
@@ -15,15 +13,13 @@ import type { SessionStudentRow } from "@/features/coach/types";
 import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 
 const sessionKeys = {
-  list: ["session", "list", SESSIONS_PAGE_SIZE] as const,
+  list: (clubId?: string) => ["session", "list", SESSIONS_PAGE_SIZE, clubId ?? ""] as const,
   detail: (id: string) => ["session", id] as const,
-  students: (id: string) => ["session", id, "students"] as const,
-  counts: (ids: string[]) => ["session", "counts", ids.join(",")] as const,
   byStudent: (id: string) => ["session", "by-student", id] as const,
 };
 
-export function useSessions() {
-  return useSWR(sessionKeys.list, fetchSessions, swrReadOptions);
+export function useSessions(clubId?: string) {
+  return useSWR(sessionKeys.list(clubId), () => fetchSessions(clubId), swrReadOptions);
 }
 
 export function useStudentSessions(studentId: string) {
@@ -55,14 +51,4 @@ export function useSessionStudentsFeed(id: string) {
 
 export function useSession(id?: string) {
   return useSWR(id ? sessionKeys.detail(id) : null, ([, sessionId]) => fetchSession(sessionId), swrReadOptions);
-}
-
-export function useSessionStudentCount(id: string) {
-  return useSWR(sessionKeys.students(id), ([, sessionId]) => fetchSessionStudentCount(sessionId), swrReadOptions);
-}
-
-export function useSessionStudentCounts(sessionIds: string[]) {
-  const ids = [...new Set(sessionIds)];
-
-  return useSWR(sessionKeys.counts(ids), () => fetchSessionStudentTotals(ids), swrReadOptions);
 }

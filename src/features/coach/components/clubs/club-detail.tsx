@@ -12,8 +12,8 @@ import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
-import { useClub, useClubStudentCount } from "@/features/coach/hooks/use-clubs";
-import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
+import { useClub } from "@/features/coach/hooks/use-clubs";
+import { useSessions } from "@/features/coach/hooks/use-sessions";
 import type { ClubRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
@@ -30,9 +30,8 @@ const CLUB_TABS = ["classes", "members"];
 
 export function ClubDetail({ clubId }: { clubId: string }) {
   const { data: club, error, mutate } = useClub(clubId);
-  const { data: studentCount, error: countError, mutate: mutateCount } = useClubStudentCount(clubId);
 
-  const readError = error ?? countError;
+  const readError = error;
 
   if (readError) {
     const missing = readError instanceof ApiError && readError.status === 404;
@@ -49,15 +48,7 @@ export function ClubDetail({ clubId }: { clubId: string }) {
             backLabel="بازگشت به باشگاه ها"
           />
         ) : (
-          <ErrorState
-            className="mt-4"
-            title="خواندن باشگاه انجام نشد"
-            message={apiErrorMessage(readError)}
-            onRetry={() => {
-              void mutate();
-              void mutateCount();
-            }}
-          />
+          <ErrorState className="mt-4" title="خواندن باشگاه انجام نشد" message={apiErrorMessage(readError)} onRetry={() => void mutate()} />
         )}
       </main>
     );
@@ -65,13 +56,12 @@ export function ClubDetail({ clubId }: { clubId: string }) {
 
   if (!club) return <ClubDetailSkeleton />;
 
-  return <ClubDetailScreen club={club} studentCount={studentCount} />;
+  return <ClubDetailScreen club={club} />;
 }
 
-function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCount?: number }) {
-  const { data: sessionData, error: sessionError, isLoading: sessionsLoading, mutate: mutateSessions } = useSessions();
-  const sessions = (sessionData?.sessions ?? []).filter((session) => session.clubId === club.id);
-  const { data: memberCounts } = useSessionStudentCounts(sessions.map((session) => session.id));
+function ClubDetailScreen({ club }: { club: ClubRecord }) {
+  const { data: sessionData, error: sessionError, isLoading: sessionsLoading, mutate: mutateSessions } = useSessions(club.id);
+  const sessions = sessionData?.sessions ?? [];
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -85,7 +75,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
       <ClubBand
         className={PAGE_ENTER}
         club={club}
-        studentCount={studentCount}
+        studentCount={club.studentsCount}
         backHref="/coach/clubs"
         action={
           <Button
@@ -132,7 +122,7 @@ function ClubDetailScreen({ club, studentCount }: { club: ClubRecord; studentCou
           ) : sessionsLoading ? (
             <ClubClassesSkeleton />
           ) : (
-            <ClubClasses clubName={club.name} sessions={sessions} memberCounts={memberCounts} clubActive={club.isActive} />
+            <ClubClasses clubName={club.name} sessions={sessions} clubActive={club.isActive} />
           )
         ) : (
           <ClubMembers clubId={club.id} />

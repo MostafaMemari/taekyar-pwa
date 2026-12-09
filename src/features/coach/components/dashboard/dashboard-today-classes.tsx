@@ -8,9 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
-import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
-import { activeClubIds, sessionIsToday } from "@/features/coach/lib/coach-data";
+import { sessionIsToday } from "@/features/coach/lib/coach-data";
 import { apiErrorMessage } from "@/lib/api/client";
 
 function minutesOfDay(time: string) {
@@ -20,16 +19,12 @@ function minutesOfDay(time: string) {
 
 export function DashboardTodayClasses() {
   const { data, error, isLoading, mutate } = useSessions();
-  const { data: clubData } = useClubs();
 
   const now = new Date();
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  const activeIds = activeClubIds(clubData?.clubs);
   const today = (data?.sessions ?? [])
-    .filter((session) => session.isActive && sessionIsToday(session.weekDays))
-    .filter((session) => clubData === undefined || activeIds.has(session.clubId))
+    .filter((session) => session.isActive && (session.club?.isActive ?? true) && sessionIsToday(session.weekDays))
     .sort((a, b) => a.startTime.localeCompare(b.startTime));
-  const clubNames = new Map((clubData?.clubs ?? []).map((club) => [club.id, club.name]));
 
   return (
     <section>
@@ -74,7 +69,7 @@ export function DashboardTodayClasses() {
             <SessionCard
               key={session.id}
               session={session}
-              clubName={clubNames.get(session.clubId) ?? "باشگاه حذف شده"}
+              clubName={session.club?.name ?? "باشگاه حذف شده"}
               canAttend
               showStatus={false}
               showDetails={false}

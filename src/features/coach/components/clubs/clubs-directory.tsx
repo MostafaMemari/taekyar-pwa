@@ -13,8 +13,7 @@ import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
-import { useClubStudentCounts, useClubs } from "@/features/coach/hooks/use-clubs";
-import { useDebouncedIds } from "@/features/coach/hooks/use-debounced-ids";
+import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { activeClubFilterCount, clubFilterParsers } from "@/features/coach/lib/club-filters";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toLatinDigits, toPersianDigits } from "@/lib/digits";
@@ -48,10 +47,7 @@ export function ClubsDirectory() {
       .includes(normalizedQuery);
   });
 
-  const countIds = useDebouncedIds(visibleClubs.map((club) => club.id));
-  const { data: counts, error: countsError, mutate: mutateCounts } = useClubStudentCounts(countIds);
-
-  const readError = error ?? countsError;
+  const readError = error;
   const isReady = Boolean(data) && !readError;
 
   const reset = () => {
@@ -61,7 +57,6 @@ export function ClubsDirectory() {
 
   const retry = () => {
     void mutate();
-    void mutateCounts();
   };
 
   return (
@@ -130,7 +125,7 @@ export function ClubsDirectory() {
                 <ClubCard
                   key={club.id}
                   club={club}
-                  studentCount={counts?.[club.id]}
+                  studentCount={club.studentsCount}
                   onEdit={(target) => {
                     setClubSheetId(target.id);
                     setClubSheetOpen(true);

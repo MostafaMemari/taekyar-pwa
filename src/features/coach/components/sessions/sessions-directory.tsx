@@ -16,9 +16,8 @@ import { SessionCard } from "@/features/coach/components/sessions/session-card";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { SessionsFiltersSheet } from "@/features/coach/components/sessions/sessions-filters-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
-import { useDebouncedIds } from "@/features/coach/hooks/use-debounced-ids";
-import { useSessionStudentCounts, useSessions } from "@/features/coach/hooks/use-sessions";
-import { activeClubIds, weekDayLabels } from "@/features/coach/lib/coach-data";
+import { useSessions } from "@/features/coach/hooks/use-sessions";
+import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import { activeSessionFilterCount, sessionFilterParsers } from "@/features/coach/lib/sessions-filters";
 import type { WeekDay } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
@@ -35,8 +34,6 @@ export function SessionsDirectory() {
   const { data, error, isLoading, mutate } = useSessions();
   const { data: clubData } = useClubs();
   const sessions = data?.sessions ?? [];
-  const clubNames = new Map((clubData?.clubs ?? []).map((club) => [club.id, club.name]));
-  const activeIds = activeClubIds(clubData?.clubs);
 
   const normalizedQuery = toLatinDigits(query).trim().toLowerCase();
   const filterCount = activeSessionFilterCount(filters);
@@ -48,16 +45,13 @@ export function SessionsDirectory() {
     if (!normalizedQuery) return true;
 
     const haystack = toLatinDigits(
-      `${session.name} ${clubNames.get(session.clubId) ?? ""} ${weekDayLabels(session.weekDays).join(" ")} ${session.startTime} ${session.endTime}`,
+      `${session.name} ${session.club?.name ?? ""} ${weekDayLabels(session.weekDays).join(" ")} ${session.startTime} ${session.endTime}`,
     ).toLowerCase();
 
     return haystack.includes(normalizedQuery);
   });
 
-  const countIds = useDebouncedIds(visible.map((session) => session.id));
-  const { data: counts, error: countsError, mutate: mutateCounts } = useSessionStudentCounts(countIds);
-
-  const readError = error ?? countsError;
+  const readError = error;
   const isReady = Boolean(data) && !readError;
 
   const reset = () => {
@@ -74,14 +68,13 @@ export function SessionsDirectory() {
   const grouped = [...groups.entries()]
     .map(([clubId, list]) => ({
       clubId,
-      name: clubNames.get(clubId) ?? "باشگاه حذف شده",
+      name: list[0]?.club?.name ?? "باشگاه حذف شده",
       sessions: list.sort((a, b) => a.startTime.localeCompare(b.startTime)),
     }))
     .sort((a, b) => a.name.localeCompare(b.name, "fa"));
 
   const retry = () => {
     void mutate();
-    void mutateCounts();
   };
 
   return (
@@ -160,8 +153,8 @@ export function SessionsDirectory() {
                         key={session.id}
                         session={session}
                         clubName={group.name}
-                        memberCount={counts?.[session.id]}
-                        canAttend={session.isActive && activeIds.has(session.clubId)}
+                        memberCount={session.studentsCount}
+                        canAttend={session.isActive && (session.club?.isActive ?? true)}
                         showClub={false}
                       />
                     ))}

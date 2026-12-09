@@ -7,8 +7,6 @@ import {
   fetchClub,
   fetchClubMembers,
   fetchClubMembersPage,
-  fetchClubStudentCount,
-  fetchClubStudentTotals,
   fetchClubs,
   fetchStudentClubs,
 } from "@/features/coach/lib/club-api";
@@ -18,10 +16,8 @@ import { subscribeResource, swrReadOptions } from "@/lib/api/swr";
 const clubKeys = {
   list: ["club", "list", CLUBS_PAGE_SIZE] as const,
   detail: (id: string) => ["club", id] as const,
-  students: (id: string) => ["club", id, "students"] as const,
   members: (id: string) => ["club", id, "members"] as const,
   byStudent: (id: string) => ["club", "by-student", id] as const,
-  counts: (ids: string[]) => ["club", "counts", ids.join(",")] as const,
 };
 
 export function useClubs() {
@@ -34,10 +30,6 @@ export function useClub(id?: string) {
 
 export function useStudentClubs(studentId: string) {
   return useSWR(studentId ? clubKeys.byStudent(studentId) : null, ([, , id]) => fetchStudentClubs(id), swrReadOptions);
-}
-
-export function useClubStudentCount(id: string) {
-  return useSWR(clubKeys.students(id), ([, clubId]) => fetchClubStudentCount(clubId), swrReadOptions);
 }
 
 export function useClubMembers(id: string, search?: string) {
@@ -69,10 +61,4 @@ export function useClubMembersFeed(id: string, isActive: boolean | undefined) {
   useEffect(() => subscribeResource("club", () => feed.mutate()), [feed.mutate]);
 
   return { ...feed, members, total, hasMore };
-}
-
-export function useClubStudentCounts(clubIds: string[]) {
-  const ids = [...new Set(clubIds)];
-
-  return useSWR(clubKeys.counts(ids), () => fetchClubStudentTotals(ids), swrReadOptions);
 }
