@@ -449,8 +449,8 @@ COLOR | POOM | DAN
 ### 4.3 `GET /student/:id`
 
 - مربی فقط هنرجوی خودش را می بیند؛ در غیر این صورت `403`.
-- پاسخ: آبجکت `Student` بدون روابط کمربند و متریک و باشگاه.
-- برای کمربند فعلی، مسیر خواندنی وجود ندارد (بخش 11).
+- پاسخ: آبجکت `Student` به همراه `currentBelt` (با `belt`) و آرایه `metrics` که فقط جدیدترین رکورد اندازه گیری را دارد (`orderBy: { recordedAt: 'desc' }, take: 1`).
+- صفحه پرونده هنرجو کمربند فعلی (`belt`، `beltDate` و `nextBeltDate`) و قد/وزن را از همین پاسخ می خواند و دیگر لازم نیست لیست را با کد ملی جستجو کند (بخش 11.1).
 
 ### 4.4 `PATCH /student/:id`
 
@@ -810,8 +810,9 @@ COLOR | POOM | DAN
 
 ### 7.3 `GET /class-session/:id`
 
-- کلاس همراه `club` و آرایه `students`.
-- هر آیتم `students` شامل `student` کامل است.
+- کلاس همراه `club`، شمارنده های `studentsCount`/`activeStudentsCount`/`inactiveStudentsCount` و آرایه شناسه ها `studentIds`.
+- آرایه `students` (لیست کامل هنرجویان) در این پاسخ نیست؛ هنرجویان صفحه به صفحه از `GET /class-session/:id/students` خوانده می شوند (بخش 7.7) و `studentIds` فقط برای مخفی کردن هنرجوهای عضو در شیت «افزودن هنرجو» است.
+- `studentsCount` از تعداد ردیف های `studentIds` می آید و `inactiveStudentsCount` هنرجویانی است که در همین باشگاه ردیف `ClubStudent` با `isActive: false` دارند؛ ردیف نداشتن یعنی فعال.
 - پاسخ فقط برای کلاس های مربی جاری؛ در غیر این صورت `403`.
 
 ```json
@@ -823,10 +824,11 @@ COLOR | POOM | DAN
   "startTime": "17:30",
   "endTime": "19:00",
   "isActive": true,
-  "club": { "id": "uuid", "name": "باشگاه بلوار مارلیک", "gender": "MALE" },
-  "students": [
-    { "id": "uuid", "classSessionId": "uuid", "studentId": "uuid", "student": { "fullName": "علی رضایی" } }
-  ]
+  "studentsCount": 26,
+  "activeStudentsCount": 24,
+  "inactiveStudentsCount": 2,
+  "studentIds": ["uuid", "uuid"],
+  "club": { "id": "uuid", "name": "باشگاه بلوار مارلیک", "gender": "MALE" }
 }
 ```
 
@@ -862,7 +864,7 @@ COLOR | POOM | DAN
 - لیست صفحه بندی شده اعضای کلاس.
 - هر آیتم شامل `student` کامل.
 - پارامترها: `page` و `take`.
-- ترتیب: `createdAt` نزولی.
+- ترتیب: `createdAt` نزولی و سپس `id` صعودی؛ بدون tie-breaker رکوردهایی که `createdAt` یکسان دارند بین صفحه ها تکرار یا جاافتاده می شوند.
 
 ### 7.8 `POST /class-session/:id/students`
 
@@ -1142,7 +1144,7 @@ COLOR | POOM | DAN
 | `/coach/students` | `GET /student` و `GET /student/stats` | وصل؛ فیلتر باشگاه، کمربند، رده سنی، بیمه و شهریه و مرتب سازی در URL و آمار کارت ها از `GET /student/stats`؛ آیکون «غیبت ها» در هدر به صفحه `/coach/students/absences` می رود |
 | `/coach/students/absences` | `GET /attendance/coach/absent-students?minAbsences=&clubId=` (بخش 8.7) | وصل؛ بازه ۳۰ روز اخیر ثابت، فیلترها در URL با nuqs (سوییچ ۱+/۲+/۳+، چیپ باشگاه های فعال، چیپ وضعیت شهریه سمت کلاینت)، هر ردیف نام باشگاه و بج بدهکاری دارد و به پرونده هنرجو می رود |
 | `/coach/students/new` | `POST /student` | وصل؛ react-hook-form و zod، تبدیل تاریخ شمسی به میلادی؛ تاریخ بیمه در فرم ثبت وجود ندارد چون سرور آن را فقط از مسیر تمدید (بخش 4.10) ست می کند |
-| `/coach/students/[id]` | `GET /student/:id`، `GET /student?search=&take=1`، `GET /attendance/student/:id/summary`، `GET /attendance/student/:id?page=1&take=100`، `GET /club/by-student/:id`، `DELETE /student/:id`، `PATCH /student/:id/insurance` و `PATCH /student/:id/membership-year` (تمدید بدون بدنه) | وصل؛ کمربند، `nextBeltDate` و قد/وزن از آیتم لیست با همان کد ملی خوانده می شود (بخش 11.1)؛ تمدید بیمه در پنل بیمه و تمدید شارژ در پنل مشخصات با SheetFrame تایید انجام می شود و غلط ۴۰۱ به صفحه ورود می رود |
+| `/coach/students/[id]` | `GET /student/:id`، `GET /attendance/student/:id/summary`، `GET /attendance/student/:id?page=1&take=100`، `GET /club/by-student/:id`، `DELETE /student/:id`، `PATCH /student/:id/insurance` و `PATCH /student/:id/membership-year` (تمدید بدون بدنه) | وصل؛ کمربند، `nextBeltDate` و قد/وزن از همان `GET /student/:id` خوانده می شود و جستجوی لیست با کد ملی حذف شده (بخش 11.1)؛ خلاصه حضور و صفحه رکوردها دو کلید مستقل SWR دارند و با صفحه گزارش حضور مشترک اند؛ تمدید بیمه در پنل بیمه و تمدید شارژ در پنل مشخصات با SheetFrame تایید انجام می شود و غلط ۴۰۱ به صفحه ورود می رود |
 | `/coach/students/[id]/edit` | `GET /student/:id` و `PATCH /student/:id` | وصل؛ مقادیر از پرونده واقعی پر می شود و در ویرایش فقط شماره تماس، تلفن ثابت و تاریخ انقضای عکس قابل ویرایش است چون `PATCH` بقیه فیلدها را نمی پذیرد |
 | `/coach/students/[id]/belt` | `GET /student/:id`، `GET /belt?page=1&take=100&sortBy=level&sortDirection=asc` و `PATCH /student/:id/belt` | وصل؛ کمربند بعدی از قاعده سنی `nextStudentBelt` و شناسه آن از لیست کمربندها؛ تاریخ شمسی به میلادی تبدیل می شود |
 | `/coach/students/[id]/attendance` | `GET /attendance/student/:id/summary` و `GET /attendance/student/:id?page=1&take=100` | وصل؛ خلاصه از `summary` و رکوردها یک صفحه ۱۰۰ تایی، گروه بندی ماهانه و فیلتر وضعیت سمت کلاینت |
@@ -1153,7 +1155,7 @@ COLOR | POOM | DAN
 | `/coach/clubs/[id]/fee` | `PUT /club/:id/fee`، `GET /club/:id/fee`، `GET /club/:id/fee/rates`، `POST /club/:id/fee/payments`، `GET /club/:id/fee/payments`، `PATCH /club/:clubId/fee/students/:studentId/settlement` و `GET /club/:id/fee/debtors` (بخش 6.11) | وصل؛ پرداخت قسطی است — فرم مبلغ و مانده ماه را از Snapshot دوره (`expectedAmount`/`paidAmount`) می خواند و فقط برای ماه بدون دوره از نرخ همان ماه، پس تغییر نرخ مبلغ ماه تاریخی را عوض نمی کند؛ مرجع وضعیت ماه ها `GET /club/:id/fee/students/:studentId` است نه فهرست پرداخت ها، پس ماه تسویه شده بدون پرداخت هم دیده می شود؛ سوییچ «تسویه شده / پرداخت ناقص» در حالت تسویه `settle: true` می فرستد و ثبت روی دوره `PAID` مسدود است؛ ماه های تسویه شده در انتخابگر ماه غیرفعال اند؛ بج هر ردیف فهرست پرداخت ها وضعیت دوره همان ماه را می گوید («تسویه شده» یا «پرداخت ناقص») و ردیف های بدهکار با قسط معوق بج «پرداخت ناقص» می گیرند |
 | `/coach/students/[id]` تب شهریه | `GET /club/:clubId/fee/students/:studentId` و `PATCH /club/:clubId/fee/students/:studentId/settlement` به ازای هر باشگاه هنرجو (بخش 6.11) | وصل؛ فهرست ماه ها با بج وضعیت (تسویه شده/پرداخت ناقص/بدهکار/بدون نرخ) و مبلغ دوره، برچسب «تسویه دستی» روی ماهی که مربی تسویه کرده، اکشن «تسویه ماه»/«برگشت» روی ماه های سررسید شده (ماه آینده فقط پیش پرداخت است) و فهرست کامل پرداخت ها با تاریخ و بج لغو/برگشت |
 | `/coach/sessions` | `GET /class-session` | وصل؛ نام و وضعیت باشگاه و شمارش هنرجو از فیلدهای `club` و `studentsCount` همان پاسخ؛ فیلترها (وضعیت با پیش فرض «فعال»، باشگاه، روز برگزاری) در URL با nuqs و از دکمه کنار جستجو؛ ثبت و ویرایش کلاس با شیت `session-save-sheet` روی فهرست کلاس ها، داشبورد، صفحه باشگاه و جزئیات کلاس انجام می شود |
-| `/coach/sessions/[id]` | `GET /class-session/:id`، `POST /club/:id/students`، `POST /class-session/:id/students` و `DELETE /class-session/:id` | وصل؛ roster از `students[].student.fullName` در همان پاسخ؛ دکمه «افزودن» با شیت انتخاب هنرجو اول عضویت باشگاه و بعد عضویت کلاس را می نویسد؛ «حذف کلاس» با SheetFrame تایید است و رد شدن ۴۰۰ (سابقه حضور و غیاب) داخل شیت می آید |
+| `/coach/sessions/[id]` | `GET /class-session/:id`، `GET /class-session/:id/students?page=&take=10`، `POST /club/:id/students`، `POST /class-session/:id/students` و `DELETE /class-session/:id` | وصل؛ شمارنده ها و `studentIds` از پاسخ جزئیات و roster فقط از مسیر صفحه بندی شده با دکمه «نمایش بیشتر» (بخش 7.3 و 7.7)؛ دکمه «افزودن» با شیت انتخاب هنرجو اول عضویت باشگاه و بعد عضویت کلاس را می نویسد؛ «حذف کلاس» با SheetFrame تایید است و رد شدن ۴۰۰ (سابقه حضور و غیاب) داخل شیت می آید |
 | `/coach/sessions/[id]/attendance` | `GET /attendance/class/:id/daily?date=`، `GET /class-session/:id` و `PUT /attendance/class/:id` | وصل؛ ناوبری «جلسه قبل/جلسه بعد» فقط روی روزهای برگزاری فعلی کلاس حرکت می کند و «جلسه بعد» تا امروز قفل می شود؛ تاریخ باز یا انتخابی که روز کلاس نیست به نزدیک ترین جلسه قبل برمی گردد و وضعیت/توضیح هر هنرجو از رکورد همان تاریخ می آید؛ ذخیره با `note: null` برای توضیح پاک شده |
 | `/coach/sessions/[id]/report` | `GET /attendance/class/:id?date=` و `GET /class-session/:id` | وصل؛ تاریخ از `?date=` و آمار روی رکوردهای ذخیره شده همان تاریخ |
 | `/coach/profile` | `GET /auth/profile`، `GET /notifications/unread-count` و `POST /auth/logout` | وصل؛ اطلاعات، موبایل، کمربند و شمارنده اعلان از سرور |
@@ -1172,12 +1174,12 @@ COLOR | POOM | DAN
 ### 11.1 کمربند و متریک هنرجو در پاسخ جزئیات
 
 - `GET /student` اکنون `currentBelt.belt` و آخرین `metrics` را برمی گرداند (بخش 4.2).
-- `GET /student/:id` همچنان فقط ستون های جدول `Student` را برمی گرداند؛ `currentBelt`، `metrics`، `beltHistory` و `clubMemberships` در آن نیستند.
+- `GET /student/:id` هم اکنون `currentBelt` (با `belt`) و آرایه `metrics` فقط با جدیدترین رکورد را برمی گرداند (بخش 4.3)؛ `beltHistory` و `clubMemberships` در آن نیستند.
 - هیچ مسیر `GET` برای تاریخچه کمربند یا متریک ها وجود ندارد.
-- **اثر:** تاریخچه کمربند در دسترس نیست و فرم ویرایش هم نمی تواند کمربند یا قد/وزن را از `GET /student/:id` بخواند.
-- **وضعیت فرانت (تست شده):** صفحه پرونده هنرجو برای پوشش همین شکاف دو درخواست می زند: `GET /student/:id` برای ستون ها و `GET /student?search=&take=1` با کد ملی همان هنرجو (یکتا و تحت نظر مربی) برای `currentBelt` (نام، `beltDate` و `nextBeltDate`) و آخرین `metrics`. قد و وزن `Decimal` سرور هستند و ممکن است رشته یا عدد برسند؛ مقدار نامعتبر در UI «ثبت نشده» می شود.
+- **اثر:** تاریخچه کمربند در دسترس نیست؛ کمربند فعلی و قد/وزن اما از پاسخ جزئیات خوانده می شوند.
+- **وضعیت فرانت (تست شده):** صفحه پرونده هنرجو فقط `GET /student/:id` می زند و `currentBelt`/`metrics[0]` را از همان پاسخ می خواند؛ جستجوی `GET /student?search=<nationalCode>&take=1` حذف شد چون `search` روی `fullName` هم می افتد و کلید یکتای مطمئن نیست. قد و وزن `Decimal` سرور هستند و ممکن است رشته یا عدد برسند؛ مقدار نامعتبر در UI «ثبت نشده» می شود.
 - **اثر بر نمودار:** چون `metrics` فقط آخرین رکورد را برمی گرداند (`take: 1`، بخش 4.2)، برای قد و وزن سابقه ای وجود ندارد که بتوان نمودار زد. نمودار پرونده هنرجو روند حضور و غیاب ماهانه است که از همان `GET /attendance/student/:id` ساخته می شود.
-- **پیشنهاد:** همان `include` لیست را به `findOneById` هم اضافه کنید، یا `GET /student/:id/belt` و `GET /student/:id/metrics` بسازید.
+- **باقی مانده (اختیاری):** برای تاریخچه کمربند یا روند قد/وزن، مسیرهای `GET /student/:id/belt` و `GET /student/:id/metrics` لازم است.
 
 ### 11.2 آمار داشبورد
 
