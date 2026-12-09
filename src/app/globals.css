@@ -841,6 +841,11 @@ html[data-font="iranyekan"] {
   border-radius: inherit;
 }
 
+[data-slot="input-group"] :is(input, textarea, select) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .band-search {
   --ui-control-shadow: none;
   --ui-control-backdrop: none;
