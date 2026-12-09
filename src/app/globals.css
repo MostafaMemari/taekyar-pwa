@@ -1369,8 +1369,8 @@ html[data-tabbar="off"] .coach-tabbar {
   color-scheme: light;
   font-family: inherit;
   --tst-radius: 28px;
-  /* --popover is translucent in glass and the toast has no backdrop filter, so text lands on whatever is behind it */
-  --tst-bg: var(--ui-nav-bg);
+  /* The toast has no backdrop filter, and the library paints its action button as fg-on-bg from these two tokens, so the surface has to be an opaque color: glass's gradient `--ui-nav-bg` left that label invisible. */
+  --tst-bg: var(--popover);
   --tst-fg: var(--popover-foreground);
   --tst-success: var(--st-green);
   --tst-error: var(--st-red);
