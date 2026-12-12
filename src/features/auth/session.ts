@@ -10,6 +10,8 @@ export type StoredSession = {
 
 const STORAGE_KEY = "taekyar.auth.session";
 
+const ROLES: readonly SessionRole[] = ["COACH", "STUDENT", "ADMIN"];
+
 export function getSession(): StoredSession | null {
   if (typeof window === "undefined") return null;
 
@@ -18,8 +20,12 @@ export function getSession(): StoredSession | null {
     if (!raw) return null;
 
     const parsed = JSON.parse(raw) as Partial<StoredSession>;
-    if (parsed.userId && parsed.role) return parsed as StoredSession;
-    return null;
+    if (!parsed.userId || typeof parsed.userId !== "string" || !ROLES.includes(parsed.role as SessionRole)) return null;
+    return {
+      userId: parsed.userId,
+      role: parsed.role as SessionRole,
+      ...(typeof parsed.sessionId === "string" ? { sessionId: parsed.sessionId } : {}),
+    };
   } catch {
     return null;
   }
