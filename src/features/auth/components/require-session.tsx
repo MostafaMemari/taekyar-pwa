@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { LogoMark } from "@/components/shared/taekyar-mark";
 import { Button } from "@/components/ui/button";
-import { ensureAccessToken } from "@/features/auth/api";
+import { ensureSession } from "@/features/auth/api";
 import { getSession, HOME_BY_ROLE, type SessionRole } from "@/features/auth/session";
 import { ApiError } from "@/lib/api/client";
 
@@ -18,7 +18,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
     void attempt;
     let active = true;
 
-    ensureAccessToken()
+    ensureSession()
       .then(() => {
         if (!active) return;
 

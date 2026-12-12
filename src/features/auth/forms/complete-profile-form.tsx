@@ -16,7 +16,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import { completeStudentProfile } from "@/features/auth/api";
 import { type CompleteProfileValues, completeProfileSchema } from "@/features/auth/schemas";
-import { clearSession, getAccessToken } from "@/features/auth/session";
+import { clearSession } from "@/features/auth/session";
 import type { CompleteStudentProfileData } from "@/features/auth/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
@@ -49,11 +49,6 @@ export function CompleteProfileForm() {
   });
 
   const submit = handleSubmit(async (values) => {
-    if (!getAccessToken()) {
-      router.replace("/login");
-      return;
-    }
-
     setError("");
 
     const birthDate = toGregorianDate(values.birthDate);

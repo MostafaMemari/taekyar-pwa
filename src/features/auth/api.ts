@@ -1,12 +1,18 @@
 import type { Options } from "ky";
 import type { CoachSignupValues, StudentSignupForm } from "@/features/auth/schemas";
-import { clearSession, getAccessToken, type SessionRole, saveSession, setAccessToken } from "@/features/auth/session";
-import type { CoachSignupData, CompleteStudentProfileData, StudentSignupData, TokenResponse, VerifyOtpResult } from "@/features/auth/types";
+import { clearSession, getSession, type SessionRole, saveSession } from "@/features/auth/session";
+import type {
+  CoachSignupData,
+  CompleteStudentProfileData,
+  SessionResponse,
+  StudentSignupData,
+  VerifyOtpResult,
+} from "@/features/auth/types";
 import { clearDataCache } from "@/lib/api/cache";
 import { ApiError, apiRequest, apiRequestWithMeta, type PagerMeta } from "@/lib/api/client";
 import { toGregorianDate } from "@/lib/jalali";
 
-type RefreshResult = TokenResponse & { userId: string; type: SessionRole };
+type RefreshResult = SessionResponse & { userId: string; type: SessionRole };
 
 export function requestLoginOtp(mobile: string) {
   return apiRequest<Record<string, never>>("auth/login", { method: "post", json: { mobile } });
@@ -57,27 +63,25 @@ export function toCoachSignupData(values: CoachSignupValues): CoachSignupData {
   };
 }
 
-let refreshPromise: Promise<string> | null = null;
+let refreshPromise: Promise<void> | null = null;
 
-async function fetchAccessToken(): Promise<string> {
+async function restoreSession(): Promise<void> {
   const result = await apiRequest<RefreshResult>("auth/refresh", { method: "post" });
 
-  setAccessToken(result.accessToken);
-  saveSession({ userId: result.userId, role: result.type });
-  return result.accessToken;
+  saveSession({ userId: result.userId, role: result.type, sessionId: result.sessionId });
 }
 
-export function refreshSession(): Promise<string> {
+export function refreshSession(): Promise<void> {
   if (refreshPromise) return refreshPromise;
 
   refreshPromise = (async () => {
     try {
-      return await fetchAccessToken();
+      await restoreSession();
     } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 401) throw error;
 
       try {
-        return await fetchAccessToken();
+        await restoreSession();
       } catch (retryError) {
         if (retryError instanceof ApiError && retryError.status === 401) clearSession();
         throw retryError;
@@ -90,9 +94,9 @@ export function refreshSession(): Promise<string> {
   return refreshPromise;
 }
 
-export function ensureAccessToken(): Promise<string> {
-  const accessToken = getAccessToken();
-  return accessToken ? Promise.resolve(accessToken) : refreshSession();
+// shortcut: a stored session is trusted without a round trip and a stale one is corrected by the first 401, revisit if a role can change without a new login
+export function ensureSession(): Promise<void> {
+  return getSession()?.sessionId ? Promise.resolve() : refreshSession();
 }
 
 function isUnauthorized(error: unknown): boolean {
@@ -104,32 +108,37 @@ function expireSession() {
   if (window.location.pathname !== "/login") window.location.replace("/login");
 }
 
-async function withAccessToken<T>(run: (accessToken: string) => Promise<T>): Promise<T> {
-  let accessToken: string;
+// shortcut: the pause after a throttled refresh is a fixed minute per tab, not the window the server keeps; upgrade once the 429 carries Retry-After
+const THROTTLED_PAUSE_MS = 60_000;
+let throttled: { error: ApiError; until: number } | null = null;
+
+async function refreshAfter401(): Promise<void> {
+  // Reads retry on their own schedules, and every retry that reaches the server only lengthens the lockout.
+  if (throttled && Date.now() < throttled.until) throw throttled.error;
 
   try {
-    accessToken = await ensureAccessToken();
+    await refreshSession();
   } catch (error) {
-    if (isUnauthorized(error)) expireSession();
+    if (error instanceof ApiError && error.status === 429) throttled = { error, until: Date.now() + THROTTLED_PAUSE_MS };
     throw error;
   }
+}
 
+async function withAuthRetry<T>(run: () => Promise<T>): Promise<T> {
   try {
-    return await run(accessToken);
+    return await run();
   } catch (error) {
     if (!isUnauthorized(error)) throw error;
 
-    let freshToken: string;
-
     try {
-      freshToken = await refreshSession();
+      await refreshAfter401();
     } catch (refreshError) {
       if (isUnauthorized(refreshError)) expireSession();
       throw refreshError;
     }
 
     try {
-      return await run(freshToken);
+      return await run();
     } catch (retryError) {
       if (isUnauthorized(retryError)) expireSession();
       throw retryError;
@@ -137,14 +146,13 @@ async function withAccessToken<T>(run: (accessToken: string) => Promise<T>): Pro
   }
 }
 
-function authHeaders(accessToken: string) {
-  return { Authorization: `Bearer ${accessToken}` };
+function csrfHeaders(): Record<string, string> {
+  const token = document.cookie.match(/(?:^|;\s*)ty_csrf=([^;]*)/)?.[1];
+  return token ? { "X-CSRF-Token": token } : {};
 }
 
 export function authRequestWithMeta<T>(path: string, options: Options = {}): Promise<{ data: T; pager?: PagerMeta }> {
-  return withAccessToken((accessToken) =>
-    apiRequestWithMeta<T>(path, { ...options, headers: { ...authHeaders(accessToken), ...options.headers } }),
-  );
+  return withAuthRetry(() => apiRequestWithMeta<T>(path, { ...options, headers: { ...csrfHeaders(), ...options.headers } }));
 }
 
 export function authRequest<T>(path: string, options: Options = {}): Promise<T> {

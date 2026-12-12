@@ -30,11 +30,11 @@ export type CompleteStudentProfileData = {
   phoneNumber?: string;
 };
 
-export type VerifyOtpResult = TokenResponse & {
+export type VerifyOtpResult = SessionResponse & {
   userId: string;
   type: SessionRole;
   student?: { id?: string };
   coach?: { id?: string };
 };
 
-export type TokenResponse = { accessToken: string };
+export type SessionResponse = { sessionId: string };
