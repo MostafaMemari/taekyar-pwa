@@ -18,12 +18,7 @@ import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import {
-  matchesStatusFilter,
-  type StatusFilter,
-  StatusFilterChips,
-  statusFilterOptions,
-} from "@/features/coach/components/status-filter-chips";
+import { type StatusFilter, StatusFilterChips, statusFilterOptions } from "@/features/coach/components/status-filter-chips";
 import { StudentRoster } from "@/features/coach/components/student-roster";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useSession, useSessionStudentsFeed } from "@/features/coach/hooks/use-sessions";
@@ -74,12 +69,11 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const removeStudent = useRemoveSessionStudent(session.id);
   const clubName = session.club?.name ?? "باشگاه حذف شده";
   const sessionOperable = session.isActive && (session.club?.isActive ?? true);
-  const studentsFeed = useSessionStudentsFeed(session.id);
   const [rosterFilter, setRosterFilter] = useState<StatusFilter>("active");
+  const studentsFeed = useSessionStudentsFeed(session.id, rosterFilter === "all" ? undefined : rosterFilter === "active");
   const activeCount = session.activeStudentsCount;
   const inactiveCount = session.inactiveStudentsCount;
-  const rosterTotal = session.studentsCount ?? studentsFeed.total;
-  const visibleStudents = studentsFeed.members.filter((member) => matchesStatusFilter(member.clubActive, rosterFilter));
+  const rosterTotal = session.studentsCount;
   const filterCount = rosterFilter === "all" ? rosterTotal : rosterFilter === "active" ? activeCount : inactiveCount;
 
   const applyRemove = async () => {
@@ -194,10 +188,10 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 </Card>
               ) : (
                 <>
-                  {visibleStudents.length > 0 ? (
+                  {studentsFeed.members.length > 0 ? (
                     <StudentRoster
                       className="mt-3"
-                      entries={visibleStudents.map((member) => ({
+                      entries={studentsFeed.members.map((member) => ({
                         studentId: member.studentId,
                         name: member.name,
                         subline: `عضویت از ${toJalaliDate(member.joinedAt)}`,
@@ -220,7 +214,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                         ],
                       }))}
                     />
-                  ) : studentsFeed.hasMore && (filterCount === undefined || filterCount > 0) ? null : (
+                  ) : filterCount === 0 ? (
                     <SectionEmpty
                       icon={Users}
                       className="mt-3"
@@ -231,8 +225,8 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                       }
                       description="فیلتر دیگری را انتخاب کنید"
                     />
-                  )}
-                  {studentsFeed.hasMore && (filterCount === undefined || visibleStudents.length < filterCount) ? (
+                  ) : null}
+                  {studentsFeed.hasMore ? (
                     <Button
                       type="button"
                       variant="outline"
@@ -252,14 +246,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
 
       <SessionDetailActions session={session} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} onEdit={() => setEditOpen(true)} />
 
-      <AddClassStudentsSheet
-        open={addOpen}
-        onOpenChange={setAddOpen}
-        sessionId={session.id}
-        clubId={session.clubId}
-        clubGender={session.club?.gender}
-        existingStudentIds={session.studentIds ?? []}
-      />
+      <AddClassStudentsSheet open={addOpen} onOpenChange={setAddOpen} sessionId={session.id} clubGender={session.club?.gender} />
 
       <SessionSaveSheet open={editOpen} onOpenChange={setEditOpen} sessionId={session.id} />
 

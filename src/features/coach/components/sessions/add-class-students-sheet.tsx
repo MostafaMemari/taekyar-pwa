@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
@@ -19,36 +19,28 @@ export function AddClassStudentsSheet({
   open,
   onOpenChange,
   sessionId,
-  clubId,
   clubGender,
-  existingStudentIds,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   sessionId: string;
-  clubId: string;
   clubGender?: Gender;
-  existingStudentIds: string[];
 }) {
   const router = useRouter();
   const { search, setSearch, term, reset } = useDebouncedSearch();
   const [selected, setSelected] = useState<string[]>([]);
 
+  // The server leaves out every student already enrolled in this class, and the submit also adds
+  // them to the club, so the picker is one request with no exclusion pass and no page chain.
   const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed(
     {
       search: term || undefined,
       gender: clubGender,
+      notInSessionId: sessionId,
     },
     { enabled: open },
   );
   const save = useAddStudentsToSession();
-
-  const existing = new Set(existingStudentIds);
-  const visible = students.filter((student) => !existing.has(student.id));
-
-  useEffect(() => {
-    if (open && !isLoading && !isValidating && !error && visible.length === 0 && hasMore) void setSize((current) => current + 1);
-  }, [error, hasMore, isLoading, isValidating, open, setSize, visible.length]);
 
   const close = () => {
     reset();
@@ -63,12 +55,8 @@ export function AddClassStudentsSheet({
 
   const submit = async () => {
     try {
-      await save.trigger({
-        sessionId,
-        clubId,
-        studentIds: selected,
-      });
-      toast.success("هنرجو به کلاس اضافه شد");
+      await save.trigger({ sessionId, studentIds: selected });
+      toast.success(selected.length === 1 ? "هنرجو به کلاس اضافه شد" : "هنرجوها به کلاس اضافه شدند");
       setSelected([]);
       close();
     } catch (requestError) {
@@ -86,7 +74,7 @@ export function AddClassStudentsSheet({
       description="هنرجویان ثبت شده را انتخاب کنید تا هم عضو باشگاه و هم عضو این کلاس شوند"
     >
       <StudentPickerSheetBody
-        entries={visible.map((student) => ({ id: student.id, name: student.fullName }))}
+        entries={students.map((student) => ({ id: student.id, name: student.fullName }))}
         search={search}
         onSearchChange={setSearch}
         selectedIds={selected}
@@ -94,13 +82,7 @@ export function AddClassStudentsSheet({
         isLoading={isLoading}
         errorMessage={error ? apiErrorMessage(error) : undefined}
         onRetry={() => void mutate()}
-        emptyMessage={
-          students.length === 0
-            ? term
-              ? "هنرجویی با این نام پیدا نشد"
-              : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید، بعد او را به این کلاس اضافه کنید"
-            : "هنرجوی دیگری برای افزودن نمانده است"
-        }
+        emptyMessage={term ? "هنرجویی با این نام پیدا نشد" : "هنرجویی برای افزودن به این کلاس نمانده است"}
         hasMore={hasMore}
         isLoadingMore={isValidating}
         onLoadMore={() => void setSize((current) => current + 1)}

@@ -1,6 +1,5 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
-import { addStudentToClub } from "@/features/coach/lib/club-api";
 import {
   addStudentsToSession,
   changeSessionStatus,
@@ -10,7 +9,6 @@ import {
   updateSession,
 } from "@/features/coach/lib/session-api";
 import type { ClassSessionRecord, CreateClassSessionInput } from "@/features/coach/types";
-import { ApiError } from "@/lib/api/client";
 import { revalidateResource } from "@/lib/api/swr";
 
 const revalidateSessions = () => mutate((key) => Array.isArray(key) && key[0] === "session");
@@ -40,15 +38,7 @@ export function useChangeSessionStatus(sessionId: string) {
 export function useAddStudentsToSession() {
   return useSWRMutation(
     ["session", "students", "add"] as const,
-    async (_key: unknown, { arg }: { arg: { sessionId: string; clubId: string; studentIds: string[] } }) => {
-      for (const studentId of arg.studentIds) {
-        try {
-          await addStudentToClub(arg.clubId, studentId);
-        } catch (error) {
-          if (!(error instanceof ApiError && error.status === 409)) throw error;
-        }
-      }
-
+    async (_key: unknown, { arg }: { arg: { sessionId: string; studentIds: string[] } }) => {
       await addStudentsToSession(arg.sessionId, arg.studentIds);
       await revalidateResource("session");
       await mutate((key) => Array.isArray(key) && key[0] === "attendance");

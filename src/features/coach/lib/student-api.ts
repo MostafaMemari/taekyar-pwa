@@ -26,6 +26,8 @@ function toQueryString(query: StudentQuery) {
   for (const clubId of query.clubId ?? []) params.append("clubId", clubId);
   if (query.gender) params.set("gender", query.gender);
   for (const id of query.excludeIds ?? []) params.append("excludeIds", id);
+  if (query.notInClubId) params.set("notInClubId", query.notInClubId);
+  if (query.notInSessionId) params.set("notInSessionId", query.notInSessionId);
   if (query.fee) params.set("fee", query.fee);
   if (query.sortBy) params.set("sortBy", query.sortBy);
   if (query.sortDirection) params.set("sortDirection", query.sortDirection);

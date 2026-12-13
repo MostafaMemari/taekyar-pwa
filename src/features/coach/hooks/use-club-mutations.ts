@@ -1,7 +1,7 @@
 import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
 import {
-  addStudentToClub,
+  addStudentsToClub,
   changeClubMemberStatus,
   changeClubStatus,
   createClub,
@@ -16,11 +16,11 @@ import { revalidateResource } from "@/lib/api/swr";
 
 const revalidateClubs = () => mutate((key) => Array.isArray(key) && key[0] === "club");
 
-export function useAddClubStudent() {
+export function useAddClubStudents() {
   return useSWRMutation(
     ["club", "members", "add"] as const,
-    async (_key: unknown, { arg }: { arg: { clubId: string; studentId: string; billing?: FeeMonth } }) => {
-      await addStudentToClub(arg.clubId, arg.studentId, arg.billing);
+    async (_key: unknown, { arg }: { arg: { clubId: string; studentIds: string[]; billing?: FeeMonth } }) => {
+      await addStudentsToClub(arg.clubId, arg.studentIds, arg.billing);
       await revalidateResource("club");
       await revalidateResource("fee");
       await revalidateResource("student");

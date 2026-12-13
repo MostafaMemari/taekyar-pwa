@@ -8,7 +8,7 @@ import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { FormDock } from "@/features/coach/components/form-dock";
-import { useAddClubStudent } from "@/features/coach/hooks/use-club-mutations";
+import { useAddClubStudents } from "@/features/coach/hooks/use-club-mutations";
 import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useCreateStudent, useUpdateStudent } from "@/features/coach/hooks/use-student-mutations";
@@ -42,7 +42,7 @@ export function StudentForm({
   const router = useRouter();
   const create = useCreateStudent();
   const update = useUpdateStudent();
-  const joinClub = useAddClubStudent();
+  const joinClub = useAddClubStudents();
   const joinSession = useAddStudentsToSession();
 
   const {
@@ -77,9 +77,9 @@ export function StudentForm({
         const billing = values.sessionId ? undefined : (feeMonthOfValue(billingChoice) ?? undefined);
         try {
           if (values.sessionId) {
-            await joinSession.trigger({ sessionId: values.sessionId, clubId: values.clubId, studentIds: [studentId] });
+            await joinSession.trigger({ sessionId: values.sessionId, studentIds: [studentId] });
           } else {
-            await joinClub.trigger({ clubId: values.clubId, studentId, billing });
+            await joinClub.trigger({ clubId: values.clubId, studentIds: [studentId], billing });
           }
         } catch (enrollError) {
           toast.error(apiErrorMessage(enrollError));

@@ -50,7 +50,6 @@ export function StudentSessionEnrollForm({
     try {
       await save.trigger({
         sessionId: picked.id,
-        clubId: picked.clubId,
         studentIds: [studentId],
       });
       toast.success("هنرجو به کلاس اضافه شد");

@@ -28,13 +28,13 @@ export function useStudentSessions(studentId: string) {
 
 type SessionStudentsPage = { members: SessionStudentRow[]; total: number };
 
-export function useSessionStudentsFeed(id: string) {
+export function useSessionStudentsFeed(id: string, isActive: boolean | undefined) {
   const feed = useSWRInfinite(
     (index, previous: SessionStudentsPage | undefined) => {
       if (previous && previous.members.length < SESSION_STUDENTS_PAGE_SIZE) return null;
-      return ["session", "students", "feed", id, index + 1] as const;
+      return ["session", "students", "feed", id, isActive, index + 1] as const;
     },
-    ([, , , sessionId, page]) => fetchSessionStudentsPage(sessionId, page),
+    ([, , , sessionId, active, page]) => fetchSessionStudentsPage(sessionId, page, active),
     // `setSize` should only fetch the page it was asked for. `mutate()` is unaffected: SWR marks it
     // as forceRevalidateAll, so adding or removing a member still refreshes every loaded page.
     { ...swrReadOptions, revalidateFirstPage: false },

@@ -28,10 +28,10 @@ export function updateClub(id: string, input: ClubInput): Promise<ClubRecord> {
   return authRequest<ClubResponse>(`club/${id}`, { method: "patch", json: input }).then((result) => result.club);
 }
 
-export function addStudentToClub(id: string, studentId: string, billing?: FeeMonth): Promise<void> {
+export function addStudentsToClub(id: string, studentIds: string[], billing?: FeeMonth): Promise<void> {
   return authRequest<unknown>(`club/${id}/students`, {
     method: "post",
-    json: { studentId, ...(billing && { billingYear: billing.year, billingMonth: billing.month }) },
+    json: { studentIds, ...(billing && { billingYear: billing.year, billingMonth: billing.month }) },
   }).then(() => undefined);
 }
 

@@ -15,7 +15,7 @@ import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { StudentSessionEnrollForm } from "@/features/coach/components/students/student-session-enroll-form";
 import {
-  useAddClubStudent,
+  useAddClubStudents,
   useRemoveClubStudent,
   useSetClubBillingStart,
   useSetClubMemberStatus,
@@ -180,7 +180,7 @@ export function StudentMembershipsPanel({
   const [billingEditTarget, setBillingEditTarget] = useState<ClubMembershipRecord | null>(null);
   const [monthOpen, setMonthOpen] = useState(false);
 
-  const joinClub = useAddClubStudent();
+  const joinClub = useAddClubStudents();
   const leaveSession = useRemoveSessionStudent(removeSession?.id ?? "");
   const removeClub = useRemoveClubStudent();
   const setMemberStatus = useSetClubMemberStatus();
@@ -200,7 +200,7 @@ export function StudentMembershipsPanel({
 
   const joinClubNow = async (clubId: string) => {
     try {
-      await joinClub.trigger({ clubId, studentId, billing: feeMonthOfValue(billingChoice) ?? undefined });
+      await joinClub.trigger({ clubId, studentIds: [studentId], billing: feeMonthOfValue(billingChoice) ?? undefined });
       toast.success("هنرجو به باشگاه اضافه شد");
       setAddOpen(false);
     } catch (error) {

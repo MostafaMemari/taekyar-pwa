@@ -125,7 +125,7 @@ function ClubDetailScreen({ club }: { club: ClubRecord }) {
             <ClubClasses clubName={club.name} sessions={sessions} clubActive={club.isActive} />
           )
         ) : (
-          <ClubMembers clubId={club.id} activeCount={club.studentsCount} />
+          <ClubMembers clubId={club.id} activeCount={club.studentsCount} inactiveCount={club.inactiveStudentsCount} />
         )}
       </CoachSheet>
 

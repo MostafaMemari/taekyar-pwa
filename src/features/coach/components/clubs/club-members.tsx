@@ -11,12 +11,7 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import {
-  matchesStatusFilter,
-  type StatusFilter,
-  StatusFilterChips,
-  statusFilterOptions,
-} from "@/features/coach/components/status-filter-chips";
+import { type StatusFilter, StatusFilterChips, statusFilterOptions } from "@/features/coach/components/status-filter-chips";
 import { StudentRoster } from "@/features/coach/components/student-roster";
 import { useChangeClubMemberStatus, useRemoveClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembersFeed } from "@/features/coach/hooks/use-clubs";
@@ -24,23 +19,23 @@ import type { ClubMemberRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliDate } from "@/lib/jalali";
 
-export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCount?: number }) {
+export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: string; activeCount?: number; inactiveCount?: number }) {
   const router = useRouter();
 
-  const feed = useClubMembersFeed(clubId, undefined);
+  const [rosterFilter, setRosterFilter] = useState<StatusFilter>("active");
+  const filter: boolean | undefined = rosterFilter === "all" ? undefined : rosterFilter === "active";
+
+  const feed = useClubMembersFeed(clubId, filter);
   const changeStatus = useChangeClubMemberStatus(clubId);
   const removeMember = useRemoveClubStudent();
 
   const [statusTarget, setStatusTarget] = useState<ClubMemberRecord | null>(null);
   const [removeTarget, setRemoveTarget] = useState<ClubMemberRecord | null>(null);
   const removeBlocked = removeMember.error instanceof ApiError && removeMember.error.status === 400;
-  const [rosterFilter, setRosterFilter] = useState<StatusFilter>("active");
 
   const members = feed.members;
-  const totalCount = feed.total;
-  const inactiveCount = activeCount === undefined ? undefined : Math.max(totalCount - activeCount, 0);
-  const visibleMembers = members.filter((member) => matchesStatusFilter(member.isActive, rosterFilter));
-  const filterCount = rosterFilter === "all" ? totalCount : rosterFilter === "active" ? activeCount : inactiveCount;
+  const totalCount = activeCount === undefined || inactiveCount === undefined ? undefined : activeCount + inactiveCount;
+  const filterCount = rosterFilter === "active" ? activeCount : rosterFilter === "inactive" ? inactiveCount : totalCount;
 
   const openStatusConfirm = (member: ClubMemberRecord) => {
     changeStatus.reset();
@@ -108,10 +103,10 @@ export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCou
             options={statusFilterOptions({ active: activeCount, inactive: inactiveCount, all: totalCount })}
           />
 
-          {visibleMembers.length > 0 ? (
+          {members.length > 0 ? (
             <StudentRoster
               className="mt-3"
-              entries={visibleMembers.map((member) => ({
+              entries={members.map((member) => ({
                 studentId: member.studentId,
                 name: member.student.fullName,
                 subline: `عضویت از ${toJalaliDate(member.joinedAt)}`,
@@ -141,16 +136,16 @@ export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCou
                 ],
               }))}
             />
-          ) : feed.hasMore && (filterCount === undefined || filterCount > 0) ? null : (
+          ) : filterCount === 0 ? (
             <SectionEmpty
               className="mt-3"
               icon={Users}
               title={rosterFilter === "inactive" ? "هنرجوی غیرفعالی در این باشگاه نیست" : "هنرجوی فعالی در این باشگاه نیست"}
               description="فیلتر دیگری را انتخاب کنید"
             />
-          )}
+          ) : null}
 
-          {feed.hasMore && (filterCount === undefined || visibleMembers.length < filterCount) ? (
+          {feed.hasMore ? (
             <Button
               type="button"
               variant="outline"

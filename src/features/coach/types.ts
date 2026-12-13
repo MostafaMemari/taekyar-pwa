@@ -74,6 +74,7 @@ export type ClubRecord = {
   address: string | null;
   isActive: boolean;
   studentsCount?: number;
+  inactiveStudentsCount?: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -293,7 +294,6 @@ export type ClassSessionRecord = {
   studentsCount?: number;
   activeStudentsCount?: number;
   inactiveStudentsCount?: number;
-  studentIds?: string[];
   createdAt: string;
   updatedAt: string;
   club?: ClassSessionClub;
@@ -371,6 +371,8 @@ export type StudentQuery = {
   clubId?: string[];
   gender?: Gender;
   excludeIds?: string[];
+  notInClubId?: string;
+  notInSessionId?: string;
   fee?: "PAID" | "OWED";
   sortBy?: string;
   sortDirection?: string;

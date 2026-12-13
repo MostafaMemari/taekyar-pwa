@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
@@ -9,8 +9,7 @@ import { Button } from "@/components/ui/button";
 import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StudentPickerSheetBody } from "@/features/coach/components/student-picker-sheet-body";
-import { useAddClubStudent } from "@/features/coach/hooks/use-club-mutations";
-import { useClubMembers } from "@/features/coach/hooks/use-clubs";
+import { useAddClubStudents } from "@/features/coach/hooks/use-club-mutations";
 import { useDebouncedSearch } from "@/features/coach/hooks/use-debounced-search";
 import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
@@ -39,24 +38,19 @@ export function AddClubStudentsSheet({
   if (picker) lastViewRef.current = true;
   const view = open ? picker : lastViewRef.current;
 
+  // The server leaves out every student who already has a membership in this club, so the picker
+  // shows only addable rows and never needs a client-side exclusion pass or a page chain.
   const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed(
     {
       search: term || undefined,
       gender: clubGender,
+      notInClubId: clubId,
     },
     { enabled: open },
   );
-  const members = useClubMembers(open ? clubId : "");
-  const add = useAddClubStudent();
+  const add = useAddClubStudents();
   const { data: rates } = useClubFeeRates(open ? clubId : null);
   const rateWindow = rates ? clubBillingWindow(rates) : null;
-
-  const existing = new Set((members.data ?? []).map((member) => member.studentId));
-  const visible = students.filter((student) => !existing.has(student.id));
-
-  useEffect(() => {
-    if (open && !isLoading && !isValidating && !error && visible.length === 0 && hasMore) void setSize((current) => current + 1);
-  }, [error, hasMore, isLoading, isValidating, open, setSize, visible.length]);
 
   const close = () => {
     reset();
@@ -72,8 +66,8 @@ export function AddClubStudentsSheet({
   const submit = async () => {
     try {
       const billing = feeMonthOfValue(billingChoice) ?? undefined;
-      await Promise.all(selected.map((studentId) => add.trigger({ clubId, studentId, billing })));
-      toast.success("هنرجو به باشگاه اضافه شد");
+      await add.trigger({ clubId, studentIds: selected, billing });
+      toast.success(selected.length === 1 ? "هنرجو به باشگاه اضافه شد" : "هنرجوها به باشگاه اضافه شدند");
       setSelected([]);
       close();
     } catch (requestError) {
@@ -106,7 +100,7 @@ export function AddClubStudentsSheet({
         </div>
       ) : (
         <StudentPickerSheetBody
-          entries={visible.map((student) => ({ id: student.id, name: student.fullName }))}
+          entries={students.map((student) => ({ id: student.id, name: student.fullName }))}
           search={search}
           onSearchChange={setSearch}
           selectedIds={selected}
@@ -114,13 +108,7 @@ export function AddClubStudentsSheet({
           isLoading={isLoading}
           errorMessage={error ? apiErrorMessage(error) : undefined}
           onRetry={() => void mutate()}
-          emptyMessage={
-            students.length === 0
-              ? term
-                ? "هنرجویی با این نام پیدا نشد"
-                : "هنوز هنرجویی ثبت نشده است. ابتدا در بخش هنرجویان یک پرونده بسازید"
-              : "هنرجوی دیگری برای افزودن نمانده است"
-          }
+          emptyMessage={term ? "هنرجویی با این نام پیدا نشد" : "هنرجویی برای افزودن به این باشگاه نمانده است"}
           hasMore={hasMore}
           isLoadingMore={isValidating}
           onLoadMore={() => void setSize((current) => current + 1)}
