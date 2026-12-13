@@ -13,15 +13,19 @@
 
 ### 1.1 احراز هویت
 
-- همه مسیرهای مربی به هدر زیر نیاز دارند:
+- احراز هویت فقط با کوکی است و هدر `Authorization` پذیرفته نمی شود. `POST /auth/verify-otp` سه کوکی ست می کند و هیچ توکنی در بدنه پاسخ نیست:
 
 ```http
-Authorization: Bearer <accessToken>
+POST /auth/verify-otp
+Set-Cookie: ty_access=<accessToken>; HttpOnly; Path=/api/v1; Max-Age=<عمر توکن دسترسی>
+Set-Cookie: ty_csrf=<csrfToken>; Path=/; Max-Age=<همان عمر>
+Set-Cookie: ty_refresh=<refreshToken>; HttpOnly; Path=/api/v1/auth; Max-Age=<عمر توکن تازه سازی>
 ```
 
-- توکن از `POST /auth/verify-otp` گرفته می شود.
-- عمر `accessToken` برابر 15 دقیقه است و فقط در حافظه نگه داشته می شود؛ `refreshToken` به صورت کوکی HttpOnly با نام `ty_refresh`، مسیر `/api/v1/auth` و عمر 30 روز در مرورگر ذخیره می شود و جاوااسکریپت به آن دسترسی ندارد.
-- پس از انقضای access token: `POST /auth/refresh` بدون بدنه (کوکی خودکار ارسال می شود) و سپس تکرار درخواست. همه درخواست ها باید با `credentials: "include"` ارسال شوند.
+- `ty_access` عمر توکن دسترسی (پیش فرض 15 دقیقه) را دارد و فقط برای مسیرهای `/api/v1` ارسال می شود. `ty_refresh` فقط برای مسیرهای `/api/v1/auth` ارسال می شود و عمرش 30 روز است. هر دو HttpOnly هستند و جاوااسکریپت به آن ها دسترسی ندارد.
+- در `localStorage` فقط اشاره نشست `{ userId, role, sessionId }` نگه داشته می شود و تا وقتی کوکی دسترسی معتبر است هیچ درخواست تمدیدی ارسال نمی شود.
+- پس از انقضای کوکی دسترسی، اولین درخواست `401` می گیرد، سپس یک `POST /auth/refresh` بدون بدنه (کوکی خودکار ارسال می شود) و بعد تکرار همان درخواست. همه درخواست ها باید با `credentials: "include"` ارسال شوند. اگر تمدید هم `401` بدهد، نشست پاک می شود و کاربر به `/login` برمی گردد؛ خطاهای `429` و شبکه خروج از حساب نمی کنند.
+- درخواست های تغییر وضعیت (`POST/PUT/PATCH/DELETE`) علاوه بر کوکی ها به هدر `X-CSRF-Token` نیاز دارند که مقدارش از کوکی خواندنی `ty_csrf` خوانده می شود. این کوکی با مسیر `/` ست می شود تا صفحه های برنامه بتوانند آن را بخوانند، و مقدارش از شناسه نشست مشتق می شود تا در همه چرخش های توکن ثابت بماند.
 - `POST /auth/refresh` توکن و کوکی را می چرخاند و دو پاسخ همزمان (دو تب با یک کوکی) تا 60 ثانیه توکن قبلی را هم قبول می کند.
 - نقش ها: `ADMIN`، `COACH`، `STUDENT`. تمام مسیرهای این سند حداقل نقش `COACH` می خواهند، جز مواردی که در همان بخش ذکر شده است.
 - اگر کاربر توکن نداشته باشد یا نشست باطل شده باشد: خطای `401`.
@@ -198,7 +202,7 @@ COLOR | POOM | DAN
 
 ### 2.3 `POST /auth/verify-otp`
 
-تایید کد و دریافت توکن ها. عمومی است. برای ورود، ثبت نام مربی و ثبت نام هنرجو مشترک است.
+تایید کد و صدور نشست. عمومی است. برای ورود، ثبت نام مربی و ثبت نام هنرجو مشترک است. هر دو توکن فقط در کوکی برمی گردند و در بدنه پاسخ هیچ توکنی نیست.
 
 بدنه:
 
@@ -212,11 +216,11 @@ COLOR | POOM | DAN
 | `deviceInfo.platform` | string | خیر | حداکثر 50، مثال `android` |
 | `deviceInfo.appVersion` | string | خیر | حداکثر 20 |
 
-پاسخ موفق (داخل `data`) و یک کوکی:
+پاسخ موفق (داخل `data`) و سه کوکی `ty_access`، `ty_csrf` و `ty_refresh` (بخش 1.1):
 
 ```json
 {
-  "accessToken": "eyJ...",
+  "sessionId": "uuid",
   "userId": "uuid",
   "type": "COACH",
   "coach": {
@@ -249,7 +253,7 @@ COLOR | POOM | DAN
 | `refreshToken` | string | خیر؛ فقط برای کلاینت های قدیمی |
 | `deviceInfo` | object | خیر |
 
-پاسخ (داخل `data`): `accessToken`، `userId` و `type` جدید، همراه با کوکی چرخانده شده. اگر کوکی نباشد یا توکن باطل یا نشست منقضی باشد: `401` (یا `409`).
+در صورت موفقیت، کوکی های `ty_access` و `ty_csrf` دوباره ست می شوند و کوکی `ty_refresh` می چرخد (در پخش مجدد دوره مهلت، همان کوکی قبلی دوباره صادر می شود). پاسخ (داخل `data`): `sessionId`، `userId` و `type`. اگر کوکی نباشد یا توکن باطل یا نشست منقضی باشد: `401` (یا `409`).
 
 ### 2.5 `POST /auth/logout`
 
@@ -259,7 +263,7 @@ COLOR | POOM | DAN
 |---|---|---|
 | `refreshToken` | string | خیر؛ فقط برای کلاینت های قدیمی |
 
-نشست باطل می شود. پاسخ: `200` با `data: {}`.
+نشست باطل می شود و هر سه کوکی `ty_access`، `ty_csrf` و `ty_refresh` پاک می شوند. پاسخ: `200` با `data: {}`.
 
 ### 2.6 `GET /auth/profile`
 
@@ -1280,7 +1284,8 @@ COLOR | POOM | DAN
 
 ```http
 POST /api/v1/club
-Authorization: Bearer <token>
+Cookie: ty_access=<accessToken>; ty_csrf=<csrfToken>
+X-CSRF-Token: <csrfToken>
 Content-Type: application/json
 
 {
@@ -1314,7 +1319,8 @@ Content-Type: application/json
 
 ```http
 POST /api/v1/class-session
-Authorization: Bearer <token>
+Cookie: ty_access=<accessToken>; ty_csrf=<csrfToken>
+X-CSRF-Token: <csrfToken>
 Content-Type: application/json
 
 {
@@ -1330,7 +1336,8 @@ Content-Type: application/json
 
 ```http
 POST /api/v1/student
-Authorization: Bearer <token>
+Cookie: ty_access=<accessToken>; ty_csrf=<csrfToken>
+X-CSRF-Token: <csrfToken>
 Content-Type: application/json
 
 {
@@ -1352,7 +1359,8 @@ Content-Type: application/json
 
 ```http
 PUT /api/v1/attendance/class/<classSessionId>
-Authorization: Bearer <token>
+Cookie: ty_access=<accessToken>; ty_csrf=<csrfToken>
+X-CSRF-Token: <csrfToken>
 Content-Type: application/json
 
 {
@@ -1369,7 +1377,8 @@ Content-Type: application/json
 
 ```http
 PATCH /api/v1/student/<studentId>/belt
-Authorization: Bearer <token>
+Cookie: ty_access=<accessToken>; ty_csrf=<csrfToken>
+X-CSRF-Token: <csrfToken>
 Content-Type: application/json
 
 {
@@ -1382,7 +1391,8 @@ Content-Type: application/json
 
 ```http
 POST /api/v1/student-coach-invitation
-Authorization: Bearer <token>
+Cookie: ty_access=<accessToken>; ty_csrf=<csrfToken>
+X-CSRF-Token: <csrfToken>
 Content-Type: application/json
 
 {
@@ -1395,7 +1405,7 @@ Content-Type: application/json
 ## 13. چک لیست مرحله اتصال
 
 - [ ] تبدیل تاریخ شمسی به میلادی قبل از هر ارسال
-- [ ] نگه داشتن `accessToken` در حافظه و ارسال کوکی `ty_refresh` با `credentials: "include"` و پیاده سازی صف refresh
+- [ ] ارسال همه درخواست ها با `credentials: "include"`، احراز هویت فقط با کوکی `ty_access` و هدر `X-CSRF-Token` از کوکی `ty_csrf` روی درخواست های تغییر وضعیت، و پیاده سازی صف refresh هنگام `401`
 - [ ] ساخت لایه سرویس برای هر ماژول: `auth`، `coach`، `student`، `club`، `class-session`، `attendance`، `invitation`، `belt`
 - [ ] استفاده از `meta.pager` برای صفحه بندی و نام گذاری `perPage`
 - [ ] گرفتن `beltId` از `GET /belt` برای فرم تخصیص کمربند

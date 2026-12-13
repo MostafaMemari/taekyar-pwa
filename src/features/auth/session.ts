@@ -5,19 +5,12 @@ export const HOME_BY_ROLE: Record<SessionRole, string> = { COACH: "/coach", STUD
 export type StoredSession = {
   userId: string;
   role: SessionRole;
+  sessionId?: string;
 };
 
 const STORAGE_KEY = "taekyar.auth.session";
 
-let accessToken: string | null = null;
-
-export function getAccessToken(): string | null {
-  return accessToken;
-}
-
-export function setAccessToken(token: string | null) {
-  accessToken = token;
-}
+const ROLES: readonly SessionRole[] = ["COACH", "STUDENT", "ADMIN"];
 
 export function getSession(): StoredSession | null {
   if (typeof window === "undefined") return null;
@@ -27,21 +20,12 @@ export function getSession(): StoredSession | null {
     if (!raw) return null;
 
     const parsed = JSON.parse(raw) as Partial<StoredSession>;
-    if (parsed.userId && parsed.role) return parsed as StoredSession;
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-export function getSessionId(): string | null {
-  const token = accessToken?.split(".")[1];
-  if (!token) return null;
-
-  try {
-    const payload = token.replace(/-/g, "+").replace(/_/g, "/");
-    const parsed = JSON.parse(atob(payload.padEnd(Math.ceil(payload.length / 4) * 4, "="))) as { sessionId?: unknown };
-    return typeof parsed.sessionId === "string" ? parsed.sessionId : null;
+    if (!parsed.userId || typeof parsed.userId !== "string" || !ROLES.includes(parsed.role as SessionRole)) return null;
+    return {
+      userId: parsed.userId,
+      role: parsed.role as SessionRole,
+      ...(typeof parsed.sessionId === "string" ? { sessionId: parsed.sessionId } : {}),
+    };
   } catch {
     return null;
   }
@@ -64,7 +48,6 @@ export function saveSession(session: StoredSession) {
 }
 
 export function clearSession() {
-  accessToken = null;
   window.localStorage.removeItem(STORAGE_KEY);
   if ("cookieStore" in window) void window.cookieStore.delete(ROLE_COOKIE);
 }

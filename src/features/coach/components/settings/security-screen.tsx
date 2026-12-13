@@ -8,7 +8,7 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { clearSession, getSessionId } from "@/features/auth/session";
+import { clearSession, getSession } from "@/features/auth/session";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
@@ -135,7 +135,7 @@ export function SecurityScreen() {
   const [revokeAllOpen, setRevokeAllOpen] = useState(false);
 
   const sessions = data ?? [];
-  const currentId = getSessionId();
+  const currentId = getSession()?.sessionId;
   const current = sessions.find((session) => session.id === currentId);
   const others = sessions.filter((session) => session.id !== currentId);
 
