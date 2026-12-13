@@ -2,26 +2,29 @@
 
 import { RotateCcw, Trash2, UserMinus, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
-import { StudentRow } from "@/features/coach/components/student-row";
+import {
+  matchesStatusFilter,
+  type StatusFilter,
+  StatusFilterChips,
+  statusFilterOptions,
+} from "@/features/coach/components/status-filter-chips";
+import { StudentRoster } from "@/features/coach/components/student-roster";
 import { useChangeClubMemberStatus, useRemoveClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembersFeed } from "@/features/coach/hooks/use-clubs";
 import type { ClubMemberRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliDate } from "@/lib/jalali";
 
-export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCount: number }) {
+export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCount?: number }) {
   const router = useRouter();
 
   const feed = useClubMembersFeed(clubId, undefined);
@@ -31,14 +34,12 @@ export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCou
   const [statusTarget, setStatusTarget] = useState<ClubMemberRecord | null>(null);
   const [removeTarget, setRemoveTarget] = useState<ClubMemberRecord | null>(null);
   const removeBlocked = removeMember.error instanceof ApiError && removeMember.error.status === 400;
-  const [rosterFilter, setRosterFilter] = useState<"active" | "inactive" | "all">("active");
+  const [rosterFilter, setRosterFilter] = useState<StatusFilter>("active");
 
   const members = feed.members;
   const totalCount = feed.total;
-  const inactiveCount = Math.max(totalCount - activeCount, 0);
-  const visibleMembers = members.filter((member) =>
-    rosterFilter === "all" ? true : rosterFilter === "active" ? member.isActive : !member.isActive,
-  );
+  const inactiveCount = activeCount === undefined ? undefined : Math.max(totalCount - activeCount, 0);
+  const visibleMembers = members.filter((member) => matchesStatusFilter(member.isActive, rosterFilter));
   const filterCount = rosterFilter === "all" ? totalCount : rosterFilter === "active" ? activeCount : inactiveCount;
 
   const openStatusConfirm = (member: ClubMemberRecord) => {
@@ -103,53 +104,44 @@ export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCou
           <StatusFilterChips
             label="فیلتر هنرجویان باشگاه"
             value={rosterFilter}
-            onChange={(next) => setRosterFilter(next as "active" | "inactive" | "all")}
-            options={[
-              { value: "active", label: "فعال", count: activeCount },
-              { value: "inactive", label: "غیرفعال", count: inactiveCount },
-              { value: "all", label: "همه", count: totalCount },
-            ]}
+            onChange={setRosterFilter}
+            options={statusFilterOptions({ active: activeCount, inactive: inactiveCount, all: totalCount })}
           />
 
           {visibleMembers.length > 0 ? (
-            <Card className="mt-3 gap-0 px-4 py-1">
-              {visibleMembers.map((member, index) => (
-                <Fragment key={member.id}>
-                  {index > 0 ? <Separator /> : null}
-                  <StudentRow
-                    name={member.student.fullName}
-                    subline={`عضویت از ${toJalaliDate(member.joinedAt)}`}
-                    href={`/coach/students/${member.studentId}?from=/coach/clubs/${clubId}`}
-                    badge={
-                      <StatusBadge tone={member.isActive ? "success" : "neutral"} className="shrink-0">
-                        {member.isActive ? "فعال" : "غیرفعال"}
-                      </StatusBadge>
-                    }
-                    actions={[
-                      {
-                        icon: member.isActive ? UserMinus : RotateCcw,
-                        label: member.isActive
-                          ? `غیرفعال کردن عضویت ${member.student.fullName}`
-                          : `فعال کردن عضویت ${member.student.fullName}`,
-                        onClick: () => openStatusConfirm(member),
-                        tone: "danger",
-                      },
-                      ...(member.isActive
-                        ? [
-                            {
-                              icon: Trash2,
-                              label: `حذف ${member.student.fullName} از باشگاه`,
-                              onClick: () => openRemoveConfirm(member),
-                              tone: "danger" as const,
-                            },
-                          ]
-                        : []),
-                    ]}
-                  />
-                </Fragment>
-              ))}
-            </Card>
-          ) : feed.hasMore && filterCount > 0 ? null : (
+            <StudentRoster
+              className="mt-3"
+              entries={visibleMembers.map((member) => ({
+                studentId: member.studentId,
+                name: member.student.fullName,
+                subline: `عضویت از ${toJalaliDate(member.joinedAt)}`,
+                href: `/coach/students/${member.studentId}?from=/coach/clubs/${clubId}`,
+                badge: (
+                  <StatusBadge tone={member.isActive ? "success" : "neutral"} className="shrink-0">
+                    {member.isActive ? "فعال" : "غیرفعال"}
+                  </StatusBadge>
+                ),
+                actions: [
+                  {
+                    icon: member.isActive ? UserMinus : RotateCcw,
+                    label: member.isActive ? `غیرفعال کردن عضویت ${member.student.fullName}` : `فعال کردن عضویت ${member.student.fullName}`,
+                    onClick: () => openStatusConfirm(member),
+                    tone: "danger",
+                  },
+                  ...(member.isActive
+                    ? [
+                        {
+                          icon: Trash2,
+                          label: `حذف ${member.student.fullName} از باشگاه`,
+                          onClick: () => openRemoveConfirm(member),
+                          tone: "danger" as const,
+                        },
+                      ]
+                    : []),
+                ],
+              }))}
+            />
+          ) : feed.hasMore && (filterCount === undefined || filterCount > 0) ? null : (
             <SectionEmpty
               className="mt-3"
               icon={Users}
@@ -158,7 +150,7 @@ export function ClubMembers({ clubId, activeCount }: { clubId: string; activeCou
             />
           )}
 
-          {feed.hasMore && visibleMembers.length < filterCount ? (
+          {feed.hasMore && (filterCount === undefined || visibleMembers.length < filterCount) ? (
             <Button
               type="button"
               variant="outline"

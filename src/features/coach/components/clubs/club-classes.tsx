@@ -2,13 +2,18 @@ import { CalendarDays } from "lucide-react";
 import { useState } from "react";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
-import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
+import {
+  matchesStatusFilter,
+  type StatusFilter,
+  StatusFilterChips,
+  statusFilterOptions,
+} from "@/features/coach/components/status-filter-chips";
 import type { ClassSessionRecord } from "@/features/coach/types";
 
 export function ClubClasses({ clubName, sessions, clubActive }: { clubName: string; sessions: ClassSessionRecord[]; clubActive: boolean }) {
-  const [filter, setFilter] = useState<"all" | "active" | "inactive">("active");
+  const [filter, setFilter] = useState<StatusFilter>("active");
   const activeCount = sessions.filter((session) => session.isActive).length;
-  const visible = sessions.filter((session) => (filter === "all" ? true : filter === "active" ? session.isActive : !session.isActive));
+  const visible = sessions.filter((session) => matchesStatusFilter(session.isActive, filter));
 
   if (sessions.length === 0) {
     return <SectionEmpty icon={CalendarDays} title="هنوز کلاسی ثبت نشده" description="اولین کلاس را بسازید تا حضور و غیاب شروع شود" />;
@@ -19,12 +24,8 @@ export function ClubClasses({ clubName, sessions, clubActive }: { clubName: stri
       <StatusFilterChips
         label="فیلتر کلاس ها"
         value={filter}
-        onChange={(next) => setFilter(next as "all" | "active" | "inactive")}
-        options={[
-          { value: "active", label: "فعال", count: activeCount },
-          { value: "inactive", label: "غیرفعال", count: sessions.length - activeCount },
-          { value: "all", label: "همه", count: sessions.length },
-        ]}
+        onChange={setFilter}
+        options={statusFilterOptions({ active: activeCount, inactive: sessions.length - activeCount, all: sessions.length })}
       />
 
       <div className="mt-3 flex flex-col gap-2.5">

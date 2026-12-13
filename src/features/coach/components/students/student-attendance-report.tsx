@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarCheck2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -49,12 +49,8 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   const [filter, setFilter] = useState<AttendanceFilter>("ALL");
   const student = useStudent(studentId);
   const summary = useStudentAttendanceSummary(studentId);
-  const feed = useStudentAttendanceFeed(studentId);
+  const feed = useStudentAttendanceFeed(studentId, filter === "ALL" ? undefined : filter);
   const clubs = useStudentClubs(studentId);
-
-  useEffect(() => {
-    if (filter !== "ALL" && feed.hasMore && !feed.isValidating) void feed.setSize(feed.size + 1);
-  }, [filter, feed.hasMore, feed.isValidating, feed.setSize, feed.size]);
 
   const error = student.error ?? summary.error ?? feed.error;
 
@@ -89,9 +85,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   const counts = summary.data;
   const records = (feed.data ?? []).flatMap((page) => page.data);
   const belt = profile.currentBelt ? beltKeyOf(profile.currentBelt.belt.name) : null;
-  const visible = filter === "ALL" ? records : records.filter((record) => record.status === filter);
-  const groups = groupByMonth(visible);
-  const lastSession = records[0] ? toJalaliDay(records[0].sessionDate) : "";
+  const groups = groupByMonth(records);
 
   return (
     <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
@@ -112,11 +106,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
       <CoachSheet className="flex flex-col gap-3">
         <StudentAttendanceSummary
           counts={counts}
-          footer={
-            <>
-              مجموع: {toPersianDigits(String(attendanceTotal(counts)))} جلسه، از ابتدای عضویت{lastSession ? ` تا ${lastSession}` : ""}
-            </>
-          }
+          footer={<>مجموع: {toPersianDigits(String(attendanceTotal(counts)))} جلسه از ابتدای عضویت</>}
         />
 
         <ToggleGroup
@@ -137,7 +127,13 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
           ))}
         </ToggleGroup>
 
-        {groups.length > 0 ? (
+        {feed.isLoading ? (
+          <div className="flex flex-col gap-2.5">
+            {[0, 1, 2].map((row) => (
+              <Skeleton key={row} className="h-16 w-full rounded-(--ui-control-radius)" />
+            ))}
+          </div>
+        ) : groups.length > 0 ? (
           <div className="flex flex-col gap-2.5">
             {groups.map((group) => (
               <section key={group.month}>

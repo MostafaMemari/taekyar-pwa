@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { cn } from "@/lib/utils";
 
-type StudentRowAction = {
+export type StudentRowAction = {
   icon: LucideIcon;
   label: string;
   onClick: () => void;

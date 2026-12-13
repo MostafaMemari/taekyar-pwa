@@ -8,6 +8,7 @@ import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
+import { StudentRoster } from "@/features/coach/components/student-roster";
 import { useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
 import { type AttendanceCounts, attendanceTotal } from "@/features/coach/lib/attendance-summary";
 import type { ClassAttendanceEntry, ClassSessionRecord } from "@/features/coach/types";
@@ -17,7 +18,6 @@ import { todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
 import { ReportStudentPicker } from "./report-student-picker";
 import { SessionBand } from "./session-band";
 import { SessionMonthCalendar } from "./session-month-calendar";
-import { SessionRoster } from "./session-roster";
 
 export function SessionReport({
   session,
@@ -114,22 +114,22 @@ export function SessionReport({
         {notes.length > 0 ? (
           <section>
             <SectionHeading title="توضیح های ثبت شده" action={<StatusBadge>{toPersianDigits(String(notes.length))} مورد</StatusBadge>} />
-            <SessionRoster
+            <StudentRoster
               entries={notes.map((entry) => ({
                 studentId: entry.studentId,
                 name: entry.student.fullName,
                 status: entry.attendance?.status,
                 note: entry.attendance?.note ?? undefined,
+                href: `/coach/students/${entry.studentId}`,
               }))}
               showNotes
-              linkStudents
             />
           </section>
         ) : null}
 
         <section>
           <SectionHeading title="وضعیت هنرجویان" action={<ReportStudentPicker entries={entries} />} />
-          <SessionRoster
+          <StudentRoster
             entries={entries.map((entry) => ({
               studentId: entry.studentId,
               name: entry.student.fullName,

@@ -39,10 +39,13 @@ export function AddClubStudentsSheet({
   if (picker) lastViewRef.current = true;
   const view = open ? picker : lastViewRef.current;
 
-  const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed({
-    search: term || undefined,
-    gender: clubGender,
-  });
+  const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed(
+    {
+      search: term || undefined,
+      gender: clubGender,
+    },
+    { enabled: open },
+  );
   const members = useClubMembers(open ? clubId : "");
   const add = useAddClubStudent();
   const { data: rates } = useClubFeeRates(open ? clubId : null);

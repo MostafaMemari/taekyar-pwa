@@ -3,6 +3,7 @@ import type {
   AbsentStudentRecord,
   AbsentStudentsQuery,
   AttendanceRecord,
+  AttendanceStatus,
   ClassAttendanceEntry,
   SaveAttendanceInput,
   StudentAttendanceEntry,
@@ -35,8 +36,12 @@ export function fetchStudentAttendanceSummary(studentId: string): Promise<Studen
 export function fetchStudentAttendancePage(
   studentId: string,
   page: number,
+  status?: AttendanceStatus,
 ): Promise<{ data: StudentAttendanceEntry[]; pager?: PagerMeta }> {
-  return authRequestWithMeta<StudentAttendanceEntry[]>(`attendance/student/${studentId}?page=${page}&take=100`);
+  const params = new URLSearchParams({ page: String(page), take: "100" });
+  if (status) params.set("status", status);
+
+  return authRequestWithMeta<StudentAttendanceEntry[]>(`attendance/student/${studentId}?${params}`);
 }
 
 export function saveClassAttendance(classSessionId: string, input: SaveAttendanceInput): Promise<SaveAttendanceResponse> {

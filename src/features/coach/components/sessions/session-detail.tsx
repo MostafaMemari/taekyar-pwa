@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardCheck, ClipboardList, EllipsisVertical, Plus, Users } from "lucide-react";
+import { ClipboardCheck, ClipboardList, EllipsisVertical, Plus, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -18,7 +18,13 @@ import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { StatusBadge } from "@/features/coach/components/status-badge";
-import { StatusFilterChips } from "@/features/coach/components/status-filter-chips";
+import {
+  matchesStatusFilter,
+  type StatusFilter,
+  StatusFilterChips,
+  statusFilterOptions,
+} from "@/features/coach/components/status-filter-chips";
+import { StudentRoster } from "@/features/coach/components/student-roster";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useSession, useSessionStudentsFeed } from "@/features/coach/hooks/use-sessions";
 import type { ClassSessionRecord } from "@/features/coach/types";
@@ -29,7 +35,6 @@ import { AddClassStudentsSheet } from "./add-class-students-sheet";
 import { SessionBand } from "./session-band";
 import { SessionDetailActions } from "./session-detail-actions";
 import { SessionDetailSkeleton } from "./session-detail-skeleton";
-import { SessionRoster } from "./session-roster";
 
 export function SessionDetailView({ sessionId }: { sessionId: string }) {
   const { data: session, error, mutate } = useSession(sessionId);
@@ -70,13 +75,11 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const clubName = session.club?.name ?? "باشگاه حذف شده";
   const sessionOperable = session.isActive && (session.club?.isActive ?? true);
   const studentsFeed = useSessionStudentsFeed(session.id);
-  const [rosterFilter, setRosterFilter] = useState<"active" | "inactive" | "all">("active");
-  const activeCount = session.activeStudentsCount ?? 0;
-  const inactiveCount = session.inactiveStudentsCount ?? 0;
+  const [rosterFilter, setRosterFilter] = useState<StatusFilter>("active");
+  const activeCount = session.activeStudentsCount;
+  const inactiveCount = session.inactiveStudentsCount;
   const rosterTotal = session.studentsCount ?? studentsFeed.total;
-  const visibleStudents = studentsFeed.members.filter((member) =>
-    rosterFilter === "all" ? true : rosterFilter === "active" ? member.clubActive : !member.clubActive,
-  );
+  const visibleStudents = studentsFeed.members.filter((member) => matchesStatusFilter(member.clubActive, rosterFilter));
   const filterCount = rosterFilter === "all" ? rosterTotal : rosterFilter === "active" ? activeCount : inactiveCount;
 
   const applyRemove = async () => {
@@ -148,10 +151,12 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
             title="هنرجویان کلاس"
             action={
               <div className="flex items-center gap-2">
-                <StatusBadge>
-                  <Users aria-hidden="true" />
-                  {toPersianDigits(String(rosterTotal))} نفر
-                </StatusBadge>
+                {rosterTotal === undefined ? null : (
+                  <StatusBadge>
+                    <Users aria-hidden="true" />
+                    {toPersianDigits(String(rosterTotal))} نفر
+                  </StatusBadge>
+                )}
                 <Button
                   type="button"
                   variant="outline"
@@ -177,12 +182,8 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
               <StatusFilterChips
                 label="فیلتر هنرجویان کلاس"
                 value={rosterFilter}
-                onChange={(next) => setRosterFilter(next as "active" | "inactive" | "all")}
-                options={[
-                  { value: "active", label: "فعال", count: activeCount },
-                  { value: "inactive", label: "غیرفعال", count: inactiveCount },
-                  { value: "all", label: "همه", count: rosterTotal },
-                ]}
+                onChange={setRosterFilter}
+                options={statusFilterOptions({ active: activeCount, inactive: inactiveCount, all: rosterTotal })}
               />
 
               {studentsFeed.isLoading && studentsFeed.members.length === 0 ? (
@@ -194,7 +195,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
               ) : (
                 <>
                   {visibleStudents.length > 0 ? (
-                    <SessionRoster
+                    <StudentRoster
                       className="mt-3"
                       entries={visibleStudents.map((member) => ({
                         studentId: member.studentId,
@@ -205,14 +206,21 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                             {member.clubActive ? "فعال" : "غیرفعال"}
                           </StatusBadge>
                         ),
+                        href: `/coach/students/${member.studentId}`,
+                        actions: [
+                          {
+                            icon: Trash2,
+                            label: `حذف ${member.name} از کلاس`,
+                            tone: "danger",
+                            onClick: () => {
+                              removeStudent.reset();
+                              setRemoveTarget({ studentId: member.studentId, name: member.name });
+                            },
+                          },
+                        ],
                       }))}
-                      linkStudents
-                      onRemove={(entry) => {
-                        removeStudent.reset();
-                        setRemoveTarget(entry);
-                      }}
                     />
-                  ) : studentsFeed.hasMore && filterCount > 0 ? null : (
+                  ) : studentsFeed.hasMore && (filterCount === undefined || filterCount > 0) ? null : (
                     <SectionEmpty
                       icon={Users}
                       className="mt-3"
@@ -224,7 +232,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                       description="فیلتر دیگری را انتخاب کنید"
                     />
                   )}
-                  {studentsFeed.hasMore && visibleStudents.length < filterCount ? (
+                  {studentsFeed.hasMore && (filterCount === undefined || visibleStudents.length < filterCount) ? (
                     <Button
                       type="button"
                       variant="outline"

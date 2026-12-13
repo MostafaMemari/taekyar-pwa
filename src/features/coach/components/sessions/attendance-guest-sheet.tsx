@@ -24,10 +24,13 @@ export function AttendanceGuestSheet({
   const { search, setSearch, term, reset } = useDebouncedSearch();
   const [selected, setSelected] = useState<string[]>([]);
 
-  const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed({
-    search: term || undefined,
-    excludeIds: [...excludeIds],
-  });
+  const { students, hasMore, error, isLoading, isValidating, mutate, setSize } = useStudentsFeed(
+    {
+      search: term || undefined,
+      excludeIds: [...excludeIds],
+    },
+    { enabled: open },
+  );
 
   const close = () => {
     reset();
