@@ -14,6 +14,7 @@ import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
@@ -226,17 +227,14 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                       description="فیلتر دیگری را انتخاب کنید"
                     />
                   ) : null}
-                  {studentsFeed.hasMore ? (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
-                      disabled={studentsFeed.isValidating}
-                      onClick={() => void studentsFeed.setSize(studentsFeed.size + 1)}
-                    >
-                      {studentsFeed.isValidating ? "در حال بارگذاری..." : "نمایش بیشتر"}
-                    </Button>
+                  {studentsFeed.isValidating && studentsFeed.hasMore ? (
+                    <Skeleton className="mt-2.5 h-16 w-full rounded-[var(--ui-control-radius)]" />
                   ) : null}
+
+                  <LoadMoreSentinel
+                    disabled={!studentsFeed.hasMore || studentsFeed.isValidating || Boolean(studentsFeed.error)}
+                    onLoadMore={() => void studentsFeed.setSize((current) => current + 1)}
+                  />
                 </>
               )}
             </>

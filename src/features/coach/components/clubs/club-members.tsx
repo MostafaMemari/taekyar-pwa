@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { type StatusFilter, StatusFilterChips, statusFilterOptions } from "@/features/coach/components/status-filter-chips";
@@ -145,17 +146,12 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
             />
           ) : null}
 
-          {feed.hasMore ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
-              disabled={feed.isValidating}
-              onClick={() => void feed.setSize(feed.size + 1)}
-            >
-              {feed.isValidating ? "در حال بارگذاری..." : "نمایش بیشتر"}
-            </Button>
-          ) : null}
+          {feed.isValidating && feed.hasMore ? <Skeleton className="mt-2.5 h-16 w-full rounded-[var(--ui-control-radius)]" /> : null}
+
+          <LoadMoreSentinel
+            disabled={!feed.hasMore || feed.isValidating || Boolean(feed.error)}
+            onLoadMore={() => void feed.setSize((current) => current + 1)}
+          />
         </>
       )}
 

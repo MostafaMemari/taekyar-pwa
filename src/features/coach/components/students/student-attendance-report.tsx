@@ -2,11 +2,11 @@
 
 import { CalendarCheck2 } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
 import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { useStudentAttendanceFeed, useStudentAttendanceSummary } from "@/features/coach/hooks/use-attendance";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
@@ -154,17 +154,12 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
               </section>
             ))}
 
-            {feed.hasMore ? (
-              <Button
-                type="button"
-                variant="outline"
-                className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
-                disabled={feed.isValidating}
-                onClick={() => void feed.setSize(feed.size + 1)}
-              >
-                {feed.isValidating ? "در حال بارگذاری..." : "نمایش بیشتر"}
-              </Button>
-            ) : null}
+            {feed.isValidating && feed.hasMore ? <Skeleton className="h-16 w-full rounded-(--ui-control-radius)" /> : null}
+
+            <LoadMoreSentinel
+              disabled={!feed.hasMore || feed.isValidating || Boolean(feed.error)}
+              onLoadMore={() => void feed.setSize((current) => current + 1)}
+            />
           </div>
         ) : (
           <RouteEmpty icon={CalendarCheck2} title="رکوردی با این وضعیت یافت نشد" description="وضعیت دیگری را انتخاب کنید" />

@@ -42,7 +42,7 @@ export function fetchClubMembers(id: string, search?: string): Promise<ClubMembe
   return authRequestWithMeta<ClubMemberRecord[]>(`club/${id}/students?${query.toString()}`).then(({ data }) => data);
 }
 
-export const CLUB_MEMBERS_PAGE_SIZE = 10;
+export const CLUB_MEMBERS_PAGE_SIZE = 20;
 
 export function fetchClubMembersPage(id: string, page: number, isActive: boolean | undefined): Promise<ClubMembersPage> {
   const query = new URLSearchParams({ page: String(page), take: String(CLUB_MEMBERS_PAGE_SIZE) });

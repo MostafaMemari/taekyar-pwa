@@ -18,7 +18,7 @@ export function fetchStudentSessions(studentId: string): Promise<ClassSessionRec
   );
 }
 
-export const SESSION_STUDENTS_PAGE_SIZE = 10;
+export const SESSION_STUDENTS_PAGE_SIZE = 20;
 
 export function fetchSessionStudentsPage(id: string, page: number, isActive: boolean | undefined): Promise<SessionStudentsPage> {
   const query = new URLSearchParams({ page: String(page), take: String(SESSION_STUDENTS_PAGE_SIZE) });
