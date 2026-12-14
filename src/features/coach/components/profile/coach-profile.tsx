@@ -6,12 +6,12 @@ import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Skeleton } from "@/components/ui/skeleton";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { DetailBand } from "@/features/coach/components/detail-band";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { MenuLinkRow } from "@/features/coach/components/menu-link-row";
+import { CoachProfileSkeleton } from "@/features/coach/components/profile/coach-profile-skeleton";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useCoachProfile } from "@/features/coach/hooks/use-coach-profile";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
@@ -44,14 +44,7 @@ export function CoachProfile() {
     );
   }
 
-  if (isLoading && !profile) {
-    return (
-      <main className="px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <Skeleton className="h-40 rounded-[var(--ui-card-radius)]" />
-        <Skeleton className="mt-4 h-64 rounded-[var(--ui-card-radius)]" />
-      </main>
-    );
-  }
+  if (isLoading && !profile) return <CoachProfileSkeleton />;
 
   if (!profile) return null;
 

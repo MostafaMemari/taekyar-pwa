@@ -14,6 +14,7 @@ import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { type StatusFilter, StatusFilterChips, statusFilterOptions } from "@/features/coach/components/status-filter-chips";
 import { StudentRoster } from "@/features/coach/components/student-roster";
+import { StudentRosterSkeleton } from "@/features/coach/components/student-roster-skeleton";
 import { useChangeClubMemberStatus, useRemoveClubStudent } from "@/features/coach/hooks/use-club-mutations";
 import { useClubMembersFeed } from "@/features/coach/hooks/use-clubs";
 import type { ClubMemberRecord } from "@/features/coach/types";
@@ -88,11 +89,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
       {feed.error ? (
         <ErrorState title="خواندن هنرجویان باشگاه انجام نشد" message={apiErrorMessage(feed.error)} onRetry={() => void feed.mutate()} />
       ) : feed.isLoading && members.length === 0 ? (
-        <div className="flex flex-col gap-2">
-          {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-14 rounded-[var(--ui-control-radius)]" />
-          ))}
-        </div>
+        <StudentRosterSkeleton />
       ) : totalCount === 0 ? (
         <SectionEmpty icon={Users} title="هنوز هنرجویی به این باشگاه اضافه نشده" description="با دکمه افزودن هنرجو اولین عضو را ثبت کنید" />
       ) : (

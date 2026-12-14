@@ -66,11 +66,17 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
       {error ? (
         <ErrorState title="خواندن پرداخت ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
       ) : isLoading && !payments.length ? (
-        <div className="flex flex-col gap-2">
+        <Card className="gap-0 px-4 py-1">
           {[0, 1, 2].map((row) => (
-            <Skeleton key={row} className="h-14 rounded-[var(--ui-control-radius)]" />
+            <Fragment key={row}>
+              {row > 0 ? <Separator /> : null}
+              <div className="py-2.5" aria-hidden="true">
+                <Skeleton className="h-3.5 w-1/3" />
+                <Skeleton className="mt-1.5 h-3 w-2/3" />
+              </div>
+            </Fragment>
           ))}
-        </div>
+        </Card>
       ) : payments.length === 0 ? (
         <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
           پرداختی برای این ماه ثبت نشده است

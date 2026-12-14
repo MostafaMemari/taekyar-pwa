@@ -154,6 +154,30 @@ function MembershipCard({
   );
 }
 
+function MembershipCardSkeleton() {
+  return (
+    <Card className="gap-0 p-4" aria-hidden="true">
+      <div className="flex items-center gap-3">
+        <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
+        <div className="min-w-0 flex-1">
+          <Skeleton className="h-3.5 w-1/3" />
+          <Skeleton className="mt-1.5 h-2.5 w-2/3" />
+        </div>
+        <Skeleton className="h-5 w-12 shrink-0 rounded-full" />
+      </div>
+      <div className="mt-3 flex flex-col gap-2 border-t border-[var(--line-2)] pt-3">
+        <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
+        <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Skeleton className="h-10 rounded-(--ui-control-radius)" />
+        <Skeleton className="h-10 rounded-(--ui-control-radius)" />
+        <Skeleton className="col-span-2 h-10 rounded-(--ui-control-radius)" />
+      </div>
+    </Card>
+  );
+}
+
 export function StudentMembershipsPanel({
   studentId,
   memberships,
@@ -275,9 +299,8 @@ export function StudentMembershipsPanel({
   if (isLoading) {
     return (
       <output className="flex flex-col gap-2.5" aria-busy="true" aria-label="در حال بارگذاری عضویت ها">
-        {[0, 1].map((row) => (
-          <Skeleton key={row} className="h-24 w-full rounded-[var(--ui-card-radius)]" />
-        ))}
+        <MembershipCardSkeleton />
+        <MembershipCardSkeleton />
       </output>
     );
   }

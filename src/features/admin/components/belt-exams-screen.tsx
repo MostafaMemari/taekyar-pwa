@@ -3,7 +3,6 @@
 import { ChevronLeft, Trophy } from "lucide-react";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { BeltExamSaveSheet } from "@/features/admin/components/belt-exam-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
@@ -22,6 +21,7 @@ import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { durationLabel, toJalaliDate } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
+import { AdminRowSkeleton } from "./admin-row-skeleton";
 
 const DAY_MS = 86_400_000;
 
@@ -115,7 +115,7 @@ export function BeltExamsScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[88px] rounded-[var(--ui-card-radius)]" />
+              <AdminRowSkeleton key={row} lines={2} progress />
             ))}
           </div>
         ) : error ? (

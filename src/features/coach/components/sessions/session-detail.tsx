@@ -8,7 +8,6 @@ import { toast } from "@/components/ding-toaster";
 import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
@@ -21,6 +20,7 @@ import { SessionSaveSheet } from "@/features/coach/components/sessions/session-s
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { type StatusFilter, StatusFilterChips, statusFilterOptions } from "@/features/coach/components/status-filter-chips";
 import { StudentRoster } from "@/features/coach/components/student-roster";
+import { StudentRosterSkeleton } from "@/features/coach/components/student-roster-skeleton";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useSession, useSessionStudentsFeed } from "@/features/coach/hooks/use-sessions";
 import type { ClassSessionRecord } from "@/features/coach/types";
@@ -182,11 +182,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
               />
 
               {studentsFeed.isLoading && studentsFeed.members.length === 0 ? (
-                <Card className="mt-3 gap-0 px-4 py-1">
-                  {[0, 1, 2].map((index) => (
-                    <Skeleton key={index} className="h-14 my-1 rounded-[var(--ui-control-radius)]" />
-                  ))}
-                </Card>
+                <StudentRosterSkeleton className="mt-3" />
               ) : (
                 <>
                   {studentsFeed.members.length > 0 ? (

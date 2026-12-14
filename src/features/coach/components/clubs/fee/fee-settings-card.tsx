@@ -48,7 +48,16 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
       <SectionHeading title="تنظیم شهریه" />
       <Card className="flex flex-col gap-3 p-4">
         {isLoading && !fee ? (
-          <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+          <div className="flex flex-col gap-3" aria-hidden="true">
+            <div className="flex flex-col gap-2">
+              <Skeleton className="h-3.5 w-28" />
+              <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <Skeleton className="h-3.5 w-32" />
+              <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
+            </div>
+          </div>
         ) : error ? (
           <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : (

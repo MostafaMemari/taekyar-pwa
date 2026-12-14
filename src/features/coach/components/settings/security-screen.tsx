@@ -182,8 +182,19 @@ export function SecurityScreen() {
         <ErrorState className="mt-4" title="خواندن نشست ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
       ) : isLoading && !data ? (
         <div className="mt-5 flex flex-col gap-2.5">
-          <Skeleton className="h-[132px] rounded-[var(--ui-card-radius)]" />
-          <Skeleton className="h-[132px] rounded-[var(--ui-card-radius)]" />
+          {[0, 1].map((row) => (
+            <Card key={row} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
+              <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-3.5 w-1/3" />
+                  <Skeleton className="h-5 w-16 shrink-0 rounded-full" />
+                </div>
+                <Skeleton className="mt-2.5 h-3 w-2/3" />
+                <Skeleton className="mt-1.5 h-3 w-1/2" />
+              </div>
+            </Card>
+          ))}
         </div>
       ) : (
         <>

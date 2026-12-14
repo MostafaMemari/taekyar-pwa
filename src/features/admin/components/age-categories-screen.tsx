@@ -3,7 +3,6 @@
 import { CalendarRange, ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { AgeCategorySaveSheet } from "@/features/admin/components/age-category-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
@@ -19,6 +18,7 @@ import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
+import { AdminRowSkeleton } from "./admin-row-skeleton";
 
 export function AgeCategoriesScreen() {
   const { data: categories, error, isLoading, mutate } = useAgeCategories();
@@ -57,7 +57,7 @@ export function AgeCategoriesScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[62px] rounded-[var(--ui-card-radius)]" />
+              <AdminRowSkeleton key={row} />
             ))}
           </div>
         ) : error ? (

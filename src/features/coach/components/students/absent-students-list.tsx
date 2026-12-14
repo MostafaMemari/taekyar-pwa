@@ -84,7 +84,17 @@ export function AbsentStudentsList() {
 
         <div aria-busy={isLoading && !data} className="flex flex-col gap-2">
           {isLoading && !data ? (
-            [0, 1, 2].map((row) => <Skeleton key={row} className="h-[68px] w-full rounded-[var(--ui-card-radius)]" />)
+            [0, 1, 2].map((row) => (
+              <Card key={row} className="flex-row items-center gap-3 px-3 py-3" aria-hidden="true">
+                <Skeleton className="size-10 shrink-0 rounded-full" />
+                <div className="min-w-0 flex-1">
+                  <Skeleton className="h-3.5 w-1/3" />
+                  <Skeleton className="mt-1.5 h-3 w-1/2" />
+                </div>
+                <Skeleton className="h-5 w-14 shrink-0 rounded-full" />
+                <Skeleton className="size-4 shrink-0" />
+              </Card>
+            ))
           ) : error && !data ? (
             <ErrorState title="خواندن غیبت ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
           ) : visible.length === 0 ? (

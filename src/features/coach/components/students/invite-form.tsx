@@ -115,10 +115,20 @@ export function InviteForm() {
         />
         <Card className="gap-0 p-0">
           {recent.isLoading && !recent.data ? (
-            <div className="flex flex-col gap-2 p-4">
-              <Skeleton className="h-10 rounded-[var(--ui-control-radius)]" />
-              <Skeleton className="h-10 rounded-[var(--ui-control-radius)]" />
-            </div>
+            [0, 1].map((index) => (
+              <div
+                key={index}
+                aria-hidden="true"
+                className={index > 0 ? "flex items-center gap-3 border-t border-[var(--line-2)] p-4" : "flex items-center gap-3 p-4"}
+              >
+                <Skeleton className="size-10 shrink-0 rounded-full" />
+                <div className="min-w-0 flex-1">
+                  <Skeleton className="h-3.5 w-1/3" />
+                  <Skeleton className="mt-1.5 h-3 w-1/2" />
+                </div>
+                <Skeleton className="h-5 w-14 shrink-0 rounded-full" />
+              </div>
+            ))
           ) : recentInvitations.length === 0 ? (
             <p className="p-4 text-center type-body text-ink-muted">هنوز دعوت نامه ای ارسال نکرده اید</p>
           ) : (

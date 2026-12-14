@@ -3,7 +3,6 @@
 import { CalendarRange, ChevronDown, ChevronLeft, Scale } from "lucide-react";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { WeightClassSaveSheet } from "@/features/admin/components/weight-class-save-sheet";
 import { useWeightClasses } from "@/features/admin/hooks/use-weight-classes";
@@ -21,6 +20,7 @@ import type { AgeCategoryRecord, Gender } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
+import { AdminRowSkeleton } from "./admin-row-skeleton";
 
 const GENDER_LABELS: Record<Gender, string> = { MALE: "آقایان", FEMALE: "بانوان" };
 
@@ -132,7 +132,7 @@ export function WeightClassesScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[62px] rounded-[var(--ui-card-radius)]" />
+              <AdminRowSkeleton key={row} />
             ))}
           </div>
         ) : error ? (

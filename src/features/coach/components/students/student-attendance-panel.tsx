@@ -12,12 +12,34 @@ import { toJalaliDay } from "@/lib/jalali";
 export function StudentAttendancePanel({ studentId, attendance }: { studentId: string; attendance?: StudentAttendance }) {
   if (!attendance) {
     return (
-      <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال بارگذاری حضور و غیاب">
-        <Skeleton className="h-28 w-full rounded-[var(--ui-card-radius)]" />
-        {[0, 1, 2].map((row) => (
-          <Skeleton key={row} className="h-16 w-full rounded-[var(--ui-control-radius)]" />
-        ))}
-      </output>
+      <Card className="gap-0 p-4" aria-hidden="true">
+        <div className="flex flex-col gap-2.5">
+          <Skeleton className="h-3 w-16" />
+          <Skeleton className="h-8 w-24" />
+          <Skeleton className="mt-1 h-2 w-full rounded-full" />
+          <div className="mt-1 flex flex-wrap gap-3">
+            {[0, 1, 2, 3].map((item) => (
+              <Skeleton key={item} className="h-3 w-12" />
+            ))}
+          </div>
+        </div>
+
+        <Skeleton className="mx-auto mt-3 h-3 w-2/3" />
+
+        <div className="mt-3 border-t border-[var(--line-2)] pt-1">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="flex items-center gap-3 border-b border-[var(--line-2)] py-2.5 last:border-b-0">
+              <div className="min-w-0 flex-1">
+                <Skeleton className="h-3 w-1/3" />
+                <Skeleton className="mt-1 h-2.5 w-1/2" />
+              </div>
+              <Skeleton className="h-4 w-12 shrink-0" />
+            </div>
+          ))}
+        </div>
+
+        <Skeleton className="mt-3 h-11 w-full rounded-(--ui-control-radius)" />
+      </Card>
     );
   }
 

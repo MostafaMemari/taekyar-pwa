@@ -75,10 +75,23 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
       <SectionHeading title="گزارش بدهکاران" />
       <Card className="flex flex-col gap-3 p-4">
         {(feeLoading || isLoading) && !summary ? (
-          <div className="flex flex-col gap-2">
-            {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-6 w-full rounded-[var(--ui-badge-radius)]" />
-            ))}
+          <div className="flex flex-col gap-3" aria-hidden="true">
+            <div className="grid grid-cols-3 gap-2">
+              {[0, 1, 2].map((row) => (
+                <Skeleton key={row} className="h-[52px] rounded-[var(--ui-control-radius)]" />
+              ))}
+            </div>
+            <div className="border-t border-[var(--line-2)] pt-3">
+              <Skeleton className="h-11 w-full rounded-(--ui-control-radius)" />
+            </div>
+            <div className="flex flex-col gap-2.5 border-t border-[var(--line-2)] pt-3">
+              {[0, 1].map((row) => (
+                <div key={row} className="flex flex-col gap-1.5">
+                  <Skeleton className="h-3.5 w-1/2" />
+                  <Skeleton className="h-3 w-2/3" />
+                </div>
+              ))}
+            </div>
           </div>
         ) : feeError ? (
           <ErrorState

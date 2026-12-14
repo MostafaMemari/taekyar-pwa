@@ -4,10 +4,10 @@ import { CalendarX2 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionCard } from "@/features/coach/components/sessions/session-card";
+import { SessionCardSkeleton } from "@/features/coach/components/sessions/session-card-skeleton";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
 import { sessionIsToday } from "@/features/coach/lib/coach-data";
 import { apiErrorMessage } from "@/lib/api/client";
@@ -44,7 +44,10 @@ export function DashboardTodayClasses() {
       />
 
       {isLoading && !data ? (
-        <Skeleton className="h-28 rounded-[var(--ui-card-radius)]" />
+        <div className="flex flex-col gap-2.5">
+          <SessionCardSkeleton showDetails={false} />
+          <SessionCardSkeleton showDetails={false} />
+        </div>
       ) : error ? (
         <Card className="gap-0 p-0">
           <ErrorState

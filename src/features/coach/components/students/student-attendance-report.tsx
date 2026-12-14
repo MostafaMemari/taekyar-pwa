@@ -2,12 +2,14 @@
 
 import { CalendarCheck2 } from "lucide-react";
 import { useState } from "react";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
 import { RouteEmpty } from "@/features/coach/components/route-empty";
+import { StudentAttendanceRecordSkeleton } from "@/features/coach/components/students/student-attendance-record-skeleton";
 import { useStudentAttendanceFeed, useStudentAttendanceSummary } from "@/features/coach/hooks/use-attendance";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useStudent } from "@/features/coach/hooks/use-student";
@@ -73,10 +75,30 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   if (!student.data || !summary.data) {
     return (
       <CoachSheet className="flex flex-col gap-3">
-        <Skeleton className="h-28 w-full rounded-[var(--ui-card-radius)]" />
-        {[0, 1, 2].map((row) => (
-          <Skeleton key={row} className="h-16 w-full rounded-[var(--ui-control-radius)]" />
-        ))}
+        <Card className="gap-0 p-4" aria-hidden="true">
+          <Skeleton className="h-3 w-16" />
+          <Skeleton className="mt-2 h-8 w-24" />
+          <Skeleton className="mt-3 h-2 w-full rounded-full" />
+          <div className="mt-3 flex flex-wrap gap-3">
+            {[0, 1, 2, 3].map((item) => (
+              <Skeleton key={item} className="h-3 w-12" />
+            ))}
+          </div>
+          <Skeleton className="mt-3 h-3 w-2/3 self-center" />
+        </Card>
+
+        <div className="flex gap-2" aria-hidden="true">
+          {[0, 1, 2, 3].map((item) => (
+            <Skeleton key={item} className="h-8 flex-1 rounded-(--ui-badge-radius)" />
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-2.5">
+          <Skeleton className="mb-2 mt-1 h-3 w-20" />
+          {[0, 1, 2].map((row) => (
+            <StudentAttendanceRecordSkeleton key={row} />
+          ))}
+        </div>
       </CoachSheet>
     );
   }
@@ -129,8 +151,9 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
 
         {feed.isLoading ? (
           <div className="flex flex-col gap-2.5">
+            <Skeleton className="mb-2 mt-1 h-3 w-20" />
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-16 w-full rounded-(--ui-control-radius)" />
+              <StudentAttendanceRecordSkeleton key={row} />
             ))}
           </div>
         ) : groups.length > 0 ? (

@@ -32,9 +32,19 @@ export function StudentFeePanel({
 
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4" aria-hidden="true">
         {[0, 1].map((row) => (
-          <Skeleton key={row} className="h-28 rounded-[var(--ui-card-radius)]" />
+          <section key={row}>
+            <Skeleton className="mb-2 h-5 w-24" />
+            <Card className="gap-0 px-4 py-1">
+              {[0, 1, 2].map((index) => (
+                <div key={index} className="py-2.5">
+                  <Skeleton className="h-3.5 w-1/2" />
+                  <Skeleton className="mt-1.5 h-3 w-2/3" />
+                </div>
+              ))}
+            </Card>
+          </section>
         ))}
       </div>
     );
@@ -81,7 +91,14 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
       {fee.error ? (
         <ErrorState title="خواندن شهریه انجام نشد" message={apiErrorMessage(fee.error)} onRetry={() => void fee.mutate()} />
       ) : fee.isLoading ? (
-        <Skeleton className="h-24 rounded-[var(--ui-card-radius)]" />
+        <Card className="gap-0 px-4 py-1" aria-hidden="true">
+          {[0, 1, 2].map((index) => (
+            <div key={index} className="py-2.5">
+              <Skeleton className="h-3.5 w-1/2" />
+              <Skeleton className="mt-1.5 h-3 w-2/3" />
+            </div>
+          ))}
+        </Card>
       ) : periods.length === 0 ? (
         <Card className="gap-0 px-4 py-1">
           <p className="py-3 text-center type-body text-ink-subtle">شهریه ای برای این باشگاه ثبت نشده است</p>

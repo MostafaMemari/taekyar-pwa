@@ -4,7 +4,6 @@ import { Award, ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { BeltSaveSheet } from "@/features/admin/components/belt-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
@@ -19,6 +18,7 @@ import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { getStudentBeltMeta } from "@/lib/student-belts";
 import { cn } from "@/lib/utils";
+import { AdminRowSkeleton } from "./admin-row-skeleton";
 
 export function BeltsScreen() {
   const { data: belts, error, isLoading, mutate } = useBelts();
@@ -57,7 +57,7 @@ export function BeltsScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <Skeleton key={row} className="h-[62px] rounded-[var(--ui-card-radius)]" />
+              <AdminRowSkeleton key={row} tile="belt" />
             ))}
           </div>
         ) : error ? (

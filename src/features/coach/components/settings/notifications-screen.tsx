@@ -169,7 +169,14 @@ export function NotificationsScreen() {
       ) : isLoading && !data ? (
         <div className="mt-4 flex flex-col gap-2.5">
           {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-[92px] rounded-[var(--ui-card-radius)]" />
+            <Card key={index} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
+              <Skeleton className="size-9 shrink-0 rounded-[var(--ui-control-radius)]" />
+              <div className="min-w-0 flex-1 pe-2">
+                <Skeleton className="h-3.5 w-1/2" />
+                <Skeleton className="mt-1.5 h-3 w-full" />
+                <Skeleton className="mt-1.5 h-2.5 w-20" />
+              </div>
+            </Card>
           ))}
         </div>
       ) : visible.length === 0 ? (
