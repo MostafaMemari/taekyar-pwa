@@ -44,7 +44,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className="min-h-full antialiased">
-
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SOURCE }} />
         <NuqsAdapter>
           <ThemeProvider>{children}</ThemeProvider>

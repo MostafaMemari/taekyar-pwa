@@ -9,7 +9,7 @@ export const ACCENTS = [
 export type AccentId = (typeof ACCENTS)[number]["id"];
 
 export const ACCENT_SWATCH: Record<AccentId, string> = {
-  crimson: "linear-gradient(135deg, #fb7185, #e11d48)",
+  crimson: "linear-gradient(135deg, #e92e6f, #ce004f)",
   orange: "linear-gradient(135deg, #ea580c, #c2410c)",
   gold: "linear-gradient(135deg, #d97706, #b45309)",
   emerald: "linear-gradient(135deg, #059669, #047857)",

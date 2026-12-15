@@ -672,17 +672,17 @@ html[data-font="iranyekan"] {
 
 :root,
 [data-accent="crimson"] {
-  --ak-50: #fff1f2;
-  --ak-100: #ffe4e6;
-  --ak-200: #fecdd3;
-  --ak-300: #fda4af;
-  --ak-400: #fb7185;
-  --ak-500: #f43f5e;
-  --ak-600: #e11d48;
-  --ak-700: #be123c;
-  --ak-800: #9f1239;
-  --ak-900: #881337;
-  --ak-950: #4c0519;
+  --ak-50: #fff0f4;
+  --ak-100: #ffe1e9;
+  --ak-200: #ffc2d6;
+  --ak-300: #ff94b6;
+  --ak-400: #fb5f8e;
+  --ak-500: #e92e6f;
+  --ak-600: #ce004f;
+  --ak-700: #ad0042;
+  --ak-800: #8e0037;
+  --ak-900: #76002f;
+  --ak-950: #400018;
 }
 
 [data-accent="orange"] {
@@ -1222,19 +1222,6 @@ html[data-font="iranyekan"] {
 
   & > * {
     pointer-events: auto;
-  }
-}
-
-@utility cta-row {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-
-  & > * {
-    min-width: 0;
-  }
-
-  & > :first-child {
-    padding-inline: 0.75rem;
   }
 }
 

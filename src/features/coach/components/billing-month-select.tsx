@@ -19,7 +19,7 @@ export function BillingMonthSelect({
   minMonth,
   maxMonth,
   loading,
-  noRateHint = "برای این باشگاه هنوز شهریه‌ای تعیین نشده است · ابتدا شهریه باشگاه را ثبت کنید",
+  noRateHint = "برای این باشگاه هنوز شهریه ای تعیین نشده است · ابتدا شهریه باشگاه را ثبت کنید",
   className,
   embedded,
   onDone,
