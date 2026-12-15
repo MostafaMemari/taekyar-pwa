@@ -68,7 +68,7 @@ export function AppearanceScreen() {
                     aria-hidden="true"
                   />
                   <span>{option.label}</span>
-                  <span className="type-micro text-ink-subtle">{option.hint}</span>
+                  <span className={cn("type-micro", active ? "text-accent-ink" : "text-ink-subtle")}>{option.hint}</span>
                 </Button>
               );
             })}
