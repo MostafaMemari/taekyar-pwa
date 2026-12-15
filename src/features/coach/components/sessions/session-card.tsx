@@ -42,7 +42,7 @@ export function SessionCard({
             )}
           >
             <b className="type-section tabular-nums">{toPersianDigits(session.startTime)}</b>
-            <span className="mt-0.5 type-micro text-ink-subtle">تا {toPersianDigits(session.endTime)}</span>
+            <span className="mt-0.5 type-micro text-ink-body">تا {toPersianDigits(session.endTime)}</span>
           </span>
 
           <div className="min-w-0 flex-1">

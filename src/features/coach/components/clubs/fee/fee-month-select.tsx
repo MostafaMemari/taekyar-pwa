@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarDays, CalendarRange } from "lucide-react";
+import { useId } from "react";
 import { AuthSelect } from "@/components/shared/auth-select";
 import { currentFeeMonth, feeMonthIndex } from "@/features/coach/lib/fee-api";
 import type { FeeMonth } from "@/features/coach/types";
@@ -25,6 +26,8 @@ export function FeeMonthSelect({
   const lastYear = Math.min(currentFeeMonth().year + 1, maxMonth?.year ?? Number.POSITIVE_INFINITY);
   const firstYear = Math.max(FIRST_YEAR, minMonth?.year ?? FIRST_YEAR);
   const years = Array.from({ length: Math.max(lastYear - firstYear + 1, 0) }, (_, index) => String(firstYear + index));
+  const monthFieldId = useId();
+  const yearFieldId = useId();
 
   const months = JALALI_MONTHS.map((label, index) => {
     const month = index + 1;
@@ -39,7 +42,11 @@ export function FeeMonthSelect({
 
   return (
     <div className="grid grid-cols-2 gap-2">
+      <label className="sr-only" htmlFor={monthFieldId}>
+        ماه
+      </label>
       <AuthSelect
+        id={monthFieldId}
         icon={CalendarDays}
         placeholder="ماه"
         value={String(value.month)}
@@ -49,7 +56,11 @@ export function FeeMonthSelect({
         options={months}
         placeholderAsOption={false}
       />
+      <label className="sr-only" htmlFor={yearFieldId}>
+        سال
+      </label>
       <AuthSelect
+        id={yearFieldId}
         icon={CalendarRange}
         placeholder="سال"
         value={String(value.year)}

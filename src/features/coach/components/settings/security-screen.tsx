@@ -66,13 +66,7 @@ function SessionCard({ session, current, onRevoke }: { session: AccountSession; 
   const DeviceIcon = isMobile ? Smartphone : Monitor;
 
   return (
-    <Card
-      className={cn(
-        "flex-row items-start gap-3 rounded-(--ui-card-radius) px-3.5 py-3.5",
-        current && "bg-brand-50/50 ring-brand-200",
-        state !== "active" && "opacity-80",
-      )}
-    >
+    <Card className={cn("flex-row items-start gap-3 rounded-(--ui-card-radius) px-3.5 py-3.5", current && "bg-brand-50/50 ring-brand-200")}>
       <span className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-muted text-ink-muted">
         <DeviceIcon className="size-5" aria-hidden="true" />
       </span>
@@ -98,18 +92,18 @@ function SessionCard({ session, current, onRevoke }: { session: AccountSession; 
           )}
         </div>
 
-        <div className="mt-2 space-y-1 type-caption text-ink-subtle">
+        <div className="mt-2 space-y-1 type-caption">
           <p className="flex items-center gap-1.5">
-            <span className="shrink-0 text-ink-muted">پلتفرم:</span>
+            <span className="shrink-0 text-ink-body">پلتفرم:</span>
             <span className="text-ink-body">{session.platform ?? "وب"}</span>
           </p>
           {session.ipAddress ? (
             <p className="flex items-center gap-1.5">
-              <span className="shrink-0 text-ink-muted">IP:</span>
+              <span className="shrink-0 text-ink-body">IP:</span>
               <span dir="ltr">{session.ipAddress}</span>
             </p>
           ) : null}
-          <p>آخرین فعالیت: {dateTimeFormatter.format(new Date(session.lastUsedAt))}</p>
+          <p className="text-ink-body">آخرین فعالیت: {dateTimeFormatter.format(new Date(session.lastUsedAt))}</p>
         </div>
       </div>
 

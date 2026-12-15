@@ -51,10 +51,10 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
   const places = exam.eventPlaces.join(" · ");
 
   return (
-    <li className={cn("flex items-center gap-3 px-4 py-3", index > 0 && "border-t border-[var(--line-2)]", held && "opacity-60")}>
+    <li className={cn("flex items-center gap-3 px-4 py-3", index > 0 && "border-t border-[var(--line-2)]")}>
       <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-(--ui-control-radius) bg-muted">
         <b className="type-section tabular-nums text-ink">{day}</b>
-        <span className="type-caption text-ink-muted">{month.join(" ")}</span>
+        <span className="type-caption text-ink-body">{month.join(" ")}</span>
       </span>
 
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
