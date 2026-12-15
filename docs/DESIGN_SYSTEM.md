@@ -2,7 +2,7 @@
 
 سند مرجع توکن ها، تایپوگرافی، رنگ، شکل و سایه. این سند وضعیت واقعی کد را توصیف می کند، نه ایده آل را؛ هر شکاف در بخش «شکاف ها» با مسیر فایل و شدت آمده است.
 
-مرجع اجرایی: `src/app/globals.css` (1420 خط، 573 اعلان متغیر CSS، 146 اعلان `--ui-*` با 60 نام مستقل)، `src/lib/theme.ts`، `src/lib/theme-store.ts`.
+مرجع اجرایی: `src/app/globals.css` (1429 خط، 575 اعلان متغیر CSS، 146 اعلان `--ui-*` با 60 نام مستقل)، `src/lib/theme.ts`، `src/lib/theme-store.ts`.
 قواعد رفتاری پروژه در `AGENTS.md` است؛ این سند آن ها را بازنویسی نمی کند، فقط معماری توکن را مستند می کند.
 
 ---
@@ -23,7 +23,7 @@
 ### تعداد و پوشش
 - 3 پریست: `graphite` (بدون اتریبیوت، `:root`)، `glass`، `pomegranate` (انار).
 - هر پریست یک بلوک روشن (`[data-preset="..."]`) و یک بلوک تاریک (`.dark[data-preset="..."]`) دارد. `graphite` فقط `:root` + `.dark` است.
-- اکسنت: 5 گزینه (`crimson`, `orange`, `gold`, `emerald`, `blue`) با 11 پله `--ak-50..950`.
+- اکسنت: 5 گزینه (`crimson`, `orange`, `gold`, `emerald`, `blue`) با 11 پله `--ak-50..950`. اکسنت پیش فرض `crimson` است و رنگ برند `#ce004f` روی پله `--ak-600` می نشیند؛ `--primary` و `--ui-brand-bg` از همین پله/لنگرها می آیند و رنگ برند در هیچ پریستی بازنویسی نمی شود.
 - شعاع: فقط از پریست می آید (`--radius`: `graphite` 0.625rem، `glass` 0.875rem، `pomegranate` 1.1rem). همه `--ui-*-radius` از آن مشتق می شوند و انتخاب دستی شعاع وجود ندارد، پس تغییر پریست شکل کل رابط را یکجا عوض می کند.
 
 ### 1.1 معماری پریست و توسعه پذیری
@@ -42,7 +42,7 @@
 
 **اعتبارسنجی:** `assertDesignPresetRegistry()` در بارگذاری ماژول، شناسه/attribute تکراری، نبود پیش فرض یکتا و نبود پیش فرض در جایگاه اول را با خطا متوقف می کند؛ id و attribute مستقل بررسی می شوند و برابری آن ها الزام نیست. `validateDesignPresets()` در حالت development از `ThemeProvider` صدا زده می شود و با خواندن قواعد استایل، نبود هر توکن الزامی را در کنسول گزارش می کند؛ در production اجرا نمی شود.
 
-**جریان اعمال:** `THEME_INIT_SOURCE` پیش از hydration شناسه ذخیره شده (`ty-preset`) را با نگاشت رجیستری به `data-preset` تبدیل می کند و فقط attributeهای ثبت شده را روی `<html>` می گذارد (بدون پرش تم)؛ `ThemeProvider` بعد از mount با `sync()` وضعیت را از DOM/localStorage می خواند؛ picker فقط `setPreset` را صدا می زند و `applyDesignPreset` attribute و کلید `ty-preset` را تنظیم یا برای پریست پیش فرض پاک می کند. `ThemePreview` از کامپوننت ها و توکن های واقعی همان صفحه استفاده می کند، پس preview و صفحه یک منبع دارند.
+**جریان اعمال:** `THEME_INIT_SOURCE` پیش از hydration شناسه ذخیره شده (`ty-preset`) را با نگاشت رجیستری به `data-preset` تبدیل می کند و فقط attributeهای ثبت شده را روی `<html>` می گذارد (بدون پرش تم)؛ `ThemeProvider` بعد از mount با `sync()` وضعیت را از DOM/localStorage می خواند؛ picker فقط `setPreset` را صدا می زند و `applyDesignPreset` attribute و کلید `ty-preset` را تنظیم یا برای پریست پیش فرض پاک می کند. صفحه `/coach/settings/appearance` گزینه های پریست را مستقیما از `DESIGN_PRESETS` رندر می کند و سواچ هر گزینه از فیلد `swatch` همان رجیستری می آید.
 
 **fallback پریست های حذف شده:** اگر `ty-preset` مقدار یک شناسه ثبت نشده داشته باشد (کلیدی از نسخه قبلی که دیگر در `DESIGN_PRESETS` نیست)، init script آن را نادیده می گیرد و `readPreset()` به پریست پیش فرض (گرافیت) برمی گردد؛ نه خطای runtime رخ می دهد نه تم خراب می شود. مقدار ذخیره شده کاربر بدون درخواست بازنویسی نمی شود و فقط با انتخاب بعدی پریست جایگزین می شود.
 
@@ -79,9 +79,9 @@
 
 **کف خوانایی 11px است.** هیچ متن رابطی کوچک تر از `type-micro` نمی شود و `text-[9px]`/`text-[10px]` حذف شده اند. قاعده کامل، وزن ها و استثناهای مستند در `docs/UI_STANDARDS.md` §3 است؛ `npm run guard:ui` هر رگرسیون را می گیرد.
 
-**مصرف واقعی امروز:** 639 کلاس `type-*` در `src/**/*.tsx` (caption 334، body-strong 117، body 87، micro 58، section 24، heading 10، numeric 6، display 2، title-auth 1؛ `type-title` مستقیم مصرف نمی شود و `page-title` همان اندازه/ارتفاع را از توکن می گیرد). تنها دو `text-[Npx]` باقی مانده استثنای `taekyar-mark` (15px و 12px) است؛ `text-sm` (14px) فقط روی کنترل های ورودی/trigger می ماند، نه متن محتوایی.
+**مصرف واقعی امروز:** بیش از 580 ارجاع `type-*` در `src/**/*.tsx` (caption و body-strong بیشترین سهم را دارند؛ `type-title` مستقیم مصرف نمی شود و `page-title` همان اندازه/ارتفاع را از توکن می گیرد). تنها دو `text-[Npx]` باقی مانده استثنای `taekyar-mark` (15px و 12px) است؛ `text-sm` (14px) فقط روی کنترل های ورودی/trigger می ماند، نه متن محتوایی.
 
-**تاریخچه:** جدول قدیمی این بخش («مقیاس تعریف نشده؛ 466 بار `text-[12px]`») وضعیت پیش از Phase 3 بود و دیگر معتبر نیست. اعداد ممیزی اولیه در `docs/TYPOGRAPHY_AUDIT.md` به عنوان سابقه حفظ شده اند.
+**تاریخچه:** جدول قدیمی این بخش («مقیاس تعریف نشده؛ 466 بار `text-[12px]`») وضعیت پیش از Phase 3 بود و دیگر معتبر نیست. اعداد ممیزی اولیه در `docs/archive/TYPOGRAPHY_AUDIT.md` به عنوان سابقه حفظ شده اند.
 
 ---
 
@@ -92,7 +92,7 @@
 | فاصله | مقیاس پیش فرض Tailwind (`gap-2.5`, `py-3.5`) | یکدست؛ فقط 2 مقدار پیکسلی دستی (`2px`, `3px`) |
 | شعاع کارت | `--ui-card-radius: calc(var(--radius) * 1.8)` | 67 ارجاع (61 پایه + 6 جهت دار) |
 | شعاع کنترل | `--ui-control-radius` | 394 ارجاع (251 فرم پرانتزی + 143 فرم var) |
-| شعاع دکمه | `--ui-button-radius` | 5 ارجاع در `button.tsx` (پایه + 4 variant)؛ 154 دکمه هنوز کنترل را تحمیل می کنند |
+| شعاع دکمه | `--ui-button-radius` | در `button.tsx` تعریف می شود؛ بسیاری از دکمه های فرم ها هنوز `rounded-(--ui-control-radius)` را تحمیل می کنند (T5) |
 | شعاع بج | `--ui-badge-radius` | 32 ارجاع (30 پایه + 2 جهت دار) |
 | تب | `--ui-tab-radius` | 30 ارجاع؛ `ToggleGroup` segmented |
 | شیت | `--ui-sheet-radius: calc(var(--radius) * 3)` | 6 ارجاع (همه `rounded-t-`) |
@@ -100,7 +100,7 @@
 
 `rounded-full` 115 بار استفاده شده که بیشترش درست است (آواتار، نقطه، نوار پیشرفت، دکمه شناور). `rounded-lg` فقط داخل `button.tsx` (چهار مورد در variantهای shadcn) و `rounded-[2px]` در چهار نقطه (`chart.tsx:186`، `chart.tsx:254`، `student-attendance-trend.tsx:67`، `student-metrics-panel.tsx:182`) دیده می شود. یعنی نظم شعاع در کد محصول خوب است.
 
-نکته منفی: `pomegranate` مقدار `--ui-button-radius: calc(var(--radius) * 99)` دارد (pill)، اما 154 دکمه در فرم ها `rounded-(--ui-control-radius)` را دستی تحمیل می کنند و در آن پریست مستطیل می مانند.
+نکته منفی: `pomegranate` مقدار `--ui-button-radius: calc(var(--radius) * 99)` دارد (pill)، اما دکمه هایی که در فرم ها `rounded-(--ui-control-radius)` را دستی تحمیل می کنند در آن پریست مستطیل می مانند (T5).
 
 ---
 
@@ -156,7 +156,7 @@
 ## 6. آیکون
 
 - تنها کتابخانه: `lucide-react` (`package.json:21`). هیچ `<svg>` دستی در صفحه یا کامپوننت قابلیت نیست؛ خانواده برند در `src/components/shared/taekyar-mark.tsx` متمرکز است.
-- 327 مورد `aria-hidden="true"` روی آیکون های تزئینی، 76 مورد `aria-label` روی کنترل ها. هیچ عنصر کلیک شدنی غیر semantic پیدا نشد (div/span با onClick: صفر).
+- 315 مورد `aria-hidden="true"` روی آیکون های تزئینی، 108 مورد `aria-label` روی کنترل ها. هیچ عنصر کلیک شدنی غیر semantic پیدا نشد (div/span با onClick: صفر).
 - اندازه آیکون داخل دکمه با `data-icon="inline-start|inline-end"` مدیریت می شود، نه کلاس دستی.
 - استثناهای اندازه دستی: `size-[22px]` در `dashboard-quick-grid.tsx:47` و چند `size-[18px]`.
 
@@ -170,7 +170,7 @@
 | T2 | کنتراست دکمه brand به اکسنت وابسته بود | `button.tsx:12` + `globals.css:803-880` | رفع شد (فاز 2) |
 | T3 | `text-success` و `text-info` روشن زیر 4.5:1 بودند | `status-badge.tsx:8-11`، `globals.css:171-175` | رفع شد (فاز 2) |
 | T4 | `--ink-6` در دارک روی `--surface-2` = 4.36 بود | `globals.css:646-647`، 237 مصرف `text-ink-subtle` | رفع شد (فاز 2) |
-| T5 | 154 دکمه شعاع کنترل را تحمیل می کنند و pill پریست را می شکنند | `pomegranate` `--ui-button-radius` | پایین (باقی مانده) |
+| T5 | دکمه های فرم شعاع کنترل را تحمیل می کنند و pill پریست را می شکنند | `pomegranate` `--ui-button-radius`؛ `rounded-(--ui-control-radius)` روی `Button` | پایین (باقی مانده) |
 | T6 | بج 12px در لیست هنرجویان به `text-[10px]` بازنویسی می شد | `students-list-item.tsx`، `student-quick-sheet.tsx` | رفع شد (P3/P7؛ بج اکنون `type-micro` 11/16/600) |
 | T7 | فونت پیش بارگذاری نمی شود (`preload` ندارد) | `globals.css:7-52` | پایین (باقی مانده) |
 | T8 | اندازه های 9px و 10px برای متن رابط | `students-filters-sheet.tsx`، `offline-banner.tsx` | رفع شد (P7؛ کف 11px) |

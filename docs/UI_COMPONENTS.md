@@ -1,6 +1,8 @@
 # کامپوننت های رابط کاربری
 
-فهرست واقعی کامپوننت های موجود، نقش هرکدام، تکرارها و کمبودها. مرجع: `src/components/ui/` (25 فایل، تولید shadcn روی Base UI)، `src/components/shared/` (23 فایل)، `src/features/coach/components/` (131 فایل)، `src/features/admin/components/` (15 فایل).
+فهرست واقعی کامپوننت های موجود، نقش هرکدام، تکرارهای باقی مانده و کمبودها. شمارش ها در تاریخ ۱۴۰۵/۰۹/۲۵ از درخت کد گرفته شده اند.
+
+مرجع: `src/components/ui/` (**22 فایل**، shadcn روی Base UI)، `src/components/shared/` (**25 فایل**)، `src/features/coach/components/` (**144 فایل**)، `src/features/admin/components/` (**17 فایل**).
 
 ---
 
@@ -8,19 +10,19 @@
 
 | گروه | تعداد | نقش |
 |---|---|---|
-| `components/ui` | 25 | primitive های shadcn/Base UI |
-| `components/shared` | 23 | پوسته های مشترک auth، پیکر، تم، OTP |
-| `features/coach/components` | 131 | صفحات و بلوک های مربی (شامل `clubs/`، `sessions/`، `students/`، `attendance/`، `settings/`، `dashboard/`) |
-| `features/admin/components` | 15 | صفحات ادمین |
-| `features/auth` | 9 فرم + 5 کامپوننت | ورود، ثبت نام، OTP، تکمیل پروفایل |
-| `features/pwa/components` | 4 | بنر آفلاین، توست آپدیت، نصب، ثبت SW |
+| `components/ui` | 22 | primitive های shadcn/Base UI |
+| `components/shared` | 25 | پوسته های مشترک auth، پیکر، تم، OTP و استثناهای خطا |
+| `features/coach/components` | 144 | صفحات و بلوک های مربی (شامل `clubs/`، `sessions/`، `students/`، `attendance/`، `settings/`، `dashboard/`) |
+| `features/admin/components` | 17 | صفحات و شیت های ادمین |
+| `features/auth/forms` + `features/auth/components` | 9 فرم + 5 کامپوننت | ورود، ثبت نام، OTP، تکمیل پروفایل |
+| `features/pwa/components` | 4 | بنر آفلاین، دکمه تلاش دوباره، توست آپدیت و ثبت SW |
 
 ### primitive های نصب شده
-`accordion`, `alert`, `avatar`, `badge`, `button`, `card`, `chart`, `combobox`, `empty`, `field`, `input-group`, `input-otp`, `input`, `label`, `radio-group`, `scroll-area`, `select`, `separator`, `sheet`, `skeleton`, `slider`, `tabs`, `textarea`, `toggle-group`, `toggle`.
+`accordion`, `alert`, `avatar`, `badge`, `button`, `card`, `chart`, `combobox`, `empty`, `field`, `input`, `input-group`, `input-otp`, `label`, `radio-group`, `select`, `separator`, `sheet`, `skeleton`, `textarea`, `toggle`, `toggle-group`.
 
-**نصب نشده و لازم نیست الان:** `table` (لیست ها ردیف کارتی هستند و برای موبایل درست است)، `drawer` (با `Sheet` پایین انجام می شود)، `dialog` (همه جریان ها شیت هستند).
+**نصب نشده و لازم نیست الان:** `table` (لیست ها ردیف کارتی هستند و برای موبایل درست است)، `drawer` (با `Sheet` پایین انجام می شود)، `dialog` (همه جریان ها شیت هستند)، `tabs` (تب های دیتیل با `ToggleGroup` segmented ساخته می شوند)، `slider`, `scroll-area`.
 
-**نصب شده ولی کم مصرف:** `tabs` (تب های دیتیل با `ToggleGroup` segmented ساخته می شوند؛ `tabs` عملا بلااستفاده است)، `slider`, `radio-group`, `scroll-area`, `separator`, `chart`.
+**نصب شده ولی کم مصرف:** `accordion` (1 فایل)، `combobox` (1)، `radio-group` (1)، `select` (1)، `chart` (2)، `input-otp` (1). حذف هیچ کدام بدون بازبینی مصرف امن نیست.
 
 ---
 
@@ -34,62 +36,74 @@
 | `auth-field`, `auth-input`, `auth-select` | فیلد فرم | ورودی وسط چین |
 | `auth-form-error` | خطای فرم | `role="alert"` دارد |
 | `segmented` | انتخاب گروهی | روی `ToggleGroup` |
-| `otp-input` | کد 5 رقمی | `autoComplete="one-time-code"`، اعداد فارسی نمایشی |
+| `otp-input` | کد ۵ رقمی | `autoComplete="one-time-code"`، اعداد فارسی نمایشی |
 | `stepper` | مراحل ثبت نام | `ol` سمنتیک با `aria-current="step"` |
 | `step-one-fields` | فیلدهای مشترک مرحله ۱ | بین هنرجو/مربی |
 | `belt-picker` | انتخاب کمربند | گروه بندی رنگی/پوم/دان |
 | `photo-picker` | آپلود عکس | — |
 | `date-picker`, `time-picker`, `month-picker`, `wheel-column` | انتخاب تاریخ/ساعت/ماه | چرخ داخل شیت، حالت `embedded` |
-| `sheet-actions` | ردیف دو دکمه ای | ساختار مشترک CTA |
+| `sheet-actions` | ردیف دو دکمه ای | ساختار مشترک CTA (30 فایل) |
 | `taekyar-mark` | خانواده SVG برند | تنها محل SVG دستی |
-| `theme-provider`, `theme-switch` | تم | سواچ اکسنت 18px |
-| `not-found-screen` | 404 | — |
+| `theme-provider`, `theme-switch` | تم | سواچ اکسنت ۱۸px |
+| `not-found-screen`, `route-error-screen` | 404 و خطای مسیر | پوسته های خطای سراسری |
+| `skip-link` | پرش به محتوا | اولین عنصر قابل فوکوس در ریشه |
 
 ---
 
-## 3. پوسته های دامنه مربی (استفاده مجدد داخلی)
+## 3. سطوح مشترک دامنه مربی
 
-| کامپوننت | نقش | مصرف |
+| کامپوننت | نقش |
+|---|---|
+| `coach-band` + `coach-band-bar` | هدر باند تیره (21 فایل) |
+| `coach-sheet` | بدنه صفحه روی باند (27 فایل) |
+| `detail-band` | هدر هویت دیتیل (آواتار/آیکون، عنوان، زیرنویس، متا) |
+| `coach-page-header` | هدر صفحات مسطح (فرم ها) |
+| `action-dock`, `form-dock`, `create-fab` | داک و CTA پایین |
+| `section-heading`, `section-empty`, `route-empty` | تیتر بخش، خالی کوچک و خالی مسیر |
+| `status-badge`, `status-filter-chips` | بج وضعیت و چیپ های فیلتر مشترک |
+| `person-avatar` | آواتار شخص (عکس یا مونوگرام کمربندی) |
+| `coach-action-menu` | شیت «عملیات» با ردیف های 48px |
+| `coach-search-row` | کپسول جستجوی چسبان + `BAND_CIRCLE`/`STUCK_CIRCLE` |
+| `filter-circle-button`, `filter-sheet-section`, `filter-sheet-actions` | فیلتر دایرکتوری و شیت فیلتر |
+| `student-roster`, `student-row`, `student-roster-skeleton` | ردیف و رستر هنرجو |
+| `student-picker-sheet-body`, `student-picker-row` | شیت انتخاب هنرجو |
+| `menu-link-row`, `admin-menu-card` | ردیف های منو/تنظیمات |
+| `error-state`, `load-more-sentinel` | خطای خواندن و بارگذاری صفحه بعد |
+| `coach-tab-bar`, `coach-bell` | ناوبری ۵ تب و زنگ اعلان |
+| `page-enter` | ثابت انیمیشن ورود (`PAGE_ENTER`) |
+
+---
+
+## 4. تکرارها
+
+### رفع شده
+
+| # | مورد | نتیجه |
 |---|---|---|
-| `coach-band` + `coach-band-bar` | هدر باند تیره | 34 |
-| `coach-sheet` | بدنه صفحه روی باند | 27 |
-| `coach-page-header` | هدر صفحات مسطح (فرم ها) | — |
-| `action-dock`, `form-dock`, `fab-dock` | داک پایین | `form-dock` روی 5 مسیر فرم |
-| `section-heading`, `section-empty` | تیتر بخش و خالی کوچک | 38 / 6 |
-| `status-badge` | بج وضعیت | 55 |
-| `person-avatar` | آواتار شخص | — |
-| `coach-action-menu` | شیت «عملیات» | ردیف های 48px |
-| `error-state` | خطای خواندن با تلاش دوباره | — |
-| `load-more-sentinel` | بارگذاری صفحه بعد | — |
-| `coach-tab-bar` | ناوبری 5 تب | — |
-| `coach-bell` | زنگ اعلان | — |
-| `page-enter` | ثابت انیمیشن ورود | 13 فایل |
+| C1 | `AdminBand` نسخه کپی `CoachBandBar` بود | حذف شد؛ صفحات ادمین از `CoachBandBar` با `bell={false}` استفاده می کنند |
+| C2 | بلوک خالی دستی در ۱۵ نقطه | `RouteEmpty` (خالی مسیر) و `SectionEmpty` (خالی بخش) جایگزین شدند |
+| C3 | منطق `searchStuck` و ثابت های دایره در دو دایرکتوری | `CoachSearchRow` و `BAND_CIRCLE`/`STUCK_CIRCLE` مشترک شدند |
+| C4 | `EmptyDescription` و بج وضعیت با اندازه های محلی | به توکن `type-body`/`type-micro` منتقل شدند |
 
----
-
-## 4. تکرارها (کد تکراری واقعی)
+### باقی مانده
 
 | # | مورد | شواهد | شدت |
 |---|---|---|---|
-| C1 | `AdminBand` نسخه کپی `CoachBandBar` است با همان رشته کلاس ها و ساختار | `admin/components/admin-band.tsx:21-53` در برابر `coach/components/coach-band-bar.tsx:25-63` | متوسط |
-| C2 | بلوک خالی (`Empty` + `EmptyMedia` + عنوان) در 15 نقطه و 13 فایل تکرار شده، با اندازه های 14/15px و اکشن ریست ناهمگون | `sessions-directory.tsx:181,224`، `admin/*-screen.tsx`، `~offline/page.tsx:11`، `students-list.tsx` | متوسط |
-| C3 | ثابت های `BAND_CIRCLE` / `STUCK_CIRCLE` و منطق `searchStuck` در دو دایرکتوری کپی شده | `students-directory.tsx:43-70`، `sessions-directory.tsx:27-45` | متوسط |
-| C4 | `FormDock` همان ساختار `SheetActions` را دستی بازنویسی می کند | `form-dock.tsx:18-27` در برابر `sheet-actions.tsx:20-27` | پایین |
-| C5 | رشته `PAGE_ENTER` در 7 صفحه داخل `src/app` دستی تکرار شده | `coach/page.tsx:10`، `coach/exams/page.tsx:7`، `coach/students/new/page.tsx:8`، … | پایین |
-| C6 | سه نسخه از فهرست ناوبری: تب بار، گرید داشبورد، پیش نمایش تم | `coach-tab-bar.tsx:9-15`، `dashboard-quick-grid.tsx:28-38`، `theme-preview.tsx:23-28` | متوسط |
-| C7 | تایل کارت داشبورد استایل کارت را دستی با `[var(--ui-card-*)]` بازسازی می کند | `dashboard-quick-grid.tsx:21-22` | پایین |
+| C5 | `FormDock` ساختار `SheetActions` را دستی بازنویسی می کند | `form-dock.tsx` در برابر `sheet-actions.tsx` | پایین |
+| C6 | `PAGE_ENTER` در چند `page.tsx` داخل `src/app` دستی تکرار شده | `coach/page.tsx`، `coach/students/new/page.tsx`، `coach/students/invite/page.tsx`، `coach/invitations/page.tsx` | پایین |
+| C7 | دو منبع ناوبری: تب بار و گرید داشبورد | `coach-tab-bar.tsx`، `dashboard-quick-grid.tsx` | متوسط |
+| C8 | گرید داشبورد استایل کارت را دستی با `[var(--ui-card-*)]` بازسازی می کند | `dashboard-quick-grid.tsx:21-22` | پایین |
 
 ---
 
-## 5. کامپوننت های غایب (کمبود واقعی)
+## 5. کامپوننت های غایب
 
 | نیاز | چرا | تکرار فعلی |
 |---|---|---|
-| `EmptyState` مشترک (آیکون، تیتر، توضیح، اکشن ریست) | 15 بلوک دستی | C2 |
-| `DirectorySearch` (کپسول چسبان + دو دکمه) | دو دایرکتوری کپی | C3 |
-| `StatTile` / `StatGrid` | داشبورد مرجع COA-001 آمار دارد، پیاده سازی ندارد | — |
-| `PageHeader` مشترک بین نقش ها | `AdminBand` جدا از `CoachBandBar` | C1 |
-| `DataTable` یا `ListRow` مشترک | ردیف های هنرجو/باشگاه/کلاس شبیه اند ولی جدا نوشته شده اند | — |
+| `StatTile` / `StatGrid` | داشبورد آمار و نمودار مرجع COA-001 را ندارد | گرید داشبورد (C7/C8) |
+| `PageHeader` سراسری بین نقش ها | ادمین و مربی اکنون `CoachBandBar` را شریک اند؛ نیاز واقعی باقی نمانده | — |
+
+`EmptyState` و `DirectorySearch` دیگر غایب نیستند؛ به `RouteEmpty`/`SectionEmpty` و `CoachSearchRow` منتقل شدند.
 
 ---
 
@@ -107,59 +121,50 @@ type ComponentProps = {
 ```
 
 قواعد:
+
 1. هیچ رنگ/شعاع خام در prop یا `className` مصرفی؛ `tone` به جدول مرکزی نگاشت می شود (مثل `STATUS_TONES`).
 2. هر حالت تعاملی باید `hover`, `focus-visible`, `active`, `disabled`, `aria-invalid` را داشته باشد؛ focus ring از `--ring`.
 3. شکل از `--ui-*-radius` می آید. `Card` هرگز `rounded-*` مجدد نمی گیرد.
 4. کارت دکمه ای نیست؛ اگر کل سطح کلیک پذیر است، عنصر ریشه `button`/`a` باشد (نه `div` + onClick).
 5. متن خطا `role="alert"`، بارگذاری `aria-busy`، وضعیت `role="status"` جایی که مناسب است.
 6. یک کامپوننت export شده در هر فایل، نام فایل = نام کامپوننت.
+7. کنترل فشرده ارتفاع بصری خودش را دارد، اما هدف لمسی با `tap-target` یا `after:-inset-*` به 44px می رسد.
 
 ### نمونه مشخصات: `Button`
 - واریانت ها: `default`, `brand`, `outline`, `field`, `secondary`, `ghost`, `destructive`, `link`.
 - اندازه ها: `default`, `cta`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`.
 - حالت `loading`: اسپینر در انتهای خط، دکمه غیرفعال، برچسب «در حال ...».
 - `brand` تنها CTA اصلی است؛ در هر نما حداکثر یک CTA brand.
-- مشکل فعلی: `text-white` روی `--ui-brand-bg` برای اکسنت های روشن کنتراست AA ندارد (بخش 4 سند سیستم طراحی).
+- کنتراست `--ui-brand-ink` روی `--ui-brand-bg` در همه اکسنت ها AA است؛ مشکل قبلی `text-white` بسته شد.
+- بدهی باز: بعضی دکمه های فرم `rounded-(--ui-control-radius)` را تحمیل می کنند (T5 در `docs/UI_DEBT_BACKLOG.md`).
 
 ### نمونه مشخصات: `Card`
 - `--ui-card-bg`, `--ui-card-radius`, `--ui-card-border`, `--ui-card-shadow`, `--ui-card-image`, `--ui-card-backdrop`.
 - `size="sm"` برای ردیف های فشرده.
-- ممنوع: کارت داخل کارت برای همان سطح اطلاعات (`dashboard-today-classes.tsx:54` خطا را داخل `Card` می گذارد).
+- ممنوع: کارت داخل کارت برای همان سطح اطلاعات.
 
 ### نمونه مشخصات: `Sheet`
-- پایین، `rounded-t-(--ui-sheet-radius)`, `SheetTitle` اجباری برای نام دسترس پذیر.
+- پایین، `rounded-t-(--ui-sheet-radius)`، `SheetTitle` اجباری برای نام دسترس پذیر.
+- دکمه بستن: `size-11` بصری حذف شد؛ دکمه فشرده با `after:-inset-2` هدف 44px دارد و `sr-only` آن «بستن» است.
 - محتوای داخل شیت هنگام بسته شدن نباید عوض شود (`open ? state : lastRef`).
 - بدنه اسکرول دار باید `-mx-1.5 px-1.5` جبران کننده داشته باشد تا رینگ فوکوس بریده نشود.
-- مشکل فعلی: دکمه بستن `sr-only` انگلیسی «Close» و موقعیت فیزیکی `right-3` دارد (`sheet.tsx:64-68`).
+- `transition` شیت گارد `prefers-reduced-motion` ندارد (D5).
 
 ### نمونه مشخصات: `StatusBadge`
 - `tone` از شش مقدار؛ برچسب ها از جدول های `FEE_META`, `INSURANCE_META`, `ATTENDANCE_META` می آیند، نه کپی دوم.
-- اندازه پایه 12px؛ بازنویسی به 10px در لیست هنرجویان ناسازگار است (بخش 7 سند سیستم طراحی).
+- اندازه پایه `type-micro` (11/16/600)؛ بازنویسی محلی اندازه مجاز نیست.
 
 ---
 
 ## 7. مسائل primitive های تولیدشده (shadcn)
 
-| فایل | مشکل | اثر |
+| فایل | مشکل | وضعیت |
 |---|---|---|
-| `ui/sheet.tsx:64-68` | برچسب بستن انگلیسی «Close»، موقعیت `right-3` فیزیکی | صفحه خوان فارسی «Close» می شنود؛ در RTL جای دکمه ممکن است خلاف انتظار باشد |
-| `ui/alert.tsx:6` | `text-left` و `pr-18` سخت شده | همه مصرف های فعلی `text-start` می گذارند، اما اولین مصرف بدون override در RTL چپ چین می شود |
-| `ui/alert.tsx:51` | `AlertAction` با `absolute right-2` فیزیکی | در RTL روی لبه اشتباه می نشیند |
-| `ui/combobox.tsx:119,126` | `pr-8`, `right-2` فیزیکی | فقط در `coach-select-field.tsx:29` با override جبران شده |
-| `ui/skeleton.tsx:4` | `animate-pulse` بدون `motion-safe` | کاربر با کاهش حرکت همچنان پالس می بیند |
-| `ui/toggle-group.tsx:71` | `rounded-l-lg` / `rounded-r-lg` فیزیکی | در حالت `spacing=0` در RTL آینه نمی شود (فعلا `spacing={1}` است) |
+| `ui/combobox.tsx:123,130` | `pr-8` و `right-2` فیزیکی | باقی مانده؛ در مصرف با override جبران می شود |
+| `ui/toggle-group.tsx:71` | `rounded-l-*`/`rounded-r-*` فیزیکی در حالت `spacing=0` | باقی مانده؛ مصرف فعلی همیشه `spacing={1}` است |
+| `ui/sheet.tsx:55` | `transition` بدون گارد کاهش حرکت | باقی مانده (D5) |
+| `ui/alert.tsx:6,51` | نسخه قبلی `text-left`/`right-2` داشت | رفع شد؛ اکنون `text-start` و `end-2` است |
+| `ui/sheet.tsx:64-68` | نسخه قبلی برچسب انگلیسی «Close» و `right-3` داشت | رفع شد؛ اکنون «بستن» و `end-3` است |
+| `ui/skeleton.tsx:5` | پالس بدون `motion-safe` | رفع شد |
 
-قاعده: اصلاح این فایل ها تغییر «کامپوننت تولیدی» است و باید با تایید و در یک کامیت مستقل انجام شود، چون هر بار `shadcn add` می تواند بازنویسی کند.
-
----
-
-## 8. نقشه راه کامپوننت (پس از تایید)
-
-| فاز | کار | اثر |
-|---|---|---|
-| 1 | ساخت `EmptyState` مشترک و جایگزینی 15 بلوک | حذف 1 الگوی تکراری، یکدستی اکشن ریست |
-| 1 | استخراج `DirectorySearch` از دو دایرکتوری | حذف منطق `searchStuck` تکراری |
-| 2 | یکی کردن `AdminBand` با `CoachBandBar` (prop برای زنگ و عنوان اختیاری) | حذف کد کپی |
-| 2 | `FormDock` روی `SheetActions` | یک ساختار CTA |
-| 3 | `StatTile` و بازگرداندن آمار داشبورد مطابق COA-001 | سلسله مراتب اطلاعات |
-| 3 | اصلاح `Sheet`/`Alert` در یک کامیت مستقل با تست RTL | رفع باگ نهفته |
+قاعده: اصلاح هر فایل باقی مانده تغییر «کامپوننت تولیدی» است و باید با تایید و در یک کامیت مستقل انجام شود، چون هر بار `shadcn add` می تواند بازنویسی کند.

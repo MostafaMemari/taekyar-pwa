@@ -1,8 +1,10 @@
 # نقشه راه فاز 3: تایپوگرافی، سلسله مراتب و خوانایی
 
+> **سند آرشیوی:** این برنامه فاز ۳ است و برای حفظ سابقه نگه داشته شده. مسیرها و آمار داخل آن وضعیت زمان نوشتن را نشان می دهند؛ وضعیت امروز در docs/UI_STANDARDS.md، docs/DESIGN_SYSTEM.md و docs/UI_COMPONENTS.md است.
+
 سند اجرایی بازنویسی شده. این نسخه جایگزین نسخه قبلی است و بر پایه بازرسی واقعی کد نوشته شده، نه بر پایه ادعای سند قبلی.
 
-- مبنا: `docs/TYPOGRAPHY_AUDIT.md` و `docs/TYPOGRAPHY_SCALE_PROPOSAL.md`
+- مبنا: `docs/archive/TYPOGRAPHY_AUDIT.md` و `docs/archive/TYPOGRAPHY_SCALE_PROPOSAL.md`
 - بازنویسی: ۱۴۰۵/۰۹/۱۷ (دسامبر ۲۰۲۶)
 - شاخه: `feat/theme-system` روی `7846899`
 - محدودیت: 5 پریست × 5 اکسنت × روشن/تاریک و کامیت `7846899` دست نمی خورند — **توجه:** این محدودیت در دوره پنج پریست نوشته شد؛ بازسازی تم بعدا `saffron` و `editorial` را حذف کرد و امروز سه پریست فعال است. اندازه گیری های پنج پریست به عنوان سابقه در §6.2 حفظ می شوند.
@@ -41,7 +43,7 @@
 
 ## 1. وضعیت واقعی T1 تا T6 (با شاهد)
 
-> **یادداشت تاریخی:** این بخش وضعیت را در زمان ممیزی ثبت می کند و شامل ارجاع به پریست های حذف شده (`saffron`/`editorial`) و آمار پیش از P2–P7 است. وضعیت نهایی در §0 و §12 `docs/TYPOGRAPHY_AUDIT.md` آمده است؛ اعداد این بخش بازنویسی نمی شوند.
+> **یادداشت تاریخی:** این بخش وضعیت را در زمان ممیزی ثبت می کند و شامل ارجاع به پریست های حذف شده (`saffron`/`editorial`) و آمار پیش از P2–P7 است. وضعیت نهایی در §0 و §12 `docs/archive/TYPOGRAPHY_AUDIT.md` آمده است؛ اعداد این بخش بازنویسی نمی شوند.
 
 ### T1. توکن های مقیاس — انجام شده
 
@@ -523,7 +525,6 @@ P2، P3، P4، P5 و P6 بعد از P1 کاملا مستقل اند و می تو
 - `/edit` هنوز اندازه های `PhotoPicker` مشترک (13/800 و 12/600) را نشان می دهد؛ آن پوشه در P6 است.
 - آواتار و وییل پیکرها اندازه مشترک خود را نگه داشتند (P6).
 
-
 ---
 
 ### P4. داشبورد، تنظیمات، اعلان ها
@@ -808,7 +809,7 @@ Glass تنها پریستی است که به 4.5 نمی رسد؛ این همان
 
 **هدف:** قاعده را ثبت کند تا عامل بعدی دوباره عدد دلخواه نسازد.
 
-**فایل ها:** `AGENTS.md` (بخش UI و Commands)، `docs/UI_STANDARDS.md` (تایپوگرافی و جدول استثنا)، `docs/DESIGN_SYSTEM.md` (نقش ها و شکاف ها)، `docs/TYPOGRAPHY_AUDIT.md` (وضعیت نهایی)، همین سند، `scripts/check-ui-standards.mjs` و `package.json` (`guard:ui`).
+**فایل ها:** `AGENTS.md` (بخش UI و Commands)، `docs/UI_STANDARDS.md` (تایپوگرافی و جدول استثنا)، `docs/DESIGN_SYSTEM.md` (نقش ها و شکاف ها)، `docs/archive/TYPOGRAPHY_AUDIT.md` (وضعیت نهایی)، همین سند، `scripts/check-ui-standards.mjs` و `package.json` (`guard:ui`).
 
 **محدوده:**
 
@@ -825,7 +826,7 @@ Glass تنها پریستی است که به 4.5 نمی رسد؛ این همان
 
 **وضعیت: Completed — 2026-12-08.**
 
-**فایل های تغییر یافته:** `AGENTS.md`، `docs/UI_STANDARDS.md`، `docs/DESIGN_SYSTEM.md`، `docs/TYPOGRAPHY_AUDIT.md`، همین سند، `scripts/check-ui-standards.mjs` (جدید) و `package.json` (اسکریپت `guard:ui`).
+**فایل های تغییر یافته:** `AGENTS.md`، `docs/UI_STANDARDS.md`، `docs/DESIGN_SYSTEM.md`، `docs/archive/TYPOGRAPHY_AUDIT.md`، همین سند، `scripts/check-ui-standards.mjs` (جدید) و `package.json` (اسکریپت `guard:ui`).
 
 **گارد خودکار:** `npm run guard:ui` یک اسکریپت Node بدون وابستگی است و این قواعد را روی `src/**/*.ts`/`*.tsx` بررسی می کند:
 

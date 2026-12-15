@@ -65,4 +65,4 @@ No test runner is installed in this repository.
 - **Tailwind and theme:** Tailwind is wired through the Turbopack loader rule in `next.config.ts`, not PostCSS; there is no `tailwind.config.js`. Theme tokens live in `src/app/globals.css` and the theme registry lives in `src/lib/theme.ts`.
 - **PWA:** `npm run build` generates `public/sw.js` through Serwist. The service worker is not built or registered in `next dev`.
 - **Persian/RTL:** the UI is RTL and Persian-first. Copy uses regular spaces (no ZWNJ) and displays Persian digits while the model keeps Latin digits.
-- **Conventions and docs:** see `AGENTS.md` for project conventions, `DESIGN.md` for the design direction, and `docs/coach-api.md` for the backend contract. Additional design and audit documents are in `docs/`.
+- **Conventions and docs:** see `AGENTS.md` for project conventions, `DESIGN.md` for the design direction, and `docs/README.md` for the active documents and the historical archive. The backend contract is `docs/coach-api.md`.
