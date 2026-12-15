@@ -70,10 +70,16 @@ export function WeightClassesScreen() {
   };
 
   const groups: { categoryId: string; label: string; entries: WeightClassRecord[] }[] = [];
+  const groupOf = new Map<string, (typeof groups)[number]>();
   for (const entry of weightClasses) {
-    const last = groups[groups.length - 1];
-    if (last && last.categoryId === entry.ageCategoryId) last.entries.push(entry);
-    else groups.push({ categoryId: entry.ageCategoryId, label: categoryNameOf(entry.ageCategoryId), entries: [entry] });
+    const existing = groupOf.get(entry.ageCategoryId);
+    if (existing) {
+      existing.entries.push(entry);
+      continue;
+    }
+    const group = { categoryId: entry.ageCategoryId, label: categoryNameOf(entry.ageCategoryId), entries: [entry] };
+    groupOf.set(entry.ageCategoryId, group);
+    groups.push(group);
   }
 
   const openCreate = () => {
