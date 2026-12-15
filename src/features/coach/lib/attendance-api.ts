@@ -14,8 +14,24 @@ import type { PagerMeta } from "@/lib/api/client";
 
 type SaveAttendanceResponse = { attendance: AttendanceRecord[] };
 
-export function fetchClassAttendance(classSessionId: string, date: string): Promise<ClassAttendanceEntry[]> {
-  return authRequest<ClassAttendanceEntry[]>(`attendance/class/${classSessionId}/daily?date=${date}`);
+export async function fetchClassAttendance(classSessionId: string, date: string): Promise<ClassAttendanceEntry[]> {
+  const entries = await authRequest<ClassAttendanceEntry[]>(`attendance/class/${classSessionId}/daily?date=${date}`);
+  return uniqueByStudent(entries);
+}
+
+// A student marked as a guest and later enrolled comes back twice with the same attendance; keep one row, preferring the recorded membership copy.
+function uniqueByStudent(entries: ClassAttendanceEntry[]): ClassAttendanceEntry[] {
+  const byStudent = new Map<string, ClassAttendanceEntry>();
+  for (const entry of entries) {
+    const current = byStudent.get(entry.studentId);
+    if (!current || completeness(entry) > completeness(current)) byStudent.set(entry.studentId, entry);
+  }
+
+  return [...byStudent.values()];
+}
+
+function completeness(entry: ClassAttendanceEntry) {
+  return (entry.attendance ? 2 : 0) + (entry.isGuest ? 0 : 1);
 }
 
 export function fetchClassAttendanceDates(classSessionId: string): Promise<string[]> {
