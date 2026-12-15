@@ -7,6 +7,7 @@ import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBell } from "@/features/coach/components/coach-bell";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useCoachProfile } from "@/features/coach/hooks/use-coach-profile";
 import { todayWeekDay, WEEK_DAY_META } from "@/features/coach/lib/coach-data";
 import { beltKeyOf } from "@/features/coach/lib/students-options";
@@ -32,7 +33,7 @@ export function DashboardHero() {
   const belt = profile?.belt ? getStudentBeltMeta(beltKeyOf(profile.belt)) : null;
 
   return (
-    <CoachBand>
+    <CoachBand className={PAGE_ENTER}>
       <div className="flex h-11 items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <Link href="/coach/profile" aria-label="پرونده مربی" className="shrink-0">

@@ -3,6 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { toast } from "@/components/ding-toaster";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SectionHeading } from "@/features/coach/components/section-heading";
@@ -41,14 +42,15 @@ function NationalCodeRow({ nationalCode }: { nationalCode: string }) {
     <InfoRow label="کد ملی">
       <span className="inline-flex items-center gap-1.5">
         {toPersianDigits(nationalCode)}
-        <button
+        <Button
+          bare
           type="button"
           aria-label="کپی کد ملی"
           onClick={() => void copy()}
-          className="grid size-6 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
+          className="relative grid size-6 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors after:absolute after:-inset-2.5 hover:bg-muted hover:text-ink"
         >
           {copied ? <Check className="size-3.5 text-success" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-        </button>
+        </Button>
       </span>
     </InfoRow>
   );

@@ -151,7 +151,7 @@ export function SessionsDirectory() {
               title="کلاسی یافت نشد"
               description="وضعیت، باشگاه یا روز برگزاری دیگری را انتخاب کنید"
               action={
-                <Button type="button" variant="outline" size="sm" className="rounded-(--ui-control-radius)" onClick={reset}>
+                <Button type="button" variant="outline" size="sm" className="h-11 rounded-(--ui-control-radius)" onClick={reset}>
                   پاک کردن فیلترها
                 </Button>
               }

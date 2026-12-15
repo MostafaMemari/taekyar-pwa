@@ -2,6 +2,7 @@
 
 import { CalendarRange, ChevronDown, ChevronLeft, Scale } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { WeightClassSaveSheet } from "@/features/admin/components/weight-class-save-sheet";
@@ -122,7 +123,7 @@ export function WeightClassesScreen() {
             <ToggleGroupItem
               key={option.value}
               value={option.value}
-              className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+              className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
             >
               {option.label}
             </ToggleGroupItem>
@@ -145,7 +146,8 @@ export function WeightClassesScreen() {
 
             return (
               <section key={group.categoryId} className="flex flex-col gap-2">
-                <button
+                <Button
+                  bare
                   type="button"
                   aria-expanded={expanded}
                   onClick={() => setExpandedCategoryId(expanded ? null : group.categoryId)}
@@ -172,7 +174,7 @@ export function WeightClassesScreen() {
                       <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
                     )}
                   </Card>
-                </button>
+                </Button>
 
                 {expanded ? (
                   <div className="flex flex-col gap-2">
@@ -196,7 +198,12 @@ export function WeightClassesScreen() {
 
 function WeightClassRow({ entry, onSelect }: { entry: WeightClassRecord; onSelect: (entry: WeightClassRecord) => void }) {
   return (
-    <button type="button" onClick={() => onSelect(entry)} className="block w-full text-start transition duration-150 active:scale-[0.995]">
+    <Button
+      bare
+      type="button"
+      onClick={() => onSelect(entry)}
+      className="block w-full text-start transition duration-150 active:scale-[0.995]"
+    >
       <Card className="flex-row items-center gap-3 px-3 py-3">
         <span
           className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-info-soft text-info"
@@ -216,6 +223,6 @@ function WeightClassRow({ entry, onSelect }: { entry: WeightClassRecord; onSelec
 
         <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
       </Card>
-    </button>
+    </Button>
   );
 }

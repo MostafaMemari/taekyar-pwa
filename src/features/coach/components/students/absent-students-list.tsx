@@ -13,6 +13,7 @@ import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { FilterCircleButton } from "@/features/coach/components/filter-circle-button";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { StatusBadge } from "@/features/coach/components/status-badge";
@@ -43,7 +44,7 @@ export function AbsentStudentsList() {
 
   return (
     <>
-      <CoachBand>
+      <CoachBand className={PAGE_ENTER}>
         <CoachBandBar
           backHref="/coach/students"
           title="غیبت ها"
@@ -59,7 +60,7 @@ export function AbsentStudentsList() {
         />
       </CoachBand>
 
-      <CoachSheet className="flex flex-col gap-3 pb-44">
+      <CoachSheet className={`flex flex-col gap-3 pb-44 ${PAGE_ENTER}`}>
         <ToggleGroup
           aria-label="حداقل تعداد غیبت"
           value={[String(filters.min)]}
@@ -75,7 +76,7 @@ export function AbsentStudentsList() {
             <ToggleGroupItem
               key={threshold}
               value={String(threshold)}
-              className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+              className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
             >
               {toPersianDigits(String(threshold))}+
             </ToggleGroupItem>
@@ -114,7 +115,7 @@ export function AbsentStudentsList() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="rounded-(--ui-control-radius)"
+                    className="h-11 rounded-(--ui-control-radius)"
                     onClick={() => void setFilters({ club: "", fee: null })}
                   >
                     پاک کردن فیلترها

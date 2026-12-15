@@ -2,6 +2,7 @@
 
 import { ChevronLeft, Trophy } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { BeltExamSaveSheet } from "@/features/admin/components/belt-exam-save-sheet";
@@ -104,10 +105,10 @@ export function BeltExamsScreen() {
           spacing={1}
           className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
-          <ToggleGroupItem value="upcoming" className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
+          <ToggleGroupItem value="upcoming" className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
             برگزار نشده
           </ToggleGroupItem>
-          <ToggleGroupItem value="held" className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
+          <ToggleGroupItem value="held" className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
             برگزار شده
           </ToggleGroupItem>
         </ToggleGroup>
@@ -152,7 +153,12 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
   const eventDay = new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`);
 
   return (
-    <button type="button" onClick={() => onSelect(exam)} className="block w-full text-start transition duration-150 active:scale-[0.995]">
+    <Button
+      bare
+      type="button"
+      onClick={() => onSelect(exam)}
+      className="block w-full text-start transition duration-150 active:scale-[0.995]"
+    >
       <Card className={cn("flex-row items-center gap-3 px-3 py-3", held && "opacity-60")}>
         <span className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", meta.tile)} aria-hidden="true">
           <Trophy className="size-5" />
@@ -201,6 +207,6 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
 
         <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
       </Card>
-    </button>
+    </Button>
   );
 }

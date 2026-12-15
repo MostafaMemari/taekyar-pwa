@@ -17,9 +17,9 @@ const toggleVariants = cva(
           "bg-transparent text-ink-body hover:bg-transparent aria-pressed:[background-image:var(--ui-tab-active-bg)] aria-pressed:text-(--ui-brand-ink) aria-pressed:[box-shadow:var(--ui-tab-active-shadow)]",
       },
       size: {
-        default: "h-8 min-w-8 px-2.5",
-        sm: "h-7 min-w-7 rounded-[min(var(--radius-md),12px)] px-2.5 type-micro [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 min-w-9 px-2.5",
+        default: "h-11 min-w-11 px-2.5",
+        sm: "h-11 min-w-11 rounded-[min(var(--radius-md),12px)] px-2.5 type-micro [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-11 min-w-11 px-2.5",
       },
     },
     defaultVariants: {

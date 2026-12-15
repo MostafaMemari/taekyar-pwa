@@ -82,7 +82,7 @@ export function CompleteProfileForm() {
           <Button
             variant="outline"
             size="icon"
-            className="size-10 rounded-full"
+            className="size-11 rounded-full"
             render={<Link href="/student" />}
             nativeButton={false}
             aria-label="بازگشت"

@@ -2,6 +2,7 @@
 
 import { ChevronLeft, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
@@ -44,8 +45,8 @@ export function AdminMenuCard({
   }
 
   return (
-    <button type="button" onClick={onClick} className="block w-full text-start transition duration-150 active:scale-[0.995]">
+    <Button bare type="button" onClick={onClick} className="block w-full text-start transition duration-150 active:scale-[0.995]">
       {content}
-    </button>
+    </Button>
   );
 }

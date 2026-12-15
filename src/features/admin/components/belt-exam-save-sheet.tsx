@@ -274,13 +274,14 @@ export function BeltExamSaveSheet({
                         key={place}
                         variant="outline"
                         render={
-                          <button
+                          <Button
+                            bare
                             type="button"
                             aria-label={`حذف ${place}`}
                             onClick={() => field.onChange(field.value.filter((item) => item !== place))}
                           />
                         }
-                        className="h-8 gap-1 rounded-(--ui-control-radius) border-border bg-background px-2 type-caption font-bold text-ink-body hover:text-danger"
+                        className="relative h-8 gap-1 rounded-(--ui-control-radius) border-border bg-background px-2 type-caption font-bold text-ink-body after:absolute after:inset-x-0 after:-inset-y-1.5 hover:text-danger"
                       >
                         {place}
                         <X className="size-3.5" aria-hidden="true" />
@@ -320,7 +321,7 @@ export function BeltExamSaveSheet({
                     aria-label="جنسیت آزمون"
                   >
                     {GENDERS.map((gender) => (
-                      <ToggleGroupItem key={gender} value={gender} className="h-10 gap-1.5 rounded-[var(--ui-control-radius)] type-caption">
+                      <ToggleGroupItem key={gender} value={gender} className="h-11 gap-1.5 rounded-[var(--ui-control-radius)] type-caption">
                         <Users className="size-3.5" aria-hidden="true" />
                         {GENDER_META[gender].clubLabel}
                       </ToggleGroupItem>

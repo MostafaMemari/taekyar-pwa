@@ -34,7 +34,7 @@ export function DashboardTodayClasses() {
           <Button
             variant="link"
             size="sm"
-            className="h-9 type-caption font-bold text-accent-ink"
+            className="h-11 type-caption font-bold text-accent-ink"
             render={<Link href="/coach/sessions" />}
             nativeButton={false}
           >

@@ -2,20 +2,23 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function CoachPageHeader({
   title,
   backHref,
   subtitle,
   action,
+  className,
 }: {
   title: string;
   backHref: string;
   subtitle?: string;
   action?: ReactNode;
+  className?: string;
 }) {
   return (
-    <header className="flex items-center gap-1.5">
+    <header className={cn("flex items-center gap-1.5", className)}>
       <Button
         variant="ghost"
         size="icon"

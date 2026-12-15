@@ -105,7 +105,7 @@ export function InviteForm() {
             <Button
               variant="link"
               size="sm"
-              className="h-auto p-0 type-caption font-bold text-accent-ink"
+              className="h-11 rounded-(--ui-control-radius) px-2 type-caption font-bold text-accent-ink"
               render={<Link href="/coach/invitations" />}
               nativeButton={false}
             >

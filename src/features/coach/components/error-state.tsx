@@ -18,7 +18,7 @@ export function ErrorState({
     <Alert className={cn("rounded-(--ui-card-radius) border-none bg-danger-soft/60 p-3.5 text-start", className)}>
       <AlertTitle className="type-caption font-bold text-danger">{title}</AlertTitle>
       <AlertDescription className="type-caption text-ink-muted">{message}</AlertDescription>
-      <Button type="button" variant="outline" size="sm" className="mt-3 rounded-(--ui-control-radius)" onClick={onRetry}>
+      <Button type="button" variant="outline" size="sm" className="mt-3 h-11 rounded-(--ui-control-radius)" onClick={onRetry}>
         <RefreshCw data-icon="inline-start" aria-hidden="true" />
         تلاش دوباره
       </Button>

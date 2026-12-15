@@ -19,6 +19,7 @@ import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { FormDock } from "@/features/coach/components/form-dock";
 import { FormSection } from "@/features/coach/components/form-section";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useCoachProfile } from "@/features/coach/hooks/use-coach-profile";
 import { useUpdateCoachProfile, useUploadCoachImage } from "@/features/coach/hooks/use-coach-profile-mutations";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
@@ -83,142 +84,144 @@ export function CoachProfileForm() {
   const failure = save.error ?? loadError;
 
   return (
-    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachPageHeader title="ویرایش پروفایل مربی" subtitle={profile?.fullName} backHref="/coach/profile" />
+    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+      <CoachPageHeader className={PAGE_ENTER} title="ویرایش پروفایل مربی" subtitle={profile?.fullName} backHref="/coach/profile" />
 
       {loadError && !profile ? (
         <ErrorState className="mt-4" title="خواندن پروفایل انجام نشد" message={apiErrorMessage(loadError)} onRetry={() => void mutate()} />
       ) : (
         <form className="mt-4 flex flex-col gap-4" onSubmit={submit} noValidate>
-          {isLoading && !profile ? (
-            <>
-              <Skeleton className="h-64 rounded-[var(--ui-card-radius)]" />
-              <Skeleton className="h-52 rounded-[var(--ui-card-radius)]" />
-            </>
-          ) : (
-            <>
-              <PhotoPicker
-                label="تصویر مربی"
-                hint="JPG، PNG یا WebP، حداکثر ۵ مگابایت"
-                imageSrc={imageUrlOf(profile?.imageKey)}
-                pending={uploadImage.isMutating}
-                onSelectFile={(file) => void uploadImage.trigger(file)}
-              />
-              {uploadImage.error ? <p className="type-caption font-bold text-danger">{apiErrorMessage(uploadImage.error)}</p> : null}
-
-              <FormSection icon={User} title="مشخصات فردی">
-                <AuthField label="نام و نام خانوادگی" htmlFor="fullName" required error={errors.fullName?.message}>
-                  <Controller
-                    control={control}
-                    name="fullName"
-                    render={({ field }) => (
-                      <AuthInput
-                        id="fullName"
-                        name={field.name}
-                        autoComplete="name"
-                        icon={User}
-                        placeholder="مثلا علی احمدی"
-                        value={field.value}
-                        onChange={(event) => field.onChange(event.target.value)}
-                        onBlur={field.onBlur}
-                        ref={field.ref}
-                        disabled
-                      />
-                    )}
-                  />
-                </AuthField>
-
-                <AuthField label="کد ملی" htmlFor="nationalCode" required error={errors.nationalCode?.message}>
-                  <Controller
-                    control={control}
-                    name="nationalCode"
-                    render={({ field }) => (
-                      <AuthInput
-                        id="nationalCode"
-                        name={field.name}
-                        dir="ltr"
-                        inputMode="numeric"
-                        autoComplete="off"
-                        maxLength={10}
-                        icon={Fingerprint}
-                        className="text-center font-bold tracking-widest"
-                        placeholder={toPersianDigits("0012345678")}
-                        value={toPersianDigits(field.value)}
-                        onChange={(event) => field.onChange(digitsOnly(event.target.value, 10))}
-                        onBlur={field.onBlur}
-                        ref={field.ref}
-                        disabled
-                      />
-                    )}
-                  />
-                </AuthField>
-
-                <Segmented
-                  label="جنسیت"
-                  value={profile?.gender ?? null}
-                  options={GENDER_OPTIONS}
-                  onChange={() => undefined}
-                  disabled
-                  hint={profile ? `${GENDER_META[profile.gender].label}؛ جنسیت پروفایل مربی قابل تغییر نیست` : undefined}
+          <div className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
+            {isLoading && !profile ? (
+              <>
+                <Skeleton className="h-64 rounded-[var(--ui-card-radius)]" />
+                <Skeleton className="h-52 rounded-[var(--ui-card-radius)]" />
+              </>
+            ) : (
+              <>
+                <PhotoPicker
+                  label="تصویر مربی"
+                  hint="JPG، PNG یا WebP، حداکثر ۵ مگابایت"
+                  imageSrc={imageUrlOf(profile?.imageKey)}
+                  pending={uploadImage.isMutating}
+                  onSelectFile={(file) => void uploadImage.trigger(file)}
                 />
+                {uploadImage.error ? <p className="type-caption font-bold text-danger">{apiErrorMessage(uploadImage.error)}</p> : null}
 
-                <AuthField label="استان" htmlFor="province" required error={errors.province?.message}>
-                  <Controller
-                    control={control}
-                    name="province"
-                    render={({ field }) => (
-                      <AuthSelect
-                        id="province"
-                        icon={MapPin}
-                        value={field.value || null}
-                        onValueChange={(value) => field.onChange(value ?? "")}
-                        placeholder="انتخاب استان"
-                        options={PROVINCES}
-                        disabled
-                      />
-                    )}
-                  />
-                </AuthField>
-              </FormSection>
-
-              <FormSection icon={Medal} title="مشخصات حرفه ای" tone="amber">
-                <AuthField label="تاریخ تولد" htmlFor="birthDate" optional error={errors.birthDate?.message}>
-                  <Controller
-                    control={control}
-                    name="birthDate"
-                    render={({ field }) => (
-                      <DatePicker
-                        id="birthDate"
-                        title="تاریخ تولد"
-                        value={field.value}
-                        onChange={field.onChange}
-                        defaultValue="1365/01/01"
-                        fromYear={1345}
-                        toYear={1405}
-                      />
-                    )}
-                  />
-                </AuthField>
-
-                <Controller
-                  control={control}
-                  name="belt"
-                  render={({ field }) => (
-                    <BeltPicker
-                      label="کمربند مربی"
-                      optional
-                      value={field.value || null}
-                      options={COACH_BELTS}
-                      onChange={(value) => field.onChange(value ?? "")}
-                      hint="محدوده مجاز کمربند مربی از دان ۴ تا دان ۱۰ است"
+                <FormSection icon={User} title="مشخصات فردی">
+                  <AuthField label="نام و نام خانوادگی" htmlFor="fullName" required error={errors.fullName?.message}>
+                    <Controller
+                      control={control}
+                      name="fullName"
+                      render={({ field }) => (
+                        <AuthInput
+                          id="fullName"
+                          name={field.name}
+                          autoComplete="name"
+                          icon={User}
+                          placeholder="مثلا علی احمدی"
+                          value={field.value}
+                          onChange={(event) => field.onChange(event.target.value)}
+                          onBlur={field.onBlur}
+                          ref={field.ref}
+                          disabled
+                        />
+                      )}
                     />
-                  )}
-                />
-              </FormSection>
-            </>
-          )}
+                  </AuthField>
 
-          <AuthFormError message={failure ? apiErrorMessage(failure) : ""} />
+                  <AuthField label="کد ملی" htmlFor="nationalCode" required error={errors.nationalCode?.message}>
+                    <Controller
+                      control={control}
+                      name="nationalCode"
+                      render={({ field }) => (
+                        <AuthInput
+                          id="nationalCode"
+                          name={field.name}
+                          dir="ltr"
+                          inputMode="numeric"
+                          autoComplete="off"
+                          maxLength={10}
+                          icon={Fingerprint}
+                          className="text-center font-bold tracking-widest"
+                          placeholder={toPersianDigits("0012345678")}
+                          value={toPersianDigits(field.value)}
+                          onChange={(event) => field.onChange(digitsOnly(event.target.value, 10))}
+                          onBlur={field.onBlur}
+                          ref={field.ref}
+                          disabled
+                        />
+                      )}
+                    />
+                  </AuthField>
+
+                  <Segmented
+                    label="جنسیت"
+                    value={profile?.gender ?? null}
+                    options={GENDER_OPTIONS}
+                    onChange={() => undefined}
+                    disabled
+                    hint={profile ? `${GENDER_META[profile.gender].label}؛ جنسیت پروفایل مربی قابل تغییر نیست` : undefined}
+                  />
+
+                  <AuthField label="استان" htmlFor="province" required error={errors.province?.message}>
+                    <Controller
+                      control={control}
+                      name="province"
+                      render={({ field }) => (
+                        <AuthSelect
+                          id="province"
+                          icon={MapPin}
+                          value={field.value || null}
+                          onValueChange={(value) => field.onChange(value ?? "")}
+                          placeholder="انتخاب استان"
+                          options={PROVINCES}
+                          disabled
+                        />
+                      )}
+                    />
+                  </AuthField>
+                </FormSection>
+
+                <FormSection icon={Medal} title="مشخصات حرفه ای" tone="amber">
+                  <AuthField label="تاریخ تولد" htmlFor="birthDate" optional error={errors.birthDate?.message}>
+                    <Controller
+                      control={control}
+                      name="birthDate"
+                      render={({ field }) => (
+                        <DatePicker
+                          id="birthDate"
+                          title="تاریخ تولد"
+                          value={field.value}
+                          onChange={field.onChange}
+                          defaultValue="1365/01/01"
+                          fromYear={1345}
+                          toYear={1405}
+                        />
+                      )}
+                    />
+                  </AuthField>
+
+                  <Controller
+                    control={control}
+                    name="belt"
+                    render={({ field }) => (
+                      <BeltPicker
+                        label="کمربند مربی"
+                        optional
+                        value={field.value || null}
+                        options={COACH_BELTS}
+                        onChange={(value) => field.onChange(value ?? "")}
+                        hint="محدوده مجاز کمربند مربی از دان ۴ تا دان ۱۰ است"
+                      />
+                    )}
+                  />
+                </FormSection>
+              </>
+            )}
+
+            <AuthFormError message={failure ? apiErrorMessage(failure) : ""} />
+          </div>
 
           <FormDock cancelHref="/coach/profile" submitLabel="ذخیره تغییرات" pending={isSubmitting || save.isMutating} />
         </form>

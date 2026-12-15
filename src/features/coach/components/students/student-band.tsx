@@ -13,6 +13,7 @@ export function StudentBand({
   chip,
   action,
   meta,
+  className,
 }: {
   fullName: string;
   belt?: StudentBeltKey | null;
@@ -22,9 +23,11 @@ export function StudentBand({
   chip?: ReactNode;
   action?: ReactNode;
   meta?: ReactNode;
+  className?: string;
 }) {
   return (
     <DetailBand
+      className={className}
       title={fullName}
       avatar={
         <PersonAvatar

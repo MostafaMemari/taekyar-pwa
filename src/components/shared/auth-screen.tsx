@@ -30,7 +30,7 @@ export function AuthScreen({ subtitle, backHref, trailing, showHeader = true, ch
               type="button"
               variant="outline"
               size="icon"
-              className="size-10 rounded-full"
+              className="size-11 rounded-full"
               aria-label="بازگشت"
               onClick={() => backToPreviousPage(router, backHref)}
             >

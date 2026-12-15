@@ -2,6 +2,7 @@
 
 import { CalendarRange, ChevronLeft } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AgeCategorySaveSheet } from "@/features/admin/components/age-category-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
@@ -80,7 +81,8 @@ function AgeCategoryRow({ category, onSelect }: { category: AgeCategoryRecord; o
   const label = AGE_CATEGORY_LABELS[category.name as AgeCategoryName] ?? category.name;
 
   return (
-    <button
+    <Button
+      bare
       type="button"
       onClick={() => onSelect(category)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
@@ -104,6 +106,6 @@ function AgeCategoryRow({ category, onSelect }: { category: AgeCategoryRecord; o
 
         <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
       </Card>
-    </button>
+    </Button>
   );
 }

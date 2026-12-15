@@ -68,7 +68,7 @@ export function AttendanceNoteSheet({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-full px-3 type-caption font-bold"
+                className="h-11 rounded-full px-3 type-caption font-bold"
                 onClick={() => appendReason(reason)}
               >
                 {reason}

@@ -1,5 +1,6 @@
 import { BadgeCheck, ChevronLeft } from "lucide-react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
@@ -47,7 +48,8 @@ export function StudentsListItem({
   const belt = beltKey ? getStudentBeltMeta(beltKey) : null;
 
   return (
-    <button
+    <Button
+      bare
       type="button"
       onClick={() => onSelect(student)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
@@ -103,6 +105,6 @@ export function StudentsListItem({
 
         <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
       </Card>
-    </button>
+    </Button>
   );
 }

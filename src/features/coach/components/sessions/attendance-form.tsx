@@ -135,7 +135,7 @@ export function AttendanceForm({
         <Button
           type="button"
           variant="outline"
-          className="h-9 shrink-0 rounded-(--ui-control-radius) px-3 type-caption font-bold"
+          className="h-11 shrink-0 rounded-(--ui-control-radius) px-3 type-caption font-bold"
           onClick={markAllPresent}
         >
           <Check data-icon="inline-start" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function AttendanceForm({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-7 gap-1 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
+                className="h-11 gap-1 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
                 onClick={() => setGuestOpen(true)}
               >
                 <UserPlus data-icon="inline-start" aria-hidden="true" />

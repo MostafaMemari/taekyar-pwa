@@ -1,8 +1,10 @@
 "use client";
 
 import { Check, Info, Monitor, Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { toPersianDigits } from "@/lib/digits";
 import { ACCENT_SWATCH, ACCENTS, DESIGN_PRESETS, FONTS, type ThemeMode } from "@/lib/theme";
@@ -28,188 +30,197 @@ export function AppearanceScreen() {
   const setTabBar = useThemeStore((state) => state.setTabBar);
 
   return (
-    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachPageHeader title="نمایش و رنگ" backHref="/coach/settings" />
+    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+      <div className={PAGE_ENTER}>
+        <CoachPageHeader title="نمایش و رنگ" backHref="/coach/settings" />
 
-      <section className="mt-5">
-        <SectionHeading
-          title="سیستم طراحی"
-          action={<span className="type-caption font-bold text-ink-subtle">{toPersianDigits(String(DESIGN_PRESETS.length))} سبک</span>}
-        />
-        <div className="grid grid-cols-2 gap-3">
-          {DESIGN_PRESETS.map((option) => {
-            const active = preset === option.id;
+        <section className="mt-5">
+          <SectionHeading
+            title="سیستم طراحی"
+            action={<span className="type-caption font-bold text-ink-subtle">{toPersianDigits(String(DESIGN_PRESETS.length))} سبک</span>}
+          />
+          <div className="grid grid-cols-2 gap-3">
+            {DESIGN_PRESETS.map((option) => {
+              const active = preset === option.id;
 
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setPreset(option.id)}
-                className={cn(
-                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 type-caption transition-colors",
-                  active
-                    ? "border-brand-600 bg-brand-50 text-accent-ink"
-                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
-                )}
-              >
-                {active ? (
-                  <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)">
-                    <Check className="size-2.5" aria-hidden="true" />
-                  </span>
-                ) : null}
-                <span
-                  className="size-7 rounded-full ring-2 ring-white/70 ring-offset-1 ring-offset-transparent"
-                  style={{ background: option.swatch }}
-                  aria-hidden="true"
-                />
-                <span>{option.label}</span>
-                <span className="type-micro text-ink-subtle">{option.hint}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="mt-7">
-        <SectionHeading title="حالت نمایش" />
-        <div className="grid grid-cols-3 gap-3">
-          {MODES.map((option) => {
-            const Icon = option.icon;
-            const active = mode === option.value;
-
-            return (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setMode(option.value)}
-                className={cn(
-                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 type-caption transition-colors",
-                  active
-                    ? "border-brand-600 bg-brand-50 text-accent-ink"
-                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
-                )}
-              >
-                <span
-                  className={cn("grid size-9 place-items-center rounded-[var(--ui-control-radius)]", active ? "bg-brand-100" : "bg-muted")}
-                >
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <span className="flex items-center gap-1">
-                  {active ? <Check className="size-3.5" aria-hidden="true" /> : null}
-                  {option.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="mt-7">
-        <SectionHeading title="رنگ اصلی" action={<span className="type-caption font-bold text-ink-subtle">۵ رنگ</span>} />
-        <div className="grid grid-cols-3 gap-3">
-          {ACCENTS.map((option) => {
-            const active = accent === option.id;
-
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setAccent(option.id)}
-                className={cn(
-                  "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 type-caption transition-colors",
-                  active
-                    ? "border-brand-600 bg-brand-50 text-accent-ink"
-                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
-                )}
-              >
-                {active ? (
-                  <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)">
-                    <Check className="size-2.5" aria-hidden="true" />
-                  </span>
-                ) : null}
-                <span
-                  className="size-7 rounded-full ring-2 ring-white/70 ring-offset-1 ring-offset-transparent"
-                  style={{ background: ACCENT_SWATCH[option.id] }}
-                  aria-hidden="true"
-                />
-                <span>{option.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="mt-7">
-        <SectionHeading title="تایپوگرافی" action={<span className="type-caption font-bold text-ink-subtle">۲ فونت</span>} />
-        <div className="grid grid-cols-2 gap-3">
-          {FONTS.map((option) => {
-            const active = font === option.id;
-
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFont(option.id)}
-                className={cn(
-                  "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 type-caption transition-colors",
-                  active
-                    ? "border-brand-600 bg-brand-50 text-accent-ink"
-                    : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
-                )}
-              >
-                <span
+              return (
+                <Button
+                  bare
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setPreset(option.id)}
                   className={cn(
-                    "grid h-9 place-items-center rounded-[var(--ui-control-radius)] px-4 type-heading",
-                    active ? "bg-brand-100 text-ink" : "bg-muted text-ink-muted",
+                    "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 type-caption transition-colors",
+                    active
+                      ? "border-brand-600 bg-brand-50 text-accent-ink"
+                      : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
                   )}
-                  style={{ fontFamily: `"${option.family}", sans-serif` }}
-                  aria-hidden="true"
                 >
-                  تک یار
-                </span>
-                <span className="flex items-center gap-1">
-                  {active ? <Check className="size-3.5" aria-hidden="true" /> : null}
-                  {option.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+                  {active ? (
+                    <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)">
+                      <Check className="size-2.5" aria-hidden="true" />
+                    </span>
+                  ) : null}
+                  <span
+                    className="size-7 rounded-full ring-2 ring-white/70 ring-offset-1 ring-offset-transparent"
+                    style={{ background: option.swatch }}
+                    aria-hidden="true"
+                  />
+                  <span>{option.label}</span>
+                  <span className="type-micro text-ink-subtle">{option.hint}</span>
+                </Button>
+              );
+            })}
+          </div>
+        </section>
 
-      <section className="mt-7">
-        <SectionHeading title="نوار پایین" />
-        <ToggleGroup
-          aria-label="نمایش نوار پایین"
-          value={[tabBar ? "show" : "hide"]}
-          onValueChange={(next) => {
-            if (next[0]) setTabBar(next[0] === "show");
-          }}
-          variant="segmented"
-          spacing={1}
-          className="w-full bg-muted p-1"
-        >
-          <ToggleGroupItem value="show" className="h-9 flex-1 text-[length:var(--text-caption)] font-bold">
-            نمایش
-          </ToggleGroupItem>
-          <ToggleGroupItem value="hide" className="h-9 flex-1 text-[length:var(--text-caption)] font-bold">
-            پنهان
-          </ToggleGroupItem>
-        </ToggleGroup>
-        <p className="mt-2 type-micro text-ink-subtle">با پنهان شدن نوار، دکمه های شناور پایین صفحه می نشینند</p>
-      </section>
+        <section className="mt-7">
+          <SectionHeading title="حالت نمایش" />
+          <div className="grid grid-cols-3 gap-3">
+            {MODES.map((option) => {
+              const Icon = option.icon;
+              const active = mode === option.value;
 
-      <div className="mt-7 flex items-start gap-3 rounded-(--ui-card-radius) bg-brand-50 p-3.5">
-        <span className="grid size-9 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-card text-accent-ink">
-          <Info className="size-4" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <b className="block type-body-strong text-accent-ink">ذخیره سازی محلی</b>
-          <p className="mt-1 type-body text-ink-body">انتخاب شما روی همین دستگاه نگه داشته می شود و در همه صفحه ها اعمال می شود</p>
+              return (
+                <Button
+                  bare
+                  key={option.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setMode(option.value)}
+                  className={cn(
+                    "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 type-caption transition-colors",
+                    active
+                      ? "border-brand-600 bg-brand-50 text-accent-ink"
+                      : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "grid size-9 place-items-center rounded-[var(--ui-control-radius)]",
+                      active ? "bg-brand-100" : "bg-muted",
+                    )}
+                  >
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="flex items-center gap-1">
+                    {active ? <Check className="size-3.5" aria-hidden="true" /> : null}
+                    {option.label}
+                  </span>
+                </Button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="mt-7">
+          <SectionHeading title="رنگ اصلی" action={<span className="type-caption font-bold text-ink-subtle">۵ رنگ</span>} />
+          <div className="grid grid-cols-3 gap-3">
+            {ACCENTS.map((option) => {
+              const active = accent === option.id;
+
+              return (
+                <Button
+                  bare
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setAccent(option.id)}
+                  className={cn(
+                    "relative flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-3 py-3 type-caption transition-colors",
+                    active
+                      ? "border-brand-600 bg-brand-50 text-accent-ink"
+                      : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
+                  )}
+                >
+                  {active ? (
+                    <span className="absolute end-2 top-2 grid size-4 place-items-center rounded-full [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)">
+                      <Check className="size-2.5" aria-hidden="true" />
+                    </span>
+                  ) : null}
+                  <span
+                    className="size-7 rounded-full ring-2 ring-white/70 ring-offset-1 ring-offset-transparent"
+                    style={{ background: ACCENT_SWATCH[option.id] }}
+                    aria-hidden="true"
+                  />
+                  <span>{option.label}</span>
+                </Button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="mt-7">
+          <SectionHeading title="تایپوگرافی" action={<span className="type-caption font-bold text-ink-subtle">۲ فونت</span>} />
+          <div className="grid grid-cols-2 gap-3">
+            {FONTS.map((option) => {
+              const active = font === option.id;
+
+              return (
+                <Button
+                  bare
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFont(option.id)}
+                  className={cn(
+                    "flex flex-col items-center gap-2 rounded-(--ui-card-radius) border px-4 py-4 type-caption transition-colors",
+                    active
+                      ? "border-brand-600 bg-brand-50 text-accent-ink"
+                      : "border-(--ui-card-border) bg-card text-ink-muted hover:text-ink",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "grid h-9 place-items-center rounded-[var(--ui-control-radius)] px-4 type-heading",
+                      active ? "bg-brand-100 text-ink" : "bg-muted text-ink-muted",
+                    )}
+                    style={{ fontFamily: `"${option.family}", sans-serif` }}
+                    aria-hidden="true"
+                  >
+                    تک یار
+                  </span>
+                  <span className="flex items-center gap-1">
+                    {active ? <Check className="size-3.5" aria-hidden="true" /> : null}
+                    {option.label}
+                  </span>
+                </Button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="mt-7">
+          <SectionHeading title="نوار پایین" />
+          <ToggleGroup
+            aria-label="نمایش نوار پایین"
+            value={[tabBar ? "show" : "hide"]}
+            onValueChange={(next) => {
+              if (next[0]) setTabBar(next[0] === "show");
+            }}
+            variant="segmented"
+            spacing={1}
+            className="w-full bg-muted p-1"
+          >
+            <ToggleGroupItem value="show" className="h-11 flex-1 text-[length:var(--text-caption)] font-bold">
+              نمایش
+            </ToggleGroupItem>
+            <ToggleGroupItem value="hide" className="h-11 flex-1 text-[length:var(--text-caption)] font-bold">
+              پنهان
+            </ToggleGroupItem>
+          </ToggleGroup>
+          <p className="mt-2 type-micro text-ink-subtle">با پنهان شدن نوار، دکمه های شناور پایین صفحه می نشینند</p>
+        </section>
+
+        <div className="mt-7 flex items-start gap-3 rounded-(--ui-card-radius) bg-brand-50 p-3.5">
+          <span className="grid size-9 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-card text-accent-ink">
+            <Info className="size-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <b className="block type-body-strong text-accent-ink">ذخیره سازی محلی</b>
+            <p className="mt-1 type-body text-ink-body">انتخاب شما روی همین دستگاه نگه داشته می شود و در همه صفحه ها اعمال می شود</p>
+          </div>
         </div>
       </div>
     </main>

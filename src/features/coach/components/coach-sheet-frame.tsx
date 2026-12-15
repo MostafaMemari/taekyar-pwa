@@ -31,7 +31,7 @@ export function SheetFrame({
 
         <SheetHeader className="flex-row items-center gap-2 p-0">
           {onBack ? (
-            <Button variant="ghost" size="icon-sm" aria-label="بازگشت" onClick={onBack}>
+            <Button variant="ghost" size="icon" className="size-11" aria-label="بازگشت" onClick={onBack}>
               <ChevronRight aria-hidden="true" />
             </Button>
           ) : null}
@@ -39,7 +39,7 @@ export function SheetFrame({
             <SheetTitle className="block truncate type-heading text-ink">{title}</SheetTitle>
             {subtitle ? <span className="mt-0.5 block type-caption text-ink-subtle">{subtitle}</span> : null}
           </span>
-          <SheetClose render={<Button variant="ghost" size="icon-sm" aria-label="بستن" />}>
+          <SheetClose render={<Button variant="ghost" size="icon" className="size-11" aria-label="بستن" />}>
             <X aria-hidden="true" />
           </SheetClose>
         </SheetHeader>

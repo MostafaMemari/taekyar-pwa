@@ -20,27 +20,33 @@ export function ThemeSwitch({ className }: { className?: string }) {
         variant="outline"
         size="icon"
         onClick={toggleMode}
-        className="size-10 rounded-full"
+        className="size-11 rounded-full"
         aria-label={isDark ? "فعال سازی حالت روشن" : "فعال سازی حالت تاریک"}
         aria-pressed={isDark}
       >
         {isDark ? <Sun data-icon="inline-start" aria-hidden="true" /> : <Moon data-icon="inline-start" aria-hidden="true" />}
       </Button>
       <Palette className="size-3.5 shrink-0 text-ink-subtle" aria-hidden="true" />
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center">
         {ACCENTS.map((option) => (
-          <button
+          <Button
             key={option.id}
+            bare
             type="button"
             aria-pressed={accent === option.id}
             aria-label={option.label}
             title={option.label}
             onClick={() => setAccent(option.id)}
-            className="grid size-[18px] place-items-center rounded-full transition-opacity hover:opacity-80"
-            style={{ background: ACCENT_SWATCH[option.id] }}
+            className="grid size-11 shrink-0 place-items-center rounded-full transition-opacity hover:opacity-80"
           >
-            {accent === option.id ? <Check className="size-3 text-white" aria-hidden="true" /> : null}
-          </button>
+            <span
+              className="grid size-[18px] place-items-center rounded-full"
+              style={{ background: ACCENT_SWATCH[option.id] }}
+              aria-hidden="true"
+            >
+              {accent === option.id ? <Check className="size-3 text-white" aria-hidden="true" /> : null}
+            </span>
+          </Button>
         ))}
       </div>
     </div>

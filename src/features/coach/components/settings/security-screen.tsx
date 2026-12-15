@@ -12,6 +12,7 @@ import { clearSession, getSession } from "@/features/auth/session";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useRevokeAccountSession, useRevokeAllAccountSessions } from "@/features/coach/hooks/use-account-session-mutations";
@@ -116,7 +117,7 @@ function SessionCard({ session, current, onRevoke }: { session: AccountSession; 
         <Button
           variant="outline"
           size="sm"
-          className="h-8 shrink-0 rounded-(--ui-control-radius) border-danger/30 type-caption font-bold text-danger hover:bg-danger-soft hover:text-danger"
+          className="h-11 shrink-0 rounded-(--ui-control-radius) border-danger/30 type-caption font-bold text-danger hover:bg-danger-soft hover:text-danger"
           onClick={onRevoke}
         >
           خروج از نشست
@@ -175,73 +176,75 @@ export function SecurityScreen() {
   };
 
   return (
-    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachPageHeader title="نشست ها و دستگاه ها" backHref="/coach/settings" />
+    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+      <div className={PAGE_ENTER}>
+        <CoachPageHeader title="نشست ها و دستگاه ها" backHref="/coach/settings" />
 
-      {error ? (
-        <ErrorState className="mt-4" title="خواندن نشست ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
-      ) : isLoading && !data ? (
-        <div className="mt-5 flex flex-col gap-2.5">
-          {[0, 1].map((row) => (
-            <Card key={row} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
-              <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <Skeleton className="h-3.5 w-1/3" />
-                  <Skeleton className="h-5 w-16 shrink-0 rounded-full" />
+        {error ? (
+          <ErrorState className="mt-4" title="خواندن نشست ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
+        ) : isLoading && !data ? (
+          <div className="mt-5 flex flex-col gap-2.5">
+            {[0, 1].map((row) => (
+              <Card key={row} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
+                <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <Skeleton className="h-3.5 w-1/3" />
+                    <Skeleton className="h-5 w-16 shrink-0 rounded-full" />
+                  </div>
+                  <Skeleton className="mt-2.5 h-3 w-2/3" />
+                  <Skeleton className="mt-1.5 h-3 w-1/2" />
                 </div>
-                <Skeleton className="mt-2.5 h-3 w-2/3" />
-                <Skeleton className="mt-1.5 h-3 w-1/2" />
-              </div>
-            </Card>
-          ))}
-        </div>
-      ) : (
-        <>
-          {current ? (
-            <section className="mt-5">
-              <SectionHeading title="نشست فعلی" />
-              <SessionCard session={current} current />
-            </section>
-          ) : null}
-
-          <section className="mt-5">
-            <SectionHeading title="سایر نشست ها" />
-            {others.length === 0 ? (
-              <Card className="rounded-(--ui-card-radius) px-4 py-6 text-center type-body text-ink-muted">
-                نشست دیگری روی این حساب ثبت نشده است
               </Card>
-            ) : (
-              <div className="flex flex-col gap-2.5">
-                {others.map((session) => (
-                  <SessionCard
-                    key={session.id}
-                    session={session}
-                    current={false}
-                    onRevoke={stateOf(session) === "active" ? () => openRevoke(session) : undefined}
-                  />
-                ))}
-              </div>
-            )}
-          </section>
+            ))}
+          </div>
+        ) : (
+          <>
+            {current ? (
+              <section className="mt-5">
+                <SectionHeading title="نشست فعلی" />
+                <SessionCard session={current} current />
+              </section>
+            ) : null}
 
-          <section className="mt-8 rounded-(--ui-card-radius) border border-danger/20 bg-danger-soft/40 p-4">
-            <h2 className="flex items-center gap-2 type-section text-danger">
-              <AlertTriangle className="size-4" aria-hidden="true" />
-              منطقه خطر
-            </h2>
-            <p className="mt-1 type-body text-danger/90">با لغو همه نشست ها از همه دستگاه ها خارج می شوید و باید دوباره وارد شوید</p>
-            <Button
-              variant="destructive"
-              className="mt-3 h-11 w-full rounded-(--ui-control-radius) bg-danger type-caption font-bold text-white hover:bg-danger/90"
-              onClick={openRevokeAll}
-              disabled={sessions.length === 0}
-            >
-              لغو همه نشست ها
-            </Button>
-          </section>
-        </>
-      )}
+            <section className="mt-5">
+              <SectionHeading title="سایر نشست ها" />
+              {others.length === 0 ? (
+                <Card className="rounded-(--ui-card-radius) px-4 py-6 text-center type-body text-ink-muted">
+                  نشست دیگری روی این حساب ثبت نشده است
+                </Card>
+              ) : (
+                <div className="flex flex-col gap-2.5">
+                  {others.map((session) => (
+                    <SessionCard
+                      key={session.id}
+                      session={session}
+                      current={false}
+                      onRevoke={stateOf(session) === "active" ? () => openRevoke(session) : undefined}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <section className="mt-8 rounded-(--ui-card-radius) border border-danger/20 bg-danger-soft/40 p-4">
+              <h2 className="flex items-center gap-2 type-section text-danger">
+                <AlertTriangle className="size-4" aria-hidden="true" />
+                منطقه خطر
+              </h2>
+              <p className="mt-1 type-body text-danger/90">با لغو همه نشست ها از همه دستگاه ها خارج می شوید و باید دوباره وارد شوید</p>
+              <Button
+                variant="destructive"
+                className="mt-3 h-11 w-full rounded-(--ui-control-radius) bg-danger type-caption font-bold text-white hover:bg-danger/90"
+                onClick={openRevokeAll}
+                disabled={sessions.length === 0}
+              >
+                لغو همه نشست ها
+              </Button>
+            </section>
+          </>
+        )}
+      </div>
 
       <SheetFrame
         open={Boolean(revokeTarget)}

@@ -50,6 +50,7 @@ export function RequireSession({ forRole, children }: { forRole?: SessionRole; c
           <Button
             type="button"
             variant="outline"
+            className="h-11 rounded-(--ui-control-radius)"
             onClick={() => {
               setFailed(false);
               setAttempt((value) => value + 1);

@@ -47,14 +47,15 @@ function Button({
   variant = "default",
   size = "default",
   loading = false,
+  bare = false,
   disabled,
   children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { loading?: boolean }) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & { loading?: boolean; bare?: boolean }) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={bare ? className : cn(buttonVariants({ variant, size, className }))}
       disabled={disabled || loading}
       {...props}
     >

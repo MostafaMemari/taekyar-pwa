@@ -70,7 +70,7 @@ export function ClubCard({
           type="button"
           variant="brand"
           size="sm"
-          className="h-10 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
+          className="h-11 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
           onClick={() => onAddSession(club)}
         >
           <CalendarPlus data-icon="inline-start" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function ClubCard({
         <Button
           variant="outline"
           size="sm"
-          className="h-10 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
+          className="h-11 min-w-0 flex-1 rounded-(--ui-control-radius) type-caption font-bold"
           render={<Link href={`/coach/clubs/${club.id}/fee`} />}
           nativeButton={false}
         >
@@ -90,7 +90,7 @@ export function ClubCard({
           type="button"
           variant="field"
           size="icon"
-          className="size-10 rounded-(--ui-control-radius)"
+          className="size-11 rounded-(--ui-control-radius)"
           aria-label={`مشخصات ${club.name}`}
           render={<Link href={`/coach/clubs/${club.id}`} />}
           nativeButton={false}
@@ -101,7 +101,7 @@ export function ClubCard({
           type="button"
           variant="field"
           size="icon"
-          className="size-10 rounded-(--ui-control-radius)"
+          className="size-11 rounded-(--ui-control-radius)"
           aria-label={`ویرایش ${club.name}`}
           onClick={() => onEdit(club)}
         >

@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { useMarkAllNotificationsRead, useMarkNotificationRead } from "@/features/coach/hooks/use-notification-mutations";
 import { useNotifications } from "@/features/coach/hooks/use-notifications";
@@ -77,7 +78,7 @@ function NotificationCard({ notification, onMarkRead }: { notification: Notifica
           type="button"
           variant="ghost"
           size="icon"
-          className="size-8 shrink-0 rounded-[var(--ui-badge-radius)] text-ink-subtle hover:bg-brand-50 hover:text-accent-ink"
+          className="size-11 shrink-0 rounded-[var(--ui-badge-radius)] text-ink-subtle hover:bg-brand-50 hover:text-accent-ink"
           aria-label={`علامت گذاری ${notification.title} به عنوان خوانده شده`}
           onClick={() => onMarkRead(notification.id)}
         >
@@ -113,93 +114,96 @@ export function NotificationsScreen() {
   };
 
   return (
-    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachPageHeader
-        title="اعلان ها"
-        backHref="/coach/profile"
-        action={
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="علامت گذاری همه به عنوان خوانده شده"
-            title="علامت گذاری همه به عنوان خوانده شده"
-            className="size-10 rounded-(--ui-control-radius) text-ink-body"
-            onClick={() => void markAllRead()}
-            disabled={!unreadCount || markAll.isMutating}
-          >
-            {markAll.isMutating ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
-          </Button>
-        }
-      />
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {FILTERS.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={filter === option.value}
-            onClick={() => setFilter(option.value)}
-            className={cn(
-              "flex items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 py-1.5 type-caption font-bold transition-colors",
-              filter === option.value
-                ? "border-transparent [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
-                : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
-            )}
-          >
-            {option.label}
-            {option.value === "unread" && unreadCount > 0 ? (
-              <span
-                className={cn(
-                  "grid min-w-[18px] place-items-center rounded-full px-1 type-micro leading-[18px] tabular-nums",
-                  filter === "unread" ? "bg-white text-(--ui-brand-deep)" : "bg-brand-50 text-accent-ink",
-                )}
-              >
-                {toPersianDigits(String(unreadCount))}
-              </span>
-            ) : null}
-          </button>
-        ))}
-      </div>
-
-      {markAll.error ? <p className="mt-3 type-caption font-bold text-danger">{apiErrorMessage(markAll.error)}</p> : null}
-      {markRead.error ? <p className="mt-3 type-caption font-bold text-danger">{apiErrorMessage(markRead.error)}</p> : null}
-
-      {error ? (
-        <ErrorState className="mt-4" title="خواندن اعلان ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
-      ) : isLoading && !data ? (
-        <div className="mt-4 flex flex-col gap-2.5">
-          {[0, 1, 2].map((index) => (
-            <Card key={index} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
-              <Skeleton className="size-9 shrink-0 rounded-[var(--ui-control-radius)]" />
-              <div className="min-w-0 flex-1 pe-2">
-                <Skeleton className="h-3.5 w-1/2" />
-                <Skeleton className="mt-1.5 h-3 w-full" />
-                <Skeleton className="mt-1.5 h-2.5 w-20" />
-              </div>
-            </Card>
-          ))}
-        </div>
-      ) : visible.length === 0 ? (
-        <RouteEmpty
-          icon={Bell}
-          title={
-            filter === "all" ? "هنوز اعلانی دریافت نشده" : filter === "unread" ? "همه اعلان ها خوانده شده اند" : "اعلانی در این دسته نیست"
+    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+      <div className={PAGE_ENTER}>
+        <CoachPageHeader
+          title="اعلان ها"
+          backHref="/coach/profile"
+          action={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="علامت گذاری همه به عنوان خوانده شده"
+              title="علامت گذاری همه به عنوان خوانده شده"
+              className="size-11 rounded-(--ui-control-radius) text-ink-body"
+              onClick={() => void markAllRead()}
+              disabled={!unreadCount || markAll.isMutating}
+            >
+              {markAll.isMutating ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
+            </Button>
           }
-          description={filter === "all" ? "اعلان های بیمه، عکس پرونده و کمربند اینجا می آیند" : "فیلتر دیگری را امتحان کنید"}
         />
-      ) : (
-        <div className="mt-4 flex flex-col gap-2.5">
-          {visible.map((notification) => (
-            <NotificationCard
-              key={notification.id}
-              notification={notification}
-              onMarkRead={(id) => {
-                if (!markRead.isMutating) void markRead.trigger(id);
-              }}
-            />
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {FILTERS.map((option) => (
+            <Button
+              bare
+              key={option.value}
+              type="button"
+              aria-pressed={filter === option.value}
+              onClick={() => setFilter(option.value)}
+              className={cn(
+                "flex min-h-11 items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 py-1.5 type-caption font-bold transition-colors",
+                filter === option.value
+                  ? "border-transparent [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
+                  : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",
+              )}
+            >
+              {option.label}
+              {option.value === "unread" && unreadCount > 0 ? (
+                <span
+                  className={cn(
+                    "grid min-w-[18px] place-items-center rounded-full px-1 type-micro leading-[18px] tabular-nums",
+                    filter === "unread" ? "bg-white text-(--ui-brand-deep)" : "bg-brand-50 text-accent-ink",
+                  )}
+                >
+                  {toPersianDigits(String(unreadCount))}
+                </span>
+              ) : null}
+            </Button>
           ))}
         </div>
-      )}
+
+        {markAll.error ? <p className="mt-3 type-caption font-bold text-danger">{apiErrorMessage(markAll.error)}</p> : null}
+        {markRead.error ? <p className="mt-3 type-caption font-bold text-danger">{apiErrorMessage(markRead.error)}</p> : null}
+
+        {error ? (
+          <ErrorState className="mt-4" title="خواندن اعلان ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
+        ) : isLoading && !data ? (
+          <div className="mt-4 flex flex-col gap-2.5">
+            {[0, 1, 2].map((index) => (
+              <Card key={index} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
+                <Skeleton className="size-9 shrink-0 rounded-[var(--ui-control-radius)]" />
+                <div className="min-w-0 flex-1 pe-2">
+                  <Skeleton className="h-3.5 w-1/2" />
+                  <Skeleton className="mt-1.5 h-3 w-full" />
+                  <Skeleton className="mt-1.5 h-2.5 w-20" />
+                </div>
+              </Card>
+            ))}
+          </div>
+        ) : visible.length === 0 ? (
+          <RouteEmpty
+            icon={Bell}
+            title={
+              filter === "all" ? "هنوز اعلانی دریافت نشده" : filter === "unread" ? "همه اعلان ها خوانده شده اند" : "اعلانی در این دسته نیست"
+            }
+            description={filter === "all" ? "اعلان های بیمه، عکس پرونده و کمربند اینجا می آیند" : "فیلتر دیگری را امتحان کنید"}
+          />
+        ) : (
+          <div className="mt-4 flex flex-col gap-2.5">
+            {visible.map((notification) => (
+              <NotificationCard
+                key={notification.id}
+                notification={notification}
+                onMarkRead={(id) => {
+                  if (!markRead.isMutating) void markRead.trigger(id);
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </main>
   );
 }

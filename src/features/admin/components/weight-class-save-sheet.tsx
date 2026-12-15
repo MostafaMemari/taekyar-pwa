@@ -225,7 +225,7 @@ export function WeightClassSaveSheet({
                       <ToggleGroupItem
                         key={option.value}
                         value={option.value}
-                        className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+                        className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
                       >
                         {option.label}
                       </ToggleGroupItem>
@@ -333,7 +333,7 @@ export function WeightClassSaveSheet({
                       <ToggleGroupItem
                         key={option.value}
                         value={option.value}
-                        className="h-8 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
+                        className="h-11 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
                       >
                         {option.label}
                       </ToggleGroupItem>
@@ -361,7 +361,7 @@ export function WeightClassSaveSheet({
                       <ToggleGroupItem
                         key={option.value}
                         value={option.value}
-                        className="h-8 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
+                        className="h-11 flex-1 rounded-(--ui-tab-radius) type-micro font-bold"
                       >
                         {option.label}
                       </ToggleGroupItem>

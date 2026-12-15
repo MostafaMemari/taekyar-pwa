@@ -129,7 +129,7 @@ export function ExamsScreen() {
         />
       </CoachBand>
 
-      <CoachSheet className="flex flex-col gap-3">
+      <CoachSheet className={`flex flex-col gap-3 ${PAGE_ENTER}`}>
         <Card className="gap-0 p-0">
           {error ? (
             <ErrorState className="p-3" title="خواندن آزمون ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />

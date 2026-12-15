@@ -222,7 +222,8 @@ export function FeePaymentForm({
           )}
           {onOpenStudentPicker ? (
             <AuthField label="هنرجو" htmlFor="feePaymentStudent" required>
-              <button
+              <Button
+                bare
                 id="feePaymentStudent"
                 type="button"
                 onClick={() => onOpenStudentPicker(activeClubId)}
@@ -234,7 +235,7 @@ export function FeePaymentForm({
                 <User className="pointer-events-none absolute start-4 size-4 text-ink-subtle" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate">{pickedStudent?.name ?? "انتخاب هنرجو"}</span>
                 <ChevronLeft className="pointer-events-none absolute end-3.5 size-4 text-ink-subtle" aria-hidden="true" />
-              </button>
+              </Button>
             </AuthField>
           ) : null}
           {blocked ? null : (
@@ -290,7 +291,7 @@ export function FeePaymentForm({
                   <ToggleGroupItem
                     key={option.value}
                     value={option.value}
-                    className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+                    className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
                   >
                     {option.label}
                   </ToggleGroupItem>

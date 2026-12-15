@@ -8,6 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { RouteEmpty } from "@/features/coach/components/route-empty";
 import { StudentAttendanceRecordSkeleton } from "@/features/coach/components/students/student-attendance-record-skeleton";
 import { useStudentAttendanceFeed, useStudentAttendanceSummary } from "@/features/coach/hooks/use-attendance";
@@ -110,8 +111,9 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
   const groups = groupByMonth(records);
 
   return (
-    <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
+    <main>
       <StudentBand
+        className={PAGE_ENTER}
         fullName={profile.fullName}
         belt={belt}
         imageKey={profile.imageKey}
@@ -125,7 +127,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
         }
       />
 
-      <CoachSheet className="flex flex-col gap-3">
+      <CoachSheet className={`flex flex-col gap-3 ${PAGE_ENTER}`}>
         <StudentAttendanceSummary
           counts={counts}
           footer={<>مجموع: {toPersianDigits(String(attendanceTotal(counts)))} جلسه از ابتدای عضویت</>}
@@ -143,7 +145,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
           className="w-full flex-wrap"
         >
           {FILTERS.map((option) => (
-            <ToggleGroupItem key={option.value} value={option.value} className="h-8 rounded-(--ui-badge-radius) px-3.5 type-caption">
+            <ToggleGroupItem key={option.value} value={option.value} className="h-11 rounded-(--ui-badge-radius) px-3.5 type-caption">
               {option.label}
             </ToggleGroupItem>
           ))}

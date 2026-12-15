@@ -2,6 +2,7 @@
 
 import { ChevronLeft, Users } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { StudentPickerSheetBody } from "@/features/coach/components/student-picker-sheet-body";
@@ -17,14 +18,15 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
 
   return (
     <>
-      <button
+      <Button
+        bare
         type="button"
-        className="inline-flex cursor-pointer items-center gap-0.5 type-caption font-bold text-accent-ink"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-0.5 px-1 type-caption font-bold text-accent-ink"
         onClick={() => setOpen(true)}
       >
         گزارش تک هنرجو
         <ChevronLeft className="size-3" aria-hidden="true" />
-      </button>
+      </Button>
 
       <SheetFrame
         open={open}

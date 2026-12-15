@@ -44,7 +44,7 @@ export function StatusFilterChips({
         <ToggleGroupItem
           key={option.value}
           value={option.value}
-          className="h-8 gap-1 rounded-(--ui-badge-radius) px-3 text-[length:var(--text-micro)]"
+          className="h-11 gap-1 rounded-(--ui-badge-radius) px-3 text-[length:var(--text-micro)]"
         >
           {option.label}
           {option.count === undefined ? null : (

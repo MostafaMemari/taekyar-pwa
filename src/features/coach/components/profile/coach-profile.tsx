@@ -11,6 +11,7 @@ import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { DetailBand } from "@/features/coach/components/detail-band";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { MenuLinkRow } from "@/features/coach/components/menu-link-row";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { CoachProfileSkeleton } from "@/features/coach/components/profile/coach-profile-skeleton";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useCoachProfile } from "@/features/coach/hooks/use-coach-profile";
@@ -62,8 +63,9 @@ export function CoachProfile() {
   ];
 
   return (
-    <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
+    <main>
       <DetailBand
+        className={PAGE_ENTER}
         title={profile.fullName}
         subtitle={toPersianDigits(profile.mobile)}
         subtitleDir="ltr"
@@ -94,7 +96,7 @@ export function CoachProfile() {
         }
       />
 
-      <CoachSheet className="flex flex-col gap-5">
+      <CoachSheet className={`flex flex-col gap-5 ${PAGE_ENTER}`}>
         <section>
           <SectionHeading title="اطلاعات مربی" />
           <Card className="gap-0 p-0">

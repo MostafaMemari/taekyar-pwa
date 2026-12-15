@@ -62,14 +62,14 @@ export function CoachSearchRow({
           />
           <InputGroupAddon align="inline-end" className="pe-4">
             <InputGroupButton
-              size="icon-xs"
+              size="icon-sm"
               aria-label="پاک کردن جستجو"
               aria-hidden={value ? undefined : true}
               tabIndex={value ? undefined : -1}
               onClick={() => onValueChange("")}
               onMouseDown={(event) => event.preventDefault()}
               className={cn(
-                "rounded-[var(--ui-badge-radius)]",
+                "size-11 rounded-[var(--ui-badge-radius)]",
                 !value && "invisible",
                 stuck ? "text-ink-subtle" : "text-white/70 hover:bg-[var(--band-control-bg-hover)] hover:text-white",
               )}

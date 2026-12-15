@@ -105,7 +105,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
               variant="ghost"
               size="icon"
               aria-label="گزارش جلسه"
-              className="size-10 rounded-(--ui-control-radius) text-ink-body"
+              className="size-11 rounded-(--ui-control-radius) text-ink-body"
               render={<Link href={`/coach/sessions/${sessionId}/report?date=${shownDate}`} />}
               nativeButton={false}
             >
@@ -133,7 +133,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
         </div>
 
         <div className="mt-3 border-t border-[var(--line-2)] pt-3">
-          <div className="mb-1.5 flex items-center justify-between gap-2">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 type-caption font-bold text-ink-subtle">
               <CalendarDays className="size-3.5" aria-hidden="true" />
               {WEEK_DAY_META[weekDayOfDate(shownDate)].label} · {toJalaliDate(shownDate)}
@@ -142,8 +142,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
+                className="h-11 rounded-(--ui-control-radius) px-3 type-caption font-bold"
                 onClick={() => setDate(todayJalali())}
               >
                 امروز
@@ -151,8 +150,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
+                className="h-11 rounded-(--ui-control-radius) px-3 type-caption font-bold"
                 onClick={() => previousIso && setDate(toJalaliDate(previousIso))}
               >
                 جلسه قبل
@@ -160,8 +158,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
-                className="h-7 rounded-(--ui-control-radius) type-caption font-bold"
+                className="h-11 rounded-(--ui-control-radius) px-3 type-caption font-bold"
                 disabled={!hasUpcoming}
                 onClick={() => nextIso && setDate(toJalaliDate(nextIso))}
               >

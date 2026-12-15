@@ -56,7 +56,7 @@ export function AbsentStudentsFiltersSheet({
               <ToggleGroupItem
                 key={item.id || "all"}
                 value={item.id}
-                className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
+                className="h-11 gap-1 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
               >
                 {item.name}
               </ToggleGroupItem>
@@ -82,7 +82,7 @@ export function AbsentStudentsFiltersSheet({
                 <ToggleGroupItem
                   key={option.value || "all"}
                   value={option.value}
-                  className="h-9 rounded-[var(--ui-control-radius)] type-caption"
+                  className="h-11 rounded-[var(--ui-control-radius)] type-caption"
                 >
                   {option.label}
                 </ToggleGroupItem>

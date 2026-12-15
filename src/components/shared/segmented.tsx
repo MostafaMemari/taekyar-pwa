@@ -55,7 +55,7 @@ export function Segmented({
             key={option.value}
             value={option.value}
             className={cn(
-              "h-10 gap-1.5 rounded-(--ui-control-radius) type-body-strong font-bold",
+              "h-11 gap-1.5 rounded-(--ui-control-radius) type-body-strong font-bold",
               columns === 3 ? "flex-1 basis-28" : "flex-1",
             )}
           >

@@ -4,6 +4,7 @@ import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useStudent } from "@/features/coach/hooks/use-student";
 import { useUploadStudentImage } from "@/features/coach/hooks/use-student-mutations";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
@@ -51,8 +52,13 @@ export function StudentEditScreen({ studentId }: { studentId: string }) {
   }
 
   return (
-    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachPageHeader title="ویرایش اطلاعات هنرجو" subtitle={student.data.fullName} backHref={`/coach/students/${studentId}`} />
+    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+      <CoachPageHeader
+        className={PAGE_ENTER}
+        title="ویرایش اطلاعات هنرجو"
+        subtitle={student.data.fullName}
+        backHref={`/coach/students/${studentId}`}
+      />
       <StudentForm
         mode="edit"
         student={student.data}

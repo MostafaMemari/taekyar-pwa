@@ -3,6 +3,7 @@
 import { CalendarDays, ClipboardCheck, Landmark, Medal, User, Users, UserX, Wallet, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { FeePaymentSheet } from "@/features/coach/components/clubs/fee/fee-payment-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { currentFeeMonth } from "@/features/coach/lib/fee-api";
@@ -58,7 +59,8 @@ export function DashboardQuickGrid() {
                   {tileBody}
                 </Link>
               ) : (
-                <button
+                <Button
+                  bare
                   type="button"
                   className={TILE}
                   onClick={() => {
@@ -67,7 +69,7 @@ export function DashboardQuickGrid() {
                   }}
                 >
                   {tileBody}
-                </button>
+                </Button>
               )}
             </li>
           );

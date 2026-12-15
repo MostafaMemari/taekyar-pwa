@@ -10,6 +10,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useStudentAttendanceFeed, useStudentAttendanceSummary } from "@/features/coach/hooks/use-attendance";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useStudent } from "@/features/coach/hooks/use-student";
@@ -95,8 +96,9 @@ export function StudentDetail({ studentId }: { studentId: string }) {
   const clubName = clubs.data ? (clubs.data[0]?.club.name ?? null) : undefined;
 
   return (
-    <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
+    <main>
       <StudentBand
+        className={PAGE_ENTER}
         fullName={profile.fullName}
         belt={belt}
         imageKey={profile.imageKey}
@@ -116,7 +118,7 @@ export function StudentDetail({ studentId }: { studentId: string }) {
         }
       />
 
-      <CoachSheet className="flex flex-col gap-4">
+      <CoachSheet className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
         <ToggleGroup
           aria-label="بخش های پرونده هنرجو"
           value={[tab]}
@@ -129,7 +131,7 @@ export function StudentDetail({ studentId }: { studentId: string }) {
           className="w-full bg-muted p-1"
         >
           {STUDENT_DETAIL_TABS.map((value) => (
-            <ToggleGroupItem key={value} value={value} className="h-9 flex-1 px-1 type-caption font-bold">
+            <ToggleGroupItem key={value} value={value} className="h-11 flex-1 px-1 type-caption font-bold">
               {TAB_LABELS[value]}
             </ToggleGroupItem>
           ))}

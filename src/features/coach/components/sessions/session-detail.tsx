@@ -14,6 +14,7 @@ import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
@@ -90,8 +91,9 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   };
 
   return (
-    <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
+    <main>
       <SessionBand
+        className={PAGE_ENTER}
         name={session.name}
         clubName={clubName}
         weekDays={session.weekDays}
@@ -112,7 +114,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         }
       />
 
-      <CoachSheet className="flex flex-col gap-4">
+      <CoachSheet className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
         <div className="grid grid-cols-2 gap-3">
           <Button
             variant="brand"
@@ -155,7 +157,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-8 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
+                  className="h-11 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
                   onClick={() => setAddOpen(true)}
                   disabled={!sessionOperable}
                 >

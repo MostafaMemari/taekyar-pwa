@@ -15,6 +15,7 @@ export function SessionBand({
   chip,
   meta,
   action,
+  className,
 }: {
   name: string;
   clubName: string;
@@ -25,9 +26,11 @@ export function SessionBand({
   chip?: ReactNode;
   meta?: ReactNode;
   action?: ReactNode;
+  className?: string;
 }) {
   return (
     <DetailBand
+      className={className}
       title={name}
       icon={CalendarDays}
       subtitle={clubName}

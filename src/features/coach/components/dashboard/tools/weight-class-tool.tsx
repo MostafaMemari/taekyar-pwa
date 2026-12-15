@@ -86,10 +86,10 @@ export function WeightClassTool() {
                 if (selected) setGender(selected as "MALE" | "FEMALE");
               }}
             >
-              <ToggleGroupItem value="MALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[length:var(--text-caption)] font-bold">
+              <ToggleGroupItem value="MALE" className="h-11 flex-1 rounded-(--ui-tab-radius) text-[length:var(--text-caption)] font-bold">
                 آقا
               </ToggleGroupItem>
-              <ToggleGroupItem value="FEMALE" className="h-9 flex-1 rounded-(--ui-tab-radius) text-[length:var(--text-caption)] font-bold">
+              <ToggleGroupItem value="FEMALE" className="h-11 flex-1 rounded-(--ui-tab-radius) text-[length:var(--text-caption)] font-bold">
                 خانم
               </ToggleGroupItem>
             </ToggleGroup>

@@ -197,10 +197,10 @@ export function StudentQuickSheet({
             {actions.length > 0 ? (
               <div className="flex flex-wrap justify-center gap-1.5">
                 {actions.map((action) => (
-                  <button key={action.label} type="button" className="action-chip" onClick={action.onClick}>
+                  <Button bare key={action.label} type="button" className="action-chip" onClick={action.onClick}>
                     <action.icon className="size-3.5" aria-hidden="true" />
                     {action.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             ) : null}
@@ -208,18 +208,19 @@ export function StudentQuickSheet({
             <div className="grid grid-cols-2 gap-2">
               <Stat label="کد ملی">
                 <span className="min-w-0 truncate">{student ? toPersianDigits(student.nationalCode) : ""}</span>
-                <button
+                <Button
+                  bare
                   type="button"
                   aria-label="کپی کد ملی"
                   onClick={() => void copyNationalCode()}
-                  className="grid size-5 shrink-0 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors hover:bg-muted hover:text-ink"
+                  className="relative grid size-5 shrink-0 place-items-center rounded-(--ui-control-radius) text-ink-subtle transition-colors after:absolute after:-inset-3 hover:bg-muted hover:text-ink"
                 >
                   {copied ? (
                     <Check className="size-3.5 text-success" aria-hidden="true" />
                   ) : (
                     <Copy className="size-3.5" aria-hidden="true" />
                   )}
-                </button>
+                </Button>
               </Stat>
               <Stat
                 label="تاریخ تولد"

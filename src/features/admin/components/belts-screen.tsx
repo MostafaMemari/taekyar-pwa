@@ -3,6 +3,7 @@
 import { Award, ChevronLeft } from "lucide-react";
 import { useState } from "react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { BeltSaveSheet } from "@/features/admin/components/belt-save-sheet";
 import { CoachBand } from "@/features/coach/components/coach-band";
@@ -80,7 +81,12 @@ function BeltRow({ belt, onSelect }: { belt: BeltRecord; onSelect: (belt: BeltRe
   const meta = getStudentBeltMeta(beltKeyOf(belt.name));
 
   return (
-    <button type="button" onClick={() => onSelect(belt)} className="block w-full text-start transition duration-150 active:scale-[0.995]">
+    <Button
+      bare
+      type="button"
+      onClick={() => onSelect(belt)}
+      className="block w-full text-start transition duration-150 active:scale-[0.995]"
+    >
       <Card className="flex-row items-center gap-3 px-3 py-3">
         <span className="w-12 shrink-0">
           <BeltStrip color={meta.color} bottomColor={meta.bottomColor} outline={meta.outline} stripes={meta.stripeCount} />
@@ -97,6 +103,6 @@ function BeltRow({ belt, onSelect }: { belt: BeltRecord; onSelect: (belt: BeltRe
 
         <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
       </Card>
-    </button>
+    </Button>
   );
 }

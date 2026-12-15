@@ -21,7 +21,7 @@ export default async function WelcomePage() {
     <GuestOnly>
       <main className="app-frame mx-auto flex h-dvh w-full flex-col overflow-y-auto overflow-x-clip">
         <section className="welcome-hero flex min-h-0 flex-1 flex-col px-5 pb-3 pt-[max(1.5rem,env(safe-area-inset-top))] text-center">
-          <div className="relative flex items-center justify-between gap-2">
+          <div className="relative flex flex-wrap items-center justify-between gap-2">
             <span
               className="hero-chip"
               style={{ background: "var(--surface)", color: "var(--ak-ink)", borderColor: "var(--ak-tint-line)" }}

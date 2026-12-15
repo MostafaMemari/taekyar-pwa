@@ -19,6 +19,7 @@ import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { FormDock } from "@/features/coach/components/form-dock";
 import { FormSection } from "@/features/coach/components/form-section";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
@@ -236,7 +237,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <Button
           type="button"
           variant="outline"
-          className="mt-3 w-full rounded-(--ui-control-radius) type-caption font-bold"
+          className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
           render={<Link href={`/coach/students/${studentId}`} />}
           nativeButton={false}
         >
@@ -267,136 +268,138 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
   };
 
   return (
-    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachPageHeader title="تخصیص کمربند" subtitle={profile.fullName} backHref={`/coach/students/${studentId}`} />
+    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+      <CoachPageHeader className={PAGE_ENTER} title="تخصیص کمربند" subtitle={profile.fullName} backHref={`/coach/students/${studentId}`} />
 
       <form className="mt-4 flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
-        <Card className="flex-row items-center gap-3 p-3">
-          <PersonAvatar
-            name={profile.fullName}
-            belt={currentKey}
-            src={imageUrlOf(profile.imageKey)}
-            className="size-12"
-            fallbackClassName="text-base"
-          />
-          <div className="min-w-0 flex-1">
-            <b className="block truncate type-body-strong text-ink">{profile.fullName}</b>
-            <span className="mt-1 flex flex-wrap items-center gap-2 type-caption text-ink-subtle">
-              <span>کد ملی {toPersianDigits(profile.nationalCode)}</span>
-              <span className="text-ink-subtle" aria-hidden="true">
-                •
+        <div className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
+          <Card className="flex-row items-center gap-3 p-3">
+            <PersonAvatar
+              name={profile.fullName}
+              belt={currentKey}
+              src={imageUrlOf(profile.imageKey)}
+              className="size-12"
+              fallbackClassName="text-base"
+            />
+            <div className="min-w-0 flex-1">
+              <b className="block truncate type-body-strong text-ink">{profile.fullName}</b>
+              <span className="mt-1 flex flex-wrap items-center gap-2 type-caption text-ink-subtle">
+                <span>کد ملی {toPersianDigits(profile.nationalCode)}</span>
+                <span className="text-ink-subtle" aria-hidden="true">
+                  •
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className="size-2.5 rounded-full ring-2 ring-black/5"
+                    style={currentKey ? beltDotStyle(currentKey) : undefined}
+                    aria-hidden="true"
+                  />
+                  کمربند فعلی: {currentMeta?.label ?? "ثبت نشده"}
+                </span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className="size-2.5 rounded-full ring-2 ring-black/5"
-                  style={currentKey ? beltDotStyle(currentKey) : undefined}
-                  aria-hidden="true"
-                />
-                کمربند فعلی: {currentMeta?.label ?? "ثبت نشده"}
-              </span>
-            </span>
-          </div>
-        </Card>
-
-        <FormSection icon={TrendingUp} title="کمربند بعدی" tone="amber">
-          <p className="-mt-2 text-start type-body text-ink-muted">
-            کمربند بعدی هنرجو بر اساس کمربند فعلی و رده سنی او تعیین می شود و تنها همین کمربند قابل ثبت است
-          </p>
-
-          {nextKey && nextMeta && nextBeltId ? (
-            <Card className="flex-row items-center gap-4 p-4">
-              <BeltStrip
-                color={nextMeta.color}
-                bottomColor={nextMeta.bottomColor}
-                outline={nextMeta.outline}
-                stripes={nextMeta.stripeCount}
-                className="size-auto w-24 shrink-0"
-              />
-              <div className="min-w-0 flex-1 text-start">
-                <b className="block type-body-strong text-ink">{nextMeta.label}</b>
-                <p className="mt-1 type-body text-ink-subtle">{beltAssignDescription(nextKey)}</p>
-              </div>
-            </Card>
-          ) : (
-            <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
-              <Info className="text-info" aria-hidden="true" />
-              <AlertDescription className="type-body text-ink-muted">
-                {current
-                  ? "این هنرجو در بالاترین کمربند ممکن است و کمربند بعدی برای او تعریف نشده است"
-                  : "برای این هنرجو کمربند فعلی ثبت نشده است، بنابراین کمربند بعدی قابل تعیین نیست"}
-              </AlertDescription>
-            </Alert>
-          )}
-        </FormSection>
-
-        <FormSection icon={CalendarDays} title="جزئیات تخصیص" tone="sky">
-          {needsExam ? (
-            <AuthField
-              label="آزمون فدراسیون"
-              htmlFor="beltExamId"
-              required
-              hint="آزمون برگزار شده ای که هنرجو در آن این کمربند را گرفته است"
-            >
-              {examsLoading ? (
-                <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
-              ) : eligibleExams.length > 0 ? (
-                <AuthSelect
-                  id="beltExamId"
-                  value={examId}
-                  onValueChange={setExamId}
-                  placeholder="آزمون را انتخاب کنید"
-                  options={eligibleExams}
-                  icon={Landmark}
-                  itemGap
-                />
-              ) : upcomingExam ? (
-                <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
-                  <Info className="text-info" aria-hidden="true" />
-                  <AlertDescription className="type-body text-ink-muted">
-                    آزمون دوره {toPersianDigits(String(upcomingExam.examNumber))} برای این کمربند اعلام شده ولی هنوز برگزار نشده است ·
-                    برگزاری {toJalaliDate(upcomingExam.eventDate)}
-                  </AlertDescription>
-                </Alert>
-              ) : (
-                <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
-                  <Info className="text-info" aria-hidden="true" />
-                  <AlertDescription className="type-body text-ink-muted">
-                    هنوز آزمون برگزار شده ای برای این کمربند ثبت نشده است
-                  </AlertDescription>
-                </Alert>
-              )}
-            </AuthField>
-          ) : (
-            <AuthField label="تاریخ دریافت کمربند" htmlFor="beltDate" required hint="تاریخ را مطابق آزمون فنی ثبت کنید">
-              <DatePicker
-                id="beltDate"
-                title="تاریخ دریافت کمربند"
-                value={date}
-                onChange={setDate}
-                defaultValue={toLatinDigits(todayJalali())}
-                fromYear={1390}
-                toYear={1405}
-              />
-            </AuthField>
-          )}
-
-          <Card className="gap-2 bg-muted/50 p-3.5 type-body text-ink-muted ring-0">
-            <p className="flex items-start gap-1.5">
-              <Info className="mt-0.5 size-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
-              <span>
-                {needsExam
-                  ? "تاریخ دریافت کمربند به صورت خودکار بر اساس تاریخ برگزاری آزمون ثبت می شود"
-                  : "تاریخ آزمون کمربند بعدی به صورت خودکار بر اساس مدت زمان کمربند جدید محاسبه می شود"}
-              </span>
-            </p>
-            <p className="flex items-start gap-1.5">
-              <Info className="mt-0.5 size-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
-              <span>با ثبت، این کمربند به عنوان کمربند فعلی هنرجو ثبت و در سابقه کمربند او درج می شود</span>
-            </p>
+            </div>
           </Card>
-        </FormSection>
 
-        <AuthFormError message={assign.error ? apiErrorMessage(assign.error) : ""} />
+          <FormSection icon={TrendingUp} title="کمربند بعدی" tone="amber">
+            <p className="-mt-2 text-start type-body text-ink-muted">
+              کمربند بعدی هنرجو بر اساس کمربند فعلی و رده سنی او تعیین می شود و تنها همین کمربند قابل ثبت است
+            </p>
+
+            {nextKey && nextMeta && nextBeltId ? (
+              <Card className="flex-row items-center gap-4 p-4">
+                <BeltStrip
+                  color={nextMeta.color}
+                  bottomColor={nextMeta.bottomColor}
+                  outline={nextMeta.outline}
+                  stripes={nextMeta.stripeCount}
+                  className="size-auto w-24 shrink-0"
+                />
+                <div className="min-w-0 flex-1 text-start">
+                  <b className="block type-body-strong text-ink">{nextMeta.label}</b>
+                  <p className="mt-1 type-body text-ink-subtle">{beltAssignDescription(nextKey)}</p>
+                </div>
+              </Card>
+            ) : (
+              <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
+                <Info className="text-info" aria-hidden="true" />
+                <AlertDescription className="type-body text-ink-muted">
+                  {current
+                    ? "این هنرجو در بالاترین کمربند ممکن است و کمربند بعدی برای او تعریف نشده است"
+                    : "برای این هنرجو کمربند فعلی ثبت نشده است، بنابراین کمربند بعدی قابل تعیین نیست"}
+                </AlertDescription>
+              </Alert>
+            )}
+          </FormSection>
+
+          <FormSection icon={CalendarDays} title="جزئیات تخصیص" tone="sky">
+            {needsExam ? (
+              <AuthField
+                label="آزمون فدراسیون"
+                htmlFor="beltExamId"
+                required
+                hint="آزمون برگزار شده ای که هنرجو در آن این کمربند را گرفته است"
+              >
+                {examsLoading ? (
+                  <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+                ) : eligibleExams.length > 0 ? (
+                  <AuthSelect
+                    id="beltExamId"
+                    value={examId}
+                    onValueChange={setExamId}
+                    placeholder="آزمون را انتخاب کنید"
+                    options={eligibleExams}
+                    icon={Landmark}
+                    itemGap
+                  />
+                ) : upcomingExam ? (
+                  <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
+                    <Info className="text-info" aria-hidden="true" />
+                    <AlertDescription className="type-body text-ink-muted">
+                      آزمون دوره {toPersianDigits(String(upcomingExam.examNumber))} برای این کمربند اعلام شده ولی هنوز برگزار نشده است ·
+                      برگزاری {toJalaliDate(upcomingExam.eventDate)}
+                    </AlertDescription>
+                  </Alert>
+                ) : (
+                  <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
+                    <Info className="text-info" aria-hidden="true" />
+                    <AlertDescription className="type-body text-ink-muted">
+                      هنوز آزمون برگزار شده ای برای این کمربند ثبت نشده است
+                    </AlertDescription>
+                  </Alert>
+                )}
+              </AuthField>
+            ) : (
+              <AuthField label="تاریخ دریافت کمربند" htmlFor="beltDate" required hint="تاریخ را مطابق آزمون فنی ثبت کنید">
+                <DatePicker
+                  id="beltDate"
+                  title="تاریخ دریافت کمربند"
+                  value={date}
+                  onChange={setDate}
+                  defaultValue={toLatinDigits(todayJalali())}
+                  fromYear={1390}
+                  toYear={1405}
+                />
+              </AuthField>
+            )}
+
+            <Card className="gap-2 bg-muted/50 p-3.5 type-body text-ink-muted ring-0">
+              <p className="flex items-start gap-1.5">
+                <Info className="mt-0.5 size-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
+                <span>
+                  {needsExam
+                    ? "تاریخ دریافت کمربند به صورت خودکار بر اساس تاریخ برگزاری آزمون ثبت می شود"
+                    : "تاریخ آزمون کمربند بعدی به صورت خودکار بر اساس مدت زمان کمربند جدید محاسبه می شود"}
+                </span>
+              </p>
+              <p className="flex items-start gap-1.5">
+                <Info className="mt-0.5 size-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
+                <span>با ثبت، این کمربند به عنوان کمربند فعلی هنرجو ثبت و در سابقه کمربند او درج می شود</span>
+              </p>
+            </Card>
+          </FormSection>
+
+          <AuthFormError message={assign.error ? apiErrorMessage(assign.error) : ""} />
+        </div>
 
         <FormDock cancelHref={`/coach/students/${studentId}`} submitLabel="ثبت کمربند" pending={assign.isMutating} />
       </form>

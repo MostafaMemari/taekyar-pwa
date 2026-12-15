@@ -136,7 +136,7 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
                     <Button
                       type="button"
                       variant="outline"
-                      className="h-8 shrink-0 rounded-(--ui-control-radius) px-2.5 type-micro"
+                      className="h-11 shrink-0 rounded-(--ui-control-radius) px-2.5 type-micro"
                       loading={settlement.isMutating}
                       onClick={() => void changeSettlement(period, !manualSettled)}
                     >

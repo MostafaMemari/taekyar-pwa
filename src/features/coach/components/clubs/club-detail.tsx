@@ -108,10 +108,10 @@ function ClubDetailScreen({ club }: { club: ClubRecord }) {
           spacing={1}
           className="w-full bg-muted p-1"
         >
-          <ToggleGroupItem value="classes" className="h-9 flex-1 type-caption font-bold">
+          <ToggleGroupItem value="classes" className="h-11 flex-1 type-caption font-bold">
             کلاس های باشگاه
           </ToggleGroupItem>
-          <ToggleGroupItem value="members" className="h-9 flex-1 type-caption font-bold">
+          <ToggleGroupItem value="members" className="h-11 flex-1 type-caption font-bold">
             هنرجویان باشگاه
           </ToggleGroupItem>
         </ToggleGroup>

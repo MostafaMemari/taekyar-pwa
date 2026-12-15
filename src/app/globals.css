@@ -883,7 +883,7 @@ html[data-font="iranyekan"] {
 
 @utility action-chip {
   display: inline-flex;
-  height: 2.25rem;
+  height: 2.75rem;
   align-items: center;
   gap: 0.375rem;
   border-radius: var(--ui-chip-radius);

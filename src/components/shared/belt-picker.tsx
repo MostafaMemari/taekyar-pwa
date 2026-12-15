@@ -83,7 +83,7 @@ export function BeltPicker({
             <ToggleGroupItem
               key={item.value}
               value={item.value}
-              className="h-10 flex-1 rounded-(--ui-control-radius) type-body-strong font-bold"
+              className="h-11 flex-1 rounded-(--ui-control-radius) type-body-strong font-bold"
             >
               {item.label}
             </ToggleGroupItem>

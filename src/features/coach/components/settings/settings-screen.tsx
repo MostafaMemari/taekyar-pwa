@@ -12,6 +12,7 @@ import { LogoutButton } from "@/features/auth/components/logout-button";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { MenuLinkRow } from "@/features/coach/components/menu-link-row";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
@@ -53,106 +54,111 @@ export function SettingsScreen() {
   const [aboutOpen, setAboutOpen] = useState(false);
 
   return (
-    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
-      <CoachPageHeader title="تنظیمات" backHref="/coach/profile" />
+    <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+      <div className={PAGE_ENTER}>
+        <CoachPageHeader title="تنظیمات" backHref="/coach/profile" />
 
-      <section className="mt-5">
-        <SectionHeading
-          title="نمایش و رنگ"
-          action={
-            <Button
-              variant="link"
-              className="h-auto p-0 type-caption font-bold text-accent-ink"
-              render={<Link href="/coach/settings/appearance" />}
-              nativeButton={false}
-            >
-              تنظیمات کامل
-              <ChevronLeft data-icon="inline-end" aria-hidden="true" />
-            </Button>
-          }
-        />
-
-        <Card className="gap-0 p-3">
-          <ToggleGroup
-            aria-label="حالت نمایش"
-            value={[mode]}
-            onValueChange={(next) => {
-              const selected = next[0] as ThemeMode | undefined;
-              if (selected) setMode(selected);
-            }}
-            variant="segmented"
-            spacing={1}
-            className="flex w-full bg-muted p-1"
-          >
-            <ToggleGroupItem value="light" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
-              <Sun aria-hidden="true" />
-              روشن
-            </ToggleGroupItem>
-            <ToggleGroupItem value="dark" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
-              <Moon aria-hidden="true" />
-              تاریک
-            </ToggleGroupItem>
-            <ToggleGroupItem value="system" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
-              <Monitor aria-hidden="true" />
-              سیستم
-            </ToggleGroupItem>
-          </ToggleGroup>
-
-          <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[var(--line-2)] pt-3.5">
-            <span className="type-caption font-bold text-ink-subtle">رنگ اصلی</span>
-            <div className="flex items-center gap-2">
-              {ACCENTS.map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-label={option.label}
-                  aria-pressed={accent === option.id}
-                  title={option.label}
-                  onClick={() => setAccent(option.id)}
-                  className={cn(
-                    "size-7 rounded-full transition-opacity hover:opacity-80",
-                    accent === option.id && "ring-2 ring-brand-600 ring-offset-2 ring-offset-card",
-                  )}
-                  style={{ background: ACCENT_SWATCH[option.id] }}
-                />
-              ))}
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="mt-6">
-        <SectionHeading title="حساب و امنیت" />
-        <Card className="gap-0 overflow-hidden p-0">
-          <MenuLinkRow href="/coach/settings/security" icon={ShieldCheck} label="نشست ها و امنیت" />
-          <Separator />
-          <MenuLinkRow
-            href="/coach/notifications"
-            icon={Bell}
-            label="اعلان ها"
-            badge={unread ? `${toPersianDigits(String(unread))} خوانده نشده` : undefined}
+        <section className="mt-5">
+          <SectionHeading
+            title="نمایش و رنگ"
+            action={
+              <Button
+                variant="link"
+                className="h-11 rounded-(--ui-control-radius) px-1 type-caption font-bold text-accent-ink"
+                render={<Link href="/coach/settings/appearance" />}
+                nativeButton={false}
+              >
+                تنظیمات کامل
+                <ChevronLeft data-icon="inline-end" aria-hidden="true" />
+              </Button>
+            }
           />
-          <Separator />
-          <MenuLinkRow icon={Info} label="درباره تک یار" onClick={() => setAboutOpen(true)} />
+
+          <Card className="gap-0 p-3">
+            <ToggleGroup
+              aria-label="حالت نمایش"
+              value={[mode]}
+              onValueChange={(next) => {
+                const selected = next[0] as ThemeMode | undefined;
+                if (selected) setMode(selected);
+              }}
+              variant="segmented"
+              spacing={1}
+              className="flex w-full bg-muted p-1"
+            >
+              <ToggleGroupItem value="light" className="h-11 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
+                <Sun aria-hidden="true" />
+                روشن
+              </ToggleGroupItem>
+              <ToggleGroupItem value="dark" className="h-11 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
+                <Moon aria-hidden="true" />
+                تاریک
+              </ToggleGroupItem>
+              <ToggleGroupItem value="system" className="h-11 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
+                <Monitor aria-hidden="true" />
+                سیستم
+              </ToggleGroupItem>
+            </ToggleGroup>
+
+            <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[var(--line-2)] pt-3.5">
+              <span className="type-caption font-bold text-ink-subtle">رنگ اصلی</span>
+              <div className="flex items-center">
+                {ACCENTS.map((option) => (
+                  <Button
+                    key={option.id}
+                    bare
+                    type="button"
+                    aria-label={option.label}
+                    aria-pressed={accent === option.id}
+                    title={option.label}
+                    onClick={() => setAccent(option.id)}
+                    className="grid size-11 shrink-0 place-items-center rounded-full transition-opacity hover:opacity-80"
+                  >
+                    <span
+                      className={cn("size-7 rounded-full", accent === option.id && "ring-2 ring-brand-600 ring-offset-2 ring-offset-card")}
+                      style={{ background: ACCENT_SWATCH[option.id] }}
+                      aria-hidden="true"
+                    />
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </Card>
+        </section>
+
+        <section className="mt-6">
+          <SectionHeading title="حساب و امنیت" />
+          <Card className="gap-0 overflow-hidden p-0">
+            <MenuLinkRow href="/coach/settings/security" icon={ShieldCheck} label="نشست ها و امنیت" />
+            <Separator />
+            <MenuLinkRow
+              href="/coach/notifications"
+              icon={Bell}
+              label="اعلان ها"
+              badge={unread ? `${toPersianDigits(String(unread))} خوانده نشده` : undefined}
+            />
+            <Separator />
+            <MenuLinkRow icon={Info} label="درباره تک یار" onClick={() => setAboutOpen(true)} />
+          </Card>
+        </section>
+
+        <section className="mt-6">
+          <SectionHeading title="زبان و منطقه" />
+          <Card className="gap-0 overflow-hidden p-0">
+            <InfoRow icon={Languages} label="زبان برنامه" value="فارسی" tone="success" />
+            <Separator />
+            <InfoRow icon={CalendarDays} label="تقویم" value="هجری شمسی" tone="brand" />
+            <Separator />
+            <InfoRow icon={Clock} label="ساعت رسمی" value="ایران (UTC+3:30)" ltr />
+          </Card>
+        </section>
+
+        <Card className="mt-6 gap-0 p-0">
+          <LogoutButton />
         </Card>
-      </section>
 
-      <section className="mt-6">
-        <SectionHeading title="زبان و منطقه" />
-        <Card className="gap-0 overflow-hidden p-0">
-          <InfoRow icon={Languages} label="زبان برنامه" value="فارسی" tone="success" />
-          <Separator />
-          <InfoRow icon={CalendarDays} label="تقویم" value="هجری شمسی" tone="brand" />
-          <Separator />
-          <InfoRow icon={Clock} label="ساعت رسمی" value="ایران (UTC+3:30)" ltr />
-        </Card>
-      </section>
-
-      <Card className="mt-6 gap-0 p-0">
-        <LogoutButton />
-      </Card>
-
-      <p className="mt-5 text-center type-caption text-ink-subtle">تک یار · همیار تمرین تکواندو</p>
+        <p className="mt-5 text-center type-caption text-ink-subtle">تک یار · همیار تمرین تکواندو</p>
+      </div>
 
       <SheetFrame open={aboutOpen} onOpenChange={setAboutOpen} title="درباره تک یار" description="معرفی برنامه">
         <div className="flex flex-col items-center gap-3 py-2 text-center">

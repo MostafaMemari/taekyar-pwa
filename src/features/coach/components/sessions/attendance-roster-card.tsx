@@ -33,15 +33,16 @@ export function AttendanceRosterCard({
         <b className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{name}</b>
 
         {isGuest && onRemove ? (
-          <button
+          <Button
+            bare
             type="button"
             aria-label={`حذف ${name} از مهمان ها`}
             onClick={onRemove}
-            className="flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted transition-colors hover:bg-danger-soft hover:text-danger"
+            className="relative flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted transition-colors after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-danger-soft hover:text-danger"
           >
             مهمان
             <X className="size-3" aria-hidden="true" />
-          </button>
+          </Button>
         ) : null}
 
         {hasNote ? null : (
@@ -51,7 +52,7 @@ export function AttendanceRosterCard({
             size="sm"
             aria-label={`نوشتن توضیح برای ${name}`}
             onClick={onNoteOpen}
-            className="h-7 shrink-0 gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted hover:bg-muted hover:text-ink-body"
+            className="relative h-7 shrink-0 gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-muted hover:text-ink-body"
           >
             <StickyNote data-icon="inline-start" aria-hidden="true" />
             توضیح
@@ -66,7 +67,7 @@ export function AttendanceRosterCard({
           type="button"
           variant="ghost"
           onClick={onNoteOpen}
-          className="mt-2 flex h-auto w-full items-start justify-start gap-1.5 whitespace-normal rounded-(--ui-control-radius) bg-info-soft/50 px-2.5 py-1.5 text-start type-caption font-bold text-info hover:bg-info-soft hover:text-info"
+          className="mt-2 flex h-auto min-h-11 w-full items-center justify-start gap-1.5 whitespace-normal rounded-(--ui-control-radius) bg-info-soft/50 px-2.5 py-2 text-start type-caption font-bold text-info hover:bg-info-soft hover:text-info"
         >
           <NotebookPen className="mt-px size-3.5 shrink-0" aria-hidden="true" />
           <span className="line-clamp-2 min-w-0 flex-1 break-words">{note}</span>

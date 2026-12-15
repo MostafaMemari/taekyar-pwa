@@ -74,7 +74,7 @@ export function CopyNamesSheet({
             type="button"
             variant={limit === option ? "brand" : "outline"}
             size="sm"
-            className="h-9 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
+            className="h-11 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
             onClick={() => setLimit(option)}
           >
             {option === null ? "همه" : toPersianDigits(String(option))}
@@ -84,7 +84,7 @@ export function CopyNamesSheet({
           type="button"
           variant={withCharge ? "brand" : "outline"}
           size="sm"
-          className="h-9 gap-1.5 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
+          className="h-11 gap-1.5 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
           onClick={() => setWithCharge((current) => !current)}
           aria-pressed={withCharge}
         >

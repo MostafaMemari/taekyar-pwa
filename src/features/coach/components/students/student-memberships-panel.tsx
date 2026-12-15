@@ -93,13 +93,14 @@ function MembershipCard({
                     {weekDayLabels(session.weekDays).join(" · ")} · <SessionTime start={session.startTime} end={session.endTime} />
                   </span>
                 </span>
-                <button
+                <Button
+                  bare
                   type="button"
-                  className="shrink-0 type-micro text-danger transition-colors hover:text-danger/80"
+                  className="relative shrink-0 type-micro text-danger transition-colors after:absolute after:-inset-4 hover:text-danger/80"
                   onClick={() => onRemoveSession(session)}
                 >
                   حذف
-                </button>
+                </Button>
               </div>
             ))}
           </div>
@@ -116,7 +117,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="outline"
-              className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold"
+              className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
               onClick={onEnroll}
             >
               ثبت نام در کلاس
@@ -124,7 +125,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="ghost"
-              className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold text-danger hover:bg-danger-soft/60"
+              className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold text-danger hover:bg-danger-soft/60"
               onClick={onRemoveClub}
             >
               حذف از باشگاه
@@ -132,7 +133,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="outline"
-              className="col-span-2 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold"
+              className="col-span-2 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
               onClick={onBillingEdit}
             >
               اصلاح ماه شروع محاسبه شهریه
@@ -142,7 +143,7 @@ function MembershipCard({
           <Button
             type="button"
             variant="outline"
-            className="col-span-2 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold"
+            className="col-span-2 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
             disabled={statusMutating}
             onClick={onReactivate}
           >
@@ -170,9 +171,9 @@ function MembershipCardSkeleton() {
         <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <Skeleton className="h-10 rounded-(--ui-control-radius)" />
-        <Skeleton className="h-10 rounded-(--ui-control-radius)" />
-        <Skeleton className="col-span-2 h-10 rounded-(--ui-control-radius)" />
+        <Skeleton className="h-11 rounded-(--ui-control-radius)" />
+        <Skeleton className="h-11 rounded-(--ui-control-radius)" />
+        <Skeleton className="col-span-2 h-11 rounded-(--ui-control-radius)" />
       </div>
     </Card>
   );
@@ -429,10 +430,11 @@ export function StudentMembershipsPanel({
           ) : (
             <div className="mt-3 flex flex-col gap-2">
               {joinableClubs.map((club) => (
-                <button
+                <Button
+                  bare
                   key={club.id}
                   type="button"
-                  className="flex w-full items-center gap-2.5 rounded-[var(--ui-control-radius)] border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
+                  className="flex min-h-11 w-full items-center gap-2.5 rounded-[var(--ui-control-radius)] border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
                   onClick={() => {
                     setAddClubTarget(club);
                     setBillingChoice(null);
@@ -443,7 +445,7 @@ export function StudentMembershipsPanel({
                   </span>
                   <span className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{club.name}</span>
                   <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
-                </button>
+                </Button>
               ))}
             </div>
           )}

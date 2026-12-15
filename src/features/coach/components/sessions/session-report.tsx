@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AttendanceMeter } from "@/features/coach/components/attendance/attendance-meter";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
@@ -48,8 +49,9 @@ export function SessionReport({
   const clubName = session.club?.name ?? "باشگاه حذف شده";
 
   return (
-    <main className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-300">
+    <main>
       <SessionBand
+        className={PAGE_ENTER}
         name={session.name}
         clubName={clubName}
         weekDays={session.weekDays}
@@ -74,7 +76,7 @@ export function SessionReport({
         }
       />
 
-      <CoachSheet className="flex flex-col gap-4">
+      <CoachSheet className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
         <Card className="gap-0 p-4">
           <span className="mb-1.5 flex items-center gap-1.5 type-caption font-bold text-ink-subtle">
             <CalendarDays className="size-3.5" aria-hidden="true" />
@@ -101,7 +103,7 @@ export function SessionReport({
             <Button
               variant="brand"
               size="lg"
-              className="mt-2.5 h-9 w-full rounded-(--ui-control-radius) type-caption font-bold"
+              className="mt-2.5 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
               render={<Link href={`/coach/sessions/${session.id}/attendance?date=${date}`} />}
               nativeButton={false}
             >

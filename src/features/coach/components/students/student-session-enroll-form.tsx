@@ -76,7 +76,8 @@ export function StudentSessionEnrollForm({
               const count = sessions.filter((session) => session.clubId === club.id).length;
 
               return (
-                <button
+                <Button
+                  bare
                   key={club.id}
                   type="button"
                   className={ROW_CLASS}
@@ -92,7 +93,7 @@ export function StudentSessionEnrollForm({
                     </span>
                   </span>
                   <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
-                </button>
+                </Button>
               );
             })
           )}
@@ -118,7 +119,8 @@ export function StudentSessionEnrollForm({
             const isSelected = sessionId === session.id;
 
             return (
-              <button
+              <Button
+                bare
                 key={session.id}
                 type="button"
                 aria-pressed={isJoined || isSelected}
@@ -140,7 +142,7 @@ export function StudentSessionEnrollForm({
                 ) : isSelected ? (
                   <Check className="size-4 shrink-0 text-accent-ink" aria-hidden="true" />
                 ) : null}
-              </button>
+              </Button>
             );
           })
         )}

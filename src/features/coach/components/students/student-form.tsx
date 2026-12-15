@@ -8,6 +8,7 @@ import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { FormDock } from "@/features/coach/components/form-dock";
+import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useAddClubStudents } from "@/features/coach/hooks/use-club-mutations";
 import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
@@ -96,31 +97,33 @@ export function StudentForm({
 
   return (
     <form className="mt-4 flex flex-col gap-4" onSubmit={submit} noValidate>
-      {mode === "create" ? (
-        <>
-          <StudentPhotoFields control={control} mode={mode} photo={photo} />
-          <StudentPersonalFields control={control} errors={errors} />
-          <StudentSportsFields control={control} errors={errors} mode={mode} />
-          <StudentMembershipField control={control} errors={errors} />
-          <StudentEnrollFields control={control} setValue={setValue} />
-          {enrollClubId && !enrollSessionId ? (
-            <BillingMonthSelect
-              value={billingChoice}
-              onValueChange={setBillingChoice}
-              minMonth={rateWindow?.min ?? null}
-              loading={rates === undefined}
-              hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
-            />
-          ) : null}
-        </>
-      ) : (
-        <>
-          <StudentPhotoFields control={control} mode={mode} photo={photo} />
-          <StudentPersonalFields control={control} errors={errors} locked />
-        </>
-      )}
+      <div className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
+        {mode === "create" ? (
+          <>
+            <StudentPhotoFields control={control} mode={mode} photo={photo} />
+            <StudentPersonalFields control={control} errors={errors} />
+            <StudentSportsFields control={control} errors={errors} mode={mode} />
+            <StudentMembershipField control={control} errors={errors} />
+            <StudentEnrollFields control={control} setValue={setValue} />
+            {enrollClubId && !enrollSessionId ? (
+              <BillingMonthSelect
+                value={billingChoice}
+                onValueChange={setBillingChoice}
+                minMonth={rateWindow?.min ?? null}
+                loading={rates === undefined}
+                hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
+              />
+            ) : null}
+          </>
+        ) : (
+          <>
+            <StudentPhotoFields control={control} mode={mode} photo={photo} />
+            <StudentPersonalFields control={control} errors={errors} locked />
+          </>
+        )}
 
-      <AuthFormError message={failure ? apiErrorMessage(failure) : ""} />
+        <AuthFormError message={failure ? apiErrorMessage(failure) : ""} />
+      </div>
 
       <FormDock
         cancelHref={student ? `/coach/students/${student.id}` : "/coach/students"}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { DingToaster } from "@/components/ding-toaster";
+import { SkipLink } from "@/components/shared/skip-link";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { InstallAppPrompt } from "@/features/pwa/components/install-app-prompt";
 import { OfflineBanner } from "@/features/pwa/components/offline-banner";
@@ -45,8 +46,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className="min-h-full antialiased">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SOURCE }} />
+        <SkipLink />
         <NuqsAdapter>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <div id="main-content" tabIndex={-1} className="outline-none">
+              {children}
+            </div>
+          </ThemeProvider>
           <OfflineBanner />
           <ServiceWorkerRegistration />
           <InstallAppPrompt />
