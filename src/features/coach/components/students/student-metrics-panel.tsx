@@ -146,7 +146,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
                 tickLine={false}
                 axisLine={false}
                 tickMargin={6}
-                tick={{ fontSize: 10, fontWeight: 700 }}
+                tick={{ fontSize: 11, fontWeight: 700, fill: "var(--muted-foreground)" }}
                 className="fill-muted-foreground"
               />
               <YAxis
@@ -157,7 +157,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
                 axisLine={false}
                 allowDecimals={false}
                 domain={["dataMin - 6", "dataMax + 6"]}
-                tick={{ fontSize: 10, fontWeight: 700 }}
+                tick={{ fontSize: 11, fontWeight: 700, fill: "var(--muted-foreground)" }}
                 tickFormatter={(value) => toPersianDigits(String(value))}
                 className="fill-muted-foreground"
               />
@@ -169,7 +169,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
                 axisLine={false}
                 allowDecimals={false}
                 domain={["dataMin - 6", "dataMax + 6"]}
-                tick={{ fontSize: 10, fontWeight: 700 }}
+                tick={{ fontSize: 11, fontWeight: 700, fill: "var(--muted-foreground)" }}
                 tickFormatter={(value) => toPersianDigits(String(value))}
                 className="fill-muted-foreground"
               />

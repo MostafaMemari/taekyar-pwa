@@ -54,7 +54,7 @@ export function CoachSearchRow({
             placeholder={placeholder}
             aria-label={ariaLabel}
             className={cn(
-              "text-start focus:placeholder:text-transparent",
+              "h-full text-start focus:placeholder:text-transparent",
               stuck ? "placeholder:text-ink-subtle" : "text-white placeholder:text-white",
             )}
             value={value}

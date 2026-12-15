@@ -45,7 +45,7 @@ export function StudentAttendanceTrend({ records }: { records: StudentAttendance
               tickLine={false}
               axisLine={false}
               tickMargin={6}
-              tick={{ fontSize: 10, fontWeight: 700 }}
+              tick={{ fontSize: 11, fontWeight: 700, fill: "var(--muted-foreground)" }}
               className="fill-muted-foreground"
             />
             <YAxis
@@ -54,7 +54,7 @@ export function StudentAttendanceTrend({ records }: { records: StudentAttendance
               tickLine={false}
               axisLine={false}
               allowDecimals={false}
-              tick={{ fontSize: 10, fontWeight: 700 }}
+              tick={{ fontSize: 11, fontWeight: 700, fill: "var(--muted-foreground)" }}
               tickFormatter={(value) => toPersianDigits(String(value))}
               className="fill-muted-foreground"
             />
