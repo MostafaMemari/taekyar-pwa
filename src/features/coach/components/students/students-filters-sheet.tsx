@@ -117,7 +117,7 @@ export function StudentsFiltersSheet({
             <ToggleGroupItem
               key={item.id}
               value={item.id}
-              className="group h-11 flex-1 gap-1 rounded-(--ui-tab-radius) px-1.5 type-micro font-bold"
+              className="group h-9 flex-1 gap-1 rounded-(--ui-tab-radius) px-1.5 type-micro font-bold"
             >
               {item.label}
               {item.count > 0 ? (
@@ -152,7 +152,7 @@ export function StudentsFiltersSheet({
                       }}
                       variant="filter"
                       size="sm"
-                      spacing={1.5}
+                      spacing={2}
                       className="grid w-full grid-cols-5"
                       aria-label={`فیلتر کمربند ${beltGroup.label}`}
                     >
@@ -160,7 +160,7 @@ export function StudentsFiltersSheet({
                         <ToggleGroupItem
                           key={option.value}
                           value={option.value}
-                          className="h-11 gap-1 rounded-[var(--ui-control-radius)] px-1 type-caption"
+                          className="h-9 gap-1 rounded-[var(--ui-control-radius)] px-1 type-caption"
                         >
                           <span
                             className="size-2.5 shrink-0 rounded-full ring-1 ring-black/10"
@@ -233,7 +233,7 @@ export function StudentsFiltersSheet({
                 onValueChange={(next) => onInsurancesChange(next as StudentInsuranceStatus[])}
                 variant="filter"
                 size="sm"
-                spacing={1.5}
+                spacing={2}
                 className="grid w-full grid-cols-2"
                 aria-label="فیلتر وضعیت بیمه"
               >
@@ -245,7 +245,7 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={value}
                       value={value}
-                      className="h-11 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
+                      className="h-9 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
                     >
                       <Icon className="size-4" aria-hidden="true" />
                       {meta.label}
@@ -264,7 +264,7 @@ export function StudentsFiltersSheet({
                 }}
                 variant="filter"
                 size="sm"
-                spacing={1.5}
+                spacing={2}
                 className="grid w-full grid-cols-3"
                 aria-label="فیلتر وضعیت شهریه"
               >
@@ -273,7 +273,7 @@ export function StudentsFiltersSheet({
                     <ToggleGroupItem
                       key={option.value || "all"}
                       value={option.value}
-                      className="h-11 rounded-[var(--ui-control-radius)] type-caption"
+                      className="h-9 rounded-[var(--ui-control-radius)] type-caption"
                     >
                       {option.label}
                     </ToggleGroupItem>
@@ -307,7 +307,7 @@ export function StudentsFiltersSheet({
                   <ToggleGroupItem
                     key={item.id}
                     value={item.id}
-                    className="h-11 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
+                    className="h-10 justify-start gap-1.5 rounded-[var(--ui-control-radius)] px-2.5 type-caption"
                   >
                     <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
                     <span className="truncate">{item.name}</span>

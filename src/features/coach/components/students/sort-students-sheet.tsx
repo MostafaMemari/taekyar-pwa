@@ -57,10 +57,10 @@ export function SortStudentsSheet({
             className="w-full"
             aria-label="جهت مرتب سازی"
           >
-            <ToggleGroupItem value="desc" className="h-11 flex-1 rounded-(--ui-control-radius) type-caption font-bold">
+            <ToggleGroupItem value="desc" className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold">
               نزولی
             </ToggleGroupItem>
-            <ToggleGroupItem value="asc" className="h-11 flex-1 rounded-(--ui-control-radius) type-caption font-bold">
+            <ToggleGroupItem value="asc" className="h-9 flex-1 rounded-(--ui-control-radius) type-caption font-bold">
               صعودی
             </ToggleGroupItem>
           </ToggleGroup>

@@ -203,10 +203,10 @@ export function AppearanceScreen() {
             spacing={1}
             className="w-full bg-muted p-1"
           >
-            <ToggleGroupItem value="show" className="h-11 flex-1 text-[length:var(--text-caption)] font-bold">
+            <ToggleGroupItem value="show" className="h-9 flex-1 text-[length:var(--text-caption)] font-bold">
               نمایش
             </ToggleGroupItem>
-            <ToggleGroupItem value="hide" className="h-11 flex-1 text-[length:var(--text-caption)] font-bold">
+            <ToggleGroupItem value="hide" className="h-9 flex-1 text-[length:var(--text-caption)] font-bold">
               پنهان
             </ToggleGroupItem>
           </ToggleGroup>

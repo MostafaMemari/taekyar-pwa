@@ -157,7 +157,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-11 rounded-(--ui-control-radius) px-2.5 type-caption font-bold"
+                  className="h-8 rounded-(--ui-control-radius) px-2.5 type-caption font-bold tap-target"
                   onClick={() => setAddOpen(true)}
                   disabled={!sessionOperable}
                 >

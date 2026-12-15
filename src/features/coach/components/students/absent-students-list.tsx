@@ -76,7 +76,7 @@ export function AbsentStudentsList() {
             <ToggleGroupItem
               key={threshold}
               value={String(threshold)}
-              className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+              className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
             >
               {toPersianDigits(String(threshold))}+
             </ToggleGroupItem>
@@ -115,7 +115,7 @@ export function AbsentStudentsList() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="h-11 rounded-(--ui-control-radius)"
+                    className="h-9 rounded-(--ui-control-radius) tap-target"
                     onClick={() => void setFilters({ club: "", fee: null })}
                   >
                     پاک کردن فیلترها

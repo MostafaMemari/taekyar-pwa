@@ -67,7 +67,7 @@ export function AttendanceRosterCard({
           type="button"
           variant="ghost"
           onClick={onNoteOpen}
-          className="mt-2 flex h-auto min-h-11 w-full items-center justify-start gap-1.5 whitespace-normal rounded-(--ui-control-radius) bg-info-soft/50 px-2.5 py-2 text-start type-caption font-bold text-info hover:bg-info-soft hover:text-info"
+          className="mt-2 flex h-auto w-full items-start justify-start gap-1.5 whitespace-normal rounded-(--ui-control-radius) bg-info-soft/50 px-2.5 py-1.5 text-start type-caption font-bold text-info hover:bg-info-soft hover:text-info"
         >
           <NotebookPen className="mt-px size-3.5 shrink-0" aria-hidden="true" />
           <span className="line-clamp-2 min-w-0 flex-1 break-words">{note}</span>

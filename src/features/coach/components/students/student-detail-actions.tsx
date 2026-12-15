@@ -83,7 +83,7 @@ export function StudentDetailActions({
             <Button
               variant="destructive"
               size="sm"
-              className="mt-3 h-11 rounded-(--ui-control-radius) type-caption font-bold"
+              className="mt-3 rounded-(--ui-control-radius) type-caption font-bold tap-target"
               onClick={openDelete}
             >
               حذف پروفایل

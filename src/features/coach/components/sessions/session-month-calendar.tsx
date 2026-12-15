@@ -65,7 +65,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
           type="button"
           variant="ghost"
           size="icon"
-          className="size-11 rounded-(--ui-control-radius)"
+          className="size-9 rounded-(--ui-control-radius) tap-target"
           aria-label="ماه قبل"
           onClick={() => shiftMonth(-1)}
         >
@@ -78,7 +78,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
           type="button"
           variant="ghost"
           size="icon"
-          className="size-11 rounded-(--ui-control-radius)"
+          className="size-9 rounded-(--ui-control-radius) tap-target"
           aria-label="ماه بعد"
           disabled={nextDisabled}
           onClick={() => shiftMonth(1)}
@@ -87,7 +87,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
         </Button>
       </div>
 
-      <div className="-mx-1.5 grid grid-cols-7 gap-0">
+      <div className="grid grid-cols-7 gap-x-0.5 gap-y-2">
         {WEEK_DAY_ORDER.map((day) => (
           <span key={day} className="grid h-7 place-items-center type-micro whitespace-nowrap text-ink-subtle">
             {WEEK_DAY_META[day].label}
@@ -110,7 +110,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
               <span
                 key={day}
                 className={cn(
-                  "mx-auto grid size-11 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums",
+                  "mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums",
                   iso !== null && weekDays.includes(weekDayOfDate(iso)) ? "text-ink-muted" : "text-ink-subtle/40",
                 )}
               >
@@ -127,7 +127,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
               aria-pressed={selected}
               onClick={() => onChange(iso)}
               className={cn(
-                "relative mx-auto grid size-11 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums transition-colors",
+                "relative mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums transition-colors tap-target",
                 selected
                   ? "[background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
                   : today

@@ -237,7 +237,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <Button
           type="button"
           variant="outline"
-          className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+          className="mt-3 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
           render={<Link href={`/coach/students/${studentId}`} />}
           nativeButton={false}
         >

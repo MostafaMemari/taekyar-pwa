@@ -78,7 +78,7 @@ function NotificationCard({ notification, onMarkRead }: { notification: Notifica
           type="button"
           variant="ghost"
           size="icon"
-          className="size-11 shrink-0 rounded-[var(--ui-badge-radius)] text-ink-subtle hover:bg-brand-50 hover:text-accent-ink"
+          className="size-8 shrink-0 rounded-[var(--ui-badge-radius)] text-ink-subtle hover:bg-brand-50 hover:text-accent-ink tap-target"
           aria-label={`علامت گذاری ${notification.title} به عنوان خوانده شده`}
           onClick={() => onMarkRead(notification.id)}
         >
@@ -134,7 +134,7 @@ export function NotificationsScreen() {
           }
         />
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-x-2 gap-y-3">
           {FILTERS.map((option) => (
             <Button
               bare
@@ -143,7 +143,7 @@ export function NotificationsScreen() {
               aria-pressed={filter === option.value}
               onClick={() => setFilter(option.value)}
               className={cn(
-                "flex min-h-11 items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 py-1.5 type-caption font-bold transition-colors",
+                "flex h-8 items-center gap-1.5 rounded-(--ui-badge-radius) border px-3 type-caption font-bold transition-colors tap-target",
                 filter === option.value
                   ? "border-transparent [background-image:var(--ui-brand-bg)] text-(--ui-brand-ink)"
                   : "border-[var(--line-2)] bg-card text-ink-muted hover:text-ink",

@@ -141,11 +141,15 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
             if (selected) setFilter(selected);
           }}
           variant="filter"
-          spacing={2}
+          spacing={3}
           className="w-full flex-wrap"
         >
           {FILTERS.map((option) => (
-            <ToggleGroupItem key={option.value} value={option.value} className="h-11 rounded-(--ui-badge-radius) px-3.5 type-caption">
+            <ToggleGroupItem
+              key={option.value}
+              value={option.value}
+              className="h-8 rounded-(--ui-badge-radius) px-3.5 type-caption tap-target"
+            >
               {option.label}
             </ToggleGroupItem>
           ))}

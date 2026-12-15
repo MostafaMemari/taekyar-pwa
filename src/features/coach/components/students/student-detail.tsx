@@ -131,7 +131,7 @@ export function StudentDetail({ studentId }: { studentId: string }) {
           className="w-full bg-muted p-1"
         >
           {STUDENT_DETAIL_TABS.map((value) => (
-            <ToggleGroupItem key={value} value={value} className="h-11 flex-1 px-1 type-caption font-bold">
+            <ToggleGroupItem key={value} value={value} className="h-9 flex-1 px-1 type-caption font-bold">
               {TAB_LABELS[value]}
             </ToggleGroupItem>
           ))}

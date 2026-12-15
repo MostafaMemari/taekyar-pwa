@@ -18,7 +18,7 @@ export default function InvitationsPage() {
             <Button
               variant="brand"
               size="sm"
-              className="h-11 rounded-(--ui-control-radius) px-3 type-caption font-bold"
+              className="h-8 rounded-(--ui-control-radius) px-3 type-caption font-bold tap-target"
               render={<Link href="/coach/students/invite" />}
               nativeButton={false}
             >

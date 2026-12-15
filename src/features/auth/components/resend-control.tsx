@@ -91,7 +91,7 @@ export function ResendControl({ mobile, fromSignup, onError }: ResendControlProp
           type="button"
           variant="link"
           size="sm"
-          className="h-11 px-2 type-caption font-bold text-accent-ink"
+          className="h-auto p-0 type-caption font-bold text-accent-ink tap-target"
           loading={resending}
           onClick={resend}
         >

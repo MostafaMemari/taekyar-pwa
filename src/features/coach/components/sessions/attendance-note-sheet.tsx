@@ -61,14 +61,14 @@ export function AttendanceNoteSheet({
 
         <div>
           <span className="type-caption font-bold text-ink-body">دلیل پیشنهادی</span>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-2 flex flex-wrap gap-x-1.5 gap-y-3">
             {REASONS.map((reason) => (
               <Button
                 key={reason}
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-11 rounded-full px-3 type-caption font-bold"
+                className="h-8 rounded-full px-3 type-caption font-bold tap-target"
                 onClick={() => appendReason(reason)}
               >
                 {reason}

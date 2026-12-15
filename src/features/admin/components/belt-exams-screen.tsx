@@ -105,10 +105,10 @@ export function BeltExamsScreen() {
           spacing={1}
           className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
         >
-          <ToggleGroupItem value="upcoming" className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
+          <ToggleGroupItem value="upcoming" className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
             برگزار نشده
           </ToggleGroupItem>
-          <ToggleGroupItem value="held" className="h-11 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
+          <ToggleGroupItem value="held" className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold">
             برگزار شده
           </ToggleGroupItem>
         </ToggleGroup>

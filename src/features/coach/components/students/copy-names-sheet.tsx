@@ -67,14 +67,14 @@ export function CopyNamesSheet({
 
   return (
     <SheetFrame open={open} onOpenChange={onOpenChange} title={title} description="تعداد را انتخاب کن و فهرست را کپی کن">
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-x-1.5 gap-y-2">
         {COUNT_OPTIONS.map((option) => (
           <Button
             key={String(option)}
             type="button"
             variant={limit === option ? "brand" : "outline"}
             size="sm"
-            className="h-11 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
+            className="h-9 rounded-(--ui-control-radius) px-3.5 type-caption font-bold tap-target"
             onClick={() => setLimit(option)}
           >
             {option === null ? "همه" : toPersianDigits(String(option))}
@@ -84,7 +84,7 @@ export function CopyNamesSheet({
           type="button"
           variant={withCharge ? "brand" : "outline"}
           size="sm"
-          className="h-11 gap-1.5 rounded-(--ui-control-radius) px-3.5 type-caption font-bold"
+          className="h-9 gap-1.5 rounded-(--ui-control-radius) px-3.5 type-caption font-bold tap-target"
           onClick={() => setWithCharge((current) => !current)}
           aria-pressed={withCharge}
         >

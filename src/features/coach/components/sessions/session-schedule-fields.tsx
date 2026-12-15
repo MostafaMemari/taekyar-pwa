@@ -62,7 +62,7 @@ export function SessionScheduleFields({ control, weekDaysError, onPickTime, star
               className="flex w-full flex-wrap"
             >
               {SESSION_DAY_OPTIONS.map((day) => (
-                <ToggleGroupItem key={day.value} value={day.value} className="h-11 rounded-full px-3.5 type-caption">
+                <ToggleGroupItem key={day.value} value={day.value} className="h-9 rounded-full px-3.5 type-caption">
                   {day.label}
                 </ToggleGroupItem>
               ))}

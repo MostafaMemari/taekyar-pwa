@@ -321,7 +321,7 @@ export function BeltExamSaveSheet({
                     aria-label="جنسیت آزمون"
                   >
                     {GENDERS.map((gender) => (
-                      <ToggleGroupItem key={gender} value={gender} className="h-11 gap-1.5 rounded-[var(--ui-control-radius)] type-caption">
+                      <ToggleGroupItem key={gender} value={gender} className="h-10 gap-1.5 rounded-[var(--ui-control-radius)] type-caption">
                         <Users className="size-3.5" aria-hidden="true" />
                         {GENDER_META[gender].clubLabel}
                       </ToggleGroupItem>

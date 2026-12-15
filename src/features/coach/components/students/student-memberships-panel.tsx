@@ -117,7 +117,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="outline"
-              className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+              className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
               onClick={onEnroll}
             >
               ثبت نام در کلاس
@@ -125,7 +125,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="ghost"
-              className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold text-danger hover:bg-danger-soft/60"
+              className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold text-danger hover:bg-danger-soft/60 tap-target"
               onClick={onRemoveClub}
             >
               حذف از باشگاه
@@ -133,7 +133,7 @@ function MembershipCard({
             <Button
               type="button"
               variant="outline"
-              className="col-span-2 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+              className="col-span-2 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
               onClick={onBillingEdit}
             >
               اصلاح ماه شروع محاسبه شهریه
@@ -143,7 +143,7 @@ function MembershipCard({
           <Button
             type="button"
             variant="outline"
-            className="col-span-2 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+            className="col-span-2 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
             disabled={statusMutating}
             onClick={onReactivate}
           >
@@ -167,13 +167,13 @@ function MembershipCardSkeleton() {
         <Skeleton className="h-5 w-12 shrink-0 rounded-full" />
       </div>
       <div className="mt-3 flex flex-col gap-2 border-t border-[var(--line-2)] pt-3">
-        <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
-        <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
+        <Skeleton className="h-10 w-full rounded-[var(--ui-control-radius)]" />
+        <Skeleton className="h-10 w-full rounded-[var(--ui-control-radius)]" />
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <Skeleton className="h-11 rounded-(--ui-control-radius)" />
-        <Skeleton className="h-11 rounded-(--ui-control-radius)" />
-        <Skeleton className="col-span-2 h-11 rounded-(--ui-control-radius)" />
+        <Skeleton className="h-10 rounded-(--ui-control-radius)" />
+        <Skeleton className="h-10 rounded-(--ui-control-radius)" />
+        <Skeleton className="col-span-2 h-10 rounded-(--ui-control-radius)" />
       </div>
     </Card>
   );
@@ -365,7 +365,7 @@ export function StudentMembershipsPanel({
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+        className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
         onClick={() => setAddOpen(true)}
       >
         افزودن به باشگاه
@@ -416,7 +416,7 @@ export function StudentMembershipsPanel({
               <Button
                 type="button"
                 variant="brand"
-                className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+                className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
                 loading={joinClub.isMutating}
                 onClick={() => void joinClubNow(addClubTarget.id)}
               >
@@ -434,7 +434,7 @@ export function StudentMembershipsPanel({
                   bare
                   key={club.id}
                   type="button"
-                  className="flex min-h-11 w-full items-center gap-2.5 rounded-[var(--ui-control-radius)] border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
+                  className="flex w-full items-center gap-2.5 rounded-[var(--ui-control-radius)] border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
                   onClick={() => {
                     setAddClubTarget(club);
                     setBillingChoice(null);

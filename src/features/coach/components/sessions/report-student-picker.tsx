@@ -21,7 +21,7 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
       <Button
         bare
         type="button"
-        className="inline-flex min-h-11 cursor-pointer items-center gap-0.5 px-1 type-caption font-bold text-accent-ink"
+        className="inline-flex cursor-pointer items-center gap-0.5 type-caption font-bold text-accent-ink tap-target"
         onClick={() => setOpen(true)}
       >
         گزارش تک هنرجو

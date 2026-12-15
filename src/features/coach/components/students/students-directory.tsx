@@ -213,7 +213,7 @@ export function StudentsDirectory() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="mt-3 h-11 w-full rounded-(--ui-control-radius)"
+                  className="mt-3 h-9 w-full rounded-(--ui-control-radius) tap-target"
                   onClick={() => void mutate()}
                 >
                   بارگذاری بیشتر

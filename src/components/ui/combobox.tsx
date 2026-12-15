@@ -28,7 +28,7 @@ function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Tr
 function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
-      render={<InputGroupButton variant="ghost" size="icon-sm" className="size-11" />}
+      render={<InputGroupButton variant="ghost" size="icon-xs" className="relative after:absolute after:-inset-2.5" />}
       className={cn(className)}
       {...props}
     >
@@ -54,11 +54,11 @@ function ComboboxInput({
       <InputGroupAddon align="inline-end">
         {showTrigger && (
           <InputGroupButton
-            size="icon-sm"
+            size="icon-xs"
             variant="ghost"
             render={<ComboboxTrigger />}
             data-slot="input-group-button"
-            className="size-11 group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+            className="relative after:absolute after:-inset-2.5 group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}
           />
         )}

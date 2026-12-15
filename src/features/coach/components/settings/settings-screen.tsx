@@ -64,7 +64,7 @@ export function SettingsScreen() {
             action={
               <Button
                 variant="link"
-                className="h-11 rounded-(--ui-control-radius) px-1 type-caption font-bold text-accent-ink"
+                className="h-8 rounded-(--ui-control-radius) px-1 type-caption font-bold text-accent-ink tap-target"
                 render={<Link href="/coach/settings/appearance" />}
                 nativeButton={false}
               >
@@ -86,15 +86,15 @@ export function SettingsScreen() {
               spacing={1}
               className="flex w-full bg-muted p-1"
             >
-              <ToggleGroupItem value="light" className="h-11 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
+              <ToggleGroupItem value="light" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
                 <Sun aria-hidden="true" />
                 روشن
               </ToggleGroupItem>
-              <ToggleGroupItem value="dark" className="h-11 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
+              <ToggleGroupItem value="dark" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
                 <Moon aria-hidden="true" />
                 تاریک
               </ToggleGroupItem>
-              <ToggleGroupItem value="system" className="h-11 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
+              <ToggleGroupItem value="system" className="h-9 flex-1 gap-1.5 text-[length:var(--text-caption)] font-bold">
                 <Monitor aria-hidden="true" />
                 سیستم
               </ToggleGroupItem>
@@ -112,7 +112,7 @@ export function SettingsScreen() {
                     aria-pressed={accent === option.id}
                     title={option.label}
                     onClick={() => setAccent(option.id)}
-                    className="grid size-11 shrink-0 place-items-center rounded-full transition-opacity hover:opacity-80"
+                    className="grid size-9 shrink-0 place-items-center rounded-full transition-opacity hover:opacity-80 tap-target"
                   >
                     <span
                       className={cn("size-7 rounded-full", accent === option.id && "ring-2 ring-brand-600 ring-offset-2 ring-offset-card")}

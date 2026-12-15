@@ -124,7 +124,7 @@ export function ClubsDirectory() {
               title="باشگاهی یافت نشد"
               description="وضعیت دیگری را انتخاب کنید یا عبارت جستجو را تغییر دهید"
               action={
-                <Button type="button" variant="outline" size="sm" className="h-11 rounded-(--ui-control-radius)" onClick={reset}>
+                <Button type="button" variant="outline" size="sm" className="h-9 rounded-(--ui-control-radius) tap-target" onClick={reset}>
                   پاک کردن فیلترها
                 </Button>
               }

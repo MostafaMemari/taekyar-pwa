@@ -37,14 +37,14 @@ export function StatusFilterChips({
         if (selected) onChange(selected);
       }}
       variant="filter"
-      spacing={1.5}
+      spacing={3}
       className="w-fit flex-wrap"
     >
       {options.map((option) => (
         <ToggleGroupItem
           key={option.value}
           value={option.value}
-          className="h-11 gap-1 rounded-(--ui-badge-radius) px-3 text-[length:var(--text-micro)]"
+          className="h-8 gap-1 rounded-(--ui-badge-radius) px-3 text-[length:var(--text-micro)]"
         >
           {option.label}
           {option.count === undefined ? null : (

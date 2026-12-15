@@ -103,7 +103,7 @@ export function SessionReport({
             <Button
               variant="brand"
               size="lg"
-              className="mt-2.5 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+              className="mt-2.5 h-9 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
               render={<Link href={`/coach/sessions/${session.id}/attendance?date=${date}`} />}
               nativeButton={false}
             >

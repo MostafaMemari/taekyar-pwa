@@ -17,7 +17,7 @@ function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }
       type="button"
       variant="outline"
       size="xs"
-      className="h-11 shrink-0 gap-1 rounded-full px-3 type-caption font-bold"
+      className="h-8 shrink-0 gap-1 rounded-full px-2.5 type-caption font-bold tap-target"
       aria-label={`حذف فیلتر ${label}`}
       onClick={onRemove}
     >
@@ -59,7 +59,7 @@ export function StudentsActiveFilters({
   if (belts.length + ages.length + insurances.length + clubs.length + (fee ? 1 : 0) + (exam ? 1 : 0) === 0) return null;
 
   return (
-    <div className="no-scrollbar mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+    <div className="no-scrollbar mt-1 flex items-center gap-1.5 overflow-x-auto py-2">
       {clubs.map((club) => (
         <FilterChip key={club.id} label={`باشگاه ${club.label}`} onRemove={() => onRemoveClub(club.id)} />
       ))}
@@ -84,7 +84,7 @@ export function StudentsActiveFilters({
         type="button"
         variant="ghost"
         size="xs"
-        className="h-11 shrink-0 gap-1 px-3 type-caption font-bold text-destructive"
+        className="h-8 shrink-0 gap-1 px-2.5 type-caption font-bold text-destructive tap-target"
         onClick={onClear}
       >
         <X data-icon="inline-start" aria-hidden="true" />

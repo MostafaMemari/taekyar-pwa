@@ -117,7 +117,7 @@ function SessionCard({ session, current, onRevoke }: { session: AccountSession; 
         <Button
           variant="outline"
           size="sm"
-          className="h-11 shrink-0 rounded-(--ui-control-radius) border-danger/30 type-caption font-bold text-danger hover:bg-danger-soft hover:text-danger"
+          className="h-8 shrink-0 rounded-(--ui-control-radius) border-danger/30 type-caption font-bold text-danger hover:bg-danger-soft hover:text-danger tap-target"
           onClick={onRevoke}
         >
           خروج از نشست

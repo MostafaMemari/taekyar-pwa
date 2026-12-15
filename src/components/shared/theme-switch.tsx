@@ -37,7 +37,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
             aria-label={option.label}
             title={option.label}
             onClick={() => setAccent(option.id)}
-            className="grid size-11 shrink-0 place-items-center rounded-full transition-opacity hover:opacity-80"
+            className="grid size-8 shrink-0 place-items-center rounded-full transition-opacity hover:opacity-80 tap-target"
           >
             <span
               className="grid size-[18px] place-items-center rounded-full"

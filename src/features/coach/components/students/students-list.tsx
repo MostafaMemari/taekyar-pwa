@@ -38,7 +38,7 @@ export function StudentsList({
         }
         action={
           hasFilters ? (
-            <Button type="button" variant="outline" size="sm" className="h-11 rounded-(--ui-control-radius)" onClick={onClear}>
+            <Button type="button" variant="outline" size="sm" className="h-9 rounded-(--ui-control-radius) tap-target" onClick={onClear}>
               پاک کردن فیلترها
             </Button>
           ) : undefined
