@@ -42,7 +42,7 @@ export function LoginForm() {
     }
   });
 
-  const message = errors.mobile?.message ?? error;
+  const message = error;
 
   return (
     <AuthScreen
@@ -66,7 +66,7 @@ export function LoginForm() {
       <AuthPageLead>شماره موبایل خود را وارد کنید تا کد تایید برای شما ارسال شود</AuthPageLead>
 
       <form className="mt-7 flex flex-1 flex-col" onSubmit={submit} noValidate>
-        <AuthField label="شماره موبایل" htmlFor="mobile" hint={`مثال: ${toPersianDigits("09121234567")}`}>
+        <AuthField label="شماره موبایل" htmlFor="mobile" hint={`مثال: ${toPersianDigits("09121234567")}`} error={errors.mobile?.message}>
           <Controller
             control={control}
             name="mobile"
@@ -80,6 +80,7 @@ export function LoginForm() {
                 autoFocus
                 maxLength={11}
                 dir="ltr"
+                aria-required="true"
                 icon={Smartphone}
                 className="text-center text-base font-bold tracking-widest"
                 placeholder={toPersianDigits("09121234567")}

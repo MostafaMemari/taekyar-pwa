@@ -75,7 +75,7 @@ export function SignupMobileForm() {
     }
   });
 
-  const message = errors.mobile?.message ?? error;
+  const message = error;
 
   return (
     <AuthScreen
@@ -95,7 +95,13 @@ export function SignupMobileForm() {
       <AuthPageLead>کد تایید به این شماره ارسال می شود؛ در گام بعد آن را وارد می کنید</AuthPageLead>
 
       <form className="mt-7 flex flex-1 flex-col" onSubmit={submit} noValidate>
-        <AuthField label="شماره موبایل" htmlFor="mobile" required hint={`مثال: ${toPersianDigits("09121234567")}`}>
+        <AuthField
+          label="شماره موبایل"
+          htmlFor="mobile"
+          required
+          hint={`مثال: ${toPersianDigits("09121234567")}`}
+          error={errors.mobile?.message}
+        >
           <Controller
             control={control}
             name="mobile"

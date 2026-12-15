@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -59,6 +59,9 @@ export function BeltPicker({
   const visibleOptions = activeGroup?.options ?? options;
   const gridColumns = activeGroup?.columns ?? columns;
 
+  const errorId = useId();
+  const hintId = useId();
+
   return (
     <Field>
       <FieldLabel className="text-ink-body">
@@ -92,6 +95,8 @@ export function BeltPicker({
       ) : null}
       <ToggleGroup
         aria-label={label}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={[error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ") || undefined}
         value={value ? [value] : []}
         onValueChange={(next) => onChange(next[0] ?? null)}
         variant="outline"
@@ -123,8 +128,16 @@ export function BeltPicker({
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      {error ? <FieldError className="text-start type-caption font-bold">{error}</FieldError> : null}
-      {hint ? <FieldDescription className="text-start type-caption text-ink-muted">{hint}</FieldDescription> : null}
+      {error ? (
+        <FieldError id={errorId} className="text-start type-caption font-bold">
+          {error}
+        </FieldError>
+      ) : null}
+      {hint ? (
+        <FieldDescription id={hintId} className="text-start type-caption text-ink-muted">
+          {hint}
+        </FieldDescription>
+      ) : null}
     </Field>
   );
 }

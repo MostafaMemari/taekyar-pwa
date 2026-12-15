@@ -3,6 +3,7 @@
 import { jalaaliMonthLength } from "jalaali-js";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { useAuthFieldContext } from "@/components/shared/auth-field";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { WheelColumn } from "@/components/shared/wheel-column";
 import { Button } from "@/components/ui/button";
@@ -164,6 +165,14 @@ export function DatePicker({
   onOpenRequest,
 }: DatePickerProps) {
   const [open, setOpen] = useState(false);
+  const field = useAuthFieldContext();
+  const aria = field
+    ? {
+        "aria-invalid": field.invalid || undefined,
+        "aria-describedby": field.describedBy,
+        "aria-required": field.required || undefined,
+      }
+    : {};
 
   const floor = parseJalali(from ?? "");
   const limit = parseJalali(to ?? "");
@@ -278,6 +287,7 @@ export function DatePicker({
         id={id}
         type="button"
         variant="field"
+        {...aria}
         aria-haspopup={onOpenRequest ? undefined : "dialog"}
         aria-expanded={onOpenRequest ? undefined : open}
         className={cn("relative h-12 w-full rounded-(--ui-control-radius) px-11 text-sm", display ? "text-ink" : "text-muted-foreground")}

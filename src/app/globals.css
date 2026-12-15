@@ -851,6 +851,16 @@ html[data-font="iranyekan"] {
   --ui-control-backdrop: none;
 }
 
+.band-capsule.band-search:has([data-slot="input-group-control"]:focus-visible) {
+  border-color: color-mix(in srgb, #ffffff 80%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #ffffff 55%, transparent);
+}
+
+.band-search:not(.band-capsule):has([data-slot="input-group-control"]:focus-visible) {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
+}
+
 .band-capsule {
   background: var(--band-control-bg);
   border-width: var(--band-control-border-width);

@@ -111,7 +111,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
                 key={day}
                 className={cn(
                   "mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums",
-                  iso !== null && weekDays.includes(weekDayOfDate(iso)) ? "text-ink-muted" : "text-ink-subtle/40",
+                  iso !== null && weekDays.includes(weekDayOfDate(iso)) ? "text-ink-muted" : "text-ink-subtle",
                 )}
               >
                 {toPersianDigits(String(day))}

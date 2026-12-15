@@ -79,6 +79,7 @@ export function SessionSaveSheet({
   return (
     <SheetFrame
       open={open}
+      onSubmit={submit}
       onOpenChange={onOpenChange}
       onBack={view ? () => setPicker(null) : undefined}
       title={view ? (view === "startTime" ? "انتخاب ساعت شروع" : "انتخاب ساعت پایان") : sessionId ? "ویرایش کلاس" : "ثبت کلاس جدید"}
@@ -117,11 +118,10 @@ export function SessionSaveSheet({
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button
-              type="button"
+              type="submit"
               variant="brand"
               className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
-              onClick={() => void submit()}
             >
               {isSubmitting
                 ? sessionId !== undefined

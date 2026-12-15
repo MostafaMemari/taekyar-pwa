@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useAuthFieldContext } from "./auth-field";
 
 export type AuthSelectOption = { value: string; label: string; description?: string; disabled?: boolean };
 
@@ -29,10 +30,18 @@ export function AuthSelect({
   placeholderAsOption = true,
 }: AuthSelectProps) {
   const items: AuthSelectItem[] = [...(placeholderAsOption ? [{ label: placeholder, value: null }] : []), ...options];
+  const field = useAuthFieldContext();
+  const aria = field
+    ? {
+        "aria-invalid": field.invalid || undefined,
+        "aria-describedby": field.describedBy,
+        "aria-required": field.required || undefined,
+      }
+    : {};
 
   return (
     <Select items={items} value={value} onValueChange={onValueChange} disabled={disabled}>
-      <SelectTrigger id={id} className="relative h-12 w-full rounded-(--ui-control-radius) type-body ps-11 pe-3.5">
+      <SelectTrigger id={id} {...aria} className="relative h-12 w-full rounded-(--ui-control-radius) type-body ps-11 pe-3.5">
         {Icon ? (
           <Icon
             className="pointer-events-none absolute start-4 text-ink-subtle transition-colors group-focus-visible/select:text-ring"

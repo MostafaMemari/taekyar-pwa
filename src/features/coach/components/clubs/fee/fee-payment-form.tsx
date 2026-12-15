@@ -134,7 +134,7 @@ export function FeePaymentForm({
   };
 
   const submit = async () => {
-    if (!studentId || activeClubId === "") return;
+    if (!studentId || activeClubId === "" || record.isMutating) return;
     try {
       await record.trigger({
         clubId: activeClubId,
@@ -153,7 +153,14 @@ export function FeePaymentForm({
   };
 
   return (
-    <div className="mt-3 flex flex-col gap-3">
+    <form
+      noValidate
+      className="mt-3 flex flex-col gap-3"
+      onSubmit={(event) => {
+        event.preventDefault();
+        void submit();
+      }}
+    >
       {clubMissing ? (
         <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
           این هنرجو عضو هیچ باشگاه فعالی نیست · برای ثبت شهریه، ابتدا او را در یک باشگاه عضو کنید
@@ -315,16 +322,15 @@ export function FeePaymentForm({
 
       <SheetActions onSecondary={onDone} secondaryDisabled={record.isMutating}>
         <Button
-          type="button"
+          type="submit"
           variant="brand"
           className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           disabled={!canSubmit}
           loading={record.isMutating}
-          onClick={() => void submit()}
         >
           {record.isMutating ? "در حال ثبت..." : monthSettled ? "این ماه تسویه شده است" : "ثبت پرداخت"}
         </Button>
       </SheetActions>
-    </div>
+    </form>
   );
 }

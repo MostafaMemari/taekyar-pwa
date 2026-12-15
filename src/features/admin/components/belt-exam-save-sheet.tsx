@@ -167,6 +167,7 @@ export function BeltExamSaveSheet({
   return (
     <SheetFrame
       open={open}
+      onSubmit={submit}
       onOpenChange={onOpenChange}
       onBack={view ? () => setPicker(null) : confirmDelete ? () => setConfirmDelete(false) : undefined}
       title={view ? `انتخاب ${dateTitles[view]}` : confirmDelete ? "حذف آزمون" : exam ? "ویرایش آزمون" : "ثبت آزمون کمربند"}
@@ -417,11 +418,10 @@ export function BeltExamSaveSheet({
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button
-              type="button"
+              type="submit"
               variant="brand"
               className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
-              onClick={() => void submit()}
             >
               {isSubmitting ? "در حال ذخیره..." : exam ? "ذخیره تغییرات" : "ثبت آزمون"}
             </Button>

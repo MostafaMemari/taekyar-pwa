@@ -1,5 +1,7 @@
+"use client";
+
 import { ChevronRight, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { type FormEvent, type ReactNode, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
@@ -10,6 +12,7 @@ export function SheetFrame({
   title,
   subtitle,
   description,
+  onSubmit,
   children,
 }: {
   open: boolean;
@@ -18,8 +21,23 @@ export function SheetFrame({
   title: string;
   subtitle?: string;
   description: string;
+  onSubmit?: () => Promise<unknown>;
   children: ReactNode;
 }) {
+  const pending = useRef(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!onSubmit || pending.current) return;
+
+    pending.current = true;
+    try {
+      await onSubmit();
+    } finally {
+      pending.current = false;
+    }
+  };
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
@@ -45,7 +63,13 @@ export function SheetFrame({
         </SheetHeader>
         <SheetDescription className="sr-only">{description}</SheetDescription>
 
-        {children}
+        {onSubmit ? (
+          <form noValidate className="contents" onSubmit={handleSubmit}>
+            {children}
+          </form>
+        ) : (
+          children
+        )}
       </SheetContent>
     </Sheet>
   );

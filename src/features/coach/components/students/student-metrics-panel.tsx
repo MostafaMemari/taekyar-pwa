@@ -242,6 +242,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
       <SheetFrame
         open={open}
         onOpenChange={setOpen}
+        onSubmit={submit}
         title="ثبت اندازه گیری"
         description="قد و وزن جدید به سابقه اندازه گیری ها اضافه می شود"
       >
@@ -283,10 +284,10 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
 
         <SheetActions onSecondary={() => setOpen(false)}>
           <Button
+            type="submit"
             variant="brand"
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             loading={add.isMutating}
-            onClick={() => void submit()}
           >
             {add.isMutating ? "در حال ثبت..." : "ثبت اندازه گیری"}
           </Button>

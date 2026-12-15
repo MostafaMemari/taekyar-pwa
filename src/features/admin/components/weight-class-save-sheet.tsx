@@ -160,6 +160,7 @@ export function WeightClassSaveSheet({
   return (
     <SheetFrame
       open={open}
+      onSubmit={submit}
       onOpenChange={onOpenChange}
       onBack={confirmDelete ? () => setConfirmDelete(false) : undefined}
       title={confirmDelete ? "حذف رده وزنی" : weightClass ? "ویرایش رده وزنی" : "ثبت رده وزنی"}
@@ -376,11 +377,10 @@ export function WeightClassSaveSheet({
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button
-              type="button"
+              type="submit"
               variant="brand"
               className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
-              onClick={() => void submit()}
             >
               {isSubmitting ? "در حال ذخیره..." : weightClass ? "ذخیره تغییرات" : "ثبت رده وزنی"}
             </Button>

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
@@ -123,7 +123,10 @@ function ClubSaveSheetForm({
 
   const feeInvalid = fee !== "" && Number(fee) <= 0;
 
+  const pending = useRef(false);
+
   const submit = handleSubmit(async (values) => {
+    if (feeInvalid) return;
     const input: ClubInput = { name: values.name, address: values.address || null };
 
     try {
@@ -151,7 +154,20 @@ function ClubSaveSheetForm({
   });
 
   return (
-    <>
+    <form
+      noValidate
+      className="contents"
+      onSubmit={async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (pending.current) return;
+        pending.current = true;
+        try {
+          await submit();
+        } finally {
+          pending.current = false;
+        }
+      }}
+    >
       <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-4 overflow-y-auto px-1.5 pb-1.5">
         {clubId !== undefined && isLoading && !club ? (
           <ClubFormFieldsSkeleton />
@@ -186,12 +202,11 @@ function ClubSaveSheetForm({
 
       <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
         <Button
-          type="button"
+          type="submit"
           variant="brand"
           className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
           disabled={feeInvalid}
           loading={isSubmitting}
-          onClick={() => void submit()}
         >
           {isSubmitting
             ? clubId !== undefined
@@ -202,6 +217,6 @@ function ClubSaveSheetForm({
               : "ایجاد باشگاه"}
         </Button>
       </SheetActions>
-    </>
+    </form>
   );
 }

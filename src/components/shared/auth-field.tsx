@@ -1,5 +1,17 @@
-import type { ReactNode } from "react";
+import { createContext, type ReactNode, useContext, useId } from "react";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+
+type AuthFieldContextValue = {
+  invalid: boolean;
+  required: boolean;
+  describedBy?: string;
+};
+
+const AuthFieldContext = createContext<AuthFieldContextValue | null>(null);
+
+export function useAuthFieldContext() {
+  return useContext(AuthFieldContext);
+}
 
 type AuthFieldProps = {
   label: string;
@@ -13,6 +25,11 @@ type AuthFieldProps = {
 };
 
 export function AuthField({ label, htmlFor, required, optional, hint, error, children, className }: AuthFieldProps) {
+  const autoId = useId();
+  const errorId = `${htmlFor ?? autoId}-error`;
+  const hintId = `${htmlFor ?? autoId}-hint`;
+  const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ");
+
   return (
     <Field className={className}>
       <FieldLabel htmlFor={htmlFor} className="text-ink-body">
@@ -22,9 +39,19 @@ export function AuthField({ label, htmlFor, required, optional, hint, error, chi
           {optional ? <span className="type-caption font-bold text-ink-subtle"> (اختیاری)</span> : null}
         </span>
       </FieldLabel>
-      {children}
-      {error ? <FieldError className="text-start type-caption font-bold">{error}</FieldError> : null}
-      {hint ? <FieldDescription className="text-start type-caption text-ink-muted">{hint}</FieldDescription> : null}
+      <AuthFieldContext.Provider value={{ invalid: Boolean(error), required: Boolean(required), describedBy: describedBy || undefined }}>
+        {children}
+      </AuthFieldContext.Provider>
+      {error ? (
+        <FieldError id={errorId} className="text-start type-caption font-bold">
+          {error}
+        </FieldError>
+      ) : null}
+      {hint ? (
+        <FieldDescription id={hintId} className="text-start type-caption text-ink-muted">
+          {hint}
+        </FieldDescription>
+      ) : null}
     </Field>
   );
 }

@@ -44,6 +44,8 @@ export function ClubInfoFields({ control, nameError, addressError }: FieldsProps
               name={field.name}
               rows={3}
               maxLength={200}
+              aria-invalid={addressError ? true : undefined}
+              aria-describedby={addressError ? "address-error" : undefined}
               placeholder="آدرس کامل سالن ورزشی..."
               value={field.value}
               onChange={(event) => field.onChange(event.target.value)}

@@ -109,6 +109,7 @@ export function BeltSaveSheet({
   return (
     <SheetFrame
       open={open}
+      onSubmit={submit}
       onOpenChange={onOpenChange}
       onBack={confirmDelete ? () => setConfirmDelete(false) : undefined}
       title={confirmDelete ? "حذف کمربند" : belt ? "ویرایش کمربند" : "ثبت کمربند"}
@@ -198,11 +199,10 @@ export function BeltSaveSheet({
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button
-              type="button"
+              type="submit"
               variant="brand"
               className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
               loading={isSubmitting}
-              onClick={() => void submit()}
             >
               {isSubmitting ? "در حال ذخیره..." : belt ? "ذخیره تغییرات" : "ثبت کمربند"}
             </Button>

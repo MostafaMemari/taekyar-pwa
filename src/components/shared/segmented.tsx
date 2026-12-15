@@ -1,6 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
+import { useId } from "react";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,8 @@ export function Segmented({
   disabled = false,
   className,
 }: SegmentedProps) {
+  const errorId = useId();
+
   return (
     <Field>
       <FieldLabel className="text-ink-body">
@@ -40,6 +43,8 @@ export function Segmented({
       </FieldLabel>
       <ToggleGroup
         aria-label={label}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
         value={value ? [value] : []}
         onValueChange={(next) => {
           const selected = next[0];
@@ -64,7 +69,11 @@ export function Segmented({
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      {error ? <FieldError className="text-start type-caption font-bold">{error}</FieldError> : null}
+      {error ? (
+        <FieldError id={errorId} className="text-start type-caption font-bold">
+          {error}
+        </FieldError>
+      ) : null}
       {hint ? <FieldDescription className="text-start type-caption text-ink-muted">{hint}</FieldDescription> : null}
     </Field>
   );
