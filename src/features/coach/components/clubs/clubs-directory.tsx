@@ -68,9 +68,9 @@ export function ClubsDirectory() {
           title="باشگاه ها"
           icon={Landmark}
           chip={
-            <span className="inline-flex shrink-0 items-center gap-1 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
-              {data ? toPersianDigits(String(visibleClubs.length)) : <Skeleton className="h-2.5 w-5 bg-white/30" />}
-              باشگاه
+            <span className="inline-flex shrink-0 items-center gap-1.5 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
+              {data ? <span>{toPersianDigits(String(visibleClubs.length))}</span> : <Skeleton className="h-2.5 w-5 bg-white/30" />}
+              <span>باشگاه</span>
             </span>
           }
         />

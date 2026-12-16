@@ -100,9 +100,9 @@ export function StudentsDirectory() {
           title="هنرجویان"
           icon={Users}
           chip={
-            <span className="inline-flex shrink-0 items-center gap-1 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
-              {total === undefined ? <Skeleton className="h-2.5 w-5 bg-white/30" /> : toPersianDigits(String(total))}
-              هنرجو
+            <span className="inline-flex shrink-0 items-center gap-1.5 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
+              {total === undefined ? <Skeleton className="h-2.5 w-5 bg-white/30" /> : <span>{toPersianDigits(String(total))}</span>}
+              <span>هنرجو</span>
             </span>
           }
           action={
