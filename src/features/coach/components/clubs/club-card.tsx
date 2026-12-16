@@ -7,26 +7,26 @@ import { StatusBadge } from "@/features/coach/components/status-badge";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
 import type { ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
-import { toJalaliDate } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
 
 export function ClubCard({
   club,
-  studentCount,
   onAddSession,
   onEdit,
 }: {
   club: ClubRecord;
-  studentCount?: number;
   onAddSession: (club: ClubRecord) => void;
   onEdit: (club: ClubRecord) => void;
 }) {
   const stats = [
     {
-      value: studentCount === undefined ? <Skeleton className="h-3.5 w-8" /> : toPersianDigits(String(studentCount)),
+      value: club.sessionsCount === undefined ? <Skeleton className="h-3.5 w-8" /> : toPersianDigits(String(club.sessionsCount)),
+      label: "کلاس",
+    },
+    {
+      value: club.studentsCount === undefined ? <Skeleton className="h-3.5 w-8" /> : toPersianDigits(String(club.studentsCount)),
       label: "هنرجو",
     },
-    { value: toJalaliDate(club.createdAt), label: "تاریخ ثبت" },
   ];
 
   return (

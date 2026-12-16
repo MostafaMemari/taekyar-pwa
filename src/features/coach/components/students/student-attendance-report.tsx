@@ -1,10 +1,13 @@
 "use client";
 
-import { CalendarCheck2 } from "lucide-react";
+import { CalendarCheck2, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel";
@@ -75,32 +78,71 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
 
   if (!student.data || !summary.data) {
     return (
-      <CoachSheet className="flex flex-col gap-3">
-        <Card className="gap-0 p-4" aria-hidden="true">
-          <Skeleton className="h-3 w-16" />
-          <Skeleton className="mt-2 h-8 w-24" />
-          <Skeleton className="mt-3 h-2 w-full rounded-full" />
-          <div className="mt-3 flex flex-wrap gap-3">
-            {[0, 1, 2, 3].map((item) => (
-              <Skeleton key={item} className="h-3 w-12" />
-            ))}
+      <main>
+        <CoachBand>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="بازگشت"
+                className="size-11 shrink-0 band-control text-white"
+                render={<Link href={`/coach/students/${studentId}`} />}
+                nativeButton={false}
+              >
+                <ChevronRight aria-hidden="true" />
+              </Button>
+              <Skeleton className="h-7 w-20 shrink-0 rounded-[var(--ui-badge-radius)] bg-white/15" />
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="size-11 rounded-full band-control" aria-hidden="true" />
+              <span className="size-11 rounded-full band-control" aria-hidden="true" />
+            </div>
           </div>
-          <Skeleton className="mt-3 h-3 w-2/3 self-center" />
-        </Card>
 
-        <div className="flex gap-2" aria-hidden="true">
-          {[0, 1, 2, 3].map((item) => (
-            <Skeleton key={item} className="h-8 flex-1 rounded-(--ui-badge-radius)" />
-          ))}
-        </div>
+          <div className="mt-4 flex items-center gap-3.5">
+            <Skeleton className="size-16 shrink-0 rounded-full bg-white/20" />
+            <div className="min-w-0 flex-1">
+              <Skeleton className="h-7 w-1/2 bg-white/25" />
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
+                <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
+              </div>
+            </div>
+          </div>
+        </CoachBand>
 
-        <div className="flex flex-col gap-2.5">
-          <Skeleton className="mb-2 mt-1 h-3 w-20" />
-          {[0, 1, 2].map((row) => (
-            <StudentAttendanceRecordSkeleton key={row} />
-          ))}
-        </div>
-      </CoachSheet>
+        <CoachSheet className="flex flex-col gap-3">
+          <output className="flex flex-col gap-3" aria-label="در حال بارگذاری گزارش حضور و غیاب">
+            <Card className="gap-0 p-4">
+              <div className="flex flex-col gap-2.5">
+                <Skeleton className="h-3 w-16" />
+                <Skeleton className="h-8 w-24" />
+                <Skeleton className="mt-1 h-2 w-full rounded-full" />
+                <div className="mt-1 flex flex-wrap gap-3">
+                  {[0, 1, 2, 3].map((item) => (
+                    <Skeleton key={item} className="h-3 w-12" />
+                  ))}
+                </div>
+              </div>
+              <Skeleton className="mx-auto mt-3 h-3 w-2/3" />
+            </Card>
+
+            <div className="flex flex-wrap gap-2" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((item) => (
+                <Skeleton key={item} className="h-8 w-12 rounded-[var(--ui-badge-radius)]" />
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              <Skeleton className="mb-2 mt-1 h-3 w-20" />
+              {[0, 1, 2].map((row) => (
+                <StudentAttendanceRecordSkeleton key={row} />
+              ))}
+            </div>
+          </output>
+        </CoachSheet>
+      </main>
     );
   }
 

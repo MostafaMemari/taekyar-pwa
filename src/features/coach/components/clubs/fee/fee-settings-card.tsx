@@ -51,7 +51,10 @@ export function FeeSettingsCard({ clubId }: { clubId: string }) {
           <div className="flex flex-col gap-3" aria-hidden="true">
             <div className="flex flex-col gap-2">
               <Skeleton className="h-3.5 w-28" />
-              <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-12 min-w-0 flex-1 rounded-[var(--ui-control-radius)]" />
+                <Skeleton className="h-12 w-14 shrink-0 rounded-[var(--ui-control-radius)]" />
+              </div>
             </div>
             <div className="flex flex-col gap-2">
               <Skeleton className="h-3.5 w-32" />

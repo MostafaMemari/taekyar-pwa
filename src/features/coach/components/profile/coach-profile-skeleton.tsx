@@ -15,16 +15,16 @@ export function CoachProfileSkeleton() {
           <span className="grid size-11 shrink-0 place-items-center band-control" aria-hidden="true">
             <TaekyarMark className="size-5 text-white" />
           </span>
-          <Skeleton className="size-11 rounded-full bg-white/15" />
+          <span className="size-11 rounded-full band-control" aria-hidden="true" />
         </div>
 
         <div className="mt-4 flex items-center gap-3.5">
-          <Skeleton className="size-16 shrink-0 rounded-[var(--ui-card-radius)] bg-white/20" />
+          <Skeleton className="size-16 shrink-0 rounded-full bg-white/20" />
           <div className="min-w-0 flex-1">
-            <Skeleton className="h-5 w-1/2 bg-white/25" />
-            <Skeleton className="mt-1.5 h-3 w-1/3 bg-white/15" />
+            <Skeleton className="h-7 w-1/2 bg-white/25" />
+            <Skeleton className="mt-1 h-3.5 w-1/3 bg-white/15" />
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
+              <Skeleton className="h-6 w-24 rounded-[var(--ui-badge-radius)] bg-white/15" />
               <Skeleton className="h-6 w-16 rounded-[var(--ui-badge-radius)] bg-white/15" />
             </div>
           </div>
@@ -59,8 +59,11 @@ export function CoachProfileSkeleton() {
             ))}
           </Card>
 
-          <Card className="mt-3 gap-0 px-4 py-4">
-            <Skeleton className="h-4 w-24" />
+          <Card className="mt-3 gap-0 p-0">
+            <div className="flex h-12 items-center gap-3 px-4">
+              <Skeleton className="size-4 shrink-0" />
+              <Skeleton className="h-3.5 w-24" />
+            </div>
           </Card>
         </section>
       </CoachSheet>

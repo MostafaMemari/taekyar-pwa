@@ -4,7 +4,11 @@ import { SessionCardSkeleton } from "@/features/coach/components/sessions/sessio
 export function ClubClassesSkeleton() {
   return (
     <section>
-      <Skeleton className="h-11 w-full rounded-(--ui-tab-radius)" />
+      <div className="flex w-fit gap-1" aria-hidden="true">
+        <Skeleton className="h-8 w-14 rounded-[var(--ui-badge-radius)]" />
+        <Skeleton className="h-8 w-16 rounded-[var(--ui-badge-radius)]" />
+        <Skeleton className="h-8 w-12 rounded-[var(--ui-badge-radius)]" />
+      </div>
 
       <output className="mt-3 flex flex-col gap-2.5" aria-label="در حال بارگذاری کلاس های باشگاه">
         <SessionCardSkeleton />

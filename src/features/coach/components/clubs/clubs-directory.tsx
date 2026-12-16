@@ -104,7 +104,6 @@ export function ClubsDirectory() {
                 <ClubCard
                   key={club.id}
                   club={club}
-                  studentCount={club.studentsCount}
                   onEdit={(target) => {
                     setClubSheetId(target.id);
                     setClubSheetOpen(true);

@@ -74,6 +74,7 @@ export type ClubRecord = {
   address: string | null;
   isActive: boolean;
   studentsCount?: number;
+  sessionsCount?: number;
   inactiveStudentsCount?: number;
   createdAt: string;
   updatedAt: string;

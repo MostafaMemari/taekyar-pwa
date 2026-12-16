@@ -116,7 +116,7 @@ export function BeltExamsScreen() {
         {isLoading && !error ? (
           <div className="flex flex-col gap-2.5">
             {[0, 1, 2, 3, 4].map((row) => (
-              <AdminRowSkeleton key={row} lines={2} progress />
+              <AdminRowSkeleton key={row} lines={2} progress badge />
             ))}
           </div>
         ) : error ? (

@@ -6,15 +6,15 @@ function ClubCardSkeleton() {
   return (
     <Card className="gap-0 p-0">
       <div className="flex items-center gap-3 p-4 pb-3">
-        <Skeleton className="size-11 shrink-0 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="size-11 shrink-0 rounded-[var(--ui-control-radius)]" />
         <div className="min-w-0 flex-1">
           <Skeleton className="h-4 w-2/3" />
           <div className="mt-1.5 flex gap-1.5">
-            <Skeleton className="h-5 w-20 rounded-full" />
-            <Skeleton className="h-5 w-16 rounded-full" />
+            <Skeleton className="h-5 w-20 rounded-[var(--ui-badge-radius)]" />
+            <Skeleton className="h-5 w-16 rounded-[var(--ui-badge-radius)]" />
           </div>
         </div>
-        <Skeleton className="size-10 shrink-0 rounded-[var(--ui-control-radius)]" />
+        <Skeleton className="h-8 w-5 shrink-0" />
       </div>
 
       <div className="grid grid-cols-2 border-y border-[var(--line-2)] bg-[var(--surface-2)]">

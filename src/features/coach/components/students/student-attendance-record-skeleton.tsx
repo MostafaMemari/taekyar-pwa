@@ -9,7 +9,7 @@ export function StudentAttendanceRecordSkeleton() {
         <Skeleton className="h-3.5 w-2/5" />
         <Skeleton className="mt-1.5 h-2.5 w-3/5" />
       </div>
-      <Skeleton className="h-5 w-14 shrink-0 rounded-full" />
+      <Skeleton className="h-3 w-12 shrink-0" />
     </Card>
   );
 }

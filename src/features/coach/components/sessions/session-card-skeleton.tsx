@@ -2,7 +2,15 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
-export function SessionCardSkeleton({ showDetails = true, className }: { showDetails?: boolean; className?: string }) {
+export function SessionCardSkeleton({
+  showClub = true,
+  showDetails = true,
+  className,
+}: {
+  showClub?: boolean;
+  showDetails?: boolean;
+  className?: string;
+}) {
   return (
     <Card className={cn("gap-0 p-0", className)} aria-hidden="true">
       <div className="p-4 pb-3">
@@ -13,7 +21,7 @@ export function SessionCardSkeleton({ showDetails = true, className }: { showDet
               <Skeleton className="h-4 w-2/5" />
               <Skeleton className="h-5 w-14 shrink-0 rounded-full" />
             </div>
-            <Skeleton className="mt-1.5 h-3 w-1/3" />
+            {showClub ? <Skeleton className="mt-1 h-3 w-1/3" /> : null}
           </div>
           <Skeleton className="size-4 shrink-0" />
         </div>

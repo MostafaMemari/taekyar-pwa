@@ -3,17 +3,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function StudentRowSkeleton() {
   return (
-    <Card className="flex-row items-center gap-3 px-3 py-3">
+    <Card className="flex-row items-center gap-3 px-3 py-3" aria-hidden="true">
       <Skeleton className="size-10 shrink-0 rounded-full" />
       <div className="min-w-0 flex-1">
         <Skeleton className="h-3.5 w-32" />
-        <div className="mt-2 flex gap-1.5">
-          <Skeleton className="h-4 w-16 rounded-full" />
-          <Skeleton className="h-4 w-20 rounded-full" />
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+          <Skeleton className="h-4 w-12 rounded-[var(--ui-badge-radius)]" />
+          <Skeleton className="h-4 w-20 rounded-[var(--ui-badge-radius)]" />
+          <Skeleton className="h-4 w-12 rounded-[var(--ui-badge-radius)]" />
         </div>
       </div>
       <div className="flex w-14 shrink-0 flex-col items-center gap-1">
-        <Skeleton className="h-4 w-12" />
+        <Skeleton className="h-2.5 w-12 rounded-[var(--ui-badge-radius)]" />
         <Skeleton className="h-3 w-8" />
       </div>
       <Skeleton className="size-4 shrink-0" />

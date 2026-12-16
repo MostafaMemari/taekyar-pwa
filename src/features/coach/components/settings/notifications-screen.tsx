@@ -175,10 +175,14 @@ export function NotificationsScreen() {
               <Card key={index} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
                 <Skeleton className="size-9 shrink-0 rounded-[var(--ui-control-radius)]" />
                 <div className="min-w-0 flex-1 pe-2">
-                  <Skeleton className="h-3.5 w-1/2" />
+                  <div className="flex items-center gap-2">
+                    <Skeleton className="h-3.5 w-1/2" />
+                    <Skeleton className="size-2 shrink-0 rounded-full" />
+                  </div>
                   <Skeleton className="mt-1.5 h-3 w-full" />
                   <Skeleton className="mt-1.5 h-2.5 w-20" />
                 </div>
+                <Skeleton className="size-8 shrink-0 rounded-[var(--ui-badge-radius)]" />
               </Card>
             ))}
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Landmark } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { useQueryStates } from "nuqs";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -61,19 +61,7 @@ export function SessionsDirectory() {
     void setFilters({ status: "ACTIVE", club: "", days: [] });
   };
 
-  const groups = new Map<string, typeof visible>();
-  for (const session of visible) {
-    const list = groups.get(session.clubId);
-    if (list) list.push(session);
-    else groups.set(session.clubId, [session]);
-  }
-  const grouped = [...groups.entries()]
-    .map(([clubId, list]) => ({
-      clubId,
-      name: list[0]?.club?.name ?? "باشگاه حذف شده",
-      sessions: list.sort((a, b) => a.startTime.localeCompare(b.startTime)),
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name, "fa"));
+  const groups = [...visible].sort((a, b) => a.startTime.localeCompare(b.startTime));
 
   const retry = () => {
     void mutate();
@@ -117,30 +105,15 @@ export function SessionsDirectory() {
           ) : null}
 
           {isReady && visible.length > 0 ? (
-            <div className="mt-3 flex flex-col gap-5">
-              {grouped.map((group) => (
-                <section key={group.clubId}>
-                  <div className="mb-2 flex items-center gap-2 px-1">
-                    <Landmark className="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-                    <b className="min-w-0 flex-1 truncate type-caption font-bold text-ink">{group.name}</b>
-                    <span className="shrink-0 type-micro text-ink-subtle tabular-nums">
-                      {toPersianDigits(String(group.sessions.length))} کلاس
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col gap-3">
-                    {group.sessions.map((session) => (
-                      <SessionCard
-                        key={session.id}
-                        session={session}
-                        clubName={group.name}
-                        memberCount={session.studentsCount}
-                        canAttend={session.isActive && (session.club?.isActive ?? true)}
-                        showClub={false}
-                      />
-                    ))}
-                  </div>
-                </section>
+            <div className="mt-3 flex flex-col gap-3">
+              {groups.map((session) => (
+                <SessionCard
+                  key={session.id}
+                  session={session}
+                  clubName={session.club?.name ?? "باشگاه حذف شده"}
+                  memberCount={session.studentsCount}
+                  canAttend={session.isActive && (session.club?.isActive ?? true)}
+                />
               ))}
             </div>
           ) : null}

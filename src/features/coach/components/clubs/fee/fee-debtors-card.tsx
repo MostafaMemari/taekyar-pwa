@@ -81,8 +81,9 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                 <Skeleton key={row} className="h-[52px] rounded-[var(--ui-control-radius)]" />
               ))}
             </div>
-            <div className="border-t border-[var(--line-2)] pt-3">
-              <Skeleton className="h-11 w-full rounded-(--ui-control-radius)" />
+            <div className="flex items-center gap-2 border-t border-[var(--line-2)] pt-3">
+              <Skeleton className="size-11 shrink-0 rounded-(--ui-control-radius)" />
+              <Skeleton className="h-11 min-w-0 flex-1 rounded-(--ui-control-radius)" />
             </div>
             <div className="flex flex-col gap-2.5 border-t border-[var(--line-2)] pt-3">
               {[0, 1].map((row) => (

@@ -655,14 +655,14 @@ COLOR | POOM | DAN
 | `sortBy` | enum | خیر | `createdAt`، `updatedAt`، `name` |
 | `sortDirection` | enum | خیر | `asc` یا `desc` |
 
-- پاسخ: آرایه `Club` همراه `studentsCount` و `meta.pager`.
-- `studentsCount` تعداد عضویت های فعال باشگاه است (`ClubStudent.isActive = true`) و با `_count` در همان کوئری لیست محاسبه می شود؛ شمارش جداگانه ای لازم نیست.
+- پاسخ: آرایه `Club` همراه `studentsCount`، `sessionsCount` و `meta.pager`.
+- `studentsCount` تعداد عضویت های فعال باشگاه است (`ClubStudent.isActive = true`) و `sessionsCount` تعداد کلاس های باشگاه است؛ هر دو با `_count` در همان کوئری لیست محاسبه می شوند و درخواست جداگانه ای لازم نیست.
 
 ### 6.3 `GET /club/:id`
 
 جزئیات باشگاه. فقط باشگاه خود مربی؛ در غیر این صورت `403`.
 
-- پاسخ همان `Club` لیست است و `studentsCount` (عضویت های فعال) را هم دارد، به علاوه `inactiveStudentsCount` (عضویت های غیرفعال) که فقط همین مسیر با یک `count` اضافه می خواند؛ قواعد و اکشن ها آن را نمی خواهند.
+- پاسخ همان `Club` لیست است و `studentsCount` (عضویت های فعال) و `sessionsCount` (کلاس ها) را هم دارد، به علاوه `inactiveStudentsCount` (عضویت های غیرفعال) که فقط همین مسیر با یک `count` اضافه می خواند؛ قواعد و اکشن ها آن را نمی خواهند.
 
 ### 6.4 `PATCH /club/:id`
 
@@ -1160,7 +1160,7 @@ COLOR | POOM | DAN
 | `/coach/students/[id]/attendance` | `GET /attendance/student/:id/summary` و `GET /attendance/student/:id?page=1&take=100&status=` | وصل؛ خلاصه از `summary` و رکوردها از همان مسیر با `?status=` (فیلتر سمت سرور، هر وضعیت زنجیره صفحه خودش را دارد)، گروه بندی ماهانه |
 | `/coach/students/invite` | `POST /student-coach-invitation` | وصل؛ ارسال با کد ملی و فهرست دعوت نامه های اخیر از `GET /student-coach-invitation/sent` |
 | `/coach/invitations` | `GET /student-coach-invitation/sent` | وصل؛ آمار و ردیف ها از سرور |
-| `/coach/clubs` | `GET /club` | وصل؛ شمارش هنرجو از فیلد `studentsCount` همان پاسخ؛ ثبت و ویرایش باشگاه با شیت `club-save-sheet` روی همین صفحه و صفحه جزئیات انجام می شود و در شیت ثبت، فیلد اختیاری شهریه پس از موفق شدن `POST /club` با `PUT /club/:id/fee` ثبت می شود |
+| `/coach/clubs` | `GET /club` | وصل؛ شمارش کلاس و هنرجوی هر باشگاه از فیلدهای `sessionsCount` و `studentsCount` همان پاسخ و کارت فقط همین دو شمارش را نشان می دهد؛ ثبت و ویرایش باشگاه با شیت `club-save-sheet` روی همین صفحه و صفحه جزئیات انجام می شود و در شیت ثبت، فیلد اختیاری شهریه پس از موفق شدن `POST /club` با `PUT /club/:id/fee` ثبت می شود |
 | `/coach/clubs/[id]` | `GET /club/:id`، `GET /club/:id/students?isActive=`، `GET /class-session?clubId=` و `DELETE /club/:id` | وصل؛ کلاس های باشگاه از `GET /class-session?clubId=` و تعداد هنرجوی باشگاه و هر کلاس از `studentsCount` همان پاسخ ها؛ چیپ های فعال/غیرفعال/همه از `studentsCount` و `inactiveStudentsCount` همین `GET /club/:id` و فیلترش با `?isActive=` روی همان فید اعضا؛ منوی عملیات در هدر «حذف باشگاه» را با SheetFrame تایید صدا می زند و رد شدن ۴۰۰ با دلیل داخل همان شیت نشان داده می شود |
 | `/coach/clubs/[id]/fee` | `PUT /club/:id/fee`، `GET /club/:id/fee`، `GET /club/:id/fee/rates`، `POST /club/:id/fee/payments`، `GET /club/:id/fee/payments`، `PATCH /club/:clubId/fee/students/:studentId/settlement` و `GET /club/:id/fee/debtors` (بخش 6.11) | وصل؛ پرداخت قسطی است — فرم مبلغ و مانده ماه را از Snapshot دوره (`expectedAmount`/`paidAmount`) می خواند و فقط برای ماه بدون دوره از نرخ همان ماه، پس تغییر نرخ مبلغ ماه تاریخی را عوض نمی کند؛ مرجع وضعیت ماه ها `GET /club/:id/fee/students/:studentId` است نه فهرست پرداخت ها، پس ماه تسویه شده بدون پرداخت هم دیده می شود؛ سوییچ «تسویه شده / پرداخت ناقص» در حالت تسویه `settle: true` می فرستد و ثبت روی دوره `PAID` مسدود است؛ ماه های تسویه شده در انتخابگر ماه غیرفعال اند؛ بج هر ردیف فهرست پرداخت ها وضعیت دوره همان ماه را می گوید («تسویه شده» یا «پرداخت ناقص») و ردیف های بدهکار با قسط معوق بج «پرداخت ناقص» می گیرند |
 | `/coach/students/[id]` تب شهریه | `GET /club/:clubId/fee/students/:studentId` و `PATCH /club/:clubId/fee/students/:studentId/settlement` به ازای هر باشگاه هنرجو (بخش 6.11) | وصل؛ فهرست ماه ها با بج وضعیت (تسویه شده/پرداخت ناقص/بدهکار/بدون نرخ) و مبلغ دوره، برچسب «تسویه دستی» روی ماهی که مربی تسویه کرده، اکشن «تسویه ماه»/«برگشت» روی ماه های سررسید شده (ماه آینده فقط پیش پرداخت است) و فهرست کامل پرداخت ها با تاریخ و بج لغو/برگشت |
@@ -1205,12 +1205,12 @@ COLOR | POOM | DAN
 
 ### 11.3 شمارش کلاس و هنرجوی باشگاه
 
-- `GET /club` و `GET /club/:id` فیلد `studentsCount` را دارند: تعداد عضویت های فعال باشگاه (`ClubStudent.isActive = true`)، محاسبه شده با `_count` در همان کوئری. `GET /club/:id` تنها مسیر جزئیات است و `inactiveStudentsCount` را هم با یک `count` اضافه دارد، پس چیپ های فعال/غیرفعال/همه هر دو عدد را از یک درخواست می خوانند.
+- `GET /club` و `GET /club/:id` فیلدهای `studentsCount` و `sessionsCount` را دارند: تعداد عضویت های فعال باشگاه (`ClubStudent.isActive = true`) و تعداد کلاس ها، هر دو محاسبه شده با `_count` در همان کوئری. `GET /club/:id` تنها مسیر جزئیات است و `inactiveStudentsCount` را هم با یک `count` اضافه دارد، پس چیپ های فعال/غیرفعال/همه هر دو عدد را از یک درخواست می خوانند.
 - `GET /club/:id/students` و `GET /class-session/:id/students` هر دو `?isActive=` را می پذیرند و `total` هر پاسخ برای همان فیلتر است؛ فیلتر وضعیت را در کوئری بفرستید، نه روی صفحه های بارگذاری شده.
 - انتخابگرهای هنرجو هم فیلتر خودشان را به سرور می برند: `notInClubId` و `notInSessionId` روی `GET /student`، پس یک درخواست کافی است و نیازی به پیمایش صفحه ها برای رد کردن عضوهای موجود نیست.
 - افزودن گروهی عضو: `POST /club/:id/students` آرایه `studentIds` و یک تراکنش می گیرد؛ `POST /class-session/:id/students` عضویت باشگاه را خودش در همان تراکنش می سازد یا فعال می کند، پس کلاینت به ازای هر هنرجو درخواست جدا نمی فرستد.
 - `GET /class-session` فیلد `studentsCount` (تعداد ثبت نامی های کلاس) و آبجکت `club: { id, name, isActive }` را دارد؛ هر دو در همان کوئری لیست خوانده می شوند.
-- تعداد کلاس های هر باشگاه هنوز در پاسخ باشگاه نیست؛ صفحه باشگاه کلاس هایش را با `GET /class-session?clubId=` می گیرد.
+- تعداد کلاس های هر باشگاه در پاسخ باشگاه (`sessionsCount`) آمده است؛ صفحه باشگاه برای فهرست کلاس هایش همچنان `GET /class-session?clubId=` می گیرد.
 - هیچ صفحه ای دیگر برای شمارش، درخواست per-row نمی فرستد. اگر شمارش جدیدی لازم شد، آن را به پاسخ همان لیست اضافه کنید (بخش «Request shape & query cost» در AGENTS.md بک اند).
 
 ### 11.4 آپلود و نمایش تصویر

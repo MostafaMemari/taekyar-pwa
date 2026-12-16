@@ -13,10 +13,13 @@ export function StudentRosterSkeleton({ rows = 4, className }: { rows?: number; 
           <div className="flex items-center gap-3 py-2.5">
             <Skeleton className="size-9 shrink-0 rounded-full" />
             <div className="min-w-0 flex-1">
-              <Skeleton className="h-3.5 w-32" />
+              <div className="flex min-w-0 items-center gap-1.5">
+                <Skeleton className="h-3.5 w-28" />
+                <Skeleton className="h-5 w-12 shrink-0 rounded-full" />
+              </div>
               <Skeleton className="mt-1.5 h-2.5 w-24" />
             </div>
-            <Skeleton className="h-5 w-12 shrink-0 rounded-full" />
+            <Skeleton className="size-8 shrink-0 rounded-[var(--ui-control-radius)]" />
           </div>
         </Fragment>
       ))}
