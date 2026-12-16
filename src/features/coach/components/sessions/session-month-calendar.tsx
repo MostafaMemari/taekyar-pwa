@@ -106,12 +106,14 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
           const selectable = iso !== null && weekDays.includes(weekDayOfDate(iso)) && iso <= capIso;
 
           if (!selectable) {
+            const classDay = iso !== null && weekDays.includes(weekDayOfDate(iso));
             return (
               <span
                 key={day}
+                aria-disabled="true"
                 className={cn(
                   "mx-auto grid size-9 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums",
-                  iso !== null && weekDays.includes(weekDayOfDate(iso)) ? "text-ink-muted" : "text-ink-subtle",
+                  classDay ? "text-ink-muted" : "text-ink-faint",
                 )}
               >
                 {toPersianDigits(String(day))}

@@ -190,7 +190,7 @@ export function AttendanceForm({
         <Button
           type="button"
           variant="brand"
-          className="h-12 w-full rounded-(--ui-control-radius) type-body-strong"
+          className="h-12 w-full rounded-(--ui-control-radius) type-body-strong disabled:opacity-100"
           onClick={save}
           disabled={total === 0}
           loading={pending}
