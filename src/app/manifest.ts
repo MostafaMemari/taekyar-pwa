@@ -12,6 +12,12 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "standalone",
+    related_applications: [
+      {
+        platform: "webapp",
+        url: "https://app.taekyar.ir/manifest.webmanifest",
+      },
+    ],
     background_color: META_THEME_COLORS.dark,
     theme_color: META_THEME_COLORS.dark,
     icons: [

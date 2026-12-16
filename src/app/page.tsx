@@ -8,6 +8,7 @@ import { BeltWatermark, LogoMark } from "@/components/shared/taekyar-mark";
 import { ThemeSwitch } from "@/components/shared/theme-switch";
 import { GuestOnly } from "@/features/auth/components/guest-only";
 import { HOME_BY_ROLE, type SessionRole } from "@/features/auth/session";
+import { InstallAppButton } from "@/features/pwa/components/install-app-button";
 
 export const metadata: Metadata = { title: "خوش آمدید" };
 
@@ -87,6 +88,7 @@ export default async function WelcomePage() {
               </span>
               <ChevronLeft className="size-5 shrink-0 text-ink-subtle" aria-hidden="true" />
             </Link>
+            <InstallAppButton />
           </div>
         </section>
       </main>

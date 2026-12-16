@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    const canonicalOrigin = "https://app.taekyar.ir";
+    return ["taekyar-pwa.vercel.app", "taekyar-pwa-mostafamemaris-projects.vercel.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: `${canonicalOrigin}/:path*`,
+      permanent: false,
+    }));
+  },
   async rewrites() {
     const apiTarget = process.env.API_PROXY_TARGET?.replace(/\/+$/, "");
     if (!apiTarget) return [];

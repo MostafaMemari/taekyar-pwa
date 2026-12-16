@@ -14,6 +14,7 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { MenuLinkRow } from "@/features/coach/components/menu-link-row";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionHeading } from "@/features/coach/components/section-heading";
+import { InstallAppRow } from "@/features/coach/components/settings/install-app-row";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
 import { toPersianDigits } from "@/lib/digits";
@@ -137,6 +138,7 @@ export function SettingsScreen() {
               label="اعلان ها"
               badge={unread ? `${toPersianDigits(String(unread))} خوانده نشده` : undefined}
             />
+            <InstallAppRow />
             <Separator />
             <MenuLinkRow icon={Info} label="درباره تک یار" onClick={() => setAboutOpen(true)} />
           </Card>
