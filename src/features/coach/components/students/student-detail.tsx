@@ -158,7 +158,12 @@ export function StudentDetail({ studentId }: { studentId: string }) {
             {clubs.error ? (
               <ErrorState title="خواندن عضویت ها انجام نشد" message={apiErrorMessage(clubs.error)} onRetry={() => void clubs.mutate()} />
             ) : (
-              <StudentMembershipsPanel studentId={studentId} memberships={clubs.data ?? []} isLoading={!clubs.data} />
+              <StudentMembershipsPanel
+                studentId={studentId}
+                studentName={profile.fullName}
+                memberships={clubs.data ?? []}
+                isLoading={!clubs.data}
+              />
             )}
           </div>
         ) : null}

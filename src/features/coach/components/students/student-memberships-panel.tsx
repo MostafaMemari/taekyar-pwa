@@ -183,10 +183,12 @@ function MembershipCardSkeleton() {
 
 export function StudentMembershipsPanel({
   studentId,
+  studentName,
   memberships,
   isLoading,
 }: {
   studentId: string;
+  studentName: string;
   memberships: ClubMembershipRecord[];
   isLoading: boolean;
 }) {
@@ -219,6 +221,7 @@ export function StudentMembershipsPanel({
   const activeClubIds = new Set(activeMemberships.map((membership) => membership.club.id));
   const joinableClubs = (clubs?.clubs ?? []).filter((club) => club.isActive && !activeClubIds.has(club.id));
   const enrollClubName = memberships.find((membership) => membership.club.id === enrollClubId)?.club.name ?? "";
+  const studentContext = (clubOrClass?: string | null) => [studentName, clubOrClass].filter(Boolean).join(" · ");
   const removeClubBlocked = removeClub.error instanceof ApiError && removeClub.error.status === 400;
 
   const billingClubId = addClubTarget?.id ?? reactivateTarget?.club.id ?? null;
@@ -363,11 +366,12 @@ export function StudentMembershipsPanel({
         }}
         onBack={monthOpen ? () => setMonthOpen(false) : undefined}
         title={monthOpen ? "انتخاب ماه و سال" : "افزودن به باشگاه"}
+        subtitle={studentContext(addClubTarget?.name)}
         description={
           monthOpen
             ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
             : addClubTarget
-              ? "ماه شروع محاسبه شهریه این عضویت را تعیین کنید"
+              ? "ماه شروع محاسبه شهریه این هنرجو در این باشگاه را تعیین کنید"
               : "یک باشگاه فعال برای عضویت انتخاب کنید"
         }
       >
@@ -457,6 +461,7 @@ export function StudentMembershipsPanel({
         }}
         onBack={enrollMonthOpen ? () => setEnrollMonthOpen(false) : undefined}
         title={enrollMonthOpen ? "انتخاب ماه و سال" : `کلاس های ${enrollClubName}`}
+        subtitle={studentContext(enrollMonthOpen ? enrollClubName : null)}
         description={enrollMonthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : "کلاس مورد نظر را انتخاب کنید"}
       >
         {enrollClubId ? (
@@ -474,7 +479,13 @@ export function StudentMembershipsPanel({
         ) : null}
       </SheetFrame>
 
-      <SheetFrame open={removeSessionOpen} onOpenChange={setRemoveSessionOpen} title="حذف از کلاس" description={removeSession?.name ?? ""}>
+      <SheetFrame
+        open={removeSessionOpen}
+        onOpenChange={setRemoveSessionOpen}
+        title="حذف از کلاس"
+        subtitle={studentContext(removeSession?.name)}
+        description={removeSession?.name ?? ""}
+      >
         <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
@@ -499,6 +510,7 @@ export function StudentMembershipsPanel({
         }}
         onBack={monthOpen ? () => setMonthOpen(false) : undefined}
         title={monthOpen ? "انتخاب ماه و سال" : "فعال سازی مجدد عضویت"}
+        subtitle={studentContext(reactivateTarget?.club.name)}
         description={monthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : (reactivateTarget?.club.name ?? "")}
       >
         <div className={monthOpen ? "hidden" : ""}>
@@ -549,6 +561,7 @@ export function StudentMembershipsPanel({
         }}
         onBack={monthOpen ? () => setMonthOpen(false) : undefined}
         title={monthOpen ? "انتخاب ماه و سال" : billingEditTarget?.billingStart ? "اصلاح ماه شروع محاسبه" : "تعیین ماه شروع محاسبه"}
+        subtitle={studentContext(billingEditTarget?.club.name)}
         description={monthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : (billingEditTarget?.club.name ?? "")}
       >
         {billingEditTarget ? (
@@ -569,6 +582,7 @@ export function StudentMembershipsPanel({
         open={removeClubOpen}
         onOpenChange={setRemoveClubOpen}
         title="حذف از باشگاه"
+        subtitle={studentContext(removeClubTarget?.club.name)}
         description={removeClubTarget?.club.name ?? ""}
       >
         <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">

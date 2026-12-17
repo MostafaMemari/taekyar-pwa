@@ -40,7 +40,7 @@ function chartDataOf(metrics: StudentMetricRecord[]): MetricPoint[] {
   }));
 }
 
-export function StudentMetricsPanel({ studentId }: { studentId: string }) {
+export function StudentMetricsPanel({ studentId, studentName }: { studentId: string; studentName: string }) {
   const router = useRouter();
   const metrics = useStudentMetrics(studentId);
   const [open, setOpen] = useState(false);
@@ -244,6 +244,7 @@ export function StudentMetricsPanel({ studentId }: { studentId: string }) {
         onOpenChange={setOpen}
         onSubmit={submit}
         title="ثبت اندازه گیری"
+        subtitle={studentName}
         description="قد و وزن جدید به سابقه اندازه گیری ها اضافه می شود"
       >
         <div className="grid grid-cols-2 gap-3">

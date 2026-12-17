@@ -27,11 +27,11 @@ export function StudentInfoPanel({
     <div className="flex flex-col gap-4">
       <StudentBeltPanel studentId={student.id} assignment={student.currentBelt} birthDate={student.birthDate} />
 
-      <StudentInsurancePanel expiryDate={student.sportsInsuranceDate} studentId={student.id} />
+      <StudentInsurancePanel expiryDate={student.sportsInsuranceDate} studentId={student.id} studentName={student.fullName} />
 
-      <StudentMembershipRenew studentId={student.id} membershipYear={student.membershipYear} />
+      <StudentMembershipRenew studentId={student.id} studentName={student.fullName} membershipYear={student.membershipYear} />
 
-      <StudentMetricsPanel studentId={student.id} />
+      <StudentMetricsPanel studentId={student.id} studentName={student.fullName} />
 
       <section>
         <SectionHeading title="حضور و غیاب" />

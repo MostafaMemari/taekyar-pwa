@@ -201,34 +201,6 @@ export function FeePaymentForm({
               این باشگاه غیرفعال است و امکان ثبت شهریه وجود ندارد
             </p>
           ) : null}
-          {blocked ? (
-            <div className="flex flex-col gap-2">
-              <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
-                {billingMissing
-                  ? "ماه شروع محاسبه شهریه این عضویت تعیین نشده است · همین جا آن را تعیین کنید"
-                  : canFixWindow
-                    ? "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · ماه شروع را همین جا اصلاح کنید"
-                    : "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · از پروفایل هنرجو عضویت را دوباره فعال کنید"}
-              </p>
-              {studentId && (billingMissing || canFixWindow) ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
-                  onClick={() =>
-                    onEditBillingStart({
-                      clubId: activeClubId,
-                      billingStart: membership?.billingStart ?? null,
-                      maxMonth: canFixWindow ? (exitMonth ?? undefined) : undefined,
-                    })
-                  }
-                >
-                  {billingMissing ? "تعیین ماه شروع شهریه" : "اصلاح ماه شروع شهریه"}
-                </Button>
-              ) : null}
-            </div>
-          ) : null}
-
           {fee || feeLoading || activeClubId === "" || clubInactive ? null : (
             <div className="flex flex-col gap-2.5 rounded-[var(--ui-control-radius)] bg-muted p-3">
               <p className="type-body-strong text-ink-muted">برای این باشگاه هنوز شهریه ای ثبت نشده است</p>
@@ -276,6 +248,33 @@ export function FeePaymentForm({
                 <ChevronLeft className="pointer-events-none absolute end-3.5 size-4 text-ink-subtle" aria-hidden="true" />
               </Button>
             </AuthField>
+          ) : null}
+          {blocked ? (
+            <div className="flex flex-col gap-2">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
+                {billingMissing
+                  ? "ماه شروع محاسبه شهریه این هنرجو در این باشگاه تعیین نشده است · همین جا آن را تعیین کنید"
+                  : canFixWindow
+                    ? "ماه خروج این هنرجو از باشگاه پیش از ماه شروع محاسبه ثبت شده است · ماه شروع را همین جا اصلاح کنید"
+                    : "ماه خروج این هنرجو از باشگاه پیش از ماه شروع محاسبه ثبت شده است · از پروفایل هنرجو عضویت را دوباره فعال کنید"}
+              </p>
+              {studentId && (billingMissing || canFixWindow) ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
+                  onClick={() =>
+                    onEditBillingStart({
+                      clubId: activeClubId,
+                      billingStart: membership?.billingStart ?? null,
+                      maxMonth: canFixWindow ? (exitMonth ?? undefined) : undefined,
+                    })
+                  }
+                >
+                  {billingMissing ? "تعیین ماه شروع شهریه" : "اصلاح ماه شروع شهریه"}
+                </Button>
+              ) : null}
+            </div>
           ) : null}
           {blocked ? null : (
             <>

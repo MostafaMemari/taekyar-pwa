@@ -235,6 +235,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
         clubs={club ? [club] : undefined}
         month={payTarget ? owedMonthOf(payTarget) : currentFeeMonth()}
         initialStudentId={payTarget?.studentId}
+        initialStudentName={payTarget?.fullName}
         subtitle={payTarget ? `${payTarget.fullName} · ${feeMonthLabel(owedMonthOf(payTarget))}` : undefined}
       />
     </section>

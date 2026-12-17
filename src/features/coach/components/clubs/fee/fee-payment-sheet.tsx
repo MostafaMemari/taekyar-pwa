@@ -16,6 +16,7 @@ export function FeePaymentSheet({
   clubs,
   month,
   initialStudentId,
+  initialStudentName,
   subtitle,
 }: {
   open: boolean;
@@ -24,6 +25,7 @@ export function FeePaymentSheet({
   clubs?: ClubRecord[];
   month: FeeMonth;
   initialStudentId?: string;
+  initialStudentName?: string;
   subtitle?: string;
 }) {
   const [view, setView] = useState<"form" | "student" | "billing">("form");
@@ -36,6 +38,10 @@ export function FeePaymentSheet({
   } | null>(null);
   const [billingMonthOpen, setBillingMonthOpen] = useState(false);
   const studentId = picked?.id ?? initialStudentId ?? null;
+  const studentName = picked?.name ?? initialStudentName ?? null;
+  const pickerClubName = clubs?.find((club) => club.id === (pickerClubId || clubId))?.name;
+  const billingClubName = billingTarget ? clubs?.find((club) => club.id === billingTarget.clubId)?.name : undefined;
+  const billingSubtitle = [studentName, billingClubName].filter(Boolean).join(" · ") || undefined;
 
   return (
     <SheetFrame
@@ -69,14 +75,22 @@ export function FeePaymentSheet({
                 : "تعیین ماه شروع محاسبه"
               : "ثبت پرداخت شهریه"
       }
-      subtitle={view === "form" ? subtitle : undefined}
+      subtitle={
+        view === "form"
+          ? (subtitle ?? studentName ?? undefined)
+          : view === "student"
+            ? pickerClubName
+            : view === "billing"
+              ? billingSubtitle
+              : undefined
+      }
       description={
         view === "billing" && billingMonthOpen
           ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
           : view === "student"
             ? "هنرجوی فعال این باشگاه را انتخاب کنید"
             : view === "billing"
-              ? "ماه شروع محاسبه شهریه این عضویت را تعیین کنید"
+              ? "ماه شروع محاسبه شهریه این هنرجو در این باشگاه را تعیین کنید"
               : "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود"
       }
     >

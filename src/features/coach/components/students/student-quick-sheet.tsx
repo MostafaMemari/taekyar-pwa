@@ -38,7 +38,7 @@ const VIEW_META: Record<Exclude<QuickView, "info">, { title: string; description
   membership: { title: "تمدید شارژ", description: "تایید تمدید سال شارژ هنرجو" },
   fee: { title: "ثبت پرداخت شهریه", description: "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود" },
   enroll: { title: "افزودن به کلاس", description: "هنرجو به کلاس انتخاب شده اضافه می شود" },
-  billing: { title: "تعیین ماه شروع محاسبه", description: "ماه شروع محاسبه شهریه این عضویت را تعیین کنید" },
+  billing: { title: "تعیین ماه شروع محاسبه", description: "ماه شروع محاسبه شهریه این هنرجو در این باشگاه را تعیین کنید" },
 };
 
 function Stat({ label, chip, className, children }: { label: string; chip?: ReactNode; className?: string; children: ReactNode }) {
@@ -115,6 +115,9 @@ export function StudentQuickSheet({
   const feeClubId = activeMemberships[0]?.club.id ?? "";
   const feeClubs = activeMemberships.map((membership) => membership.club);
   const clubNames = new Map((clubs?.clubs ?? []).map((club) => [club.id, club.name]));
+  const billingClubName = billingClubId ? clubNames.get(billingClubId) : null;
+  const enrollClubName = enrollClubId ? clubNames.get(enrollClubId) : null;
+  const studentContext = (clubName?: string | null) => [student?.fullName, clubName].filter(Boolean).join(" · ") || undefined;
 
   const beltDates = [
     student?.currentBelt?.beltDate ? `اخذ ${toJalaliDate(student.currentBelt.beltDate)}` : null,
@@ -188,12 +191,22 @@ export function StudentQuickSheet({
                 ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
                 : VIEW_META[view].title
       }
-      subtitle={view === "info" ? (student?.userId ? "حساب کاربری متصل" : "حساب کاربری ندارد") : undefined}
+      subtitle={
+        view === "info"
+          ? student?.userId
+            ? "حساب کاربری متصل"
+            : "حساب کاربری ندارد"
+          : view === "billing"
+            ? studentContext(billingClubName)
+            : view === "enroll" && enrollMonthOpen
+              ? studentContext(enrollClubName)
+              : studentContext()
+      }
       description={
         view === "billing"
           ? billingMonthOpen
             ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
-            : "ماه شروع محاسبه شهریه این عضویت را تعیین کنید"
+            : "ماه شروع محاسبه شهریه این هنرجو در این باشگاه را تعیین کنید"
           : view === "enroll" && enrollMonthOpen
             ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
             : view === "info"

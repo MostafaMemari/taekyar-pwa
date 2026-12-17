@@ -25,7 +25,15 @@ function daysFromToday(date: string) {
   return Math.round((new Date(date).getTime() - today.getTime()) / 86_400_000);
 }
 
-export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: string | null; studentId: string }) {
+export function StudentInsurancePanel({
+  expiryDate,
+  studentId,
+  studentName,
+}: {
+  expiryDate: string | null;
+  studentId: string;
+  studentName: string;
+}) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -114,9 +122,21 @@ export function StudentInsurancePanel({ expiryDate, studentId }: { expiryDate: s
           </Button>
         )}
 
-        <StudentInsuranceSheet open={open} onOpenChange={setOpen} studentId={studentId} hasInsurance={Boolean(expiryDate)} />
+        <StudentInsuranceSheet
+          open={open}
+          onOpenChange={setOpen}
+          studentId={studentId}
+          studentName={studentName}
+          hasInsurance={Boolean(expiryDate)}
+        />
 
-        <SheetFrame open={deleteOpen} onOpenChange={setDeleteOpen} title="حذف بیمه ورزشی" description="تایید حذف بیمه هنرجو">
+        <SheetFrame
+          open={deleteOpen}
+          onOpenChange={setDeleteOpen}
+          title="حذف بیمه ورزشی"
+          subtitle={studentName}
+          description="تایید حذف بیمه هنرجو"
+        >
           <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
             با حذف، بیمه این هنرجو از پرونده برداشته می شود و در آمار و فیلترها بدون بیمه محسوب می شود. این کار قابل بازگشت نیست
           </p>

@@ -10,7 +10,15 @@ import { StudentMembershipSheet } from "./student-membership-sheet";
 
 const NOT_SET = "ثبت نشده";
 
-export function StudentMembershipRenew({ studentId, membershipYear }: { studentId: string; membershipYear: number | null }) {
+export function StudentMembershipRenew({
+  studentId,
+  studentName,
+  membershipYear,
+}: {
+  studentId: string;
+  studentName: string;
+  membershipYear: number | null;
+}) {
   const [open, setOpen] = useState(false);
   const [renewed, setRenewed] = useState(false);
 
@@ -52,7 +60,7 @@ export function StudentMembershipRenew({ studentId, membershipYear }: { studentI
           </Button>
         ) : null}
 
-        <StudentMembershipSheet open={open} onOpenChange={setOpen} studentId={studentId} />
+        <StudentMembershipSheet open={open} onOpenChange={setOpen} studentId={studentId} studentName={studentName} />
       </Card>
     </section>
   );
