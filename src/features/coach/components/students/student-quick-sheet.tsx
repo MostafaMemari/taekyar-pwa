@@ -26,17 +26,19 @@ import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
 import { cn } from "@/lib/utils";
+import { StudentBillingStartForm } from "./student-billing-start-form";
 import { StudentInsuranceForm } from "./student-insurance-form";
 import { StudentMembershipForm } from "./student-membership-form";
 import { StudentSessionEnrollForm } from "./student-session-enroll-form";
 
-type QuickView = "info" | "insurance" | "membership" | "fee" | "enroll";
+type QuickView = "info" | "insurance" | "membership" | "fee" | "enroll" | "billing";
 
 const VIEW_META: Record<Exclude<QuickView, "info">, { title: string; description: string }> = {
   insurance: { title: "ثبت بیمه ورزشی", description: "تاریخ اعتبار بیمه سالانه هنرجو را تایید کنید" },
   membership: { title: "تمدید شارژ", description: "تایید تمدید سال شارژ هنرجو" },
   fee: { title: "ثبت پرداخت شهریه", description: "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود" },
   enroll: { title: "افزودن به کلاس", description: "هنرجو به کلاس انتخاب شده اضافه می شود" },
+  billing: { title: "تعیین ماه شروع محاسبه", description: "ماه شروع محاسبه شهریه این عضویت را تعیین کنید" },
 };
 
 function Stat({ label, chip, className, children }: { label: string; chip?: ReactNode; className?: string; children: ReactNode }) {
@@ -76,8 +78,11 @@ export function StudentQuickSheet({
   const [view, setView] = useState<QuickView>("info");
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
   const [enrollMonthOpen, setEnrollMonthOpen] = useState(false);
+  const [billingClubId, setBillingClubId] = useState<string | null>(null);
+  const [billingStart, setBillingStart] = useState<string | null>(null);
+  const [billingMonthOpen, setBillingMonthOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const { data: memberships, isLoading: clubsLoading } = useStudentClubs(view === "fee" ? (student?.id ?? "") : "");
+  const { data: memberships, isLoading: clubsLoading } = useStudentClubs(view === "fee" || view === "billing" ? (student?.id ?? "") : "");
   const { data: clubs } = useClubs();
 
   useEffect(() => {
@@ -85,6 +90,9 @@ export function StudentQuickSheet({
       setView("info");
       setEnrollClubId(null);
       setEnrollMonthOpen(false);
+      setBillingClubId(null);
+      setBillingStart(null);
+      setBillingMonthOpen(false);
     }
   }, [open]);
 
@@ -153,30 +161,44 @@ export function StudentQuickSheet({
       open={open}
       onOpenChange={onOpenChange}
       onBack={
-        view === "enroll" && enrollMonthOpen
-          ? () => setEnrollMonthOpen(false)
-          : view === "info"
-            ? undefined
-            : view === "enroll" && enrollClubId
-              ? () => setEnrollClubId(null)
-              : () => setView("info")
+        view === "billing" && billingMonthOpen
+          ? () => setBillingMonthOpen(false)
+          : view === "billing"
+            ? () => setView("fee")
+            : view === "enroll" && enrollMonthOpen
+              ? () => setEnrollMonthOpen(false)
+              : view === "info"
+                ? undefined
+                : view === "enroll" && enrollClubId
+                  ? () => setEnrollClubId(null)
+                  : () => setView("info")
       }
       title={
-        view === "enroll" && enrollMonthOpen
-          ? "انتخاب ماه و سال"
-          : view === "info"
-            ? (student?.fullName ?? "اطلاعات سریع هنرجو")
-            : view === "enroll" && enrollClubId
-              ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
-              : VIEW_META[view].title
+        view === "billing"
+          ? billingMonthOpen
+            ? "انتخاب ماه و سال"
+            : billingStart
+              ? "اصلاح ماه شروع محاسبه"
+              : "تعیین ماه شروع محاسبه"
+          : view === "enroll" && enrollMonthOpen
+            ? "انتخاب ماه و سال"
+            : view === "info"
+              ? (student?.fullName ?? "اطلاعات سریع هنرجو")
+              : view === "enroll" && enrollClubId
+                ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
+                : VIEW_META[view].title
       }
       subtitle={view === "info" ? (student?.userId ? "حساب کاربری متصل" : "حساب کاربری ندارد") : undefined}
       description={
-        view === "enroll" && enrollMonthOpen
-          ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
-          : view === "info"
-            ? "اطلاعات پرونده هنرجو"
-            : VIEW_META[view].description
+        view === "billing"
+          ? billingMonthOpen
+            ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
+            : "ماه شروع محاسبه شهریه این عضویت را تعیین کنید"
+          : view === "enroll" && enrollMonthOpen
+            ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
+            : view === "info"
+              ? "اطلاعات پرونده هنرجو"
+              : VIEW_META[view].description
       }
     >
       <div key={`${view}:${enrollClubId ?? ""}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
@@ -184,6 +206,17 @@ export function StudentQuickSheet({
           <StudentInsuranceForm studentId={student.id} hasInsurance={Boolean(student.sportsInsuranceDate)} onDone={() => setView("info")} />
         ) : view === "membership" && student ? (
           <StudentMembershipForm studentId={student.id} onDone={() => setView("info")} />
+        ) : view === "billing" && student && billingClubId ? (
+          <StudentBillingStartForm
+            key={`${billingClubId}:${billingStart ?? "none"}`}
+            studentId={student.id}
+            clubId={billingClubId}
+            billingStart={billingStart}
+            monthOpen={billingMonthOpen}
+            onMonthOpenChange={setBillingMonthOpen}
+            onDone={() => setView("fee")}
+            onCancel={() => setView("fee")}
+          />
         ) : view === "fee" && student ? (
           clubsLoading ? (
             <output aria-busy="true" aria-label="خواندن باشگاه های هنرجو" className="mt-3 flex flex-col gap-2">
@@ -197,6 +230,12 @@ export function StudentQuickSheet({
               clubs={feeClubs}
               month={currentFeeMonth()}
               initialStudentId={student.id}
+              onEditBillingStart={(target) => {
+                setBillingClubId(target.clubId);
+                setBillingStart(target.billingStart);
+                setBillingMonthOpen(false);
+                setView("billing");
+              }}
               onDone={() => setView("info")}
             />
           )

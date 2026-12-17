@@ -13,19 +13,15 @@ import { BillingMonthSelect } from "@/features/coach/components/billing-month-se
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
+import { StudentBillingStartForm } from "@/features/coach/components/students/student-billing-start-form";
 import { StudentSessionEnrollForm } from "@/features/coach/components/students/student-session-enroll-form";
-import {
-  useAddClubStudents,
-  useRemoveClubStudent,
-  useSetClubBillingStart,
-  useSetClubMemberStatus,
-} from "@/features/coach/hooks/use-club-mutations";
+import { useAddClubStudents, useRemoveClubStudent, useSetClubMemberStatus } from "@/features/coach/hooks/use-club-mutations";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentSessions } from "@/features/coach/hooks/use-sessions";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
-import { clubBillingWindow, currentFeeMonth, feeMonthOfDate, feeMonthOfValue } from "@/features/coach/lib/fee-api";
+import { clubBillingWindow, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import type { ClassSessionRecord, ClubMembershipRecord, ClubRecord } from "@/features/coach/types";
 
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
@@ -216,7 +212,6 @@ export function StudentMembershipsPanel({
   const leaveSession = useRemoveSessionStudent(removeSession?.id ?? "");
   const removeClub = useRemoveClubStudent();
   const setMemberStatus = useSetClubMemberStatus();
-  const setBillingStart = useSetClubBillingStart();
 
   const sessionList = sessions.data ?? [];
   const activeMemberships = memberships.filter((membership) => membership.isActive);
@@ -226,7 +221,7 @@ export function StudentMembershipsPanel({
   const enrollClubName = memberships.find((membership) => membership.club.id === enrollClubId)?.club.name ?? "";
   const removeClubBlocked = removeClub.error instanceof ApiError && removeClub.error.status === 400;
 
-  const billingClubId = addClubTarget?.id ?? reactivateTarget?.club.id ?? billingEditTarget?.club.id ?? null;
+  const billingClubId = addClubTarget?.id ?? reactivateTarget?.club.id ?? null;
   const { data: rates } = useClubFeeRates(billingClubId);
   const rateWindow = rates ? clubBillingWindow(rates) : null;
 
@@ -251,20 +246,6 @@ export function StudentMembershipsPanel({
       });
       toast.success("عضویت باشگاه دوباره فعال شد");
       setReactivateTarget(null);
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) router.replace("/login");
-      toast.error(apiErrorMessage(error));
-    }
-  };
-
-  const billingEditNow = async () => {
-    if (!billingEditTarget) return;
-    const billing = feeMonthOfValue(billingChoice);
-    if (!billing) return;
-    try {
-      await setBillingStart.trigger({ clubId: billingEditTarget.club.id, studentId, billing });
-      toast.success("ماه شروع محاسبه شهریه به روز شد");
-      setBillingEditTarget(null);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) router.replace("/login");
       toast.error(apiErrorMessage(error));
@@ -336,11 +317,7 @@ export function StudentMembershipsPanel({
         setReactivateTarget(membership);
         setBillingChoice(null);
       }}
-      onBillingEdit={() => {
-        setBillingEditTarget(membership);
-        const start = membership.billingStart ? feeMonthOfDate(membership.billingStart) : currentFeeMonth();
-        setBillingChoice(start ? `${start.year}-${start.month}` : null);
-      }}
+      onBillingEdit={() => setBillingEditTarget(membership)}
     />
   );
 
@@ -574,43 +551,17 @@ export function StudentMembershipsPanel({
         title={monthOpen ? "انتخاب ماه و سال" : billingEditTarget?.billingStart ? "اصلاح ماه شروع محاسبه" : "تعیین ماه شروع محاسبه"}
         description={monthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : (billingEditTarget?.club.name ?? "")}
       >
-        <div className={monthOpen ? "hidden" : ""}>
-          <BillingMonthSelect
-            value={billingChoice}
-            onValueChange={setBillingChoice}
-            onOpenRequest={() => setMonthOpen(true)}
-            minMonth={rateWindow?.min ?? null}
-            loading={rates === undefined}
-            hint={
-              rateWindow ? "دوره های پرداخت نشده قبل از این ماه حذف می شوند؛ دوره های دارای پرداخت و سوابق مالی حفظ می شوند" : undefined
-            }
-            className="mt-3"
+        {billingEditTarget ? (
+          <StudentBillingStartForm
+            key={`${billingEditTarget.club.id}:${billingEditTarget.billingStart ?? "none"}`}
+            studentId={studentId}
+            clubId={billingEditTarget.club.id}
+            billingStart={billingEditTarget.billingStart ?? null}
+            monthOpen={monthOpen}
+            onMonthOpenChange={setMonthOpen}
+            onDone={() => setBillingEditTarget(null)}
+            onCancel={() => setBillingEditTarget(null)}
           />
-          <AuthFormError message={setBillingStart.error ? apiErrorMessage(setBillingStart.error) : ""} />
-          <SheetActions onSecondary={() => setBillingEditTarget(null)} secondaryDisabled={setBillingStart.isMutating}>
-            <Button
-              variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-              disabled={!billingChoice || !rateWindow}
-              loading={setBillingStart.isMutating}
-              onClick={() => void billingEditNow()}
-            >
-              {setBillingStart.isMutating ? "در حال ذخیره..." : "ذخیره ماه شروع"}
-            </Button>
-          </SheetActions>
-        </div>
-        {monthOpen ? (
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
-            <BillingMonthSelect
-              embedded
-              value={billingChoice}
-              onValueChange={setBillingChoice}
-              minMonth={rateWindow?.min ?? null}
-              loading={rates === undefined}
-              onDone={() => setMonthOpen(false)}
-              onCancel={() => setMonthOpen(false)}
-            />
-          </div>
         ) : null}
       </SheetFrame>
 

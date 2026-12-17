@@ -15,7 +15,14 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useClubFeeRates, useStudentFee } from "@/features/coach/hooks/use-fee";
 import { useRecordFeePayment, useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
-import { clampFeeMonth, currentFeeMonth, feeMonthIndex, feeMonthOfDate, rateAmountForMonth } from "@/features/coach/lib/fee-api";
+import {
+  clampFeeMonth,
+  clubBillingWindow,
+  currentFeeMonth,
+  feeMonthIndex,
+  feeMonthOfDate,
+  rateAmountForMonth,
+} from "@/features/coach/lib/fee-api";
 import type { ClubRecord, FeeMonth } from "@/features/coach/types";
 
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
@@ -31,6 +38,7 @@ export function FeePaymentForm({
   pickedStudent,
   onPickStudent,
   onOpenStudentPicker,
+  onEditBillingStart,
   onDone,
 }: {
   clubId: string;
@@ -40,6 +48,7 @@ export function FeePaymentForm({
   pickedStudent?: { id: string; name: string } | null;
   onPickStudent?: (student: { id: string; name: string } | null) => void;
   onOpenStudentPicker?: (clubId: string) => void;
+  onEditBillingStart: (target: { clubId: string; billingStart: string | null; maxMonth?: FeeMonth }) => void;
   onDone: () => void;
 }) {
   const router = useRouter();
@@ -59,6 +68,9 @@ export function FeePaymentForm({
   const billingMissing = membership !== null && !membership.billingStart;
   const windowInvalid = billingMonth !== null && exitMonth !== null && feeMonthIndex(exitMonth) < feeMonthIndex(billingMonth);
   const blocked = billingMissing || windowInvalid;
+  const rateWindow = rates ? clubBillingWindow(rates) : null;
+  const canFixWindow =
+    windowInvalid && exitMonth !== null && rateWindow !== null && feeMonthIndex(rateWindow.min) <= feeMonthIndex(exitMonth);
   const record = useRecordFeePayment();
   const saveFee = useSaveClubFee();
 
@@ -193,17 +205,25 @@ export function FeePaymentForm({
             <div className="flex flex-col gap-2">
               <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
                 {billingMissing
-                  ? "ماه شروع محاسبه شهریه این عضویت تعیین نشده است · ابتدا از دکمه زیر آن را تعیین کنید"
-                  : "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · تاریخ خروج یا ماه شروع را از پروفایل هنرجو اصلاح کنید"}
+                  ? "ماه شروع محاسبه شهریه این عضویت تعیین نشده است · همین جا آن را تعیین کنید"
+                  : canFixWindow
+                    ? "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · ماه شروع را همین جا اصلاح کنید"
+                    : "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · از پروفایل هنرجو عضویت را دوباره فعال کنید"}
               </p>
-              {billingMissing && studentId ? (
+              {studentId && (billingMissing || canFixWindow) ? (
                 <Button
                   type="button"
                   variant="outline"
                   className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
-                  onClick={() => router.push(`/coach/students/${studentId}?tab=clubs`)}
+                  onClick={() =>
+                    onEditBillingStart({
+                      clubId: activeClubId,
+                      billingStart: membership?.billingStart ?? null,
+                      maxMonth: canFixWindow ? (exitMonth ?? undefined) : undefined,
+                    })
+                  }
                 >
-                  تعیین ماه شروع شهریه
+                  {billingMissing ? "تعیین ماه شروع شهریه" : "اصلاح ماه شروع شهریه"}
                 </Button>
               ) : null}
             </div>

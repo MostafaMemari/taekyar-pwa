@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
+import { StudentBillingStartForm } from "@/features/coach/components/students/student-billing-start-form";
 import type { ClubRecord, FeeMonth } from "@/features/coach/types";
 
 import { FeePaymentForm } from "./fee-payment-form";
@@ -25,21 +26,59 @@ export function FeePaymentSheet({
   initialStudentId?: string;
   subtitle?: string;
 }) {
-  const [view, setView] = useState<"form" | "student">("form");
+  const [view, setView] = useState<"form" | "student" | "billing">("form");
   const [pickerClubId, setPickerClubId] = useState("");
   const [picked, setPicked] = useState<{ id: string; name: string } | null>(null);
+  const [billingTarget, setBillingTarget] = useState<{
+    clubId: string;
+    billingStart: string | null;
+    maxMonth?: FeeMonth;
+  } | null>(null);
+  const [billingMonthOpen, setBillingMonthOpen] = useState(false);
+  const studentId = picked?.id ?? initialStudentId ?? null;
 
   return (
     <SheetFrame
       open={open}
       onOpenChange={(next) => {
-        if (next) setView("form");
+        if (next) {
+          setView("form");
+          setBillingTarget(null);
+          setBillingMonthOpen(false);
+        }
         onOpenChange(next);
       }}
-      onBack={view === "student" ? () => setView("form") : undefined}
-      title={view === "student" ? "انتخاب هنرجو" : "ثبت پرداخت شهریه"}
+      onBack={
+        view === "billing" && billingMonthOpen
+          ? () => setBillingMonthOpen(false)
+          : view === "student" || view === "billing"
+            ? () => {
+                setBillingMonthOpen(false);
+                setView("form");
+              }
+            : undefined
+      }
+      title={
+        view === "billing" && billingMonthOpen
+          ? "انتخاب ماه و سال"
+          : view === "student"
+            ? "انتخاب هنرجو"
+            : view === "billing"
+              ? billingTarget?.billingStart
+                ? "اصلاح ماه شروع محاسبه"
+                : "تعیین ماه شروع محاسبه"
+              : "ثبت پرداخت شهریه"
+      }
       subtitle={view === "form" ? subtitle : undefined}
-      description={view === "student" ? "هنرجوی فعال این باشگاه را انتخاب کنید" : "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود"}
+      description={
+        view === "billing" && billingMonthOpen
+          ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
+          : view === "student"
+            ? "هنرجوی فعال این باشگاه را انتخاب کنید"
+            : view === "billing"
+              ? "ماه شروع محاسبه شهریه این عضویت را تعیین کنید"
+              : "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود"
+      }
     >
       <div className={view === "form" ? "" : "hidden"}>
         {clubs === undefined ? (
@@ -65,6 +104,11 @@ export function FeePaymentSheet({
                   }
                 : undefined
             }
+            onEditBillingStart={(target) => {
+              setBillingTarget(target);
+              setBillingMonthOpen(false);
+              setView("billing");
+            }}
             onDone={() => onOpenChange(false)}
           />
         )}
@@ -76,6 +120,27 @@ export function FeePaymentSheet({
             pickedId={picked?.id ?? null}
             onSelect={(student) => {
               setPicked(student);
+              setView("form");
+            }}
+          />
+        </div>
+      ) : null}
+      {view === "billing" && billingTarget && studentId ? (
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+          <StudentBillingStartForm
+            key={`${billingTarget.clubId}:${billingTarget.billingStart ?? "none"}`}
+            studentId={studentId}
+            clubId={billingTarget.clubId}
+            billingStart={billingTarget.billingStart}
+            maxMonth={billingTarget.maxMonth}
+            monthOpen={billingMonthOpen}
+            onMonthOpenChange={setBillingMonthOpen}
+            onDone={() => {
+              setBillingMonthOpen(false);
+              setView("form");
+            }}
+            onCancel={() => {
+              setBillingMonthOpen(false);
               setView("form");
             }}
           />
