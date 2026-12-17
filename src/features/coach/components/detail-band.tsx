@@ -49,9 +49,9 @@ export function DetailBand({
               {subtitle}
             </p>
           ) : null}
-          <div className="mt-2 flex flex-wrap gap-1.5">{meta}</div>
         </div>
       </div>
+      {meta ? <div className="mt-3 flex flex-wrap gap-1.5">{meta}</div> : null}
     </CoachBand>
   );
 }

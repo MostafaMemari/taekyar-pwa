@@ -1,4 +1,4 @@
-import { CalendarDays, ClipboardCheck, Info, Users } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Clock, Info, Users } from "lucide-react";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -66,6 +66,7 @@ export function SessionReport({
               {toJalaliDate(date)}
             </span>
             <span className="meta-glass">
+              <Clock className="size-3.5 shrink-0" aria-hidden="true" />
               <SessionTime start={session.startTime} end={session.endTime} />
             </span>
             <span className="meta-glass">

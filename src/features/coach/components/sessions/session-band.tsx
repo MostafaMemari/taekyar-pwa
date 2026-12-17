@@ -1,4 +1,4 @@
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Clock } from "lucide-react";
 import type { ReactNode } from "react";
 import { DetailBand } from "@/features/coach/components/detail-band";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
@@ -42,6 +42,7 @@ export function SessionBand({
           <>
             <span className="meta-glass">{weekDayLabels(weekDays).join(" و ")}</span>
             <span className="meta-glass">
+              <Clock className="size-3.5 shrink-0" aria-hidden="true" />
               <SessionTime start={start} end={end} />
             </span>
           </>
