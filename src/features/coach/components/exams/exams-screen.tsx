@@ -40,15 +40,6 @@ function countdownTone(days: number): "danger" | "warning" | "neutral" {
   return days <= 7 ? "danger" : days <= 30 ? "warning" : "neutral";
 }
 
-function PulseDot() {
-  return (
-    <span className="relative flex size-1.5" aria-hidden="true">
-      <span className="absolute inline-flex size-full rounded-full bg-current opacity-60 motion-safe:animate-ping" />
-      <span className="relative inline-flex size-1.5 rounded-full bg-current" />
-    </span>
-  );
-}
-
 function ExamRowSkeleton() {
   return (
     <div className="flex items-start gap-3">
@@ -83,7 +74,7 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
       className={cn(
         "relative flex items-center gap-3 px-4 py-3",
         index > 0 && "border-t border-[var(--line-2)]",
-        eventNear && "bg-danger-soft/40 before:absolute before:inset-y-2.5 before:start-0 before:w-1 before:rounded-full before:bg-danger",
+        eventNear && "bg-danger-soft/40",
       )}
     >
       <span
@@ -104,11 +95,7 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
               <span className="shrink-0 type-micro text-ink-subtle tabular-nums">دوره {toPersianDigits(String(exam.examNumber))}</span>
             </div>
 
-            <StatusBadge
-              tone={held ? "neutral" : countdownTone(daysLeft)}
-              className={cn("shrink-0 px-1.5 py-[3px] tabular-nums", eventNear && "gap-1.5")}
-            >
-              {eventNear ? <PulseDot /> : null}
+            <StatusBadge tone={held ? "neutral" : countdownTone(daysLeft)} className="shrink-0 px-1.5 py-[3px] tabular-nums">
               {held ? "برگزار شده" : countdownLabel}
             </StatusBadge>
           </div>
