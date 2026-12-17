@@ -53,8 +53,6 @@ export function AddClubStudentsSheet({
   const rateWindow = rates ? clubBillingWindow(rates) : null;
 
   const close = () => {
-    reset();
-    setSelected([]);
     add.reset();
     onOpenChange(false);
   };
@@ -69,6 +67,7 @@ export function AddClubStudentsSheet({
       await add.trigger({ clubId, studentIds: selected, billing });
       toast.success(selected.length === 1 ? "هنرجو به باشگاه اضافه شد" : "هنرجوها به باشگاه اضافه شدند");
       setSelected([]);
+      reset();
       close();
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");

@@ -43,8 +43,6 @@ export function AddClassStudentsSheet({
   const save = useAddStudentsToSession();
 
   const close = () => {
-    reset();
-    setSelected([]);
     save.reset();
     onOpenChange(false);
   };
@@ -58,6 +56,7 @@ export function AddClassStudentsSheet({
       await save.trigger({ sessionId, studentIds: selected });
       toast.success(selected.length === 1 ? "هنرجو به کلاس اضافه شد" : "هنرجوها به کلاس اضافه شدند");
       setSelected([]);
+      reset();
       close();
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
