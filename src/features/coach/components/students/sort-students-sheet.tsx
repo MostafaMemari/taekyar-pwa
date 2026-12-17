@@ -1,10 +1,18 @@
 "use client";
 
+import { useState } from "react";
+import { SheetActions } from "@/components/shared/sheet-actions";
+import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
-import { SORT_FIELD_META, type StudentSortDirection, type StudentSortField } from "@/features/coach/lib/students-options";
+import {
+  DEFAULT_SORT_DIRECTIONS,
+  SORT_FIELD_META,
+  type StudentSortDirection,
+  type StudentSortField,
+} from "@/features/coach/lib/students-options";
 import { cn } from "@/lib/utils";
 
 export function SortStudentsSheet({
@@ -12,26 +20,46 @@ export function SortStudentsSheet({
   onOpenChange,
   sortBy,
   sortDirection,
-  onFieldChange,
-  onDirectionChange,
+  onApply,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   sortBy: StudentSortField;
   sortDirection: StudentSortDirection;
-  onFieldChange: (field: StudentSortField) => void;
-  onDirectionChange: (direction: StudentSortDirection) => void;
+  onApply: (field: StudentSortField, direction: StudentSortDirection) => void;
 }) {
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [field, setField] = useState(sortBy);
+  const [direction, setDirection] = useState(sortDirection);
+
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      setField(sortBy);
+      setDirection(sortDirection);
+    }
+  }
+
+  const selectField = (next: StudentSortField) => {
+    setField(next);
+    setDirection(DEFAULT_SORT_DIRECTIONS[next]);
+  };
+
+  const apply = () => {
+    onApply(field, direction);
+    onOpenChange(false);
+  };
+
   return (
     <SheetFrame open={open} onOpenChange={onOpenChange} title="مرتب سازی هنرجویان" description="ترتیب نمایش هنرجویان را انتخاب کنید">
       <div className="flex flex-col gap-4">
-        <RadioGroup value={sortBy} onValueChange={(value) => onFieldChange(value as StudentSortField)} className="gap-2">
+        <RadioGroup value={field} onValueChange={(value) => selectField(value as StudentSortField)} className="gap-2">
           {SORT_FIELD_META.map((option) => (
             <Label
               key={option.key}
               className={cn(
                 "flex items-center gap-3 rounded-[var(--ui-control-radius)] border border-input bg-field px-3 py-2.5 shadow-field transition-colors hover:bg-muted/40",
-                sortBy === option.key && "border-primary/35 bg-brand-50/60",
+                field === option.key && "border-primary/35 bg-brand-50/60",
               )}
             >
               <span className={cn("grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)]", option.tile)}>
@@ -49,8 +77,11 @@ export function SortStudentsSheet({
         <div className="flex flex-col gap-1.5">
           <span className="type-section text-ink-muted">جهت مرتب سازی</span>
           <ToggleGroup
-            value={[sortDirection]}
-            onValueChange={(next) => onDirectionChange((next[0] ?? "desc") as StudentSortDirection)}
+            value={[direction]}
+            onValueChange={(next) => {
+              const selected = next[0] as StudentSortDirection | undefined;
+              if (selected) setDirection(selected);
+            }}
             variant="outline"
             size="sm"
             spacing={1.5}
@@ -67,6 +98,17 @@ export function SortStudentsSheet({
           <p className="type-caption leading-5 text-ink-subtle">نزولی: از جدید به قدیم · صعودی: از قدیم به جدید</p>
         </div>
       </div>
+
+      <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)}>
+        <Button
+          type="button"
+          variant="brand"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
+          onClick={apply}
+        >
+          اعمال مرتب سازی
+        </Button>
+      </SheetActions>
     </SheetFrame>
   );
 }

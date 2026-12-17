@@ -21,13 +21,7 @@ import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useStudentStats } from "@/features/coach/hooks/use-student-stats";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
 import { activeFilterCount, studentFilterParsers, toStudentQuery } from "@/features/coach/lib/student-filters";
-import {
-  DEFAULT_SORT_DIRECTIONS,
-  examBeltRangeOf,
-  INSURANCE_META,
-  type StudentSortDirection,
-  type StudentSortField,
-} from "@/features/coach/lib/students-options";
+import { examBeltRangeOf, INSURANCE_META } from "@/features/coach/lib/students-options";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
@@ -89,9 +83,6 @@ export function StudentsDirectory() {
   const sortActive = filters.sort !== "beltDate" || filters.dir !== "desc";
 
   const clearFilters = () => void setFilters({ q: "", belt: [], age: [], ins: [], fee: null, exam: "", club: [] });
-
-  const onSortFieldChange = (field: StudentSortField) => void setFilters({ sort: field, dir: DEFAULT_SORT_DIRECTIONS[field] });
-  const onSortDirectionChange = (direction: StudentSortDirection) => void setFilters({ dir: direction });
 
   return (
     <>
@@ -243,8 +234,7 @@ export function StudentsDirectory() {
           onOpenChange={setSortOpen}
           sortBy={filters.sort}
           sortDirection={filters.dir}
-          onFieldChange={onSortFieldChange}
-          onDirectionChange={onSortDirectionChange}
+          onApply={(field, direction) => void setFilters({ sort: field, dir: direction })}
         />
 
         <StudentsFiltersSheet
