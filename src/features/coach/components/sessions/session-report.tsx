@@ -62,14 +62,14 @@ export function SessionReport({
         meta={
           <>
             <span className="meta-glass">
-              <CalendarDays aria-hidden="true" />
+              <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
               {toJalaliDate(date)}
             </span>
             <span className="meta-glass">
               <SessionTime start={session.startTime} end={session.endTime} />
             </span>
             <span className="meta-glass">
-              <Users aria-hidden="true" />
+              <Users className="size-3.5 shrink-0" aria-hidden="true" />
               {toPersianDigits(String(entries.length))} هنرجو
             </span>
           </>
