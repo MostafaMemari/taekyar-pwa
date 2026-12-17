@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, type LucideIcon, Palette, Pencil, Settings, ShieldCheck } from "lucide-react";
+import { Bell, type LucideIcon, MapPin, Palette, Pencil, Settings, ShieldCheck } from "lucide-react";
 import { Fragment } from "react";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -91,7 +91,10 @@ export function CoachProfile() {
                 {coachBeltLabel(beltKey)}
               </span>
             ) : null}
-            <span className="meta-glass">{province}</span>
+            <span className="meta-glass">
+              <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+              {province}
+            </span>
           </>
         }
       />

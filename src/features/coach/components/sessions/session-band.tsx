@@ -40,7 +40,10 @@ export function SessionBand({
       meta={
         meta ?? (
           <>
-            <span className="meta-glass">{weekDayLabels(weekDays).join(" و ")}</span>
+            <span className="meta-glass">
+              <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
+              {weekDayLabels(weekDays).join(" و ")}
+            </span>
             <span className="meta-glass">
               <Clock className="size-3.5 shrink-0" aria-hidden="true" />
               <SessionTime start={start} end={end} />

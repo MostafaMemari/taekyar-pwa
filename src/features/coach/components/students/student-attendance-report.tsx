@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarCheck2, ChevronRight } from "lucide-react";
+import { CalendarCheck2, ChevronRight, IdCard } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -164,6 +164,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
         chip="گزارش حضور و غیاب"
         meta={
           <span className="meta-glass">
+            <IdCard className="size-3.5 shrink-0" aria-hidden="true" />
             کد ملی <span dir="ltr">{toPersianDigits(profile.nationalCode)}</span>
           </span>
         }

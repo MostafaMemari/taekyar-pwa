@@ -1,6 +1,6 @@
 "use client";
 
-import { EllipsisVertical } from "lucide-react";
+import { EllipsisVertical, UserRound } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { parseAsStringEnum, useQueryState } from "nuqs";
 import { useEffect, useState } from "react";
@@ -104,7 +104,12 @@ export function StudentDetail({ studentId }: { studentId: string }) {
         imageKey={profile.imageKey}
         clubName={clubName}
         backHref={backHref}
-        meta={<span className="meta-glass">{profile.userId ? "دارای حساب کاربری" : "بدون حساب کاربری"}</span>}
+        meta={
+          <span className="meta-glass">
+            <UserRound className="size-3.5 shrink-0" aria-hidden="true" />
+            {profile.userId ? "دارای حساب کاربری" : "بدون حساب کاربری"}
+          </span>
+        }
         action={
           <Button
             variant="ghost"

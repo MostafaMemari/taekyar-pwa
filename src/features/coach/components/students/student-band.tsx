@@ -1,3 +1,4 @@
+import { Landmark } from "lucide-react";
 import type { ReactNode } from "react";
 import { DetailBand } from "@/features/coach/components/detail-band";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
@@ -47,7 +48,12 @@ export function StudentBand({
             <span className="size-2.5 rounded-full ring-2 ring-white/30" style={belt ? beltDotStyle(belt) : undefined} aria-hidden="true" />
             {belt ? studentBeltLabel(belt) : "بدون کمربند"}
           </span>
-          {clubName !== undefined ? <span className="meta-glass">{clubName ?? "بدون باشگاه"}</span> : null}
+          {clubName !== undefined ? (
+            <span className="meta-glass">
+              <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
+              {clubName ?? "بدون باشگاه"}
+            </span>
+          ) : null}
           {meta}
         </>
       }

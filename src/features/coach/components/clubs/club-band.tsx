@@ -1,4 +1,4 @@
-import { Landmark } from "lucide-react";
+import { CalendarPlus, Landmark, UserRound, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DetailBand } from "@/features/coach/components/detail-band";
@@ -29,11 +29,18 @@ export function ClubBand({
       className={className}
       meta={
         <>
-          <span className="meta-glass">{GENDER_META[club.gender].clubLabel}</span>
           <span className="meta-glass">
+            <UserRound className="size-3.5 shrink-0" aria-hidden="true" />
+            {GENDER_META[club.gender].clubLabel}
+          </span>
+          <span className="meta-glass">
+            <Users className="size-3.5 shrink-0" aria-hidden="true" />
             {studentCount === undefined ? <Skeleton className="h-3 w-7 bg-white/25" /> : toPersianDigits(String(studentCount))} هنرجو
           </span>
-          <span className="meta-glass">ثبت {toJalaliDate(club.createdAt)}</span>
+          <span className="meta-glass">
+            <CalendarPlus className="size-3.5 shrink-0" aria-hidden="true" />
+            ثبت {toJalaliDate(club.createdAt)}
+          </span>
         </>
       }
     />
