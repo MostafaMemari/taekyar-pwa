@@ -12,6 +12,7 @@ import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ErrorState } from "@/features/coach/components/error-state";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useClubFeeRates, useStudentFee } from "@/features/coach/hooks/use-fee";
 import { useRecordFeePayment, useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
@@ -61,7 +62,9 @@ export function FeePaymentForm({
 
   const { data: fee, isLoading: feeLoading } = useClubFee(activeClubId);
   const { data: rates, isLoading: ratesLoading } = useClubFeeRates(activeClubId);
-  const { data: memberships } = useStudentClubs(studentId ?? "");
+  const { data: memberships, error: membershipsError, mutate: mutateMemberships } = useStudentClubs(studentId ?? "");
+  const membershipPending = studentId !== null && memberships === undefined && !membershipsError;
+  const membershipFailed = studentId !== null && memberships === undefined && Boolean(membershipsError);
   const membership = memberships?.find((row) => row.clubId === activeClubId) ?? null;
   const billingMonth = membership?.billingStart ? feeMonthOfDate(membership.billingStart) : null;
   const exitMonth = membership && !membership.isActive ? feeMonthOfDate(membership.removedAt ?? membership.updatedAt) : null;
@@ -108,6 +111,8 @@ export function FeePaymentForm({
     activeClubId !== "" &&
     !clubInactive &&
     !blocked &&
+    !membershipPending &&
+    !membershipFailed &&
     studentId !== null &&
     fee !== null &&
     studentFee.data !== undefined &&
@@ -249,6 +254,20 @@ export function FeePaymentForm({
               </Button>
             </AuthField>
           ) : null}
+          {membershipPending ? (
+            <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال خواندن عضویت هنرجو">
+              <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+              <Skeleton className="h-5 w-2/3" />
+              <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+              <Skeleton className="h-9 w-full rounded-(--ui-tab-radius)" />
+            </output>
+          ) : membershipFailed ? (
+            <ErrorState
+              title="خواندن عضویت هنرجو انجام نشد"
+              message={apiErrorMessage(membershipsError)}
+              onRetry={() => void mutateMemberships()}
+            />
+          ) : null}
           {blocked ? (
             <div className="flex flex-col gap-2">
               <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
@@ -276,7 +295,7 @@ export function FeePaymentForm({
               ) : null}
             </div>
           ) : null}
-          {blocked ? null : (
+          {blocked || membershipPending || membershipFailed ? null : (
             <>
               <AuthField label="ماه پرداخت" htmlFor="feePaymentMonth">
                 <FeeMonthSelect
