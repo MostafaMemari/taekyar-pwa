@@ -1410,6 +1410,16 @@ html[data-tabbar="off"] .coach-tabbar {
   }
 }
 
+@keyframes exam-beacon {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 24%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent);
+  }
+}
+
 .bar-fill {
   position: relative;
   overflow: hidden;
