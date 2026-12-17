@@ -58,8 +58,7 @@ export function StudentForm({
 
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const enrollClubId = useWatch({ control, name: "clubId" });
-  const enrollSessionId = useWatch({ control, name: "sessionId" });
-  const { data: rates } = useClubFeeRates(enrollClubId && !enrollSessionId ? enrollClubId : null);
+  const { data: rates } = useClubFeeRates(enrollClubId || null);
   const rateWindow = rates ? clubBillingWindow(rates) : null;
 
   const submit = handleSubmit(async (values) => {
@@ -75,10 +74,10 @@ export function StudentForm({
       toast.success("هنرجو ثبت شد");
 
       if (values.clubId) {
-        const billing = values.sessionId ? undefined : (feeMonthOfValue(billingChoice) ?? undefined);
+        const billing = feeMonthOfValue(billingChoice) ?? undefined;
         try {
           if (values.sessionId) {
-            await joinSession.trigger({ sessionId: values.sessionId, studentIds: [studentId] });
+            await joinSession.trigger({ sessionId: values.sessionId, studentIds: [studentId], billing });
           } else {
             await joinClub.trigger({ clubId: values.clubId, studentIds: [studentId], billing });
           }
@@ -105,7 +104,7 @@ export function StudentForm({
             <StudentSportsFields control={control} errors={errors} mode={mode} />
             <StudentMembershipField control={control} errors={errors} />
             <StudentEnrollFields control={control} setValue={setValue} />
-            {enrollClubId && !enrollSessionId ? (
+            {enrollClubId ? (
               <BillingMonthSelect
                 value={billingChoice}
                 onValueChange={setBillingChoice}

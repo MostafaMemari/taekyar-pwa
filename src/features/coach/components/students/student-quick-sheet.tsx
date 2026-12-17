@@ -75,6 +75,7 @@ export function StudentQuickSheet({
   const router = useRouter();
   const [view, setView] = useState<QuickView>("info");
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
+  const [enrollMonthOpen, setEnrollMonthOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const { data: memberships, isLoading: clubsLoading } = useStudentClubs(view === "fee" ? (student?.id ?? "") : "");
   const { data: clubs } = useClubs();
@@ -83,6 +84,7 @@ export function StudentQuickSheet({
     if (open) {
       setView("info");
       setEnrollClubId(null);
+      setEnrollMonthOpen(false);
     }
   }, [open]);
 
@@ -150,16 +152,32 @@ export function StudentQuickSheet({
     <SheetFrame
       open={open}
       onOpenChange={onOpenChange}
-      onBack={view === "info" ? undefined : view === "enroll" && enrollClubId ? () => setEnrollClubId(null) : () => setView("info")}
+      onBack={
+        view === "enroll" && enrollMonthOpen
+          ? () => setEnrollMonthOpen(false)
+          : view === "info"
+            ? undefined
+            : view === "enroll" && enrollClubId
+              ? () => setEnrollClubId(null)
+              : () => setView("info")
+      }
       title={
-        view === "info"
-          ? (student?.fullName ?? "اطلاعات سریع هنرجو")
-          : view === "enroll" && enrollClubId
-            ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
-            : VIEW_META[view].title
+        view === "enroll" && enrollMonthOpen
+          ? "انتخاب ماه و سال"
+          : view === "info"
+            ? (student?.fullName ?? "اطلاعات سریع هنرجو")
+            : view === "enroll" && enrollClubId
+              ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
+              : VIEW_META[view].title
       }
       subtitle={view === "info" ? (student?.userId ? "حساب کاربری متصل" : "حساب کاربری ندارد") : undefined}
-      description={view === "info" ? "اطلاعات پرونده هنرجو" : VIEW_META[view].description}
+      description={
+        view === "enroll" && enrollMonthOpen
+          ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
+          : view === "info"
+            ? "اطلاعات پرونده هنرجو"
+            : VIEW_META[view].description
+      }
     >
       <div key={`${view}:${enrollClubId ?? ""}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         {view === "insurance" && student ? (
@@ -186,11 +204,17 @@ export function StudentQuickSheet({
           <StudentSessionEnrollForm
             studentId={student.id}
             clubId={enrollClubId}
-            onPickClub={setEnrollClubId}
+            onPickClub={(nextClubId) => {
+              setEnrollMonthOpen(false);
+              setEnrollClubId(nextClubId);
+            }}
             onDone={() => {
               setView("info");
               setEnrollClubId(null);
+              setEnrollMonthOpen(false);
             }}
+            billingMonthOpen={enrollMonthOpen}
+            onBillingMonthOpenChange={setEnrollMonthOpen}
           />
         ) : (
           <div className="mt-3 flex flex-col gap-2.5">

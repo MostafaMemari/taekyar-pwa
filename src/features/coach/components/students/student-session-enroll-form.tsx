@@ -8,11 +8,15 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
-import { useClubs } from "@/features/coach/hooks/use-clubs";
+import { useSetClubBillingStart } from "@/features/coach/hooks/use-club-mutations";
+import { useClubs, useStudentClubs } from "@/features/coach/hooks/use-clubs";
+import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useSessions, useStudentSessions } from "@/features/coach/hooks/use-sessions";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
+import { clubBillingWindow, currentFeeMonth, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
@@ -26,18 +30,33 @@ export function StudentSessionEnrollForm({
   clubId,
   onPickClub,
   onDone,
+  billingMonthOpen = false,
+  onBillingMonthOpenChange,
 }: {
   studentId: string;
   clubId: string | null;
   onPickClub: (clubId: string | null) => void;
   onDone: () => void;
+  billingMonthOpen?: boolean;
+  onBillingMonthOpenChange?: (open: boolean) => void;
 }) {
   const router = useRouter();
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const { data } = useSessions();
   const { data: clubs } = useClubs();
   const { data: joined } = useStudentSessions(studentId);
+  const { data: memberships, error: membershipsError } = useStudentClubs(studentId);
   const save = useAddStudentsToSession();
+  const setBillingStart = useSetClubBillingStart();
+
+  const membership = clubId ? (memberships?.find((row) => row.clubId === clubId) ?? null) : null;
+  const repairsBillingStart = memberships !== undefined && membership?.isActive === true && !membership.billingStart;
+  const setsBillingOnJoin = memberships !== undefined && membership?.isActive !== true;
+  const showBilling = clubId !== null && memberships !== undefined && (setsBillingOnJoin || repairsBillingStart);
+  const { data: rates } = useClubFeeRates(showBilling ? clubId : null);
+  const rateWindow = rates ? clubBillingWindow(rates) : null;
+  const membershipsPending = memberships === undefined && membershipsError === undefined;
 
   const clubRecords = (clubs?.clubs ?? []).filter((club) => club.isActive);
   const sessions = (data?.sessions ?? []).filter((session) => session.isActive && clubRecords.some((club) => club.id === session.clubId));
@@ -47,17 +66,48 @@ export function StudentSessionEnrollForm({
 
   const submit = async () => {
     if (!picked) return;
+    const pickedBilling = feeMonthOfValue(billingChoice);
+    const billing = pickedBilling ?? (repairsBillingStart && rateWindow ? currentFeeMonth() : undefined);
     try {
       await save.trigger({
         sessionId: picked.id,
         studentIds: [studentId],
+        billing: setsBillingOnJoin ? billing : undefined,
       });
+      if (repairsBillingStart && billing) {
+        try {
+          await setBillingStart.trigger({ clubId: picked.clubId, studentId, billing });
+        } catch (repairError) {
+          if (repairError instanceof ApiError && repairError.status === 401) {
+            router.replace("/login");
+            return;
+          }
+          toast.error(apiErrorMessage(repairError));
+        }
+      }
       toast.success("هنرجو به کلاس اضافه شد");
+      setBillingChoice(null);
       onDone();
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) router.replace("/login");
     }
   };
+
+  if (billingMonthOpen && clubId) {
+    return (
+      <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+        <BillingMonthSelect
+          embedded
+          value={billingChoice}
+          onValueChange={setBillingChoice}
+          minMonth={rateWindow?.min ?? null}
+          loading={rates === undefined}
+          onDone={() => onBillingMonthOpenChange?.(false)}
+          onCancel={() => onBillingMonthOpenChange?.(false)}
+        />
+      </div>
+    );
+  }
 
   if (clubId === null) {
     return (
@@ -83,6 +133,7 @@ export function StudentSessionEnrollForm({
                   className={ROW_CLASS}
                   onClick={() => {
                     setSessionId(null);
+                    setBillingChoice(null);
                     onPickClub(club.id);
                   }}
                 >
@@ -148,18 +199,37 @@ export function StudentSessionEnrollForm({
         )}
       </div>
 
-      <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
+      {showBilling ? (
+        <BillingMonthSelect
+          value={billingChoice}
+          onValueChange={setBillingChoice}
+          onOpenRequest={() => onBillingMonthOpenChange?.(true)}
+          minMonth={rateWindow?.min ?? null}
+          loading={rates === undefined}
+          hint={
+            rateWindow
+              ? repairsBillingStart
+                ? "عضویت این هنرجو در باشگاه ماه شروع شهریه ندارد؛ ماه انتخاب شده برای آن ثبت می شود"
+                : "شامل هنرجوهایی که تازه عضو باشگاه می شوند؛ اعضای فعال فعلی تغییری نمی کنند"
+              : undefined
+          }
+        />
+      ) : null}
 
-      <SheetActions onSecondary={onDone} secondaryDisabled={save.isMutating}>
+      <AuthFormError
+        message={save.error ? apiErrorMessage(save.error) : setBillingStart.error ? apiErrorMessage(setBillingStart.error) : ""}
+      />
+
+      <SheetActions onSecondary={onDone} secondaryDisabled={save.isMutating || setBillingStart.isMutating}>
         <Button
           type="button"
           variant="brand"
           className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-          disabled={!picked}
-          loading={save.isMutating}
+          disabled={!picked || membershipsPending}
+          loading={save.isMutating || setBillingStart.isMutating}
           onClick={() => void submit()}
         >
-          {save.isMutating ? "در حال افزودن..." : "افزودن به کلاس"}
+          {save.isMutating || setBillingStart.isMutating ? "در حال افزودن..." : "افزودن به کلاس"}
         </Button>
       </SheetActions>
     </div>

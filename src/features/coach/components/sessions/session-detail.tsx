@@ -242,7 +242,13 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
 
       <SessionDetailActions session={session} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} onEdit={() => setEditOpen(true)} />
 
-      <AddClassStudentsSheet open={addOpen} onOpenChange={setAddOpen} sessionId={session.id} clubGender={session.club?.gender} />
+      <AddClassStudentsSheet
+        open={addOpen}
+        onOpenChange={setAddOpen}
+        sessionId={session.id}
+        clubId={session.clubId}
+        clubGender={session.club?.gender}
+      />
 
       <SessionSaveSheet open={editOpen} onOpenChange={setEditOpen} sessionId={session.id} />
 

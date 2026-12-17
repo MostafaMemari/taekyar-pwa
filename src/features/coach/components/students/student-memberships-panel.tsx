@@ -25,7 +25,7 @@ import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentSessions } from "@/features/coach/hooks/use-sessions";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
-import { clubBillingWindow, feeMonthOfDate, feeMonthOfValue } from "@/features/coach/lib/fee-api";
+import { clubBillingWindow, currentFeeMonth, feeMonthOfDate, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import type { ClassSessionRecord, ClubMembershipRecord, ClubRecord } from "@/features/coach/types";
 
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
@@ -75,6 +75,12 @@ function MembershipCard({
         </div>
         <StatusBadge tone={membership.isActive ? "success" : "neutral"}>{membership.isActive ? "فعال" : "غیرفعال"}</StatusBadge>
       </div>
+
+      {membership.isActive && !membership.billingStart ? (
+        <p className="mt-3 rounded-[var(--ui-control-radius)] bg-warning-soft px-3 py-2 type-caption text-warning">
+          ماه شروع محاسبه شهریه ثبت نشده است · از دکمه زیر آن را تعیین کنید
+        </p>
+      ) : null}
 
       {classesLoading ? (
         <div className="mt-3 flex flex-col gap-2 border-t border-[var(--line-2)] pt-3">
@@ -136,7 +142,7 @@ function MembershipCard({
               className="col-span-2 h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
               onClick={onBillingEdit}
             >
-              اصلاح ماه شروع محاسبه شهریه
+              {membership.billingStart ? "اصلاح ماه شروع محاسبه شهریه" : "تعیین ماه شروع شهریه"}
             </Button>
           </>
         ) : (
@@ -197,6 +203,7 @@ export function StudentMembershipsPanel({
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
+  const [enrollMonthOpen, setEnrollMonthOpen] = useState(false);
   const [removeSessionOpen, setRemoveSessionOpen] = useState(false);
   const [removeSession, setRemoveSession] = useState<ClassSessionRecord | null>(null);
   const [removeClubOpen, setRemoveClubOpen] = useState(false);
@@ -331,11 +338,8 @@ export function StudentMembershipsPanel({
       }}
       onBillingEdit={() => {
         setBillingEditTarget(membership);
-        setBillingChoice(
-          membership.billingStart
-            ? `${feeMonthOfDate(membership.billingStart)?.year}-${feeMonthOfDate(membership.billingStart)?.month}`
-            : null,
-        );
+        const start = membership.billingStart ? feeMonthOfDate(membership.billingStart) : currentFeeMonth();
+        setBillingChoice(start ? `${start.year}-${start.month}` : null);
       }}
     />
   );
@@ -469,17 +473,26 @@ export function StudentMembershipsPanel({
         open={enrollOpen}
         onOpenChange={(open) => {
           setEnrollOpen(open);
-          if (open) setEnrollClubId(null);
+          if (open) {
+            setEnrollClubId(null);
+            setEnrollMonthOpen(false);
+          }
         }}
-        title={`کلاس های ${enrollClubName}`}
-        description="کلاس مورد نظر را انتخاب کنید"
+        onBack={enrollMonthOpen ? () => setEnrollMonthOpen(false) : undefined}
+        title={enrollMonthOpen ? "انتخاب ماه و سال" : `کلاس های ${enrollClubName}`}
+        description={enrollMonthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : "کلاس مورد نظر را انتخاب کنید"}
       >
         {enrollClubId ? (
           <StudentSessionEnrollForm
             studentId={studentId}
             clubId={enrollClubId}
             onPickClub={() => undefined}
-            onDone={() => setEnrollOpen(false)}
+            onDone={() => {
+              setEnrollOpen(false);
+              setEnrollMonthOpen(false);
+            }}
+            billingMonthOpen={enrollMonthOpen}
+            onBillingMonthOpenChange={setEnrollMonthOpen}
           />
         ) : null}
       </SheetFrame>
@@ -558,7 +571,7 @@ export function StudentMembershipsPanel({
           if (!open) setBillingEditTarget(null);
         }}
         onBack={monthOpen ? () => setMonthOpen(false) : undefined}
-        title={monthOpen ? "انتخاب ماه و سال" : "اصلاح ماه شروع محاسبه"}
+        title={monthOpen ? "انتخاب ماه و سال" : billingEditTarget?.billingStart ? "اصلاح ماه شروع محاسبه" : "تعیین ماه شروع محاسبه"}
         description={monthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : (billingEditTarget?.club.name ?? "")}
       >
         <div className={monthOpen ? "hidden" : ""}>

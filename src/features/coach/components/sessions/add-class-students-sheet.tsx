@@ -1,16 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
+import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StudentPickerSheetBody } from "@/features/coach/components/student-picker-sheet-body";
 import { useDebouncedSearch } from "@/features/coach/hooks/use-debounced-search";
+import { useClubFeeRates } from "@/features/coach/hooks/use-fee";
 import { useAddStudentsToSession } from "@/features/coach/hooks/use-session-mutations";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
+import { clubBillingWindow, feeMonthOfValue } from "@/features/coach/lib/fee-api";
 import type { Gender } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
@@ -19,16 +22,23 @@ export function AddClassStudentsSheet({
   open,
   onOpenChange,
   sessionId,
+  clubId,
   clubGender,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   sessionId: string;
+  clubId: string;
   clubGender?: Gender;
 }) {
   const router = useRouter();
   const { search, setSearch, term, reset } = useDebouncedSearch();
   const [selected, setSelected] = useState<string[]>([]);
+  const [billingChoice, setBillingChoice] = useState<string | null>(null);
+  const [picker, setPicker] = useState(false);
+  const lastViewRef = useRef(false);
+  if (picker) lastViewRef.current = true;
+  const view = open ? picker : lastViewRef.current;
 
   // The server leaves out every student already enrolled in this class, and the submit also adds
   // them to the club, so the picker is one request with no exclusion pass and no page chain.
@@ -41,6 +51,8 @@ export function AddClassStudentsSheet({
     { enabled: open },
   );
   const save = useAddStudentsToSession();
+  const { data: rates } = useClubFeeRates(open ? clubId : null);
+  const rateWindow = rates ? clubBillingWindow(rates) : null;
 
   const close = () => {
     save.reset();
@@ -53,9 +65,11 @@ export function AddClassStudentsSheet({
 
   const submit = async () => {
     try {
-      await save.trigger({ sessionId, studentIds: selected });
+      const billing = feeMonthOfValue(billingChoice) ?? undefined;
+      await save.trigger({ sessionId, studentIds: selected, billing });
       toast.success(selected.length === 1 ? "هنرجو به کلاس اضافه شد" : "هنرجوها به کلاس اضافه شدند");
       setSelected([]);
+      setBillingChoice(null);
       reset();
       close();
     } catch (requestError) {
@@ -67,40 +81,67 @@ export function AddClassStudentsSheet({
     <SheetFrame
       open={open}
       onOpenChange={(next) => {
+        if (next) setPicker(false);
         next ? onOpenChange(true) : close();
       }}
-      title="افزودن هنرجو به کلاس"
-      description="هنرجویان ثبت شده را انتخاب کنید تا هم عضو باشگاه و هم عضو این کلاس شوند"
+      onBack={view ? () => setPicker(false) : undefined}
+      title={view ? "انتخاب ماه و سال" : "افزودن هنرجو به کلاس"}
+      description={
+        view ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : "هنرجویان ثبت شده را انتخاب کنید تا هم عضو باشگاه و هم عضو این کلاس شوند"
+      }
     >
-      <StudentPickerSheetBody
-        entries={students.map((student) => ({ id: student.id, name: student.fullName }))}
-        search={search}
-        onSearchChange={setSearch}
-        selectedIds={selected}
-        onToggle={toggle}
-        isLoading={isLoading}
-        errorMessage={error ? apiErrorMessage(error) : undefined}
-        onRetry={() => void mutate()}
-        emptyMessage={term ? "هنرجویی با این نام پیدا نشد" : "هنرجویی برای افزودن به این کلاس نمانده است"}
-        hasMore={hasMore}
-        isLoadingMore={isValidating}
-        onLoadMore={() => void setSize((current) => current + 1)}
-      >
-        <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
+      {view ? (
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+          <BillingMonthSelect
+            embedded
+            value={billingChoice}
+            onValueChange={setBillingChoice}
+            minMonth={rateWindow?.min ?? null}
+            loading={rates === undefined}
+            onDone={() => setPicker(false)}
+            onCancel={() => setPicker(false)}
+          />
+        </div>
+      ) : (
+        <StudentPickerSheetBody
+          entries={students.map((student) => ({ id: student.id, name: student.fullName }))}
+          search={search}
+          onSearchChange={setSearch}
+          selectedIds={selected}
+          onToggle={toggle}
+          isLoading={isLoading}
+          errorMessage={error ? apiErrorMessage(error) : undefined}
+          onRetry={() => void mutate()}
+          emptyMessage={term ? "هنرجویی با این نام پیدا نشد" : "هنرجویی برای افزودن به این کلاس نمانده است"}
+          hasMore={hasMore}
+          isLoadingMore={isValidating}
+          onLoadMore={() => void setSize((current) => current + 1)}
+        >
+          <BillingMonthSelect
+            value={billingChoice}
+            onValueChange={setBillingChoice}
+            onOpenRequest={() => setPicker(true)}
+            minMonth={rateWindow?.min ?? null}
+            loading={rates === undefined}
+            hint={rateWindow ? "شامل هنرجوهایی که تازه عضو باشگاه می شوند؛ اعضای فعال فعلی تغییری نمی کنند" : undefined}
+          />
 
-        <SheetActions secondaryLabel="بستن" onSecondary={close}>
-          <Button
-            type="button"
-            variant="brand"
-            className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-            disabled={!selected.length}
-            loading={save.isMutating}
-            onClick={() => void submit()}
-          >
-            {save.isMutating ? "در حال افزودن..." : `افزودن ${toPersianDigits(String(selected.length))} هنرجو`}
-          </Button>
-        </SheetActions>
-      </StudentPickerSheetBody>
+          <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
+
+          <SheetActions secondaryLabel="بستن" onSecondary={close}>
+            <Button
+              type="button"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
+              disabled={!selected.length}
+              loading={save.isMutating}
+              onClick={() => void submit()}
+            >
+              {save.isMutating ? "در حال افزودن..." : `افزودن ${toPersianDigits(String(selected.length))} هنرجو`}
+            </Button>
+          </SheetActions>
+        </StudentPickerSheetBody>
+      )}
     </SheetFrame>
   );
 }

@@ -5,6 +5,7 @@ import type {
   ClassSessionMembershipRecord,
   ClassSessionRecord,
   CreateClassSessionInput,
+  FeeMonth,
   SessionStudentsPage,
 } from "@/features/coach/types";
 
@@ -63,8 +64,11 @@ export function changeSessionStatus(id: string, isActive: boolean): Promise<Clas
   );
 }
 
-export function addStudentsToSession(id: string, studentIds: string[]): Promise<void> {
-  return authRequest<unknown>(`class-session/${id}/students`, { method: "post", json: { studentIds } }).then(() => undefined);
+export function addStudentsToSession(id: string, studentIds: string[], billing?: FeeMonth): Promise<void> {
+  return authRequest<unknown>(`class-session/${id}/students`, {
+    method: "post",
+    json: { studentIds, ...(billing && { billingYear: billing.year, billingMonth: billing.month }) },
+  }).then(() => undefined);
 }
 
 export function removeStudentFromSession(id: string, studentId: string): Promise<void> {

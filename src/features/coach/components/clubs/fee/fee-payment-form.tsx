@@ -190,11 +190,23 @@ export function FeePaymentForm({
             </p>
           ) : null}
           {blocked ? (
-            <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
-              {billingMissing
-                ? "ماه شروع محاسبه شهریه این عضویت تعیین نشده است · ابتدا از پروفایل هنرجو آن را تنظیم کنید"
-                : "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · تاریخ خروج یا ماه شروع را از پروفایل هنرجو اصلاح کنید"}
-            </p>
+            <div className="flex flex-col gap-2">
+              <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
+                {billingMissing
+                  ? "ماه شروع محاسبه شهریه این عضویت تعیین نشده است · ابتدا از دکمه زیر آن را تعیین کنید"
+                  : "ماه خروج این عضویت پیش از ماه شروع محاسبه ثبت شده است · تاریخ خروج یا ماه شروع را از پروفایل هنرجو اصلاح کنید"}
+              </p>
+              {billingMissing && studentId ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
+                  onClick={() => router.push(`/coach/students/${studentId}?tab=clubs`)}
+                >
+                  تعیین ماه شروع شهریه
+                </Button>
+              ) : null}
+            </div>
           ) : null}
 
           {fee || feeLoading || activeClubId === "" || clubInactive ? null : (
