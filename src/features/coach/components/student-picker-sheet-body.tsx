@@ -50,9 +50,9 @@ export function StudentPickerSheetBody({
   const searchable = entries.length > 0 || search.length > 0;
 
   return (
-    <div className="mt-3 flex flex-col gap-3">
+    <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3 group-data-[keyboard=true]:mt-1 group-data-[keyboard=true]:gap-2">
       {searchable ? (
-        <div className="relative">
+        <div className="relative shrink-0">
           <Search
             className="pointer-events-none absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-subtle"
             aria-hidden="true"
@@ -67,7 +67,7 @@ export function StudentPickerSheetBody({
         </div>
       ) : null}
 
-      <div className="h-[50vh] overflow-y-auto no-scrollbar">
+      <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar">
         {isLoading ? (
           <div className="flex flex-col gap-2">
             {[0, 1, 2].map((row) => (
@@ -98,7 +98,7 @@ export function StudentPickerSheetBody({
         )}
       </div>
 
-      {children}
+      {children ? <div className="flex shrink-0 flex-col gap-3 group-data-[keyboard=true]:gap-2">{children}</div> : null}
     </div>
   );
 }

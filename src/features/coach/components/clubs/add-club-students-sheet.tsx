@@ -77,6 +77,7 @@ export function AddClubStudentsSheet({
   return (
     <SheetFrame
       open={open}
+      tall={!view}
       onOpenChange={(next) => {
         if (next) setPicker(false);
         next ? onOpenChange(true) : close();

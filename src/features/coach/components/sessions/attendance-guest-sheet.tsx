@@ -45,6 +45,7 @@ export function AttendanceGuestSheet({
   return (
     <SheetFrame
       open={open}
+      tall
       onOpenChange={(next) => (next ? onOpenChange(true) : close())}
       title="افزودن هنرجوی مهمان"
       description="هنرجوهای خودت که عضو این کلاس نیستند را برای این جلسه انتخاب کن"

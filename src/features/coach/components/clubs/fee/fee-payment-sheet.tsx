@@ -46,6 +46,7 @@ export function FeePaymentSheet({
   return (
     <SheetFrame
       open={open}
+      tall={view === "student"}
       onOpenChange={(next) => {
         if (next) {
           setView("form");
@@ -128,7 +129,7 @@ export function FeePaymentSheet({
         )}
       </div>
       {view === "student" ? (
-        <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+        <div className="flex min-h-0 flex-1 animate-in flex-col fade-in slide-in-from-bottom-2 duration-200 ease-out">
           <StudentPickerList
             clubId={pickerClubId || clubId}
             pickedId={picked?.id ?? null}

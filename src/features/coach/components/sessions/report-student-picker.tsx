@@ -30,6 +30,7 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
 
       <SheetFrame
         open={open}
+        tall
         onOpenChange={(next) => {
           if (!next) setSearch("");
           setOpen(next);
