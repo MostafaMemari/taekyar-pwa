@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "biome check",
     "guard:ui": "node scripts/check-ui-standards.mjs",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
+    "@playwright/test": "^1.66.1",
     "@serwist/cli": "^9.6.0",
     "@serwist/next": "^9.6.0",
     "@tailwindcss/turbopack": "^4",
