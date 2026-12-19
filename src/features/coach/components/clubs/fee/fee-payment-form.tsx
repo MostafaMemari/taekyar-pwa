@@ -2,7 +2,7 @@
 
 import { ChevronLeft, Landmark, User } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
@@ -15,7 +15,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { useStudentClubs } from "@/features/coach/hooks/use-clubs";
 import { useClubFee, useClubFeeRates, useStudentFee } from "@/features/coach/hooks/use-fee";
-import { useRecordFeePayment, useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
+import { useRecordFeePayment } from "@/features/coach/hooks/use-fee-mutations";
 import {
   clampFeeMonth,
   clubBillingWindow,
@@ -29,6 +29,7 @@ import type { ClubRecord, FeeMonth } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
 import { cn } from "@/lib/utils";
+import { ClubFeeForm } from "./club-fee-form";
 import { FeeMonthSelect } from "./fee-month-select";
 
 export function FeePaymentForm({
@@ -40,6 +41,9 @@ export function FeePaymentForm({
   onPickStudent,
   onOpenStudentPicker,
   onEditBillingStart,
+  feeMonthOpen = false,
+  onFeeMonthOpenChange,
+  onFeeFormVisibleChange,
   onDone,
 }: {
   clubId: string;
@@ -50,6 +54,9 @@ export function FeePaymentForm({
   onPickStudent?: (student: { id: string; name: string } | null) => void;
   onOpenStudentPicker?: (clubId: string) => void;
   onEditBillingStart: (target: { clubId: string; billingStart: string | null; maxMonth?: FeeMonth }) => void;
+  feeMonthOpen?: boolean;
+  onFeeMonthOpenChange?: (open: boolean) => void;
+  onFeeFormVisibleChange?: (visible: boolean) => void;
   onDone: () => void;
 }) {
   const router = useRouter();
@@ -60,9 +67,26 @@ export function FeePaymentForm({
   const fixedStudent = initialStudentId !== undefined;
   const studentId = pickedStudent?.id ?? initialStudentId ?? null;
 
-  const { data: fee, isLoading: feeLoading } = useClubFee(activeClubId);
+  const clubOptions = (clubs ?? [])
+    .filter((club) => club.isActive || club.id === activeClubId)
+    .map((club) => ({ value: club.id, label: club.name }));
+  const clubInactive = (clubs ?? []).find((club) => club.id === activeClubId)?.isActive === false;
+  const clubMissing = fixedStudent && clubOptions.length === 0;
+
+  const { data: fee, error: feeError, mutate: mutateFee } = useClubFee(activeClubId);
   const { data: rates, isLoading: ratesLoading } = useClubFeeRates(activeClubId);
-  const { data: memberships, error: membershipsError, mutate: mutateMemberships } = useStudentClubs(studentId ?? "");
+  const feePending = fee === undefined && activeClubId !== "" && !clubInactive && !clubMissing;
+  const feeMissing = fee === null && activeClubId !== "" && !clubInactive && !clubMissing;
+  const feeFormVisible = feePending || feeMissing;
+
+  useEffect(() => {
+    onFeeFormVisibleChange?.(feeFormVisible);
+  }, [feeFormVisible, onFeeFormVisibleChange]);
+  const {
+    data: memberships,
+    error: membershipsError,
+    mutate: mutateMemberships,
+  } = useStudentClubs(feePending || feeMissing ? "" : (studentId ?? ""));
   const membershipPending = studentId !== null && memberships === undefined && !membershipsError;
   const membershipFailed = studentId !== null && memberships === undefined && Boolean(membershipsError);
   const membership = memberships?.find((row) => row.clubId === activeClubId) ?? null;
@@ -75,7 +99,6 @@ export function FeePaymentForm({
   const canFixWindow =
     windowInvalid && exitMonth !== null && rateWindow !== null && feeMonthIndex(rateWindow.min) <= feeMonthIndex(exitMonth);
   const record = useRecordFeePayment();
-  const saveFee = useSaveClubFee();
 
   const now = currentFeeMonth();
   const base = feeMonthIndex(month) < feeMonthIndex(now) ? month : now;
@@ -83,24 +106,17 @@ export function FeePaymentForm({
   const start = exitMonth && feeMonthIndex(exitMonth) < feeMonthIndex(floorMonth) ? (billingMonth ?? exitMonth) : floorMonth;
   const [picked, setPicked] = useState<FeeMonth>(start);
   const pickedMonth = clampFeeMonth(picked, start, exitMonth ?? undefined);
-  const [feeAmount, setFeeAmount] = useState<string | null>(null);
   const [amount, setAmount] = useState<string | null>(null);
   const [settleMode, setSettleMode] = useState<"settled" | "partial">("settled");
   const [note, setNote] = useState("");
 
-  const studentFee = useStudentFee(blocked ? null : activeClubId, studentId);
+  const studentFee = useStudentFee(feePending || feeMissing || blocked ? null : activeClubId, studentId);
   const periods = studentFee.data?.periods ?? [];
   const pickedPeriod = periods.find((period) => {
     const periodMonth = feeMonthOfDate(period.periodStart);
     return periodMonth.year === pickedMonth.year && periodMonth.month === pickedMonth.month;
   });
 
-  const clubOptions = (clubs ?? [])
-    .filter((club) => club.isActive || club.id === activeClubId)
-    .map((club) => ({ value: club.id, label: club.name }));
-  const clubInactive = (clubs ?? []).find((club) => club.id === activeClubId)?.isActive === false;
-  const clubMissing = fixedStudent && clubOptions.length === 0;
-  const feeValue = feeAmount ?? "";
   const monthSettled = pickedPeriod?.status === "PAID";
   const monthRate = rates ? rateAmountForMonth(rates, pickedMonth) : null;
   const monthExpected = pickedPeriod ? (pickedPeriod.expectedAmount === null ? null : Number(pickedPeriod.expectedAmount)) : monthRate;
@@ -120,17 +136,6 @@ export function FeePaymentForm({
     amountValue !== "" &&
     Number(amountValue) > 0 &&
     !record.isMutating;
-
-  const submitFee = async () => {
-    if (activeClubId === "" || feeValue === "" || clubInactive) return;
-    try {
-      await saveFee.trigger({ clubId: activeClubId, monthlyAmount: Number(feeValue) });
-      setFeeAmount(null);
-      toast.success("شهریه ذخیره شد");
-    } catch (requestError) {
-      if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
-    }
-  };
 
   const resetDraft = () => {
     setAmount(null);
@@ -169,6 +174,58 @@ export function FeePaymentForm({
     }
   };
 
+  const clubField =
+    clubOptions.length > 1 || (fixedStudent && clubOptions.length === 1) ? (
+      <AuthField label="باشگاه" htmlFor="feePaymentClub" required>
+        <AuthSelect
+          id="feePaymentClub"
+          icon={Landmark}
+          placeholder="انتخاب باشگاه"
+          value={activeClubId}
+          onValueChange={(value) => {
+            setPickedClubId(value);
+            onPickStudent?.(null);
+            resetDraft();
+          }}
+          options={clubOptions}
+          disabled={fixedStudent && clubOptions.length === 1}
+        />
+      </AuthField>
+    ) : null;
+
+  if (feePending) {
+    return (
+      <div className="mt-3 flex flex-col gap-3">
+        {clubField}
+        {feeError ? (
+          <ErrorState title="خواندن شهریه باشگاه انجام نشد" message={apiErrorMessage(feeError)} onRetry={() => void mutateFee()} />
+        ) : (
+          <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال خواندن شهریه باشگاه">
+            <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+            <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+            <Skeleton className="h-5 w-2/3" />
+            <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
+          </output>
+        )}
+      </div>
+    );
+  }
+
+  if (feeMissing) {
+    return (
+      <div className="mt-3 flex flex-col gap-3">
+        {feeMonthOpen ? null : clubField}
+        <ClubFeeForm
+          key={activeClubId}
+          clubId={activeClubId}
+          submitLabel="ثبت شهریه برای باشگاه"
+          monthOpen={feeMonthOpen}
+          onMonthOpenChange={onFeeMonthOpenChange}
+        />
+      </div>
+    );
+  }
+
   return (
     <form
       noValidate
@@ -184,58 +241,12 @@ export function FeePaymentForm({
         </p>
       ) : (
         <>
-          {clubOptions.length > 1 || (fixedStudent && clubOptions.length === 1) ? (
-            <AuthField label="باشگاه" htmlFor="feePaymentClub" required>
-              <AuthSelect
-                id="feePaymentClub"
-                icon={Landmark}
-                placeholder="انتخاب باشگاه"
-                value={activeClubId}
-                onValueChange={(value) => {
-                  setPickedClubId(value);
-                  onPickStudent?.(null);
-                  resetDraft();
-                }}
-                options={clubOptions}
-                disabled={fixedStudent && clubOptions.length === 1}
-              />
-            </AuthField>
-          ) : null}
+          {clubField}
           {clubInactive ? (
             <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
               این باشگاه غیرفعال است و امکان ثبت شهریه وجود ندارد
             </p>
           ) : null}
-          {fee || feeLoading || activeClubId === "" || clubInactive ? null : (
-            <div className="flex flex-col gap-2.5 rounded-[var(--ui-control-radius)] bg-muted p-3">
-              <p className="type-body-strong text-ink-muted">برای این باشگاه هنوز شهریه ای ثبت نشده است</p>
-              <AuthField label="مبلغ شهریه ماهانه (تومان)" htmlFor="feeInlineAmount">
-                <AuthInput
-                  id="feeInlineAmount"
-                  inputMode="numeric"
-                  dir="ltr"
-                  maxLength={15}
-                  value={feeValue === "" ? "" : formatMoney(feeValue)}
-                  onChange={(event) => setFeeAmount(digitsOnly(event.target.value, 12))}
-                />
-              </AuthField>
-              {saveFee.error ? (
-                <p role="alert" className="rounded-(--ui-control-radius) bg-danger-soft px-3 py-2 type-caption font-bold text-danger">
-                  {apiErrorMessage(saveFee.error)}
-                </p>
-              ) : null}
-              <Button
-                type="button"
-                variant="brand"
-                className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
-                disabled={feeValue === "" || Number(feeValue) <= 0}
-                loading={saveFee.isMutating}
-                onClick={() => void submitFee()}
-              >
-                {saveFee.isMutating ? "در حال ثبت..." : "ثبت شهریه برای باشگاه"}
-              </Button>
-            </div>
-          )}
           {onOpenStudentPicker ? (
             <AuthField label="هنرجو" htmlFor="feePaymentStudent" required>
               <Button

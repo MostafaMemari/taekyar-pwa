@@ -37,6 +37,8 @@ export function FeePaymentSheet({
     maxMonth?: FeeMonth;
   } | null>(null);
   const [billingMonthOpen, setBillingMonthOpen] = useState(false);
+  const [feeMonthOpen, setFeeMonthOpen] = useState(false);
+  const [feeFormVisible, setFeeFormVisible] = useState(false);
   const studentId = picked?.id ?? initialStudentId ?? null;
   const studentName = picked?.name ?? initialStudentName ?? null;
   const pickerClubName = clubs?.find((club) => club.id === (pickerClubId || clubId))?.name;
@@ -47,26 +49,30 @@ export function FeePaymentSheet({
     <SheetFrame
       open={open}
       tall={view === "student"}
+      keyboardLift={view === "form" && feeFormVisible}
       onOpenChange={(next) => {
         if (next) {
           setView("form");
           setBillingTarget(null);
           setBillingMonthOpen(false);
+          setFeeMonthOpen(false);
         }
         onOpenChange(next);
       }}
       onBack={
         view === "billing" && billingMonthOpen
           ? () => setBillingMonthOpen(false)
-          : view === "student" || view === "billing"
-            ? () => {
-                setBillingMonthOpen(false);
-                setView("form");
-              }
-            : undefined
+          : view === "form" && feeMonthOpen
+            ? () => setFeeMonthOpen(false)
+            : view === "student" || view === "billing"
+              ? () => {
+                  setBillingMonthOpen(false);
+                  setView("form");
+                }
+              : undefined
       }
       title={
-        view === "billing" && billingMonthOpen
+        (view === "billing" && billingMonthOpen) || (view === "form" && feeMonthOpen)
           ? "انتخاب ماه و سال"
           : view === "student"
             ? "انتخاب هنرجو"
@@ -86,7 +92,7 @@ export function FeePaymentSheet({
               : undefined
       }
       description={
-        view === "billing" && billingMonthOpen
+        (view === "billing" && billingMonthOpen) || (view === "form" && feeMonthOpen)
           ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
           : view === "student"
             ? "هنرجوی فعال این باشگاه را انتخاب کنید"
@@ -124,6 +130,9 @@ export function FeePaymentSheet({
               setBillingMonthOpen(false);
               setView("billing");
             }}
+            feeMonthOpen={feeMonthOpen}
+            onFeeMonthOpenChange={setFeeMonthOpen}
+            onFeeFormVisibleChange={setFeeFormVisible}
             onDone={() => onOpenChange(false)}
           />
         )}
