@@ -97,7 +97,7 @@ export function SessionSaveSheet({
           />
         </div>
       ) : (
-        <>
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
           <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-4 overflow-y-auto px-1.5 pb-1.5">
             <SessionInfoFields
               control={control}
@@ -132,7 +132,7 @@ export function SessionSaveSheet({
                   : "ایجاد کلاس"}
             </Button>
           </SheetActions>
-        </>
+        </div>
       )}
     </SheetFrame>
   );

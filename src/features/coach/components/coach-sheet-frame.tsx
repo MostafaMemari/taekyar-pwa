@@ -4,6 +4,7 @@ import { ChevronRight, X } from "lucide-react";
 import { type FormEvent, type ReactNode, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 export function SheetFrame({
   open,
@@ -45,8 +46,11 @@ export function SheetFrame({
       <SheetContent
         side="bottom"
         showCloseButton={false}
-        className="mx-auto w-full max-w-md gap-4 rounded-t-(--ui-sheet-radius) px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]"
-        style={tall ? { height: "90dvh" } : undefined}
+        className={cn(
+          "mx-auto w-full max-w-md gap-4 rounded-t-(--ui-sheet-radius) px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]",
+          !tall && "sheet-size",
+        )}
+        style={{ height: tall ? "90dvh" : "auto" }}
       >
         <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 

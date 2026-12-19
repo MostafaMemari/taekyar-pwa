@@ -51,7 +51,7 @@ export function ClubSaveSheet({ open, onOpenChange, clubId }: { open: boolean; o
             : "نام باشگاه را وارد کنید و در صورت نیاز شهریه ماهانه را ثبت کنید"
       }
     >
-      <div className={view ? "hidden" : ""}>
+      <div className={view ? "hidden" : "animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out"}>
         <ClubSaveSheetForm
           open={open}
           onOpenChange={onOpenChange}

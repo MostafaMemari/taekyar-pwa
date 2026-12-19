@@ -222,163 +222,159 @@ export function FeePaymentForm({
   return (
     <form
       noValidate
-      className="mt-3 flex min-h-0 flex-1 flex-col gap-3"
+      className="mt-3 flex flex-col gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         void submit();
       }}
     >
-      <div className="-mx-1.5 -mb-1.5 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1.5 pb-1.5">
-        {clubMissing ? (
-          <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
-            این هنرجو عضو هیچ باشگاه فعالی نیست · برای ثبت شهریه، ابتدا او را در یک باشگاه عضو کنید
-          </p>
-        ) : (
-          <>
-            {clubField}
-            {clubInactive ? (
+      {clubMissing ? (
+        <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
+          این هنرجو عضو هیچ باشگاه فعالی نیست · برای ثبت شهریه، ابتدا او را در یک باشگاه عضو کنید
+        </p>
+      ) : (
+        <>
+          {clubField}
+          {clubInactive ? (
+            <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
+              این باشگاه غیرفعال است و امکان ثبت شهریه وجود ندارد
+            </p>
+          ) : null}
+          {onOpenStudentPicker ? (
+            <AuthField label="هنرجو" htmlFor="feePaymentStudent" required>
+              <Button
+                bare
+                id="feePaymentStudent"
+                type="button"
+                onClick={() => onOpenStudentPicker(activeClubId)}
+                className={cn(
+                  "relative flex h-12 w-full items-center rounded-(--ui-control-radius) border border-input bg-field ps-11 pe-3.5 text-start text-sm shadow-field transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                  pickedStudent?.name ? "text-ink-body" : "text-muted-foreground/70",
+                )}
+              >
+                <User className="pointer-events-none absolute start-4 size-4 text-ink-subtle" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate">{pickedStudent?.name ?? "انتخاب هنرجو"}</span>
+                <ChevronLeft className="pointer-events-none absolute end-3.5 size-4 text-ink-subtle" aria-hidden="true" />
+              </Button>
+            </AuthField>
+          ) : null}
+          {membershipPending ? (
+            <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال خواندن عضویت هنرجو">
+              <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+              <Skeleton className="h-5 w-2/3" />
+              <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+              <Skeleton className="h-9 w-full rounded-(--ui-tab-radius)" />
+            </output>
+          ) : membershipFailed ? (
+            <ErrorState
+              title="خواندن عضویت هنرجو انجام نشد"
+              message={apiErrorMessage(membershipsError)}
+              onRetry={() => void mutateMemberships()}
+            />
+          ) : null}
+          {blocked ? (
+            <div className="flex flex-col gap-2">
               <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
-                این باشگاه غیرفعال است و امکان ثبت شهریه وجود ندارد
+                {billingMissing
+                  ? "ماه شروع محاسبه شهریه این هنرجو در این باشگاه تعیین نشده است · همین جا آن را تعیین کنید"
+                  : canFixWindow
+                    ? "ماه خروج این هنرجو از باشگاه پیش از ماه شروع محاسبه ثبت شده است · ماه شروع را همین جا اصلاح کنید"
+                    : "ماه خروج این هنرجو از باشگاه پیش از ماه شروع محاسبه ثبت شده است · از پروفایل هنرجو عضویت را دوباره فعال کنید"}
               </p>
-            ) : null}
-            {onOpenStudentPicker ? (
-              <AuthField label="هنرجو" htmlFor="feePaymentStudent" required>
+              {studentId && (billingMissing || canFixWindow) ? (
                 <Button
-                  bare
-                  id="feePaymentStudent"
                   type="button"
-                  onClick={() => onOpenStudentPicker(activeClubId)}
-                  className={cn(
-                    "relative flex h-12 w-full items-center rounded-(--ui-control-radius) border border-input bg-field ps-11 pe-3.5 text-start text-sm shadow-field transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-                    pickedStudent?.name ? "text-ink-body" : "text-muted-foreground/70",
-                  )}
+                  variant="outline"
+                  className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
+                  onClick={() =>
+                    onEditBillingStart({
+                      clubId: activeClubId,
+                      billingStart: membership?.billingStart ?? null,
+                      maxMonth: canFixWindow ? (exitMonth ?? undefined) : undefined,
+                    })
+                  }
                 >
-                  <User className="pointer-events-none absolute start-4 size-4 text-ink-subtle" aria-hidden="true" />
-                  <span className="min-w-0 flex-1 truncate">{pickedStudent?.name ?? "انتخاب هنرجو"}</span>
-                  <ChevronLeft className="pointer-events-none absolute end-3.5 size-4 text-ink-subtle" aria-hidden="true" />
+                  {billingMissing ? "تعیین ماه شروع شهریه" : "اصلاح ماه شروع شهریه"}
                 </Button>
-              </AuthField>
-            ) : null}
-            {membershipPending ? (
-              <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال خواندن عضویت هنرجو">
-                <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
-                <Skeleton className="h-5 w-2/3" />
-                <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
-                <Skeleton className="h-9 w-full rounded-(--ui-tab-radius)" />
-              </output>
-            ) : membershipFailed ? (
-              <ErrorState
-                title="خواندن عضویت هنرجو انجام نشد"
-                message={apiErrorMessage(membershipsError)}
-                onRetry={() => void mutateMemberships()}
-              />
-            ) : null}
-            {blocked ? (
-              <div className="flex flex-col gap-2">
-                <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
-                  {billingMissing
-                    ? "ماه شروع محاسبه شهریه این هنرجو در این باشگاه تعیین نشده است · همین جا آن را تعیین کنید"
-                    : canFixWindow
-                      ? "ماه خروج این هنرجو از باشگاه پیش از ماه شروع محاسبه ثبت شده است · ماه شروع را همین جا اصلاح کنید"
-                      : "ماه خروج این هنرجو از باشگاه پیش از ماه شروع محاسبه ثبت شده است · از پروفایل هنرجو عضویت را دوباره فعال کنید"}
-                </p>
-                {studentId && (billingMissing || canFixWindow) ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
-                    onClick={() =>
-                      onEditBillingStart({
-                        clubId: activeClubId,
-                        billingStart: membership?.billingStart ?? null,
-                        maxMonth: canFixWindow ? (exitMonth ?? undefined) : undefined,
-                      })
-                    }
-                  >
-                    {billingMissing ? "تعیین ماه شروع شهریه" : "اصلاح ماه شروع شهریه"}
-                  </Button>
-                ) : null}
-              </div>
-            ) : null}
-            {blocked || membershipPending || membershipFailed ? null : (
-              <>
-                <AuthField label="ماه پرداخت" htmlFor="feePaymentMonth">
-                  <FeeMonthSelect
-                    value={pickedMonth}
-                    onChange={(month) => {
-                      setPicked(month);
-                      resetDraft();
-                    }}
-                    minMonth={start}
-                    maxMonth={exitMonth ?? undefined}
-                    disabledMonths={periods
-                      .filter((period) => period.status === "PAID")
-                      .map((period) => feeMonthOfDate(period.periodStart))}
-                  />
-                </AuthField>
-
-                {monthExpected !== null ? (
-                  <p className="type-caption text-ink-subtle">{`شهریه ماهانه: ${formatMoney(monthExpected)} تومان`}</p>
-                ) : rates ? (
-                  <p className="type-caption text-ink-subtle">برای این ماه نرخ شهریه ثبت نشده است</p>
-                ) : ratesLoading ? (
-                  <Skeleton className="h-5 w-3/4" />
-                ) : null}
-                <AuthField label="مبلغ پرداخت (تومان)" htmlFor="feePaymentAmount" required>
-                  <AuthInput
-                    id="feePaymentAmount"
-                    inputMode="numeric"
-                    dir="ltr"
-                    maxLength={15}
-                    value={amountValue === "" ? "" : formatMoney(amountValue)}
-                    onChange={(event) => changeAmount(event.target.value)}
-                  />
-                </AuthField>
-                <ToggleGroup
-                  aria-label="نوع پرداخت"
-                  value={[settleMode]}
-                  onValueChange={(next) => {
-                    const selected = next[0];
-                    if (!selected) return;
-                    setSettleMode(selected as "settled" | "partial");
-                    if (selected === "settled" && remaining > 0) setAmount(String(remaining));
-                    if (selected === "partial" && Number(amountValue) >= remaining) setAmount("");
+              ) : null}
+            </div>
+          ) : null}
+          {blocked || membershipPending || membershipFailed ? null : (
+            <>
+              <AuthField label="ماه پرداخت" htmlFor="feePaymentMonth">
+                <FeeMonthSelect
+                  value={pickedMonth}
+                  onChange={(month) => {
+                    setPicked(month);
+                    resetDraft();
                   }}
-                  variant="segmented"
-                  spacing={1}
-                  className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
-                >
-                  {[
-                    { value: "settled", label: "تسویه شده" },
-                    { value: "partial", label: "پرداخت ناقص" },
-                  ].map((option) => (
-                    <ToggleGroupItem
-                      key={option.value}
-                      value={option.value}
-                      className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
-                    >
-                      {option.label}
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-                <AuthField label="توضیح" htmlFor="feePaymentNote" optional>
-                  <AuthInput
-                    id="feePaymentNote"
-                    maxLength={200}
-                    value={note}
-                    onChange={(event) => setNote(event.target.value)}
-                    placeholder="مثلا پرداخت نقدی"
-                  />
-                </AuthField>
-              </>
-            )}
-          </>
-        )}
-      </div>
+                  minMonth={start}
+                  maxMonth={exitMonth ?? undefined}
+                  disabledMonths={periods.filter((period) => period.status === "PAID").map((period) => feeMonthOfDate(period.periodStart))}
+                />
+              </AuthField>
+
+              {monthExpected !== null ? (
+                <p className="type-caption text-ink-subtle">{`شهریه ماهانه: ${formatMoney(monthExpected)} تومان`}</p>
+              ) : rates ? (
+                <p className="type-caption text-ink-subtle">برای این ماه نرخ شهریه ثبت نشده است</p>
+              ) : ratesLoading ? (
+                <Skeleton className="h-5 w-3/4" />
+              ) : null}
+              <AuthField label="مبلغ پرداخت (تومان)" htmlFor="feePaymentAmount" required>
+                <AuthInput
+                  id="feePaymentAmount"
+                  inputMode="numeric"
+                  dir="ltr"
+                  maxLength={15}
+                  value={amountValue === "" ? "" : formatMoney(amountValue)}
+                  onChange={(event) => changeAmount(event.target.value)}
+                />
+              </AuthField>
+              <ToggleGroup
+                aria-label="نوع پرداخت"
+                value={[settleMode]}
+                onValueChange={(next) => {
+                  const selected = next[0];
+                  if (!selected) return;
+                  setSettleMode(selected as "settled" | "partial");
+                  if (selected === "settled" && remaining > 0) setAmount(String(remaining));
+                  if (selected === "partial" && Number(amountValue) >= remaining) setAmount("");
+                }}
+                variant="segmented"
+                spacing={1}
+                className="w-full rounded-(--ui-tab-radius) bg-muted p-1"
+              >
+                {[
+                  { value: "settled", label: "تسویه شده" },
+                  { value: "partial", label: "پرداخت ناقص" },
+                ].map((option) => (
+                  <ToggleGroupItem
+                    key={option.value}
+                    value={option.value}
+                    className="h-9 flex-1 rounded-(--ui-tab-radius) type-caption font-bold"
+                  >
+                    {option.label}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+              <AuthField label="توضیح" htmlFor="feePaymentNote" optional>
+                <AuthInput
+                  id="feePaymentNote"
+                  maxLength={200}
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                  placeholder="مثلا پرداخت نقدی"
+                />
+              </AuthField>
+            </>
+          )}
+        </>
+      )}
 
       <AuthFormError message={record.error ? apiErrorMessage(record.error) : ""} />
 
-      <SheetActions onSecondary={onDone} secondaryDisabled={record.isMutating} className="shrink-0">
+      <SheetActions onSecondary={onDone} secondaryDisabled={record.isMutating}>
         <Button
           type="submit"
           variant="brand"

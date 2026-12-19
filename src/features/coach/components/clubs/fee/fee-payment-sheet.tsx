@@ -47,7 +47,7 @@ export function FeePaymentSheet({
   return (
     <SheetFrame
       open={open}
-      tall
+      tall={view === "student"}
       onOpenChange={(next) => {
         if (next) {
           setView("form");
@@ -99,7 +99,7 @@ export function FeePaymentSheet({
               : "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود"
       }
     >
-      <div className={view === "form" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
+      <div className={view === "form" ? "animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out" : "hidden"}>
         {clubs === undefined ? (
           <output className="mt-3 flex flex-col gap-2" aria-busy="true" aria-label="در حال بارگذاری باشگاه ها">
             {[0, 1, 2].map((row) => (

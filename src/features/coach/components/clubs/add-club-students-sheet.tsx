@@ -99,44 +99,46 @@ export function AddClubStudentsSheet({
           />
         </div>
       ) : (
-        <StudentPickerSheetBody
-          entries={students.map((student) => ({ id: student.id, name: student.fullName }))}
-          search={search}
-          onSearchChange={setSearch}
-          selectedIds={selected}
-          onToggle={toggle}
-          isLoading={isLoading}
-          errorMessage={error ? apiErrorMessage(error) : undefined}
-          onRetry={() => void mutate()}
-          emptyMessage={term ? "هنرجویی با این نام پیدا نشد" : "هنرجویی برای افزودن به این باشگاه نمانده است"}
-          hasMore={hasMore}
-          isLoadingMore={isValidating}
-          onLoadMore={() => void setSize((current) => current + 1)}
-        >
-          <BillingMonthSelect
-            value={billingChoice}
-            onValueChange={setBillingChoice}
-            onOpenRequest={() => setPicker(true)}
-            minMonth={rateWindow?.min ?? null}
-            loading={rates === undefined}
-            hint={rateWindow ? "بدهی عضویت از این ماه حساب می شود" : undefined}
-          />
+        <div className="flex min-h-0 flex-1 animate-in flex-col fade-in slide-in-from-bottom-2 duration-200 ease-out">
+          <StudentPickerSheetBody
+            entries={students.map((student) => ({ id: student.id, name: student.fullName }))}
+            search={search}
+            onSearchChange={setSearch}
+            selectedIds={selected}
+            onToggle={toggle}
+            isLoading={isLoading}
+            errorMessage={error ? apiErrorMessage(error) : undefined}
+            onRetry={() => void mutate()}
+            emptyMessage={term ? "هنرجویی با این نام پیدا نشد" : "هنرجویی برای افزودن به این باشگاه نمانده است"}
+            hasMore={hasMore}
+            isLoadingMore={isValidating}
+            onLoadMore={() => void setSize((current) => current + 1)}
+          >
+            <BillingMonthSelect
+              value={billingChoice}
+              onValueChange={setBillingChoice}
+              onOpenRequest={() => setPicker(true)}
+              minMonth={rateWindow?.min ?? null}
+              loading={rates === undefined}
+              hint={rateWindow ? "بدهی عضویت از این ماه حساب می شود" : undefined}
+            />
 
-          <AuthFormError message={add.error ? apiErrorMessage(add.error) : ""} />
+            <AuthFormError message={add.error ? apiErrorMessage(add.error) : ""} />
 
-          <SheetActions secondaryLabel="بستن" onSecondary={close}>
-            <Button
-              type="button"
-              variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-              disabled={!selected.length}
-              loading={add.isMutating}
-              onClick={() => void submit()}
-            >
-              {add.isMutating ? "در حال افزودن..." : `افزودن ${toPersianDigits(String(selected.length))} هنرجو`}
-            </Button>
-          </SheetActions>
-        </StudentPickerSheetBody>
+            <SheetActions secondaryLabel="بستن" onSecondary={close}>
+              <Button
+                type="button"
+                variant="brand"
+                className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
+                disabled={!selected.length}
+                loading={add.isMutating}
+                onClick={() => void submit()}
+              >
+                {add.isMutating ? "در حال افزودن..." : `افزودن ${toPersianDigits(String(selected.length))} هنرجو`}
+              </Button>
+            </SheetActions>
+          </StudentPickerSheetBody>
+        </div>
       )}
     </SheetFrame>
   );
