@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
@@ -15,6 +15,7 @@ import { useSaveSession } from "@/features/coach/hooks/use-session-mutations";
 import { useSession } from "@/features/coach/hooks/use-sessions";
 import { emptySessionForm, type SessionFormValues, sessionFormSchema, sessionToForm } from "@/features/coach/lib/session-form-model";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
+import { useSheetView } from "@/lib/use-sheet-view";
 import { SessionInfoFields } from "./session-info-fields";
 import { SessionScheduleFields } from "./session-schedule-fields";
 
@@ -34,9 +35,7 @@ export function SessionSaveSheet({
   const router = useRouter();
   const { data: session } = useSession(sessionId);
   const save = useSaveSession(sessionId);
-  const [picker, setPicker] = useState<TimeField | null>(null);
-  const lastViewRef = useRef<TimeField | null>(null);
-  if (open) lastViewRef.current = picker;
+  const { view, setView: setPicker } = useSheetView<TimeField | null>(open, null);
 
   const {
     control,
@@ -55,7 +54,6 @@ export function SessionSaveSheet({
   useEffect(() => {
     if (!open) {
       filled.current = false;
-      setPicker(null);
       return;
     }
     if (filled.current || (sessionId !== undefined && !session)) return;
@@ -74,8 +72,6 @@ export function SessionSaveSheet({
       else toast.error(apiErrorMessage(requestError));
     }
   });
-
-  const view = open ? picker : lastViewRef.current;
 
   return (
     <SheetFrame

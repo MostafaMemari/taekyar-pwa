@@ -28,6 +28,7 @@ import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { toGregorianDate, toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
+import { useSheetView } from "@/lib/use-sheet-view";
 
 const datePattern = /^\d{4}\/\d{2}\/\d{2}$/;
 const GENDERS: Gender[] = ["MALE", "FEMALE"];
@@ -75,18 +76,11 @@ export function BeltExamSaveSheet({
   const save = useSaveBeltExam(exam?.id ?? null);
   const remove = useDeleteBeltExam();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [picker, setPicker] = useState<DateField | null>(null);
   const [placeDraft, setPlaceDraft] = useState("");
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setConfirmDelete(false);
-      setPlaceDraft("");
-    }
-  }
-  const lastViewRef = useRef<DateField | null>(null);
-  if (open) lastViewRef.current = picker;
+  const { view, setView: setPicker } = useSheetView<DateField | null>(open, null, () => {
+    setConfirmDelete(false);
+    setPlaceDraft("");
+  });
 
   const {
     control,
@@ -103,7 +97,6 @@ export function BeltExamSaveSheet({
   useEffect(() => {
     if (!open) {
       filled.current = false;
-      setPicker(null);
       return;
     }
     if (filled.current) return;
@@ -169,8 +162,6 @@ export function BeltExamSaveSheet({
 
   const deletePending = remove.isMutating;
   const deleteError = remove.error ? apiErrorMessage(remove.error) : "";
-  const view = open ? picker : lastViewRef.current;
-
   return (
     <SheetFrame
       open={open}

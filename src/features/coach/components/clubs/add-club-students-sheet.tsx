@@ -17,6 +17,7 @@ import { clubBillingWindow, feeMonthOfValue } from "@/features/coach/lib/fee-api
 import type { Gender } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
+import { useSheetView } from "@/lib/use-sheet-view";
 
 export function AddClubStudentsSheet({
   open,
@@ -33,24 +34,15 @@ export function AddClubStudentsSheet({
   const { search, setSearch, term, reset } = useDebouncedSearch();
   const [selected, setSelected] = useState<string[]>([]);
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
-  const [picker, setPicker] = useState(false);
-  const [wasOpen, setWasOpen] = useState(open);
   const addedRef = useRef(false);
-  const lastViewRef = useRef(false);
-  if (open) lastViewRef.current = picker;
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setPicker(false);
-      if (addedRef.current) {
-        addedRef.current = false;
-        setSelected([]);
-        setBillingChoice(null);
-        reset();
-      }
+  const { view, setView: setPicker } = useSheetView(open, false, () => {
+    if (addedRef.current) {
+      addedRef.current = false;
+      setSelected([]);
+      setBillingChoice(null);
+      reset();
     }
-  }
-  const view = open ? picker : lastViewRef.current;
+  });
 
   // The server leaves out every student who already has a membership in this club, so the picker
   // shows only addable rows and never needs a client-side exclusion pass or a page chain.

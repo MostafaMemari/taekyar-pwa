@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
+import { useSheetView } from "@/lib/use-sheet-view";
 import { StudentInsuranceForm } from "./student-insurance-form";
 
 export function StudentInsuranceSheet({
@@ -17,14 +17,7 @@ export function StudentInsuranceSheet({
   studentName: string;
   hasInsurance: boolean;
 }) {
-  const [pickerOpen, setPickerOpen] = useState(false);
-  const lastPickerRef = useRef(false);
-  if (open) lastPickerRef.current = pickerOpen;
-  const view = open ? pickerOpen : lastPickerRef.current;
-
-  useEffect(() => {
-    if (!open) setPickerOpen(false);
-  }, [open]);
+  const { view, setView: setPickerOpen } = useSheetView(open, false);
 
   return (
     <SheetFrame

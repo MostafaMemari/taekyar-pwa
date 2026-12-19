@@ -25,6 +25,7 @@ import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
+import { useSheetView } from "@/lib/use-sheet-view";
 import { cn } from "@/lib/utils";
 import { StudentBillingStartForm } from "./student-billing-start-form";
 import { StudentInsuranceForm } from "./student-insurance-form";
@@ -75,7 +76,6 @@ export function StudentQuickSheet({
   expiringDays: number;
 }) {
   const router = useRouter();
-  const [view, setView] = useState<QuickView>("info");
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
   const [enrollMonthOpen, setEnrollMonthOpen] = useState(false);
   const [insurancePickerOpen, setInsurancePickerOpen] = useState(false);
@@ -83,23 +83,17 @@ export function StudentQuickSheet({
   const [billingStart, setBillingStart] = useState<string | null>(null);
   const [billingMonthOpen, setBillingMonthOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const { view, setView } = useSheetView<QuickView>(open, "info", () => {
+    setEnrollClubId(null);
+    setEnrollMonthOpen(false);
+    setInsurancePickerOpen(false);
+    setBillingClubId(null);
+    setBillingStart(null);
+    setBillingMonthOpen(false);
+    setCopied(false);
+  });
   const { data: memberships, isLoading: clubsLoading } = useStudentClubs(view === "fee" || view === "billing" ? (student?.id ?? "") : "");
   const { data: clubs } = useClubs();
-
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setView("info");
-      setEnrollClubId(null);
-      setEnrollMonthOpen(false);
-      setInsurancePickerOpen(false);
-      setBillingClubId(null);
-      setBillingStart(null);
-      setBillingMonthOpen(false);
-      setCopied(false);
-    }
-  }
 
   const insurance = insuranceStatusOf(student?.sportsInsuranceDate ?? null, expiringDays);
   const insuranceMeta = INSURANCE_META[insurance];

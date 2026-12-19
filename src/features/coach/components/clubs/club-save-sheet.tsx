@@ -21,23 +21,13 @@ import { currentFeeMonth, feeMonthOfValue, feeRateFloorMonth } from "@/features/
 import type { ClubInput } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, formatMoney } from "@/lib/digits";
+import { useSheetView } from "@/lib/use-sheet-view";
 import { ClubFormFieldsSkeleton } from "./club-form-fields-skeleton";
 import { ClubInfoFields } from "./club-info-fields";
 
 export function ClubSaveSheet({ open, onOpenChange, clubId }: { open: boolean; onOpenChange: (open: boolean) => void; clubId?: string }) {
-  const [picker, setPicker] = useState(false);
   const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
-  const [wasOpen, setWasOpen] = useState(open);
-  const lastViewRef = useRef(false);
-  if (open) lastViewRef.current = picker;
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setPicker(false);
-      setEffectiveChoice(null);
-    }
-  }
-  const view = open ? picker : lastViewRef.current;
+  const { view, setView: setPicker } = useSheetView(open, false, () => setEffectiveChoice(null));
 
   return (
     <SheetFrame

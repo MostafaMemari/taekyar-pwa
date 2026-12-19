@@ -21,6 +21,7 @@ import type { AgeCategoryRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toLatinDigits } from "@/lib/digits";
 import { toGregorianDate, toJalaliDate } from "@/lib/jalali";
+import { useSheetView } from "@/lib/use-sheet-view";
 
 const datePattern = /^\d{4}\/\d{2}\/\d{2}$/;
 
@@ -56,14 +57,7 @@ export function AgeCategorySaveSheet({
   const save = useSaveAgeCategory(category?.id ?? null);
   const remove = useDeleteAgeCategory();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) setConfirmDelete(false);
-  }
-  const [picker, setPicker] = useState<DateField | null>(null);
-  const lastViewRef = useRef<DateField | null>(null);
-  if (open) lastViewRef.current = picker;
+  const { view, setView: setPicker } = useSheetView<DateField | null>(open, null, () => setConfirmDelete(false));
 
   const {
     control,
@@ -79,7 +73,6 @@ export function AgeCategorySaveSheet({
   useEffect(() => {
     if (!open) {
       filled.current = false;
-      setPicker(null);
       return;
     }
     if (filled.current) return;
@@ -124,8 +117,6 @@ export function AgeCategorySaveSheet({
 
   const deletePending = remove.isMutating;
   const deleteError = remove.error ? apiErrorMessage(remove.error) : "";
-  const view = open ? picker : lastViewRef.current;
-
   return (
     <SheetFrame
       open={open}

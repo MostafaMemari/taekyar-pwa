@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StudentBillingStartForm } from "@/features/coach/components/students/student-billing-start-form";
 import type { ClubRecord, FeeMonth } from "@/features/coach/types";
-
+import { useSheetView } from "@/lib/use-sheet-view";
 import { FeePaymentForm } from "./fee-payment-form";
 import { StudentPickerList } from "./student-picker-list";
 
@@ -28,7 +28,6 @@ export function FeePaymentSheet({
   initialStudentName?: string;
   subtitle?: string;
 }) {
-  const [view, setView] = useState<"form" | "student" | "billing">("form");
   const [pickerClubId, setPickerClubId] = useState("");
   const [picked, setPicked] = useState<{ id: string; name: string } | null>(null);
   const [billingTarget, setBillingTarget] = useState<{
@@ -38,24 +37,18 @@ export function FeePaymentSheet({
   } | null>(null);
   const [billingMonthOpen, setBillingMonthOpen] = useState(false);
   const [feeMonthOpen, setFeeMonthOpen] = useState(false);
+  const { view, setView } = useSheetView<"form" | "student" | "billing">(open, "form", () => {
+    setPickerClubId("");
+    setPicked(null);
+    setBillingTarget(null);
+    setBillingMonthOpen(false);
+    setFeeMonthOpen(false);
+  });
   const studentId = picked?.id ?? initialStudentId ?? null;
   const studentName = picked?.name ?? initialStudentName ?? null;
   const pickerClubName = clubs?.find((club) => club.id === (pickerClubId || clubId))?.name;
   const billingClubName = billingTarget ? clubs?.find((club) => club.id === billingTarget.clubId)?.name : undefined;
   const billingSubtitle = [studentName, billingClubName].filter(Boolean).join(" · ") || undefined;
-
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setView("form");
-      setPickerClubId("");
-      setPicked(null);
-      setBillingTarget(null);
-      setBillingMonthOpen(false);
-      setFeeMonthOpen(false);
-    }
-  }
 
   return (
     <SheetFrame
