@@ -36,8 +36,22 @@ export function AddClassStudentsSheet({
   const [selected, setSelected] = useState<string[]>([]);
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const [picker, setPicker] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+  const addedRef = useRef(false);
   const lastViewRef = useRef(false);
-  if (picker) lastViewRef.current = true;
+  if (open) lastViewRef.current = picker;
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPicker(false);
+      if (addedRef.current) {
+        addedRef.current = false;
+        setSelected([]);
+        setBillingChoice(null);
+        reset();
+      }
+    }
+  }
   const view = open ? picker : lastViewRef.current;
 
   // The server leaves out every student already enrolled in this class, and the submit also adds
@@ -68,9 +82,7 @@ export function AddClassStudentsSheet({
       const billing = feeMonthOfValue(billingChoice) ?? undefined;
       await save.trigger({ sessionId, studentIds: selected, billing });
       toast.success(selected.length === 1 ? "هنرجو به کلاس اضافه شد" : "هنرجوها به کلاس اضافه شدند");
-      setSelected([]);
-      setBillingChoice(null);
-      reset();
+      addedRef.current = true;
       close();
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
@@ -82,8 +94,8 @@ export function AddClassStudentsSheet({
       open={open}
       tall={!view}
       onOpenChange={(next) => {
-        if (next) setPicker(false);
-        next ? onOpenChange(true) : close();
+        if (next) onOpenChange(true);
+        else close();
       }}
       onBack={view ? () => setPicker(false) : undefined}
       title={view ? "انتخاب ماه و سال" : "افزودن هنرجو به کلاس"}

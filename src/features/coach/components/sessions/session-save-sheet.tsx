@@ -35,7 +35,7 @@ export function SessionSaveSheet({
   const save = useSaveSession(sessionId);
   const [picker, setPicker] = useState<TimeField | null>(null);
   const lastViewRef = useRef<TimeField | null>(null);
-  if (picker) lastViewRef.current = picker;
+  if (open) lastViewRef.current = picker;
 
   const {
     control,

@@ -95,7 +95,7 @@ export function StudentSessionEnrollForm({
 
   if (billingMonthOpen && clubId) {
     return (
-      <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+      <div key="enroll-month" className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         <BillingMonthSelect
           embedded
           value={billingChoice}
@@ -111,7 +111,7 @@ export function StudentSessionEnrollForm({
 
   if (clubId === null) {
     return (
-      <div className="mt-3 flex flex-col gap-3">
+      <div key="enroll-clubs" className="mt-3 flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         <div className={LIST_CLASS}>
           {!clubs || !data ? (
             <div className="flex flex-col gap-2 p-2.5">
@@ -154,7 +154,10 @@ export function StudentSessionEnrollForm({
   }
 
   return (
-    <div className="mt-3 flex flex-col gap-3">
+    <div
+      key={`enroll-sessions:${clubId}`}
+      className="mt-3 flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out"
+    >
       <div className={LIST_CLASS}>
         {!clubs || !data || joined === undefined ? (
           <div className="flex flex-col gap-2 p-2.5">

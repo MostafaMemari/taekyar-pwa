@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StudentInsuranceForm } from "./student-insurance-form";
 
@@ -16,17 +17,31 @@ export function StudentInsuranceSheet({
   studentName: string;
   hasInsurance: boolean;
 }) {
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const lastPickerRef = useRef(false);
+  if (open) lastPickerRef.current = pickerOpen;
+  const view = open ? pickerOpen : lastPickerRef.current;
+
+  useEffect(() => {
+    if (!open) setPickerOpen(false);
+  }, [open]);
+
   return (
     <SheetFrame
       open={open}
       onOpenChange={onOpenChange}
-      title="ثبت بیمه ورزشی"
+      onBack={view ? () => setPickerOpen(false) : undefined}
+      title={view ? "انتخاب تاریخ اعتبار بیمه" : "ثبت بیمه ورزشی"}
       subtitle={studentName}
-      description="تاریخ اعتبار بیمه سالانه هنرجو را تایید کنید"
+      description={view ? "روز، ماه و سال را با کشیدن ستون ها انتخاب کنید" : "تاریخ اعتبار بیمه سالانه هنرجو را تایید کنید"}
     >
-      <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
-        <StudentInsuranceForm studentId={studentId} hasInsurance={hasInsurance} onDone={() => onOpenChange(false)} />
-      </div>
+      <StudentInsuranceForm
+        studentId={studentId}
+        hasInsurance={hasInsurance}
+        pickerOpen={view}
+        onPickerOpenChange={setPickerOpen}
+        onDone={() => onOpenChange(false)}
+      />
     </SheetFrame>
   );
 }

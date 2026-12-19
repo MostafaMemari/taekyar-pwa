@@ -15,10 +15,14 @@ import { addJalaliYears, todayJalali, toGregorianDate } from "@/lib/jalali";
 export function StudentInsuranceForm({
   studentId,
   hasInsurance,
+  pickerOpen,
+  onPickerOpenChange,
   onDone,
 }: {
   studentId: string;
   hasInsurance: boolean;
+  pickerOpen: boolean;
+  onPickerOpenChange: (open: boolean) => void;
   onDone: () => void;
 }) {
   const router = useRouter();
@@ -44,8 +48,31 @@ export function StudentInsuranceForm({
     }
   };
 
+  if (pickerOpen) {
+    return (
+      <div key="insurance-picker" className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+        <DatePicker
+          embedded
+          title="تاریخ اعتبار بیمه"
+          value={date}
+          onChange={(next) => {
+            setDate(next);
+            setDateError("");
+          }}
+          defaultValue={defaultDate}
+          from={todayJalali()}
+          to={defaultDate}
+          fromYear={year - 1}
+          toYear={year}
+          onDone={() => onPickerOpenChange(false)}
+          onCancel={() => onPickerOpenChange(false)}
+        />
+      </div>
+    );
+  }
+
   return (
-    <>
+    <div key="insurance-form" className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
       <AuthField label="تاریخ اعتبار بیمه" htmlFor="insuranceDate" required hint="از امروز تا یک سال بعد از امروز">
         <DatePicker
           id="insuranceDate"
@@ -60,6 +87,7 @@ export function StudentInsuranceForm({
           to={defaultDate}
           fromYear={year - 1}
           toYear={year}
+          onOpenRequest={() => onPickerOpenChange(true)}
         />
       </AuthField>
 
@@ -79,6 +107,6 @@ export function StudentInsuranceForm({
           {renew.isMutating ? "در حال ثبت..." : hasInsurance ? "تمدید بیمه" : "ثبت بیمه"}
         </Button>
       </SheetActions>
-    </>
+    </div>
   );
 }

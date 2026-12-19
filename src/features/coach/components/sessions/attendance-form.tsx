@@ -40,6 +40,7 @@ export function AttendanceForm({
     () => new Set(entries.filter((entry) => entry.attendance).map((entry) => entry.studentId)),
   );
   const [noteTarget, setNoteTarget] = useState<ClassAttendanceEntry | null>(null);
+  const [noteOpen, setNoteOpen] = useState(false);
   const remove = useRemoveAttendance();
 
   const entryIds = new Set(entries.map((entry) => entry.studentId));
@@ -174,7 +175,10 @@ export function AttendanceForm({
               status={statusOf(entry)}
               note={notes[entry.studentId]}
               onStatusChange={(status) => changeStatus(entry.studentId, status)}
-              onNoteOpen={() => setNoteTarget(entry)}
+              onNoteOpen={() => {
+                setNoteTarget(entry);
+                setNoteOpen(true);
+              }}
               onRemove={entry.isGuest ? () => removeGuest(entry) : undefined}
             />
           ))}
@@ -208,10 +212,8 @@ export function AttendanceForm({
       />
 
       <AttendanceNoteSheet
-        open={noteTarget !== null}
-        onOpenChange={(open) => {
-          if (!open) setNoteTarget(null);
-        }}
+        open={noteOpen}
+        onOpenChange={setNoteOpen}
         studentName={noteTarget?.student.fullName ?? ""}
         note={noteTarget ? (notes[noteTarget.studentId] ?? "") : ""}
         onSave={(value) => {

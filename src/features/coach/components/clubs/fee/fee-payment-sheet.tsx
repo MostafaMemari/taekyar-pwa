@@ -44,19 +44,24 @@ export function FeePaymentSheet({
   const billingClubName = billingTarget ? clubs?.find((club) => club.id === billingTarget.clubId)?.name : undefined;
   const billingSubtitle = [studentName, billingClubName].filter(Boolean).join(" · ") || undefined;
 
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setView("form");
+      setPickerClubId("");
+      setPicked(null);
+      setBillingTarget(null);
+      setBillingMonthOpen(false);
+      setFeeMonthOpen(false);
+    }
+  }
+
   return (
     <SheetFrame
       open={open}
       tall={view === "student"}
-      onOpenChange={(next) => {
-        if (next) {
-          setView("form");
-          setBillingTarget(null);
-          setBillingMonthOpen(false);
-          setFeeMonthOpen(false);
-        }
-        onOpenChange(next);
-      }}
+      onOpenChange={onOpenChange}
       onBack={
         view === "billing" && billingMonthOpen
           ? () => setBillingMonthOpen(false)

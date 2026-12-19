@@ -55,9 +55,14 @@ export function AgeCategorySaveSheet({
   const save = useSaveAgeCategory(category?.id ?? null);
   const remove = useDeleteAgeCategory();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setConfirmDelete(false);
+  }
   const [picker, setPicker] = useState<DateField | null>(null);
   const lastViewRef = useRef<DateField | null>(null);
-  if (picker) lastViewRef.current = picker;
+  if (open) lastViewRef.current = picker;
 
   const {
     control,
@@ -73,7 +78,6 @@ export function AgeCategorySaveSheet({
   useEffect(() => {
     if (!open) {
       filled.current = false;
-      setConfirmDelete(false);
       setPicker(null);
       return;
     }

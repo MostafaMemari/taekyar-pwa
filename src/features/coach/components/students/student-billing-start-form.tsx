@@ -53,7 +53,7 @@ export function StudentBillingStartForm({
 
   if (monthOpen) {
     return (
-      <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+      <div key="billing-month" className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         <BillingMonthSelect
           embedded
           value={billingChoice}
@@ -69,7 +69,7 @@ export function StudentBillingStartForm({
   }
 
   return (
-    <div className="mt-3">
+    <div key="billing-form" className="mt-3 animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
       <BillingMonthSelect
         value={billingChoice}
         onValueChange={setBillingChoice}

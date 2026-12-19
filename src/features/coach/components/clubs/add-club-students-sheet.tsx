@@ -34,8 +34,22 @@ export function AddClubStudentsSheet({
   const [selected, setSelected] = useState<string[]>([]);
   const [billingChoice, setBillingChoice] = useState<string | null>(null);
   const [picker, setPicker] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+  const addedRef = useRef(false);
   const lastViewRef = useRef(false);
-  if (picker) lastViewRef.current = true;
+  if (open) lastViewRef.current = picker;
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPicker(false);
+      if (addedRef.current) {
+        addedRef.current = false;
+        setSelected([]);
+        setBillingChoice(null);
+        reset();
+      }
+    }
+  }
   const view = open ? picker : lastViewRef.current;
 
   // The server leaves out every student who already has a membership in this club, so the picker
@@ -66,8 +80,7 @@ export function AddClubStudentsSheet({
       const billing = feeMonthOfValue(billingChoice) ?? undefined;
       await add.trigger({ clubId, studentIds: selected, billing });
       toast.success(selected.length === 1 ? "هنرجو به باشگاه اضافه شد" : "هنرجوها به باشگاه اضافه شدند");
-      setSelected([]);
-      reset();
+      addedRef.current = true;
       close();
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
@@ -79,8 +92,8 @@ export function AddClubStudentsSheet({
       open={open}
       tall={!view}
       onOpenChange={(next) => {
-        if (next) setPicker(false);
-        next ? onOpenChange(true) : close();
+        if (next) onOpenChange(true);
+        else close();
       }}
       onBack={view ? () => setPicker(false) : undefined}
       title={view ? "انتخاب ماه و سال" : "افزودن هنرجو به باشگاه"}

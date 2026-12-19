@@ -127,6 +127,7 @@ export function SecurityScreen() {
   const revoke = useRevokeAccountSession();
   const revokeAll = useRevokeAllAccountSessions();
   const [revokeTarget, setRevokeTarget] = useState<AccountSession | null>(null);
+  const [revokeOpen, setRevokeOpen] = useState(false);
   const [revokeAllOpen, setRevokeAllOpen] = useState(false);
 
   const sessions = data ?? [];
@@ -137,6 +138,7 @@ export function SecurityScreen() {
   const openRevoke = (session: AccountSession) => {
     revoke.reset();
     setRevokeTarget(session);
+    setRevokeOpen(true);
   };
 
   const openRevokeAll = () => {
@@ -150,7 +152,7 @@ export function SecurityScreen() {
     try {
       await revoke.trigger(revokeTarget.id);
       toast.success("نشست بسته شد");
-      setRevokeTarget(null);
+      setRevokeOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -263,21 +265,14 @@ export function SecurityScreen() {
         )}
       </div>
 
-      <SheetFrame
-        open={Boolean(revokeTarget)}
-        onOpenChange={(open) => {
-          if (!open) setRevokeTarget(null);
-        }}
-        title="خروج از نشست"
-        description="تایید خروج از نشست انتخاب شده"
-      >
+      <SheetFrame open={revokeOpen} onOpenChange={setRevokeOpen} title="خروج از نشست" description="تایید خروج از نشست انتخاب شده">
         <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           نشست {revokeTarget ? describeDevice(revokeTarget) : ""} بسته می شود و برای استفاده از این دستگاه باید دوباره وارد شوید
         </p>
 
         {revoke.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(revoke.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setRevokeTarget(null)} secondaryDisabled={revoke.isMutating}>
+        <SheetActions onSecondary={() => setRevokeOpen(false)} secondaryDisabled={revoke.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) bg-danger type-caption font-bold text-white hover:bg-danger/90"

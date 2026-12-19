@@ -32,11 +32,14 @@ export function AttendanceGuestSheet({
     { enabled: open },
   );
 
-  const close = () => {
-    reset();
-    setSelected([]);
-    onOpenChange(false);
-  };
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      reset();
+      setSelected([]);
+    }
+  }
 
   const toggle = (studentId: string) => {
     setSelected((current) => (current.includes(studentId) ? current.filter((id) => id !== studentId) : [...current, studentId]));
@@ -46,7 +49,7 @@ export function AttendanceGuestSheet({
     <SheetFrame
       open={open}
       tall
-      onOpenChange={(next) => (next ? onOpenChange(true) : close())}
+      onOpenChange={onOpenChange}
       title="افزودن هنرجوی مهمان"
       description="هنرجوهای خودت که عضو این کلاس نیستند را برای این جلسه انتخاب کن"
     >
@@ -70,7 +73,7 @@ export function AttendanceGuestSheet({
         isLoadingMore={isValidating}
         onLoadMore={() => void setSize((current) => current + 1)}
       >
-        <SheetActions secondaryLabel="بستن" onSecondary={close}>
+        <SheetActions secondaryLabel="بستن" onSecondary={() => onOpenChange(false)}>
           <Button
             type="button"
             variant="brand"
@@ -78,8 +81,7 @@ export function AttendanceGuestSheet({
             disabled={!selected.length}
             onClick={() => {
               onConfirm(students.filter((student) => selected.includes(student.id)).map(({ id, fullName }) => ({ id, fullName })));
-              setSelected([]);
-              close();
+              onOpenChange(false);
             }}
           >
             افزودن {toPersianDigits(String(selected.length))} مهمان

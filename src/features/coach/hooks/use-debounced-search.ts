@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const SEARCH_DEBOUNCE_MS = 500;
 
@@ -13,10 +13,10 @@ export function useDebouncedSearch() {
     return () => clearTimeout(timer);
   }, [search]);
 
-  const reset = () => {
+  const reset = useCallback(() => {
     setSearch("");
     setTerm("");
-  };
+  }, []);
 
   return { search, setSearch, term, reset };
 }

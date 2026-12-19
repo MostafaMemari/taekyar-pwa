@@ -30,7 +30,9 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
   const cancel = useCancelFeePayment(clubId);
   const refund = useRefundFeePayment(clubId);
   const [cancelTarget, setCancelTarget] = useState<FeePaymentRecord | null>(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
   const [refundTarget, setRefundTarget] = useState<FeePaymentRecord | null>(null);
+  const [refundOpen, setRefundOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [refundReason, setRefundReason] = useState("");
 
@@ -38,7 +40,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
     if (!cancelTarget) return;
     try {
       await cancel.trigger({ paymentId: cancelTarget.id, reason: cancelReason || undefined });
-      setCancelTarget(null);
+      setCancelOpen(false);
       toast.success("پرداخت لغو شد");
     } catch (requestError) {
       toast.error(apiErrorMessage(requestError));
@@ -49,7 +51,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
     if (!refundTarget) return;
     try {
       await refund.trigger({ paymentId: refundTarget.id, reason: refundReason || undefined });
-      setRefundTarget(null);
+      setRefundOpen(false);
       toast.success("وجه برگشت داده شد");
     } catch (requestError) {
       toast.error(apiErrorMessage(requestError));
@@ -121,6 +123,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         onClick={() => {
                           setRefundReason("");
                           setRefundTarget(payment);
+                          setRefundOpen(true);
                         }}
                       >
                         <RotateCcw className="size-4" aria-hidden="true" />
@@ -134,6 +137,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         onClick={() => {
                           setCancelReason("");
                           setCancelTarget(payment);
+                          setCancelOpen(true);
                         }}
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
@@ -153,14 +157,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         </Card>
       )}
 
-      <SheetFrame
-        open={cancelTarget !== null}
-        onOpenChange={(open) => {
-          if (!open) setCancelTarget(null);
-        }}
-        title="لغو پرداخت"
-        description="این پرداخت لغو شود؟"
-      >
+      <SheetFrame open={cancelOpen} onOpenChange={setCancelOpen} title="لغو پرداخت" description="این پرداخت لغو شود؟">
         <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
           با لغو پرداخت {cancelTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
@@ -174,7 +171,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
           />
         </AuthField>
 
-        <SheetActions onSecondary={() => setCancelTarget(null)} secondaryDisabled={cancel.isMutating}>
+        <SheetActions onSecondary={() => setCancelOpen(false)} secondaryDisabled={cancel.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
@@ -186,14 +183,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         </SheetActions>
       </SheetFrame>
 
-      <SheetFrame
-        open={refundTarget !== null}
-        onOpenChange={(open) => {
-          if (!open) setRefundTarget(null);
-        }}
-        title="برگشت وجه"
-        description="وجه این پرداخت برگشت داده شود؟"
-      >
+      <SheetFrame open={refundOpen} onOpenChange={setRefundOpen} title="برگشت وجه" description="وجه این پرداخت برگشت داده شود؟">
         <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
           با برگشت وجه {refundTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
@@ -207,7 +197,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
           />
         </AuthField>
 
-        <SheetActions onSecondary={() => setRefundTarget(null)} secondaryDisabled={refund.isMutating}>
+        <SheetActions onSecondary={() => setRefundOpen(false)} secondaryDisabled={refund.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"

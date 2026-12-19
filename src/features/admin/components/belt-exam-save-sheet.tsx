@@ -75,9 +75,17 @@ export function BeltExamSaveSheet({
   const remove = useDeleteBeltExam();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [picker, setPicker] = useState<DateField | null>(null);
-  const lastViewRef = useRef<DateField | null>(null);
-  if (picker) lastViewRef.current = picker;
   const [placeDraft, setPlaceDraft] = useState("");
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setConfirmDelete(false);
+      setPlaceDraft("");
+    }
+  }
+  const lastViewRef = useRef<DateField | null>(null);
+  if (open) lastViewRef.current = picker;
 
   const {
     control,
@@ -94,9 +102,7 @@ export function BeltExamSaveSheet({
   useEffect(() => {
     if (!open) {
       filled.current = false;
-      setConfirmDelete(false);
       setPicker(null);
-      setPlaceDraft("");
       return;
     }
     if (filled.current) return;

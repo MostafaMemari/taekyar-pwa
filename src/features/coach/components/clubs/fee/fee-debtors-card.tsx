@@ -228,9 +228,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
 
       <FeePaymentSheet
         open={payOpen}
-        onOpenChange={(open) => {
-          if (!open) setPayOpen(false);
-        }}
+        onOpenChange={setPayOpen}
         clubId={clubId}
         clubs={club ? [club] : undefined}
         month={payTarget ? owedMonthOf(payTarget) : currentFeeMonth()}

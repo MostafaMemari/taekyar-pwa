@@ -207,7 +207,9 @@ export function StudentMembershipsPanel({
   const [removeClubOpen, setRemoveClubOpen] = useState(false);
   const [removeClubTarget, setRemoveClubTarget] = useState<ClubMembershipRecord | null>(null);
   const [reactivateTarget, setReactivateTarget] = useState<ClubMembershipRecord | null>(null);
+  const [reactivateOpen, setReactivateOpen] = useState(false);
   const [billingEditTarget, setBillingEditTarget] = useState<ClubMembershipRecord | null>(null);
+  const [billingEditOpen, setBillingEditOpen] = useState(false);
   const [monthOpen, setMonthOpen] = useState(false);
 
   const joinClub = useAddClubStudents();
@@ -248,7 +250,7 @@ export function StudentMembershipsPanel({
         billing: feeMonthOfValue(billingChoice) ?? undefined,
       });
       toast.success("عضویت باشگاه دوباره فعال شد");
-      setReactivateTarget(null);
+      setReactivateOpen(false);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) router.replace("/login");
       toast.error(apiErrorMessage(error));
@@ -306,6 +308,7 @@ export function StudentMembershipsPanel({
       statusMutating={setMemberStatus.isMutating}
       onEnroll={() => {
         setEnrollClubId(membership.club.id);
+        setEnrollMonthOpen(false);
         setEnrollOpen(true);
       }}
       onRemoveClub={() => {
@@ -319,8 +322,14 @@ export function StudentMembershipsPanel({
       onReactivate={() => {
         setReactivateTarget(membership);
         setBillingChoice(null);
+        setMonthOpen(false);
+        setReactivateOpen(true);
       }}
-      onBillingEdit={() => setBillingEditTarget(membership)}
+      onBillingEdit={() => {
+        setBillingEditTarget(membership);
+        setMonthOpen(false);
+        setBillingEditOpen(true);
+      }}
     />
   );
 
@@ -350,20 +359,19 @@ export function StudentMembershipsPanel({
         type="button"
         variant="outline"
         className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
-        onClick={() => setAddOpen(true)}
+        onClick={() => {
+          setAddClubTarget(null);
+          setBillingChoice(null);
+          setMonthOpen(false);
+          setAddOpen(true);
+        }}
       >
         افزودن به باشگاه
       </Button>
 
       <SheetFrame
         open={addOpen}
-        onOpenChange={(open) => {
-          setAddOpen(open);
-          if (!open) return;
-          setAddClubTarget(null);
-          setBillingChoice(null);
-          setMonthOpen(false);
-        }}
+        onOpenChange={setAddOpen}
         onBack={monthOpen ? () => setMonthOpen(false) : undefined}
         title={monthOpen ? "انتخاب ماه و سال" : "افزودن به باشگاه"}
         subtitle={studentContext(addClubTarget?.name)}
@@ -375,68 +383,8 @@ export function StudentMembershipsPanel({
               : "یک باشگاه فعال برای عضویت انتخاب کنید"
         }
       >
-        <div className={monthOpen ? "hidden" : ""}>
-          {clubs === undefined ? (
-            <div className="mt-3 flex flex-col gap-2">
-              {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-12 w-full rounded-[var(--ui-control-radius)]" />
-              ))}
-            </div>
-          ) : addClubTarget ? (
-            <div className="mt-3 flex flex-col gap-3">
-              <BillingMonthSelect
-                value={billingChoice}
-                onValueChange={setBillingChoice}
-                onOpenRequest={() => setMonthOpen(true)}
-                minMonth={rateWindow?.min ?? null}
-                loading={rates === undefined}
-                hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
-              />
-              <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
-                {rateWindow
-                  ? `عضویت ${addClubTarget.name} از ماه انتخاب شده در محاسبات شهریه لحاظ می شود؛ ماه های قبل از آن بدهی نیستند`
-                  : "شهریه این باشگاه تعیین نشده است؛ عضویت ثبت می شود اما شروع محاسبه شهریه ندارد"}
-              </p>
-              <AuthFormError message={joinClub.error ? apiErrorMessage(joinClub.error) : ""} />
-              <Button
-                type="button"
-                variant="brand"
-                className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
-                loading={joinClub.isMutating}
-                onClick={() => void joinClubNow(addClubTarget.id)}
-              >
-                {joinClub.isMutating ? "در حال افزودن..." : "افزودن به باشگاه"}
-              </Button>
-            </div>
-          ) : joinableClubs.length === 0 ? (
-            <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
-              باشگاه فعالی برای افزودن وجود ندارد
-            </p>
-          ) : (
-            <div className="mt-3 flex flex-col gap-2">
-              {joinableClubs.map((club) => (
-                <Button
-                  bare
-                  key={club.id}
-                  type="button"
-                  className="flex w-full items-center gap-2.5 rounded-[var(--ui-control-radius)] border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
-                  onClick={() => {
-                    setAddClubTarget(club);
-                    setBillingChoice(null);
-                  }}
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) bg-info-soft text-info">
-                    <Landmark className="size-4" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{club.name}</span>
-                  <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
-                </Button>
-              ))}
-            </div>
-          )}
-        </div>
         {monthOpen ? (
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+          <div key="add-month" className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
             <BillingMonthSelect
               embedded
               value={billingChoice}
@@ -447,18 +395,73 @@ export function StudentMembershipsPanel({
               onCancel={() => setMonthOpen(false)}
             />
           </div>
-        ) : null}
+        ) : (
+          <div key={`add:${addClubTarget?.id ?? "pick"}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+            {clubs === undefined ? (
+              <div className="mt-3 flex flex-col gap-2">
+                {[0, 1, 2].map((row) => (
+                  <Skeleton key={row} className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+                ))}
+              </div>
+            ) : addClubTarget ? (
+              <div className="mt-3 flex flex-col gap-3">
+                <BillingMonthSelect
+                  value={billingChoice}
+                  onValueChange={setBillingChoice}
+                  onOpenRequest={() => setMonthOpen(true)}
+                  minMonth={rateWindow?.min ?? null}
+                  loading={rates === undefined}
+                  hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
+                />
+                <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
+                  {rateWindow
+                    ? `عضویت ${addClubTarget.name} از ماه انتخاب شده در محاسبات شهریه لحاظ می شود؛ ماه های قبل از آن بدهی نیستند`
+                    : "شهریه این باشگاه تعیین نشده است؛ عضویت ثبت می شود اما شروع محاسبه شهریه ندارد"}
+                </p>
+                <AuthFormError message={joinClub.error ? apiErrorMessage(joinClub.error) : ""} />
+                <Button
+                  type="button"
+                  variant="brand"
+                  className="h-10 w-full rounded-(--ui-control-radius) type-caption font-bold tap-target"
+                  loading={joinClub.isMutating}
+                  onClick={() => void joinClubNow(addClubTarget.id)}
+                >
+                  {joinClub.isMutating ? "در حال افزودن..." : "افزودن به باشگاه"}
+                </Button>
+              </div>
+            ) : joinableClubs.length === 0 ? (
+              <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted p-3 text-center type-body text-ink-muted">
+                باشگاه فعالی برای افزودن وجود ندارد
+              </p>
+            ) : (
+              <div className="mt-3 flex flex-col gap-2">
+                {joinableClubs.map((club) => (
+                  <Button
+                    bare
+                    key={club.id}
+                    type="button"
+                    className="flex w-full items-center gap-2.5 rounded-[var(--ui-control-radius)] border border-[var(--line-2)] px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
+                    onClick={() => {
+                      setAddClubTarget(club);
+                      setBillingChoice(null);
+                    }}
+                  >
+                    <span className="grid size-9 shrink-0 place-items-center rounded-(--ui-control-radius) bg-info-soft text-info">
+                      <Landmark className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{club.name}</span>
+                    <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+                  </Button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </SheetFrame>
 
       <SheetFrame
         open={enrollOpen}
-        onOpenChange={(open) => {
-          setEnrollOpen(open);
-          if (open) {
-            setEnrollClubId(null);
-            setEnrollMonthOpen(false);
-          }
-        }}
+        onOpenChange={setEnrollOpen}
         onBack={enrollMonthOpen ? () => setEnrollMonthOpen(false) : undefined}
         title={enrollMonthOpen ? "انتخاب ماه و سال" : `کلاس های ${enrollClubName}`}
         subtitle={studentContext(enrollMonthOpen ? enrollClubName : null)}
@@ -470,8 +473,8 @@ export function StudentMembershipsPanel({
             clubId={enrollClubId}
             onPickClub={() => undefined}
             onDone={() => {
-              setEnrollOpen(false);
               setEnrollMonthOpen(false);
+              setEnrollOpen(false);
             }}
             billingMonthOpen={enrollMonthOpen}
             onBillingMonthOpenChange={setEnrollMonthOpen}
@@ -503,43 +506,15 @@ export function StudentMembershipsPanel({
       </SheetFrame>
 
       <SheetFrame
-        open={reactivateTarget !== null}
-        onOpenChange={(open) => {
-          if (open) setMonthOpen(false);
-          if (!open) setReactivateTarget(null);
-        }}
+        open={reactivateOpen}
+        onOpenChange={setReactivateOpen}
         onBack={monthOpen ? () => setMonthOpen(false) : undefined}
         title={monthOpen ? "انتخاب ماه و سال" : "فعال سازی مجدد عضویت"}
         subtitle={studentContext(reactivateTarget?.club.name)}
         description={monthOpen ? "ماه و سال را با کشیدن ستون ها انتخاب کنید" : (reactivateTarget?.club.name ?? "")}
       >
-        <div className={monthOpen ? "hidden" : ""}>
-          <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
-            بازگشت، یک دوره عضویت تازه است؛ ماه های فاصله تا امروز بدهی محسوب نمی شوند و سوابق مالی دوره قبل باقی می ماند
-          </p>
-          <BillingMonthSelect
-            value={billingChoice}
-            onValueChange={setBillingChoice}
-            onOpenRequest={() => setMonthOpen(true)}
-            minMonth={rateWindow?.min ?? null}
-            loading={rates === undefined}
-            hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
-            className="mt-3"
-          />
-          <AuthFormError message={setMemberStatus.error ? apiErrorMessage(setMemberStatus.error) : ""} />
-          <SheetActions onSecondary={() => setReactivateTarget(null)} secondaryDisabled={setMemberStatus.isMutating}>
-            <Button
-              variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
-              loading={setMemberStatus.isMutating}
-              onClick={() => void reactivateNow()}
-            >
-              {setMemberStatus.isMutating ? "در حال فعال سازی..." : "فعال سازی عضویت"}
-            </Button>
-          </SheetActions>
-        </div>
         {monthOpen ? (
-          <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+          <div key="reactivate-month" className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
             <BillingMonthSelect
               embedded
               value={billingChoice}
@@ -550,15 +525,38 @@ export function StudentMembershipsPanel({
               onCancel={() => setMonthOpen(false)}
             />
           </div>
-        ) : null}
+        ) : (
+          <div key="reactivate-main" className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
+            <p className="mt-3 rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
+              بازگشت، یک دوره عضویت تازه است؛ ماه های فاصله تا امروز بدهی محسوب نمی شوند و سوابق مالی دوره قبل باقی می ماند
+            </p>
+            <BillingMonthSelect
+              value={billingChoice}
+              onValueChange={setBillingChoice}
+              onOpenRequest={() => setMonthOpen(true)}
+              minMonth={rateWindow?.min ?? null}
+              loading={rates === undefined}
+              hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
+              className="mt-3"
+            />
+            <AuthFormError message={setMemberStatus.error ? apiErrorMessage(setMemberStatus.error) : ""} />
+            <SheetActions onSecondary={() => setReactivateOpen(false)} secondaryDisabled={setMemberStatus.isMutating}>
+              <Button
+                variant="brand"
+                className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
+                loading={setMemberStatus.isMutating}
+                onClick={() => void reactivateNow()}
+              >
+                {setMemberStatus.isMutating ? "در حال فعال سازی..." : "فعال سازی عضویت"}
+              </Button>
+            </SheetActions>
+          </div>
+        )}
       </SheetFrame>
 
       <SheetFrame
-        open={billingEditTarget !== null}
-        onOpenChange={(open) => {
-          if (open) setMonthOpen(false);
-          if (!open) setBillingEditTarget(null);
-        }}
+        open={billingEditOpen}
+        onOpenChange={setBillingEditOpen}
         onBack={monthOpen ? () => setMonthOpen(false) : undefined}
         title={monthOpen ? "انتخاب ماه و سال" : billingEditTarget?.billingStart ? "اصلاح ماه شروع محاسبه" : "تعیین ماه شروع محاسبه"}
         subtitle={studentContext(billingEditTarget?.club.name)}
@@ -572,8 +570,14 @@ export function StudentMembershipsPanel({
             billingStart={billingEditTarget.billingStart ?? null}
             monthOpen={monthOpen}
             onMonthOpenChange={setMonthOpen}
-            onDone={() => setBillingEditTarget(null)}
-            onCancel={() => setBillingEditTarget(null)}
+            onDone={() => {
+              setMonthOpen(false);
+              setBillingEditOpen(false);
+            }}
+            onCancel={() => {
+              setMonthOpen(false);
+              setBillingEditOpen(false);
+            }}
           />
         ) : null}
       </SheetFrame>

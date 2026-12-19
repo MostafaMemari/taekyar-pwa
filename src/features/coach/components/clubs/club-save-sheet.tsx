@@ -25,22 +25,23 @@ import { ClubInfoFields } from "./club-info-fields";
 
 export function ClubSaveSheet({ open, onOpenChange, clubId }: { open: boolean; onOpenChange: (open: boolean) => void; clubId?: string }) {
   const [picker, setPicker] = useState(false);
-  const lastViewRef = useRef(false);
-  if (picker) lastViewRef.current = true;
-  const view = open ? picker : lastViewRef.current;
   const [effectiveChoice, setEffectiveChoice] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (open) setEffectiveChoice(null);
-  }, [open]);
+  const [wasOpen, setWasOpen] = useState(open);
+  const lastViewRef = useRef(false);
+  if (open) lastViewRef.current = picker;
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPicker(false);
+      setEffectiveChoice(null);
+    }
+  }
+  const view = open ? picker : lastViewRef.current;
 
   return (
     <SheetFrame
       open={open}
-      onOpenChange={(next) => {
-        if (next) setPicker(false);
-        onOpenChange(next);
-      }}
+      onOpenChange={onOpenChange}
       onBack={view ? () => setPicker(false) : undefined}
       title={view ? "انتخاب ماه و سال" : clubId ? "ویرایش باشگاه" : "ثبت باشگاه جدید"}
       description={

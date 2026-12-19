@@ -84,6 +84,11 @@ export function WeightClassSaveSheet({
   const remove = useDeleteWeightClass();
   const { data: categories } = useAgeCategories();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setConfirmDelete(false);
+  }
   const filled = useRef(false);
 
   const {
@@ -96,7 +101,6 @@ export function WeightClassSaveSheet({
   useEffect(() => {
     if (!open) {
       filled.current = false;
-      setConfirmDelete(false);
       return;
     }
     if (filled.current) return;

@@ -32,7 +32,9 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
   const removeMember = useRemoveClubStudent();
 
   const [statusTarget, setStatusTarget] = useState<ClubMemberRecord | null>(null);
+  const [statusOpen, setStatusOpen] = useState(false);
   const [removeTarget, setRemoveTarget] = useState<ClubMemberRecord | null>(null);
+  const [removeOpen, setRemoveOpen] = useState(false);
   const removeBlocked = removeMember.error instanceof ApiError && removeMember.error.status === 400;
 
   const members = feed.members;
@@ -42,11 +44,13 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
   const openStatusConfirm = (member: ClubMemberRecord) => {
     changeStatus.reset();
     setStatusTarget(member);
+    setStatusOpen(true);
   };
 
   const openRemoveConfirm = (member: ClubMemberRecord) => {
     removeMember.reset();
     setRemoveTarget(member);
+    setRemoveOpen(true);
   };
 
   const applyStatusChange = async () => {
@@ -54,7 +58,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
     try {
       await changeStatus.trigger({ studentId: statusTarget.studentId, isActive: !statusTarget.isActive });
       toast.success(statusTarget.isActive ? "عضویت هنرجو غیرفعال شد" : "عضویت هنرجو فعال شد");
-      setStatusTarget(null);
+      setStatusOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -66,7 +70,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
     try {
       await removeMember.trigger({ clubId, studentId: removeTarget.studentId });
       toast.success("هنرجو از باشگاه حذف شد");
-      setRemoveTarget(null);
+      setRemoveOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
     }
@@ -77,7 +81,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
     try {
       await changeStatus.trigger({ studentId: removeTarget.studentId, isActive: false });
       toast.success("عضویت هنرجو غیرفعال شد");
-      setRemoveTarget(null);
+      setRemoveOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -153,10 +157,8 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
       )}
 
       <SheetFrame
-        open={statusTarget !== null}
-        onOpenChange={(open) => {
-          if (!open) setStatusTarget(null);
-        }}
+        open={statusOpen}
+        onOpenChange={setStatusOpen}
         title={statusTarget?.isActive ? "غیرفعال کردن عضویت" : "فعال کردن عضویت"}
         description="تایید تغییر وضعیت عضویت"
       >
@@ -168,7 +170,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
 
         {changeStatus.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(changeStatus.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setStatusTarget(null)} secondaryDisabled={changeStatus.isMutating}>
+        <SheetActions onSecondary={() => setStatusOpen(false)} secondaryDisabled={changeStatus.isMutating}>
           <Button
             variant={statusTarget?.isActive ? "destructive" : "brand"}
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
@@ -180,14 +182,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
         </SheetActions>
       </SheetFrame>
 
-      <SheetFrame
-        open={removeTarget !== null}
-        onOpenChange={(open) => {
-          if (!open) setRemoveTarget(null);
-        }}
-        title="حذف از باشگاه"
-        description={removeTarget?.student.fullName ?? ""}
-      >
+      <SheetFrame open={removeOpen} onOpenChange={setRemoveOpen} title="حذف از باشگاه" description={removeTarget?.student.fullName ?? ""}>
         <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           با حذف، ثبت نام های این هنرجو در کلاس های این باشگاه هم پاک می شود. اگر سابقه شهریه یا حضور و غیاب در این باشگاه داشته باشد، عضویت
           حذف نمی شود و فقط می توان آن را غیرفعال کرد
@@ -195,7 +190,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
 
         {removeMember.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeMember.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setRemoveTarget(null)} secondaryDisabled={removeMember.isMutating || changeStatus.isMutating}>
+        <SheetActions onSecondary={() => setRemoveOpen(false)} secondaryDisabled={removeMember.isMutating || changeStatus.isMutating}>
           {removeBlocked ? (
             <Button
               variant="destructive"

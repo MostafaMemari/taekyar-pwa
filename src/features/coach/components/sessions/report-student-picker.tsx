@@ -22,7 +22,10 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
         bare
         type="button"
         className="inline-flex cursor-pointer items-center gap-0.5 type-caption font-bold text-accent-ink tap-target"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setSearch("");
+          setOpen(true);
+        }}
       >
         گزارش تک هنرجو
         <ChevronLeft className="size-3" aria-hidden="true" />
@@ -31,10 +34,7 @@ export function ReportStudentPicker({ entries }: { entries: ClassAttendanceEntry
       <SheetFrame
         open={open}
         tall
-        onOpenChange={(next) => {
-          if (!next) setSearch("");
-          setOpen(next);
-        }}
+        onOpenChange={setOpen}
         title="گزارش تک هنرجو"
         description="هنرجو را برای دیدن گزارش حضور و غیاب انتخاب کن"
       >

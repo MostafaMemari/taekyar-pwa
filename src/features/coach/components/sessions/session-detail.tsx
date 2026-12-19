@@ -68,6 +68,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const [editOpen, setEditOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [removeTarget, setRemoveTarget] = useState<{ studentId: string; name: string } | null>(null);
+  const [removeOpen, setRemoveOpen] = useState(false);
   const removeStudent = useRemoveSessionStudent(session.id);
   const clubName = session.club?.name ?? "باشگاه حذف شده";
   const sessionOperable = session.isActive && (session.club?.isActive ?? true);
@@ -82,7 +83,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
     if (!removeTarget) return;
     try {
       await removeStudent.trigger(removeTarget.studentId);
-      setRemoveTarget(null);
+      setRemoveOpen(false);
       toast.success("هنرجو از کلاس حذف شد");
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
@@ -208,6 +209,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                             onClick: () => {
                               removeStudent.reset();
                               setRemoveTarget({ studentId: member.studentId, name: member.name });
+                              setRemoveOpen(true);
                             },
                           },
                         ],
@@ -252,21 +254,14 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
 
       <SessionSaveSheet open={editOpen} onOpenChange={setEditOpen} sessionId={session.id} />
 
-      <SheetFrame
-        open={removeTarget !== null}
-        onOpenChange={(open) => {
-          if (!open) setRemoveTarget(null);
-        }}
-        title="حذف از کلاس"
-        description={removeTarget?.name ?? ""}
-      >
+      <SheetFrame open={removeOpen} onOpenChange={setRemoveOpen} title="حذف از کلاس" description={removeTarget?.name ?? ""}>
         <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
 
         {removeStudent.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeStudent.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setRemoveTarget(null)} secondaryDisabled={removeStudent.isMutating}>
+        <SheetActions onSecondary={() => setRemoveOpen(false)} secondaryDisabled={removeStudent.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"

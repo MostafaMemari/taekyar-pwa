@@ -55,6 +55,11 @@ export function BeltSaveSheet({
   const save = useSaveBelt(belt?.id ?? null);
   const remove = useDeleteBelt();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setConfirmDelete(false);
+  }
 
   const {
     control,
@@ -68,7 +73,6 @@ export function BeltSaveSheet({
   useEffect(() => {
     if (!open) {
       filled.current = false;
-      setConfirmDelete(false);
       return;
     }
     if (filled.current) return;

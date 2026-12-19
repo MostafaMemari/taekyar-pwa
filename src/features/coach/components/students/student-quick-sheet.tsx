@@ -3,7 +3,7 @@
 import { BadgeCheck, CalendarPlus, Check, Copy, Medal, ShieldCheck, Wallet } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useState } from "react";
 import { toast } from "@/components/ding-toaster";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Button } from "@/components/ui/button";
@@ -78,6 +78,7 @@ export function StudentQuickSheet({
   const [view, setView] = useState<QuickView>("info");
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
   const [enrollMonthOpen, setEnrollMonthOpen] = useState(false);
+  const [insurancePickerOpen, setInsurancePickerOpen] = useState(false);
   const [billingClubId, setBillingClubId] = useState<string | null>(null);
   const [billingStart, setBillingStart] = useState<string | null>(null);
   const [billingMonthOpen, setBillingMonthOpen] = useState(false);
@@ -85,16 +86,20 @@ export function StudentQuickSheet({
   const { data: memberships, isLoading: clubsLoading } = useStudentClubs(view === "fee" || view === "billing" ? (student?.id ?? "") : "");
   const { data: clubs } = useClubs();
 
-  useEffect(() => {
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setView("info");
       setEnrollClubId(null);
       setEnrollMonthOpen(false);
+      setInsurancePickerOpen(false);
       setBillingClubId(null);
       setBillingStart(null);
       setBillingMonthOpen(false);
+      setCopied(false);
     }
-  }, [open]);
+  }
 
   const insurance = insuranceStatusOf(student?.sportsInsuranceDate ?? null, expiringDays);
   const insuranceMeta = INSURANCE_META[insurance];
@@ -168,13 +173,15 @@ export function StudentQuickSheet({
           ? () => setBillingMonthOpen(false)
           : view === "billing"
             ? () => setView("fee")
-            : view === "enroll" && enrollMonthOpen
-              ? () => setEnrollMonthOpen(false)
-              : view === "info"
-                ? undefined
-                : view === "enroll" && enrollClubId
-                  ? () => setEnrollClubId(null)
-                  : () => setView("info")
+            : view === "insurance" && insurancePickerOpen
+              ? () => setInsurancePickerOpen(false)
+              : view === "enroll" && enrollMonthOpen
+                ? () => setEnrollMonthOpen(false)
+                : view === "info"
+                  ? undefined
+                  : view === "enroll" && enrollClubId
+                    ? () => setEnrollClubId(null)
+                    : () => setView("info")
       }
       title={
         view === "billing"
@@ -183,13 +190,15 @@ export function StudentQuickSheet({
             : billingStart
               ? "اصلاح ماه شروع محاسبه"
               : "تعیین ماه شروع محاسبه"
-          : view === "enroll" && enrollMonthOpen
-            ? "انتخاب ماه و سال"
-            : view === "info"
-              ? (student?.fullName ?? "اطلاعات سریع هنرجو")
-              : view === "enroll" && enrollClubId
-                ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
-                : VIEW_META[view].title
+          : view === "insurance" && insurancePickerOpen
+            ? "انتخاب تاریخ اعتبار بیمه"
+            : view === "enroll" && enrollMonthOpen
+              ? "انتخاب ماه و سال"
+              : view === "info"
+                ? (student?.fullName ?? "اطلاعات سریع هنرجو")
+                : view === "enroll" && enrollClubId
+                  ? `کلاس های ${clubNames.get(enrollClubId) ?? "باشگاه"}`
+                  : VIEW_META[view].title
       }
       subtitle={
         view === "info"
@@ -207,16 +216,27 @@ export function StudentQuickSheet({
           ? billingMonthOpen
             ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
             : "ماه شروع محاسبه شهریه این هنرجو در این باشگاه را تعیین کنید"
-          : view === "enroll" && enrollMonthOpen
-            ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
-            : view === "info"
-              ? "اطلاعات پرونده هنرجو"
-              : VIEW_META[view].description
+          : view === "insurance" && insurancePickerOpen
+            ? "روز، ماه و سال را با کشیدن ستون ها انتخاب کنید"
+            : view === "enroll" && enrollMonthOpen
+              ? "ماه و سال را با کشیدن ستون ها انتخاب کنید"
+              : view === "info"
+                ? "اطلاعات پرونده هنرجو"
+                : VIEW_META[view].description
       }
     >
       <div key={`${view}:${enrollClubId ?? ""}`} className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         {view === "insurance" && student ? (
-          <StudentInsuranceForm studentId={student.id} hasInsurance={Boolean(student.sportsInsuranceDate)} onDone={() => setView("info")} />
+          <StudentInsuranceForm
+            studentId={student.id}
+            hasInsurance={Boolean(student.sportsInsuranceDate)}
+            pickerOpen={insurancePickerOpen}
+            onPickerOpenChange={setInsurancePickerOpen}
+            onDone={() => {
+              setView("info");
+              setInsurancePickerOpen(false);
+            }}
+          />
         ) : view === "membership" && student ? (
           <StudentMembershipForm studentId={student.id} onDone={() => setView("info")} />
         ) : view === "billing" && student && billingClubId ? (
