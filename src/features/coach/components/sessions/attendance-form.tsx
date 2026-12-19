@@ -13,6 +13,7 @@ import type { AttendanceItem, AttendanceStatus, ClassAttendanceEntry } from "@/f
 
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
+import { useSheetTarget } from "@/lib/use-sheet-target";
 import { AttendanceGuestSheet } from "./attendance-guest-sheet";
 import { AttendanceNoteSheet } from "./attendance-note-sheet";
 import { AttendanceRosterCard } from "./attendance-roster-card";
@@ -39,8 +40,7 @@ export function AttendanceForm({
   const [reviewed, setReviewed] = useState<Set<string>>(
     () => new Set(entries.filter((entry) => entry.attendance).map((entry) => entry.studentId)),
   );
-  const [noteTarget, setNoteTarget] = useState<ClassAttendanceEntry | null>(null);
-  const [noteOpen, setNoteOpen] = useState(false);
+  const noteSheet = useSheetTarget<ClassAttendanceEntry>();
   const remove = useRemoveAttendance();
 
   const entryIds = new Set(entries.map((entry) => entry.studentId));
@@ -176,8 +176,7 @@ export function AttendanceForm({
               note={notes[entry.studentId]}
               onStatusChange={(status) => changeStatus(entry.studentId, status)}
               onNoteOpen={() => {
-                setNoteTarget(entry);
-                setNoteOpen(true);
+                noteSheet.openWith(entry);
               }}
               onRemove={entry.isGuest ? () => removeGuest(entry) : undefined}
             />
@@ -212,23 +211,25 @@ export function AttendanceForm({
       />
 
       <AttendanceNoteSheet
-        open={noteOpen}
-        onOpenChange={setNoteOpen}
-        studentName={noteTarget?.student.fullName ?? ""}
-        note={noteTarget ? (notes[noteTarget.studentId] ?? "") : ""}
+        open={noteSheet.open}
+        onOpenChange={noteSheet.setOpen}
+        studentName={noteSheet.target?.student.fullName ?? ""}
+        note={noteSheet.target ? (notes[noteSheet.target.studentId] ?? "") : ""}
         onSave={(value) => {
-          if (!noteTarget) return;
-          const editing = Boolean(notes[noteTarget.studentId]);
-          setNotes((current) => ({ ...current, [noteTarget.studentId]: value }));
-          setReviewed((current) => new Set(current).add(noteTarget.studentId));
+          const target = noteSheet.target;
+          if (!target) return;
+          const editing = Boolean(notes[target.studentId]);
+          setNotes((current) => ({ ...current, [target.studentId]: value }));
+          setReviewed((current) => new Set(current).add(target.studentId));
           toast.success(editing ? "توضیح ویرایش شد" : "توضیح اضافه شد");
         }}
         onClear={() => {
-          if (!noteTarget) return;
-          const had = Boolean(notes[noteTarget.studentId]);
+          const target = noteSheet.target;
+          if (!target) return;
+          const had = Boolean(notes[target.studentId]);
           setNotes((current) => {
             const next = { ...current };
-            delete next[noteTarget.studentId];
+            delete next[target.studentId];
             return next;
           });
           if (had) toast.success("توضیح حذف شد");

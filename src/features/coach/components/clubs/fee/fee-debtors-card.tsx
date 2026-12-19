@@ -19,6 +19,7 @@ import { currentFeeMonth, feeMonthLabel } from "@/features/coach/lib/fee-api";
 import type { FeeDebtorFilters, FeeDebtorStatusFilter, FeeDebtors, FeeMonth } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { formatMoney, toPersianDigits } from "@/lib/digits";
+import { useSheetTarget } from "@/lib/use-sheet-target";
 import { FeeDebtorsFiltersSheet } from "./fee-debtors-filters-sheet";
 import { FeePaymentSheet } from "./fee-payment-sheet";
 
@@ -49,8 +50,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
   const [sessionId, setSessionId] = useState<string | null>(null);
   const { search, setSearch, term: searchTerm } = useDebouncedSearch();
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [payTarget, setPayTarget] = useState<DebtorRow | null>(null);
-  const [payOpen, setPayOpen] = useState(false);
+  const paySheet = useSheetTarget<DebtorRow>();
 
   const clubSessions = (sessionData?.sessions ?? []).filter((session) => session.isActive);
 
@@ -176,8 +176,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                           size="sm"
                           className="h-9 shrink-0 gap-1 rounded-(--ui-control-radius) px-2.5 type-caption font-bold tap-target"
                           onClick={() => {
-                            setPayTarget(debtor);
-                            setPayOpen(true);
+                            paySheet.openWith(debtor);
                           }}
                         >
                           <Banknote data-icon="inline-start" aria-hidden="true" />
@@ -227,14 +226,14 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
       />
 
       <FeePaymentSheet
-        open={payOpen}
-        onOpenChange={setPayOpen}
+        open={paySheet.open}
+        onOpenChange={paySheet.setOpen}
         clubId={clubId}
         clubs={club ? [club] : undefined}
-        month={payTarget ? owedMonthOf(payTarget) : currentFeeMonth()}
-        initialStudentId={payTarget?.studentId}
-        initialStudentName={payTarget?.fullName}
-        subtitle={payTarget ? `${payTarget.fullName} · ${feeMonthLabel(owedMonthOf(payTarget))}` : undefined}
+        month={paySheet.target ? owedMonthOf(paySheet.target) : currentFeeMonth()}
+        initialStudentId={paySheet.target?.studentId}
+        initialStudentName={paySheet.target?.fullName}
+        subtitle={paySheet.target ? `${paySheet.target.fullName} · ${feeMonthLabel(owedMonthOf(paySheet.target))}` : undefined}
       />
     </section>
   );

@@ -20,6 +20,7 @@ import { useAccountSessions } from "@/features/coach/hooks/use-account-sessions"
 import type { AccountSession } from "@/features/coach/types";
 import { clearDataCache } from "@/lib/api/cache";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
+import { useSheetTarget } from "@/lib/use-sheet-target";
 import { cn } from "@/lib/utils";
 
 const dateTimeFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "short", timeStyle: "short" });
@@ -126,8 +127,7 @@ export function SecurityScreen() {
   const { data, error, isLoading, mutate } = useAccountSessions();
   const revoke = useRevokeAccountSession();
   const revokeAll = useRevokeAllAccountSessions();
-  const [revokeTarget, setRevokeTarget] = useState<AccountSession | null>(null);
-  const [revokeOpen, setRevokeOpen] = useState(false);
+  const revokeSheet = useSheetTarget<AccountSession>();
   const [revokeAllOpen, setRevokeAllOpen] = useState(false);
 
   const sessions = data ?? [];
@@ -137,8 +137,7 @@ export function SecurityScreen() {
 
   const openRevoke = (session: AccountSession) => {
     revoke.reset();
-    setRevokeTarget(session);
-    setRevokeOpen(true);
+    revokeSheet.openWith(session);
   };
 
   const openRevokeAll = () => {
@@ -147,12 +146,12 @@ export function SecurityScreen() {
   };
 
   const applyRevoke = async () => {
-    if (!revokeTarget) return;
+    if (!revokeSheet.target) return;
 
     try {
-      await revoke.trigger(revokeTarget.id);
+      await revoke.trigger(revokeSheet.target.id);
       toast.success("نشست بسته شد");
-      setRevokeOpen(false);
+      revokeSheet.setOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -265,14 +264,19 @@ export function SecurityScreen() {
         )}
       </div>
 
-      <SheetFrame open={revokeOpen} onOpenChange={setRevokeOpen} title="خروج از نشست" description="تایید خروج از نشست انتخاب شده">
+      <SheetFrame
+        open={revokeSheet.open}
+        onOpenChange={revokeSheet.setOpen}
+        title="خروج از نشست"
+        description="تایید خروج از نشست انتخاب شده"
+      >
         <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
-          نشست {revokeTarget ? describeDevice(revokeTarget) : ""} بسته می شود و برای استفاده از این دستگاه باید دوباره وارد شوید
+          نشست {revokeSheet.target ? describeDevice(revokeSheet.target) : ""} بسته می شود و برای استفاده از این دستگاه باید دوباره وارد شوید
         </p>
 
         {revoke.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(revoke.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setRevokeOpen(false)} secondaryDisabled={revoke.isMutating}>
+        <SheetActions onSecondary={() => revokeSheet.setOpen(false)} secondaryDisabled={revoke.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) bg-danger type-caption font-bold text-white hover:bg-danger/90"

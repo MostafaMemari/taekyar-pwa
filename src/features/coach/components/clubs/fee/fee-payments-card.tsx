@@ -23,24 +23,23 @@ import type { FeeMonth, FeePaymentRecord } from "@/features/coach/types";
 import { apiErrorMessage } from "@/lib/api/client";
 import { formatMoney, toPersianDigits } from "@/lib/digits";
 import { toJalaliDateTime } from "@/lib/jalali";
+import { useSheetTarget } from "@/lib/use-sheet-target";
 import { cn } from "@/lib/utils";
 
 export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeMonth }) {
   const { payments, total, hasMore, error, isLoading, isValidating, mutate, setSize } = useFeePayments(clubId, month.year, month.month);
   const cancel = useCancelFeePayment(clubId);
   const refund = useRefundFeePayment(clubId);
-  const [cancelTarget, setCancelTarget] = useState<FeePaymentRecord | null>(null);
-  const [cancelOpen, setCancelOpen] = useState(false);
-  const [refundTarget, setRefundTarget] = useState<FeePaymentRecord | null>(null);
-  const [refundOpen, setRefundOpen] = useState(false);
+  const cancelSheet = useSheetTarget<FeePaymentRecord>();
+  const refundSheet = useSheetTarget<FeePaymentRecord>();
   const [cancelReason, setCancelReason] = useState("");
   const [refundReason, setRefundReason] = useState("");
 
   const confirmCancel = async () => {
-    if (!cancelTarget) return;
+    if (!cancelSheet.target) return;
     try {
-      await cancel.trigger({ paymentId: cancelTarget.id, reason: cancelReason || undefined });
-      setCancelOpen(false);
+      await cancel.trigger({ paymentId: cancelSheet.target.id, reason: cancelReason || undefined });
+      cancelSheet.setOpen(false);
       toast.success("پرداخت لغو شد");
     } catch (requestError) {
       toast.error(apiErrorMessage(requestError));
@@ -48,10 +47,10 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
   };
 
   const confirmRefund = async () => {
-    if (!refundTarget) return;
+    if (!refundSheet.target) return;
     try {
-      await refund.trigger({ paymentId: refundTarget.id, reason: refundReason || undefined });
-      setRefundOpen(false);
+      await refund.trigger({ paymentId: refundSheet.target.id, reason: refundReason || undefined });
+      refundSheet.setOpen(false);
       toast.success("وجه برگشت داده شد");
     } catch (requestError) {
       toast.error(apiErrorMessage(requestError));
@@ -122,8 +121,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         aria-label={`برگشت وجه پرداخت ${payment.student.fullName}`}
                         onClick={() => {
                           setRefundReason("");
-                          setRefundTarget(payment);
-                          setRefundOpen(true);
+                          refundSheet.openWith(payment);
                         }}
                       >
                         <RotateCcw className="size-4" aria-hidden="true" />
@@ -136,8 +134,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
                         aria-label={`لغو پرداخت ${payment.student.fullName}`}
                         onClick={() => {
                           setCancelReason("");
-                          setCancelTarget(payment);
-                          setCancelOpen(true);
+                          cancelSheet.openWith(payment);
                         }}
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
@@ -157,9 +154,9 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         </Card>
       )}
 
-      <SheetFrame open={cancelOpen} onOpenChange={setCancelOpen} title="لغو پرداخت" description="این پرداخت لغو شود؟">
+      <SheetFrame open={cancelSheet.open} onOpenChange={cancelSheet.setOpen} title="لغو پرداخت" description="این پرداخت لغو شود؟">
         <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
-          با لغو پرداخت {cancelTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
+          با لغو پرداخت {cancelSheet.target?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
 
         <AuthField label="دلیل" optional htmlFor="cancelPaymentReason">
@@ -171,7 +168,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
           />
         </AuthField>
 
-        <SheetActions onSecondary={() => setCancelOpen(false)} secondaryDisabled={cancel.isMutating}>
+        <SheetActions onSecondary={() => cancelSheet.setOpen(false)} secondaryDisabled={cancel.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
@@ -183,9 +180,9 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
         </SheetActions>
       </SheetFrame>
 
-      <SheetFrame open={refundOpen} onOpenChange={setRefundOpen} title="برگشت وجه" description="وجه این پرداخت برگشت داده شود؟">
+      <SheetFrame open={refundSheet.open} onOpenChange={refundSheet.setOpen} title="برگشت وجه" description="وجه این پرداخت برگشت داده شود؟">
         <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
-          با برگشت وجه {refundTarget?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
+          با برگشت وجه {refundSheet.target?.student.fullName ?? ""}، این ماه برای او دوباره بدهکار می شود
         </p>
 
         <AuthField label="دلیل" optional htmlFor="refundPaymentReason">
@@ -197,7 +194,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
           />
         </AuthField>
 
-        <SheetActions onSecondary={() => setRefundOpen(false)} secondaryDisabled={refund.isMutating}>
+        <SheetActions onSecondary={() => refundSheet.setOpen(false)} secondaryDisabled={refund.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"

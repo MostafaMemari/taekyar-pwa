@@ -28,6 +28,7 @@ import type { ClassSessionRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
+import { useSheetTarget } from "@/lib/use-sheet-target";
 import { AddClassStudentsSheet } from "./add-class-students-sheet";
 import { SessionBand } from "./session-band";
 import { SessionDetailActions } from "./session-detail-actions";
@@ -67,8 +68,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
-  const [removeTarget, setRemoveTarget] = useState<{ studentId: string; name: string } | null>(null);
-  const [removeOpen, setRemoveOpen] = useState(false);
+  const removeSheet = useSheetTarget<{ studentId: string; name: string }>();
   const removeStudent = useRemoveSessionStudent(session.id);
   const clubName = session.club?.name ?? "باشگاه حذف شده";
   const sessionOperable = session.isActive && (session.club?.isActive ?? true);
@@ -80,10 +80,10 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
   const filterCount = rosterFilter === "all" ? rosterTotal : rosterFilter === "active" ? activeCount : inactiveCount;
 
   const applyRemove = async () => {
-    if (!removeTarget) return;
+    if (!removeSheet.target) return;
     try {
-      await removeStudent.trigger(removeTarget.studentId);
-      setRemoveOpen(false);
+      await removeStudent.trigger(removeSheet.target.studentId);
+      removeSheet.setOpen(false);
       toast.success("هنرجو از کلاس حذف شد");
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
@@ -208,8 +208,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                             tone: "danger",
                             onClick: () => {
                               removeStudent.reset();
-                              setRemoveTarget({ studentId: member.studentId, name: member.name });
-                              setRemoveOpen(true);
+                              removeSheet.openWith({ studentId: member.studentId, name: member.name });
                             },
                           },
                         ],
@@ -254,14 +253,19 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
 
       <SessionSaveSheet open={editOpen} onOpenChange={setEditOpen} sessionId={session.id} />
 
-      <SheetFrame open={removeOpen} onOpenChange={setRemoveOpen} title="حذف از کلاس" description={removeTarget?.name ?? ""}>
+      <SheetFrame
+        open={removeSheet.open}
+        onOpenChange={removeSheet.setOpen}
+        title="حذف از کلاس"
+        description={removeSheet.target?.name ?? ""}
+      >
         <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
 
         {removeStudent.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeStudent.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setRemoveOpen(false)} secondaryDisabled={removeStudent.isMutating}>
+        <SheetActions onSecondary={() => removeSheet.setOpen(false)} secondaryDisabled={removeStudent.isMutating}>
           <Button
             variant="destructive"
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"

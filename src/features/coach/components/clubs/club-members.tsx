@@ -20,6 +20,7 @@ import { useClubMembersFeed } from "@/features/coach/hooks/use-clubs";
 import type { ClubMemberRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toJalaliDate } from "@/lib/jalali";
+import { useSheetTarget } from "@/lib/use-sheet-target";
 
 export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: string; activeCount?: number; inactiveCount?: number }) {
   const router = useRouter();
@@ -31,10 +32,8 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
   const changeStatus = useChangeClubMemberStatus(clubId);
   const removeMember = useRemoveClubStudent();
 
-  const [statusTarget, setStatusTarget] = useState<ClubMemberRecord | null>(null);
-  const [statusOpen, setStatusOpen] = useState(false);
-  const [removeTarget, setRemoveTarget] = useState<ClubMemberRecord | null>(null);
-  const [removeOpen, setRemoveOpen] = useState(false);
+  const statusSheet = useSheetTarget<ClubMemberRecord>();
+  const removeSheet = useSheetTarget<ClubMemberRecord>();
   const removeBlocked = removeMember.error instanceof ApiError && removeMember.error.status === 400;
 
   const members = feed.members;
@@ -43,22 +42,20 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
 
   const openStatusConfirm = (member: ClubMemberRecord) => {
     changeStatus.reset();
-    setStatusTarget(member);
-    setStatusOpen(true);
+    statusSheet.openWith(member);
   };
 
   const openRemoveConfirm = (member: ClubMemberRecord) => {
     removeMember.reset();
-    setRemoveTarget(member);
-    setRemoveOpen(true);
+    removeSheet.openWith(member);
   };
 
   const applyStatusChange = async () => {
-    if (!statusTarget) return;
+    if (!statusSheet.target) return;
     try {
-      await changeStatus.trigger({ studentId: statusTarget.studentId, isActive: !statusTarget.isActive });
-      toast.success(statusTarget.isActive ? "عضویت هنرجو غیرفعال شد" : "عضویت هنرجو فعال شد");
-      setStatusOpen(false);
+      await changeStatus.trigger({ studentId: statusSheet.target.studentId, isActive: !statusSheet.target.isActive });
+      toast.success(statusSheet.target.isActive ? "عضویت هنرجو غیرفعال شد" : "عضویت هنرجو فعال شد");
+      statusSheet.setOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -66,22 +63,22 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
   };
 
   const applyRemove = async () => {
-    if (!removeTarget) return;
+    if (!removeSheet.target) return;
     try {
-      await removeMember.trigger({ clubId, studentId: removeTarget.studentId });
+      await removeMember.trigger({ clubId, studentId: removeSheet.target.studentId });
       toast.success("هنرجو از باشگاه حذف شد");
-      setRemoveOpen(false);
+      removeSheet.setOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
     }
   };
 
   const deactivateInstead = async () => {
-    if (!removeTarget) return;
+    if (!removeSheet.target) return;
     try {
-      await changeStatus.trigger({ studentId: removeTarget.studentId, isActive: false });
+      await changeStatus.trigger({ studentId: removeSheet.target.studentId, isActive: false });
       toast.success("عضویت هنرجو غیرفعال شد");
-      setRemoveOpen(false);
+      removeSheet.setOpen(false);
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) router.replace("/login");
       else toast.error(apiErrorMessage(requestError));
@@ -157,32 +154,37 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
       )}
 
       <SheetFrame
-        open={statusOpen}
-        onOpenChange={setStatusOpen}
-        title={statusTarget?.isActive ? "غیرفعال کردن عضویت" : "فعال کردن عضویت"}
+        open={statusSheet.open}
+        onOpenChange={statusSheet.setOpen}
+        title={statusSheet.target?.isActive ? "غیرفعال کردن عضویت" : "فعال کردن عضویت"}
         description="تایید تغییر وضعیت عضویت"
       >
         <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body text-ink-muted">
-          {statusTarget?.isActive
-            ? `با غیرفعال کردن عضویت، ${statusTarget ? statusTarget.student.fullName : ""} در فهرست هنرجویان فعال باشگاه نمی آید. این کار قابل بازگشت است`
-            : `با فعال کردن عضویت، ${statusTarget ? statusTarget.student.fullName : ""} دوباره در فهرست هنرجویان باشگاه قرار می گیرد`}
+          {statusSheet.target?.isActive
+            ? `با غیرفعال کردن عضویت، ${statusSheet.target ? statusSheet.target.student.fullName : ""} در فهرست هنرجویان فعال باشگاه نمی آید. این کار قابل بازگشت است`
+            : `با فعال کردن عضویت، ${statusSheet.target ? statusSheet.target.student.fullName : ""} دوباره در فهرست هنرجویان باشگاه قرار می گیرد`}
         </p>
 
         {changeStatus.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(changeStatus.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setStatusOpen(false)} secondaryDisabled={changeStatus.isMutating}>
+        <SheetActions onSecondary={() => statusSheet.setOpen(false)} secondaryDisabled={changeStatus.isMutating}>
           <Button
-            variant={statusTarget?.isActive ? "destructive" : "brand"}
+            variant={statusSheet.target?.isActive ? "destructive" : "brand"}
             className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
             onClick={() => void applyStatusChange()}
             loading={changeStatus.isMutating}
           >
-            {changeStatus.isMutating ? "در حال ذخیره..." : statusTarget?.isActive ? "غیرفعال کردن" : "فعال کردن"}
+            {changeStatus.isMutating ? "در حال ذخیره..." : statusSheet.target?.isActive ? "غیرفعال کردن" : "فعال کردن"}
           </Button>
         </SheetActions>
       </SheetFrame>
 
-      <SheetFrame open={removeOpen} onOpenChange={setRemoveOpen} title="حذف از باشگاه" description={removeTarget?.student.fullName ?? ""}>
+      <SheetFrame
+        open={removeSheet.open}
+        onOpenChange={removeSheet.setOpen}
+        title="حذف از باشگاه"
+        description={removeSheet.target?.student.fullName ?? ""}
+      >
         <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
           با حذف، ثبت نام های این هنرجو در کلاس های این باشگاه هم پاک می شود. اگر سابقه شهریه یا حضور و غیاب در این باشگاه داشته باشد، عضویت
           حذف نمی شود و فقط می توان آن را غیرفعال کرد
@@ -190,7 +192,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
 
         {removeMember.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeMember.error)}</p> : null}
 
-        <SheetActions onSecondary={() => setRemoveOpen(false)} secondaryDisabled={removeMember.isMutating || changeStatus.isMutating}>
+        <SheetActions onSecondary={() => removeSheet.setOpen(false)} secondaryDisabled={removeMember.isMutating || changeStatus.isMutating}>
           {removeBlocked ? (
             <Button
               variant="destructive"
