@@ -12,6 +12,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
 import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import { useDeleteBelt, useSaveBelt } from "@/features/admin/hooks/use-belt-mutations";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -141,7 +142,7 @@ export function BeltSaveSheet({
         </div>
       ) : (
         <>
-          <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-3.5 overflow-y-auto px-1.5 pb-1.5">
+          <SheetScrollBody className="gap-3.5">
             <AuthField label="کمربند" htmlFor="beltAdminName" required error={errors.name?.message}>
               <Controller
                 control={control}
@@ -199,7 +200,7 @@ export function BeltSaveSheet({
             </AuthField>
 
             <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
-          </div>
+          </SheetScrollBody>
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button

@@ -12,6 +12,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
 import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useDeleteWeightClass, useSaveWeightClass } from "@/features/admin/hooks/use-weight-class-mutations";
@@ -192,7 +193,7 @@ export function WeightClassSaveSheet({
         </div>
       ) : (
         <>
-          <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-3.5 overflow-y-auto px-1.5 pb-1.5">
+          <SheetScrollBody className="gap-3.5">
             <AuthField label="رده سنی" htmlFor="weightClassAdminAge" required error={errors.ageCategoryId?.message}>
               <Controller
                 control={control}
@@ -377,7 +378,7 @@ export function WeightClassSaveSheet({
             </div>
 
             <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
-          </div>
+          </SheetScrollBody>
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button

@@ -12,6 +12,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthSelect } from "@/components/shared/auth-select";
 import { DatePicker } from "@/components/shared/date-picker";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import { useDeleteAgeCategory, useSaveAgeCategory } from "@/features/admin/hooks/use-age-category-mutations";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -175,7 +176,7 @@ export function AgeCategorySaveSheet({
         </div>
       ) : (
         <>
-          <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-3.5 overflow-y-auto px-1.5 pb-1.5">
+          <SheetScrollBody className="gap-3.5">
             <AuthField label="رده سنی" htmlFor="ageCategoryAdminName" required error={errors.name?.message}>
               <Controller
                 control={control}
@@ -233,7 +234,7 @@ export function AgeCategorySaveSheet({
             </div>
 
             <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
-          </div>
+          </SheetScrollBody>
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button

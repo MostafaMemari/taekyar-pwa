@@ -12,6 +12,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
 import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import { CoachSelectField } from "@/features/admin/components/coach-select-field";
 import type { useImportCoachStudents } from "@/features/admin/hooks/use-federation-mutations";
@@ -130,7 +131,7 @@ export function FederationImportSheet({
 
   return (
     <SheetFrame open={open} onOpenChange={onOpenChange} title="ورود از فدراسیون" description="هنرجویان مربی از سامانه فدراسیون ثبت می شوند">
-      <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-3.5 overflow-y-auto px-1.5 pb-1.5">
+      <SheetScrollBody className="gap-3.5">
         <Controller
           control={control}
           name="coachId"
@@ -199,7 +200,7 @@ export function FederationImportSheet({
         </div>
 
         <AuthFormError message={error} />
-      </div>
+      </SheetScrollBody>
 
       <SheetActions className="mt-3" secondaryLabel="انصراف" onSecondary={() => onOpenChange(false)} secondaryDisabled={pending}>
         <Button

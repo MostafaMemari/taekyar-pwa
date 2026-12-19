@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "@/components/ding-toaster";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { TimePicker } from "@/components/shared/time-picker";
 import { Button } from "@/components/ui/button";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -98,7 +99,7 @@ export function SessionSaveSheet({
         </div>
       ) : (
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
-          <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-4 overflow-y-auto px-1.5 pb-1.5">
+          <SheetScrollBody className="gap-4">
             <SessionInfoFields
               control={control}
               clubLocked={sessionId !== undefined}
@@ -114,7 +115,7 @@ export function SessionSaveSheet({
               endTimeError={errors.endTime?.message}
             />
             <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
-          </div>
+          </SheetScrollBody>
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button

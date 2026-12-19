@@ -9,6 +9,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
 import { AuthSelect } from "@/components/shared/auth-select";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -228,7 +229,7 @@ export function FeePaymentForm({
         void submit();
       }}
     >
-      <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-3 overflow-y-auto px-1.5 pb-1.5">
+      <SheetScrollBody>
         {clubMissing ? (
           <p className="rounded-[var(--ui-control-radius)] bg-muted p-3 type-body-strong text-ink-muted">
             این هنرجو عضو هیچ باشگاه فعالی نیست · برای ثبت شهریه، ابتدا او را در یک باشگاه عضو کنید
@@ -376,7 +377,7 @@ export function FeePaymentForm({
         )}
 
         <AuthFormError message={record.error ? apiErrorMessage(record.error) : ""} />
-      </div>
+      </SheetScrollBody>
 
       <SheetActions className="mt-3" onSecondary={onDone} secondaryDisabled={record.isMutating}>
         <Button

@@ -12,6 +12,7 @@ import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
 import { DatePicker } from "@/components/shared/date-picker";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -220,7 +221,7 @@ export function BeltExamSaveSheet({
         </div>
       ) : (
         <>
-          <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-4 overflow-y-auto px-1.5 pb-1.5">
+          <SheetScrollBody className="gap-4">
             <div className="grid grid-cols-12 gap-3">
               <AuthField className="col-span-9" label="نام آزمون" htmlFor="beltExamAdminName" required error={errors.name?.message}>
                 <Controller
@@ -420,7 +421,7 @@ export function BeltExamSaveSheet({
             </AuthField>
 
             <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
-          </div>
+          </SheetScrollBody>
 
           <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
             <Button

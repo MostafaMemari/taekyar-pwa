@@ -9,6 +9,7 @@ import { AuthField } from "@/components/shared/auth-field";
 import { AuthFormError } from "@/components/shared/auth-form-error";
 import { AuthInput } from "@/components/shared/auth-input";
 import { SheetActions } from "@/components/shared/sheet-actions";
+import { SheetScrollBody } from "@/components/shared/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -169,7 +170,7 @@ function ClubSaveSheetForm({
         }
       }}
     >
-      <div className="no-scrollbar -mx-1.5 -mb-1.5 mt-3 flex max-h-[68dvh] flex-col gap-4 overflow-y-auto px-1.5 pb-1.5">
+      <SheetScrollBody className="gap-4">
         {clubId !== undefined && isLoading && !club ? (
           <ClubFormFieldsSkeleton />
         ) : (
@@ -199,7 +200,7 @@ function ClubSaveSheetForm({
           </>
         )}
         <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
-      </div>
+      </SheetScrollBody>
 
       <SheetActions className="mt-3" onSecondary={() => onOpenChange(false)} secondaryDisabled={isSubmitting}>
         <Button
