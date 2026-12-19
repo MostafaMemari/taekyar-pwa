@@ -38,7 +38,6 @@ export function FeePaymentSheet({
   } | null>(null);
   const [billingMonthOpen, setBillingMonthOpen] = useState(false);
   const [feeMonthOpen, setFeeMonthOpen] = useState(false);
-  const [feeFormVisible, setFeeFormVisible] = useState(false);
   const studentId = picked?.id ?? initialStudentId ?? null;
   const studentName = picked?.name ?? initialStudentName ?? null;
   const pickerClubName = clubs?.find((club) => club.id === (pickerClubId || clubId))?.name;
@@ -48,8 +47,7 @@ export function FeePaymentSheet({
   return (
     <SheetFrame
       open={open}
-      tall={view === "student"}
-      keyboardLift={view === "form" && feeFormVisible}
+      tall
       onOpenChange={(next) => {
         if (next) {
           setView("form");
@@ -101,7 +99,7 @@ export function FeePaymentSheet({
               : "پرداخت هنرجو برای ماه انتخاب شده ثبت می شود"
       }
     >
-      <div className={view === "form" ? "" : "hidden"}>
+      <div className={view === "form" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
         {clubs === undefined ? (
           <output className="mt-3 flex flex-col gap-2" aria-busy="true" aria-label="در حال بارگذاری باشگاه ها">
             {[0, 1, 2].map((row) => (
@@ -132,7 +130,6 @@ export function FeePaymentSheet({
             }}
             feeMonthOpen={feeMonthOpen}
             onFeeMonthOpenChange={setFeeMonthOpen}
-            onFeeFormVisibleChange={setFeeFormVisible}
             onDone={() => onOpenChange(false)}
           />
         )}

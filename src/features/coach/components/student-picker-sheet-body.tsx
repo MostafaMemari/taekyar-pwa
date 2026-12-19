@@ -50,7 +50,7 @@ export function StudentPickerSheetBody({
   const searchable = entries.length > 0 || search.length > 0;
 
   return (
-    <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3 group-data-[keyboard=true]:mt-1 group-data-[keyboard=true]:gap-2">
+    <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3">
       {searchable ? (
         <div className="relative shrink-0">
           <Search
@@ -98,7 +98,7 @@ export function StudentPickerSheetBody({
         )}
       </div>
 
-      {children ? <div className="flex shrink-0 flex-col gap-3 group-data-[keyboard=true]:gap-2">{children}</div> : null}
+      {children ? <div className="flex shrink-0 flex-col gap-3">{children}</div> : null}
     </div>
   );
 }
