@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { boxOf, check, existingFeeState, mockApi, titleWhileEnding, waitFor } from "./fixtures";
+import { boxOf, check, existingFeeState, finishExitTitleCapture, mockApi, startExitTitleCapture, waitFor } from "./fixtures";
 import { seedCoachSession } from "./session";
 
 const VH = 844;
@@ -68,9 +68,9 @@ test("add-club-students sheet: tall picker, content-height month view, retained 
   const monthTrigger2 = dialog.getByRole("button", { name: "انتخاب ماه و سال" });
   await monthTrigger2.click();
   await waitFor(async () => (await dialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال");
+  await startExitTitleCapture(page);
   await page.keyboard.press("Escape");
-  check((await titleWhileEnding(page)) === "انتخاب ماه و سال", "add-club exit from month picker keeps month title");
-  await page.waitForTimeout(500);
+  await finishExitTitleCapture(page, "انتخاب ماه و سال", "add-club exit from month picker keeps month title");
 
   await addBtn.click();
   await waitFor(async () => (await dialog.count()) === 1 && (await dialog.isVisible()));

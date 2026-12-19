@@ -10,9 +10,35 @@ export async function boxOf(locator: Locator) {
   return box;
 }
 
-export async function titleWhileEnding(page: Page) {
-  await page.waitForFunction(() => Boolean(document.querySelector('[role="dialog"][data-ending-style]')), undefined, { timeout: 5000 });
-  return page.evaluate(() => document.querySelector('[role="dialog"] [data-slot="sheet-title"]')?.textContent ?? "");
+export async function startExitTitleCapture(page: Page) {
+  await page.evaluate(() => {
+    type Capture = { titles: string[]; ending: string | null; observer: MutationObserver };
+    const w = window as unknown as { __exitTitleCapture?: Capture };
+    function record() {
+      const dialog = document.querySelector('[role="dialog"]');
+      const capture = w.__exitTitleCapture;
+      if (!dialog || !capture) return;
+      const title = dialog.querySelector('[data-slot="sheet-title"]')?.textContent ?? "";
+      if (capture.titles[capture.titles.length - 1] !== title) capture.titles.push(title);
+      if (dialog.hasAttribute("data-ending-style") && capture.ending === null) capture.ending = title;
+    }
+    const capture: Capture = { titles: [], ending: null, observer: new MutationObserver(record) };
+    w.__exitTitleCapture = capture;
+    capture.observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+    record();
+  });
+}
+
+export async function finishExitTitleCapture(page: Page, expected: string, label: string) {
+  await page.waitForFunction(() => !document.querySelector('[role="dialog"]'), undefined, { timeout: 5000 });
+  const result = await page.evaluate(() => {
+    const w = window as unknown as { __exitTitleCapture?: { titles: string[]; ending: string | null; observer: MutationObserver } };
+    const capture = w.__exitTitleCapture;
+    capture?.observer.disconnect();
+    w.__exitTitleCapture = undefined;
+    return capture ? { titles: capture.titles, ending: capture.ending } : null;
+  });
+  check(result !== null && result.ending === expected && result.titles.every((title) => title === expected), label, result);
 }
 
 export async function waitFor(predicate: () => Promise<boolean>, timeout = 6000) {
