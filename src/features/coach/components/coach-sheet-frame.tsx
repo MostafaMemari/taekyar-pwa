@@ -46,11 +46,11 @@ export function SheetFrame({
       <SheetContent
         side="bottom"
         showCloseButton={false}
+        tall={tall}
         className={cn(
           "mx-auto w-full max-w-md gap-4 rounded-t-(--ui-sheet-radius) px-5 pt-2 pb-[max(18px,env(safe-area-inset-bottom))]",
           !tall && "sheet-size",
         )}
-        style={{ height: tall ? "90dvh" : "auto" }}
       >
         <div className="mx-auto h-1 w-10 shrink-0 rounded-full bg-muted-foreground/25" aria-hidden="true" />
 

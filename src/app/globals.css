@@ -1456,6 +1456,10 @@ html[data-tabbar="off"] .coach-tabbar {
     backdrop-filter, display, content-visibility, overlay, pointer-events;
 }
 
+[data-slot="sheet-content"][data-tall] {
+  height: 90dvh;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sheet-size {
     transition-property: none;

@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { boxOf, check, existingFeeState, mockApi, waitFor } from "./fixtures";
+import { boxOf, check, existingFeeState, mockApi, titleWhileEnding, waitFor } from "./fixtures";
 import { installViewportMock, seedCoachSession } from "./session";
 
 const HINT = "ماه های قبل از این نرخ، با نرخ معتبر خودشان محاسبه می شوند";
@@ -263,11 +263,7 @@ test("fee payment sheet reopens on the payment form after closing in the picker"
   await waitFor(async () => (await dialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب هنرجو");
   await page.waitForTimeout(300);
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(60);
-  check(
-    (await dialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب هنرجو",
-    "fee sheet exit from picker keeps picker title during exit",
-  );
+  check((await titleWhileEnding(page)) === "انتخاب هنرجو", "fee sheet exit from picker keeps picker title during exit");
   await page.waitForTimeout(500);
   check((await dialog.count()) === 0, "fee sheet closed from picker");
   await page.evaluate(() => window.__startSampling(450));

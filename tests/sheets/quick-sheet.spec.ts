@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { check, existingFeeState, mockApi, waitFor } from "./fixtures";
+import { check, existingFeeState, mockApi, titleWhileEnding, waitFor } from "./fixtures";
 import { seedCoachSession } from "./session";
 
 test.beforeEach(async ({ page }) => {
@@ -42,11 +42,7 @@ test("student quick sheet swaps views inline and resets on reopen", async ({ pag
   await dialog.locator("#insuranceDate").click();
   await waitFor(async () => (await dialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب تاریخ اعتبار بیمه");
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(60);
-  check(
-    (await dialog.count()) > 0 && (await dialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب تاریخ اعتبار بیمه",
-    "quick sheet exit from picker keeps picker title",
-  );
+  check((await titleWhileEnding(page)) === "انتخاب تاریخ اعتبار بیمه", "quick sheet exit from picker keeps picker title");
   await page.waitForTimeout(500);
 
   await studentRow.click();
@@ -129,11 +125,7 @@ test("student detail insurance sheet and memberships panel swap views inline", a
   await membersDialog.getByRole("button", { name: "انتخاب ماه و سال" }).click();
   await waitFor(async () => (await membersDialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال");
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(60);
-  check(
-    (await membersDialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال",
-    "add-to-club exit from month view keeps month title",
-  );
+  check((await titleWhileEnding(page)) === "انتخاب ماه و سال", "add-to-club exit from month view keeps month title");
   await page.waitForTimeout(500);
 
   await addClubBtn.click();
@@ -184,11 +176,7 @@ test("student detail insurance sheet and memberships panel swap views inline", a
   await monthTrigger.click();
   await waitFor(async () => (await billingDialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال");
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(60);
-  check(
-    (await billingDialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال",
-    "billing edit exit from month view keeps month title",
-  );
+  check((await titleWhileEnding(page)) === "انتخاب ماه و سال", "billing edit exit from month view keeps month title");
   await page.waitForTimeout(500);
 
   await billingBtn.click();
@@ -224,11 +212,7 @@ test("student detail insurance sheet and memberships panel swap views inline", a
     "reactivate month picker swaps inline",
   );
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(60);
-  check(
-    (await reactivateDialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال",
-    "reactivate exit from month view keeps month title",
-  );
+  check((await titleWhileEnding(page)) === "انتخاب ماه و سال", "reactivate exit from month view keeps month title");
   await page.waitForTimeout(500);
 
   await reactivateBtn.click();

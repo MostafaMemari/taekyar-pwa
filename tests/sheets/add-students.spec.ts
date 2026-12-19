@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { boxOf, check, existingFeeState, mockApi, waitFor } from "./fixtures";
+import { boxOf, check, existingFeeState, mockApi, titleWhileEnding, waitFor } from "./fixtures";
 import { seedCoachSession } from "./session";
 
 const VH = 844;
@@ -69,11 +69,7 @@ test("add-club-students sheet: tall picker, content-height month view, retained 
   await monthTrigger2.click();
   await waitFor(async () => (await dialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال");
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(60);
-  check(
-    (await dialog.locator("[data-slot=sheet-title]").innerText()) === "انتخاب ماه و سال",
-    "add-club exit from month picker keeps month title",
-  );
+  check((await titleWhileEnding(page)) === "انتخاب ماه و سال", "add-club exit from month picker keeps month title");
   await page.waitForTimeout(500);
 
   await addBtn.click();

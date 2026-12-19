@@ -10,6 +10,11 @@ export async function boxOf(locator: Locator) {
   return box;
 }
 
+export async function titleWhileEnding(page: Page) {
+  await page.waitForFunction(() => Boolean(document.querySelector('[role="dialog"][data-ending-style]')), undefined, { timeout: 5000 });
+  return page.evaluate(() => document.querySelector('[role="dialog"] [data-slot="sheet-title"]')?.textContent ?? "");
+}
+
 export async function waitFor(predicate: () => Promise<boolean>, timeout = 6000) {
   const started = Date.now();
   while (Date.now() - started < timeout) {
