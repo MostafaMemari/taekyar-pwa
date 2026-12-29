@@ -147,6 +147,20 @@ export type BeltExamRecord = {
   belts?: { id: string; name: string; level: number }[];
 };
 
+export type BeltTransitionRecord = {
+  id: string;
+  fromBeltId: string;
+  toBeltId: string;
+  durationMonths: number | null;
+  minAge: number | null;
+  maxAge: number | null;
+  maxAgeExclusive: boolean;
+  requiresExam: boolean;
+  isActive: boolean;
+  fromBelt: { id: string; name: string; level: number };
+  toBelt: { id: string; name: string; level: number };
+};
+
 export type ClubFeeRecord = {
   id: string;
   clubId: string;

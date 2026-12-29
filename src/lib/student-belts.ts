@@ -133,40 +133,12 @@ export function beltAvatarStyle(belt: StudentBeltKey) {
   };
 }
 
-const COLOR_PROGRESSION: Partial<Record<StudentBeltKey, StudentBeltKey>> = {
+const LEGACY_COLOR_TARGETS: Partial<Record<StudentBeltKey, StudentBeltKey>> = {
   white: "yellow",
   yellow: "green",
   green: "blue",
-  blue: "red",
 };
 
-export function nextStudentBelt(belt: StudentBeltKey, age: number): StudentBeltKey | null {
-  const colorNext = COLOR_PROGRESSION[belt];
-  if (colorNext) return colorNext;
-
-  if (belt === "red") return age > 0 && age <= 15 ? "poom-1" : "dan-1";
-
-  if (isPoomBelt(belt)) {
-    const rank = Number(belt.slice(5));
-    return rank < 4 ? (`poom-${rank + 1}` as PoomBeltKey) : "dan-4";
-  }
-
-  if (isDanBelt(belt)) {
-    const rank = Number(belt.slice(4));
-    return rank < 10 ? (`dan-${rank + 1}` as DanBeltKey) : null;
-  }
-
-  return null;
-}
-
-export function ageFromIso(isoDate: string | null) {
-  if (!isoDate) return 0;
-
-  const birth = new Date(isoDate);
-  if (Number.isNaN(birth.getTime())) return 0;
-
-  const today = new Date();
-  const beforeBirthday =
-    today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate());
-  return today.getFullYear() - birth.getFullYear() - (beforeBirthday ? 1 : 0);
+export function legacyStudentBeltTarget(belt: StudentBeltKey): StudentBeltKey | null {
+  return LEGACY_COLOR_TARGETS[belt] ?? null;
 }

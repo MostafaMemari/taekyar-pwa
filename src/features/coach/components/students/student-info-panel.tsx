@@ -25,7 +25,7 @@ export function StudentInfoPanel({
 }) {
   return (
     <div className="flex flex-col gap-4">
-      <StudentBeltPanel studentId={student.id} assignment={student.currentBelt} birthDate={student.birthDate} />
+      <StudentBeltPanel studentId={student.id} assignment={student.currentBelt} birthDate={student.birthDate} gender={student.gender} />
 
       <StudentInsurancePanel expiryDate={student.sportsInsuranceDate} studentId={student.id} studentName={student.fullName} />
 

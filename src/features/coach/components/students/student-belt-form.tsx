@@ -23,27 +23,39 @@ import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
+import { useBeltTransitions } from "@/features/coach/hooks/use-belt-transitions";
 import { useBelts } from "@/features/coach/hooks/use-belts";
 import { useStudent } from "@/features/coach/hooks/use-student";
 import { useAssignStudentBelt } from "@/features/coach/hooks/use-student-mutations";
-import { beltAssignDescription } from "@/features/coach/lib/student-form-options";
-import { beltApiName, beltKeyOf, isBeltAssignmentOpen } from "@/features/coach/lib/students-options";
+import {
+  beltRouteCondition,
+  beltRoutesFromCurrent,
+  evaluateBeltRoute,
+  evaluatePromotionRoutes,
+  evaluateTransition,
+  PROMOTION_STATUS_META,
+  promotionProgress,
+  summarizePromotionStatuses,
+  todayIsoDate,
+  transitionReason,
+} from "@/features/coach/lib/belt-transitions";
+import { beltApiName, beltKeyOf } from "@/features/coach/lib/students-options";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toLatinDigits, toPersianDigits } from "@/lib/digits";
 import { imageUrlOf } from "@/lib/images";
 import { durationLabel, todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
-import { ageFromIso, beltDotStyle, getStudentBeltMeta, nextStudentBelt } from "@/lib/student-belts";
-
-const DAY_MS = 86_400_000;
+import { beltDotStyle, getStudentBeltMeta } from "@/lib/student-belts";
 
 export function StudentBeltForm({ studentId }: { studentId: string }) {
   const router = useRouter();
   const student = useStudent(studentId);
   const belts = useBelts();
   const exams = useBeltExams();
+  const transitions = useBeltTransitions();
   const assign = useAssignStudentBelt();
   const [date, setDate] = useState(() => toLatinDigits(todayJalali()));
   const [examId, setExamId] = useState<string | null>(null);
+  const [branchKey, setBranchKey] = useState<string | null>(null);
 
   if (student.error) {
     const missing = student.error instanceof ApiError && student.error.status === 404;
@@ -85,7 +97,21 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
     );
   }
 
-  if (!student.data || !belts.data) {
+  if (transitions.error) {
+    return (
+      <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+        <CoachPageHeader title="تخصیص کمربند" backHref={`/coach/students/${studentId}`} />
+        <ErrorState
+          className="mt-4"
+          title="خواندن مسیرهای ارتقای کمربند انجام نشد"
+          message={apiErrorMessage(transitions.error)}
+          onRetry={() => void transitions.mutate()}
+        />
+      </main>
+    );
+  }
+
+  if (!student.data || !belts.data || !transitions.data) {
     return (
       <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
         <CoachPageHeader title="تخصیص کمربند" backHref={`/coach/students/${studentId}`} />
@@ -100,59 +126,115 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
   const current = profile.currentBelt;
   const currentKey = current ? beltKeyOf(current.belt.name) : null;
   const currentMeta = currentKey ? getStudentBeltMeta(currentKey) : null;
-
-  const nextKey = currentKey ? nextStudentBelt(currentKey, ageFromIso(profile.birthDate)) : null;
-  const nextMeta = nextKey ? getStudentBeltMeta(nextKey) : null;
-  const nextBeltId = nextKey
-    ? belts.data?.find((belt) => belt.name.toUpperCase() === nextKey.toUpperCase().replace("-", "_"))?.id
+  const routes = beltRoutesFromCurrent(transitions.data, current);
+  const todayDate = todayIsoDate();
+  const examsPending = routes.some((route) => route.transition?.requiresExam) && exams.isLoading && !exams.data;
+  const routeStatuses = evaluatePromotionRoutes({
+    routes,
+    currentBelt: current,
+    birthDate: profile.birthDate,
+    today: todayDate,
+    exams: exams.data ?? [],
+    gender: profile.gender,
+  });
+  const promotionSummary = summarizePromotionStatuses(routeStatuses);
+  const routeStatusByKey = new Map(routeStatuses.map((item) => [item.route.key, item]));
+  const defaultRoute =
+    routeStatuses.find((item) => item.assignable)?.route ??
+    routeStatuses.find((item) => item.status === "waiting_exam")?.route ??
+    routes[0] ??
+    null;
+  const selectedRoute = routes.find((route) => route.key === branchKey) ?? defaultRoute;
+  const selectedRouteStatus = selectedRoute ? routeStatusByKey.get(selectedRoute.key) : null;
+  const targetMeta = selectedRoute ? getStudentBeltMeta(selectedRoute.targetKey) : null;
+  const targetBeltId = selectedRoute
+    ? (selectedRoute.targetBeltId ?? belts.data.find((belt) => belt.name.toUpperCase() === beltApiName(selectedRoute.targetKey))?.id)
     : undefined;
+  const selectedTransition = selectedRoute?.transition ?? null;
+  const isLegacyRoute = selectedRoute !== null && selectedTransition === null;
+  const isMissingDuration = selectedTransition?.durationMonths === null;
+  const needsExam = selectedTransition?.requiresExam === true;
+  const todayMs = new Date().setHours(0, 0, 0, 0);
+  const graduationDate = isLegacyRoute ? null : toGregorianDate(date);
+  const manualEvaluation =
+    selectedRoute && !needsExam && !isLegacyRoute && !isMissingDuration
+      ? evaluateBeltRoute(selectedRoute, {
+          beltDate: current?.beltDate ?? null,
+          birthDate: profile.birthDate,
+          onDate: graduationDate,
+        })
+      : null;
+  const manualReason = manualEvaluation?.reason ?? null;
 
-  const examBeltName =
-    nextKey !== null && (nextKey === "red" || nextKey.startsWith("poom") || nextKey.startsWith("dan")) ? beltApiName(nextKey) : null;
-  const needsExam = examBeltName !== null;
+  const examCandidates =
+    needsExam && selectedTransition
+      ? (exams.data ?? []).filter(
+          (exam) => exam.genders.includes(profile.gender) && (exam.belts ?? []).some((belt) => belt.id === selectedTransition.toBeltId),
+        )
+      : [];
+  const eligibleExams = examCandidates
+    .filter((exam) => {
+      if (!selectedTransition) return false;
+      const eventMs = new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime();
+      if (eventMs > todayMs) return false;
+      return evaluateTransition(selectedTransition, {
+        beltDate: current?.beltDate ?? null,
+        birthDate: profile.birthDate,
+        onDate: exam.eventDate,
+      }).eligible;
+    })
+    .map((exam) => ({
+      value: exam.id,
+      label: `آزمون دوره ${toPersianDigits(String(exam.examNumber))}`,
+      description: [`برگزاری ${toJalaliDate(exam.eventDate)}`, exam.eventPlaces.join("، ")].filter(Boolean).join(" · "),
+    }));
+  const selectedExamId = eligibleExams.some((exam) => exam.value === examId) ? examId : null;
+  const upcomingExam =
+    [...examCandidates]
+      .filter((exam) => new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime() > todayMs)
+      .sort((a, b) => a.eventDate.localeCompare(b.eventDate))[0] ?? null;
+  const latestHeldExam =
+    [...examCandidates]
+      .filter((exam) => new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime() <= todayMs)
+      .sort((a, b) => b.eventDate.localeCompare(a.eventDate))[0] ?? null;
+  const referenceExam = upcomingExam ?? latestHeldExam;
+  const referenceExamEvaluation =
+    referenceExam && selectedTransition
+      ? evaluateTransition(selectedTransition, {
+          beltDate: current?.beltDate ?? null,
+          birthDate: profile.birthDate,
+          onDate: referenceExam.eventDate,
+        })
+      : null;
+  const referenceExamReason =
+    referenceExamEvaluation && selectedRoute ? transitionReason(referenceExamEvaluation, selectedRoute.targetLabel) : null;
+  const canSubmit = Boolean(
+    selectedRoute &&
+      targetBeltId &&
+      !isMissingDuration &&
+      (needsExam ? selectedExamId !== null : isLegacyRoute || manualEvaluation?.evaluation.eligible),
+  );
   const examsLoading = exams.isLoading && !exams.data;
-  const eligibleExams =
-    examBeltName === null
-      ? []
-      : (exams.data ?? [])
-          .filter((exam) => {
-            const eventMs = new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime();
-            const readyMs = current?.nextBeltDate ? new Date(`${current.nextBeltDate.slice(0, 10)}T00:00:00`).getTime() : null;
-            return (
-              exam.genders.includes(profile.gender) &&
-              (exam.belts ?? []).some((belt) => belt.name.toUpperCase() === examBeltName) &&
-              eventMs <= new Date().setHours(0, 0, 0, 0) &&
-              (readyMs === null || eventMs >= readyMs)
-            );
-          })
-          .map((exam) => ({
-            value: exam.id,
-            label: `آزمون دوره ${toPersianDigits(String(exam.examNumber))}`,
-            description: [`برگزاری ${toJalaliDate(exam.eventDate)}`, exam.eventPlaces.join("، ")].filter(Boolean).join(" · "),
-          }));
-  const upcomingExams =
-    examBeltName === null
-      ? []
-      : (exams.data ?? []).filter((exam) => {
-          const eventMs = new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime();
-          return (
-            exam.genders.includes(profile.gender) &&
-            (exam.belts ?? []).some((belt) => belt.name.toUpperCase() === examBeltName) &&
-            eventMs > new Date().setHours(0, 0, 0, 0)
-          );
-        });
-  const upcomingExam = upcomingExams.sort((a, b) => a.eventDate.localeCompare(b.eventDate))[0] ?? null;
 
-  if (!isBeltAssignmentOpen(current)) {
-    const nextDate = current?.nextBeltDate ?? null;
-    const target = nextDate === null ? null : new Date(`${nextDate.slice(0, 10)}T00:00:00`);
-    const startMs = current ? new Date(current.beltDate).getTime() : null;
-    const targetMs = target?.getTime() ?? null;
-    const windowDays = startMs !== null && targetMs !== null ? Math.max(1, Math.round((targetMs - startMs) / DAY_MS)) : null;
-    const percent =
-      startMs !== null && windowDays !== null
-        ? Math.max(0, Math.min(100, Math.round(((Date.now() - startMs) / DAY_MS / windowDays) * 100)))
-        : 0;
+  if (examsPending) {
+    return (
+      <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
+        <CoachPageHeader title="تخصیص کمربند" backHref={`/coach/students/${studentId}`} />
+        <Skeleton className="mt-4 h-24 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-40 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-52 rounded-[var(--ui-card-radius)]" />
+      </main>
+    );
+  }
+
+  if (routes.length > 0 && !promotionSummary.open) {
+    const waitProgress =
+      promotionSummary.status === "duration" || promotionSummary.status === "legacy_waiting" || promotionSummary.status === "waiting_exam"
+        ? promotionProgress(current?.beltDate ?? null, promotionSummary.nextDate, todayDate)
+        : null;
+    const todayDateObj = new Date(`${todayDate}T00:00:00`);
+    const targetDateObj = waitProgress ? new Date(`${waitProgress.targetDate}T00:00:00`) : null;
+    const waitBadge = promotionSummary.label ?? "در انتظار موعد";
 
     return (
       <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
@@ -188,46 +270,62 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         <Card className="mt-3 gap-0 p-4">
           <div className="flex items-center justify-between gap-2">
             <b className="type-body-strong text-ink">کمربند بعدی</b>
-            <StatusBadge tone="neutral">
+            <StatusBadge tone={promotionSummary.tone ?? "neutral"}>
               <Hourglass aria-hidden="true" />
-              در انتظار موعد
+              {waitBadge}
             </StatusBadge>
           </div>
 
-          {nextKey && nextMeta ? (
+          {routeStatuses.length > 0 ? (
             <>
-              <div className="mt-3 flex items-center gap-3">
-                <BeltStrip
-                  color={nextMeta.color}
-                  bottomColor={nextMeta.bottomColor}
-                  outline={nextMeta.outline}
-                  stripes={nextMeta.stripeCount}
-                  className="w-20 shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="type-section text-ink">{nextMeta.label}</p>
-                  <p className="mt-0.5 type-caption text-ink-subtle">{beltAssignDescription(nextKey)}</p>
-                </div>
+              <div className="mt-3 flex flex-col gap-3">
+                {routeStatuses.map((item) => {
+                  const meta = getStudentBeltMeta(item.route.targetKey);
+                  const statusMeta = PROMOTION_STATUS_META[item.status];
+                  return (
+                    <div key={item.route.key} className="flex items-start gap-3">
+                      <BeltStrip
+                        color={meta.color}
+                        bottomColor={meta.bottomColor}
+                        outline={meta.outline}
+                        stripes={meta.stripeCount}
+                        className="mt-0.5 w-20 shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="type-section text-ink">{meta.label}</p>
+                          <StatusBadge tone={statusMeta.tone} className="shrink-0 px-1.5 py-[2px]">
+                            {statusMeta.label}
+                          </StatusBadge>
+                        </div>
+                        <p className="mt-0.5 type-caption text-ink-subtle">{beltRouteCondition(item.route)}</p>
+                        {item.reason ? <p className="mt-0.5 type-caption leading-5 text-ink-subtle">{item.reason}</p> : null}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
-              {nextDate !== null && target !== null ? (
+              {waitProgress && targetDateObj ? (
                 <div className="mt-4 border-t border-[var(--line-2)] pt-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 type-caption font-bold text-ink-muted">
                       <Hourglass className="size-3.5" aria-hidden="true" />
                       زمان تا موعد
                     </span>
-                    <b className="type-caption font-bold text-ink">{durationLabel(new Date(), target)} مانده</b>
+                    <b className="type-caption font-bold text-ink">
+                      {waitProgress.isDue ? "موعد رسیده" : `${durationLabel(todayDateObj, targetDateObj)} مانده`}
+                    </b>
                   </div>
 
                   <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[var(--line-2)]">
                     <div
                       className="h-full w-full origin-right rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-transform duration-500"
-                      style={{ transform: `scaleX(${percent / 100})` }}
+                      style={{ transform: `scaleX(${waitProgress.percent / 100})` }}
                     />
                   </div>
 
-                  <p className="mt-2 type-caption text-ink-subtle">در دسترس از {toJalaliDate(nextDate)}</p>
+                  <p className="mt-2 type-caption text-ink-subtle">در دسترس از {toJalaliDate(waitProgress.targetDate)}</p>
                 </div>
               ) : null}
             </>
@@ -249,16 +347,16 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!nextBeltId) return;
+    if (!canSubmit || !selectedRoute || !targetBeltId || isMissingDuration) return;
 
     try {
       if (needsExam) {
-        if (!examId) return;
-        await assign.trigger({ id: studentId, beltId: nextBeltId, beltExamId: examId });
+        if (!selectedExamId) return;
+        await assign.trigger({ id: studentId, beltId: targetBeltId, beltExamId: selectedExamId });
       } else {
         const beltDate = toGregorianDate(date);
         if (!beltDate) return;
-        await assign.trigger({ id: studentId, beltId: nextBeltId, beltDate });
+        await assign.trigger({ id: studentId, beltId: targetBeltId, beltDate });
       }
       toast.success("کمربند ثبت شد");
       router.push(`/coach/students/${studentId}`);
@@ -302,23 +400,81 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
 
           <FormSection icon={TrendingUp} title="کمربند بعدی" tone="amber">
             <p className="-mt-2 text-start type-body text-ink-muted">
-              کمربند بعدی هنرجو بر اساس کمربند فعلی و رده سنی او تعیین می شود و تنها همین کمربند قابل ثبت است
+              {routes.length > 1
+                ? "مسیرهای ارتقای هنرجو بر اساس قواعد کمربند تعیین می شود؛ مسیر مناسب را انتخاب کنید"
+                : "کمربند بعدی هنرجو بر اساس قواعد ارتقای کمربند تعیین می شود و تنها همین کمربند قابل ثبت است"}
             </p>
 
-            {nextKey && nextMeta && nextBeltId ? (
-              <Card className="flex-row items-center gap-4 p-4">
-                <BeltStrip
-                  color={nextMeta.color}
-                  bottomColor={nextMeta.bottomColor}
-                  outline={nextMeta.outline}
-                  stripes={nextMeta.stripeCount}
-                  className="size-auto w-24 shrink-0"
-                />
-                <div className="min-w-0 flex-1 text-start">
-                  <b className="block type-body-strong text-ink">{nextMeta.label}</b>
-                  <p className="mt-1 type-body text-ink-subtle">{beltAssignDescription(nextKey)}</p>
+            {selectedRoute && targetMeta && targetBeltId ? (
+              routes.length === 1 ? (
+                <Card className="flex-row items-center gap-4 p-4">
+                  <BeltStrip
+                    color={targetMeta.color}
+                    bottomColor={targetMeta.bottomColor}
+                    outline={targetMeta.outline}
+                    stripes={targetMeta.stripeCount}
+                    className="size-auto w-24 shrink-0"
+                  />
+                  <div className="min-w-0 flex-1 text-start">
+                    <b className="block type-body-strong text-ink">{targetMeta.label}</b>
+                    <p className="mt-1 type-body text-ink-subtle">{beltRouteCondition(selectedRoute)}</p>
+                    {selectedRouteStatus ? (
+                      <StatusBadge tone={PROMOTION_STATUS_META[selectedRouteStatus.status].tone} className="mt-2">
+                        {PROMOTION_STATUS_META[selectedRouteStatus.status].label}
+                      </StatusBadge>
+                    ) : null}
+                    {selectedRouteStatus?.reason ? (
+                      <p className="mt-1.5 type-caption leading-5 text-ink-subtle">{selectedRouteStatus.reason}</p>
+                    ) : null}
+                  </div>
+                </Card>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  {routes.map((route) => {
+                    const meta = getStudentBeltMeta(route.targetKey);
+                    const selected = route.key === selectedRoute.key;
+                    const routeStatus = routeStatusByKey.get(route.key);
+
+                    return (
+                      <Button
+                        key={route.key}
+                        bare
+                        type="button"
+                        onClick={() => {
+                          setBranchKey(route.key);
+                          setExamId(null);
+                        }}
+                        className="block w-full text-start"
+                      >
+                        <Card className="flex-row items-center gap-4 p-4">
+                          <BeltStrip
+                            color={meta.color}
+                            bottomColor={meta.bottomColor}
+                            outline={meta.outline}
+                            stripes={meta.stripeCount}
+                            className="size-auto w-24 shrink-0"
+                          />
+                          <div className="min-w-0 flex-1 text-start">
+                            <b className="block type-body-strong text-ink">{meta.label}</b>
+                            <p className="mt-1 type-body text-ink-subtle">{beltRouteCondition(route)}</p>
+                            <span className="mt-2 flex flex-wrap items-center gap-1.5">
+                              <StatusBadge tone={selected ? "brand" : "neutral"}>{selected ? "انتخاب شده" : "انتخاب مسیر"}</StatusBadge>
+                              {routeStatus ? (
+                                <StatusBadge tone={PROMOTION_STATUS_META[routeStatus.status].tone}>
+                                  {PROMOTION_STATUS_META[routeStatus.status].label}
+                                </StatusBadge>
+                              ) : null}
+                            </span>
+                            {routeStatus?.reason ? (
+                              <p className="mt-1.5 type-caption leading-5 text-ink-subtle">{routeStatus.reason}</p>
+                            ) : null}
+                          </div>
+                        </Card>
+                      </Button>
+                    );
+                  })}
                 </div>
-              </Card>
+              )
             ) : (
               <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
                 <Info className="text-info" aria-hidden="true" />
@@ -332,7 +488,14 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
           </FormSection>
 
           <FormSection icon={CalendarDays} title="جزئیات تخصیص" tone="sky">
-            {needsExam ? (
+            {selectedRoute && isMissingDuration ? (
+              <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
+                <Info className="text-info" aria-hidden="true" />
+                <AlertDescription className="type-body text-ink-muted">
+                  مدت زمان مسیر {selectedRoute.targetLabel} در قواعد ارتقا تعیین نشده است و امکان ثبت این مسیر وجود ندارد
+                </AlertDescription>
+              </Alert>
+            ) : needsExam ? (
               <AuthField
                 label="آزمون فدراسیون"
                 htmlFor="beltExamId"
@@ -344,8 +507,8 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                 ) : eligibleExams.length > 0 ? (
                   <AuthSelect
                     id="beltExamId"
-                    value={examId}
-                    onValueChange={setExamId}
+                    value={selectedExamId}
+                    onValueChange={(value) => setExamId(value)}
                     placeholder="آزمون را انتخاب کنید"
                     options={eligibleExams}
                     icon={Landmark}
@@ -355,9 +518,15 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                   <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
                     <Info className="text-info" aria-hidden="true" />
                     <AlertDescription className="type-body text-ink-muted">
-                      آزمون دوره {toPersianDigits(String(upcomingExam.examNumber))} برای این کمربند اعلام شده ولی هنوز برگزار نشده است ·
-                      برگزاری {toJalaliDate(upcomingExam.eventDate)}
+                      {referenceExamReason
+                        ? `${referenceExamReason} · آزمون دوره ${toPersianDigits(String(upcomingExam.examNumber))} برگزاری ${toJalaliDate(upcomingExam.eventDate)}`
+                        : `آزمون دوره ${toPersianDigits(String(upcomingExam.examNumber))} برای این کمربند اعلام شده ولی هنوز برگزار نشده است · برگزاری ${toJalaliDate(upcomingExam.eventDate)}`}
                     </AlertDescription>
+                  </Alert>
+                ) : latestHeldExam && referenceExamReason ? (
+                  <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
+                    <Info className="text-info" aria-hidden="true" />
+                    <AlertDescription className="type-body text-ink-muted">{referenceExamReason}</AlertDescription>
                   </Alert>
                 ) : (
                   <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
@@ -382,6 +551,13 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
               </AuthField>
             )}
 
+            {manualReason ? (
+              <Alert className="rounded-(--ui-control-radius) border-none bg-info-soft/60 p-3 text-start">
+                <Info className="text-info" aria-hidden="true" />
+                <AlertDescription className="type-body text-ink-muted">{manualReason}</AlertDescription>
+              </Alert>
+            ) : null}
+
             <Card className="gap-2 bg-muted/50 p-3.5 type-body text-ink-muted ring-0">
               <p className="flex items-start gap-1.5">
                 <Info className="mt-0.5 size-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
@@ -401,7 +577,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
           <AuthFormError message={assign.error ? apiErrorMessage(assign.error) : ""} />
         </div>
 
-        <FormDock cancelHref={`/coach/students/${studentId}`} submitLabel="ثبت کمربند" pending={assign.isMutating} />
+        <FormDock cancelHref={`/coach/students/${studentId}`} submitLabel="ثبت کمربند" pending={assign.isMutating} disabled={!canSubmit} />
       </form>
     </main>
   );

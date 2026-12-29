@@ -12,6 +12,13 @@ import { FeePaymentForm } from "@/features/coach/components/clubs/fee/fee-paymen
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClubs, useStudentClubs } from "@/features/coach/hooks/use-clubs";
+import {
+  beltRoutesFromCurrent,
+  evaluateExamEligibility,
+  evaluatePromotionRoutes,
+  summarizePromotionStatuses,
+  todayIsoDate,
+} from "@/features/coach/lib/belt-transitions";
 import { currentFeeMonth } from "@/features/coach/lib/fee-api";
 import {
   AGE_CATEGORY_LABELS,
@@ -21,7 +28,7 @@ import {
   insuranceStatusOf,
   membershipChargeOf,
 } from "@/features/coach/lib/students-options";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
+import type { AgeCategoryRecord, BeltExamRecord, BeltTransitionRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta } from "@/lib/student-belts";
@@ -60,20 +67,24 @@ function metricText(value: string | number | null | undefined) {
   return Number.isFinite(parsed) ? toPersianDigits(String(parsed)) : null;
 }
 
-const DAY_MS = 86_400_000;
-
 export function StudentQuickSheet({
   open,
   onOpenChange,
   student,
   ageCategories,
   expiringDays,
+  exam,
+  exams,
+  transitions,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   student: StudentRecord | null;
   ageCategories: AgeCategoryRecord[];
   expiringDays: number;
+  exam: BeltExamRecord | null;
+  exams?: BeltExamRecord[];
+  transitions?: BeltTransitionRecord[];
 }) {
   const router = useRouter();
   const [enrollClubId, setEnrollClubId] = useState<string | null>(null);
@@ -106,9 +117,29 @@ export function StudentQuickSheet({
   const membershipYear = student?.membershipYear ?? null;
   const membershipDue = membershipChargeOf(membershipYear)?.due ?? null;
 
-  const nextBeltTime = student?.currentBelt?.nextBeltDate ? new Date(student.currentBelt.nextBeltDate).getTime() : null;
-  const examDue = nextBeltTime !== null && nextBeltTime < Date.now();
-  const examSoon = !examDue && nextBeltTime !== null && nextBeltTime < Date.now() + 30 * DAY_MS;
+  const today = todayIsoDate();
+  const examPool = exams && exams.length > 0 ? exams : exam ? [exam] : [];
+  const promotionStatuses =
+    student?.currentBelt && transitions
+      ? evaluatePromotionRoutes({
+          routes: beltRoutesFromCurrent(transitions, student.currentBelt),
+          currentBelt: student.currentBelt,
+          birthDate: student.birthDate,
+          today,
+          exams: examPool,
+          gender: student.gender,
+        })
+      : [];
+  const promotionSummary = transitions ? summarizePromotionStatuses(promotionStatuses) : null;
+  const examEligibility =
+    student && exam && transitions
+      ? evaluateExamEligibility({
+          transitions,
+          exam,
+          currentBelt: student.currentBelt,
+          birthDate: student.birthDate,
+        })
+      : null;
 
   const activeMemberships = (memberships ?? []).filter((membership) => membership.isActive);
   const feeClubId = activeMemberships[0]?.club.id ?? "";
@@ -118,12 +149,19 @@ export function StudentQuickSheet({
   const enrollClubName = enrollClubId ? clubNames.get(enrollClubId) : null;
   const studentContext = (clubName?: string | null) => [student?.fullName, clubName].filter(Boolean).join(" · ") || undefined;
 
+  const waitingExam = promotionSummary?.status === "waiting_exam" ? promotionSummary.primary : null;
+  const waitingExamDate = waitingExam?.exam?.eventDate ?? waitingExam?.referenceDate ?? null;
+  const promotionNextDate =
+    promotionSummary && (promotionSummary.status === "duration" || promotionSummary.status === "legacy_waiting")
+      ? promotionSummary.nextDate
+      : null;
   const beltDates = [
     student?.currentBelt?.beltDate ? `اخذ ${toJalaliDate(student.currentBelt.beltDate)}` : null,
-    student?.currentBelt?.nextBeltDate ? `آزمون بعدی ${toJalaliDate(student.currentBelt.nextBeltDate)}` : null,
+    waitingExamDate ? `آزمون ${toJalaliDate(waitingExamDate)}` : promotionNextDate ? `موعد ${toJalaliDate(promotionNextDate)}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
+  const promotionReason = examEligibility?.reason ?? promotionSummary?.reason ?? null;
 
   const actions = [
     { icon: Wallet, label: "ثبت شهریه", onClick: () => setView("fee") },
@@ -131,7 +169,7 @@ export function StudentQuickSheet({
     ...(insurance === "none" || insurance === "expired"
       ? [{ icon: ShieldCheck, label: insurance === "none" ? "ثبت بیمه" : "تمدید بیمه", onClick: () => setView("insurance") }]
       : []),
-    ...(examDue && student
+    ...(promotionSummary?.open && student
       ? [
           {
             icon: Medal,
@@ -374,14 +412,17 @@ export function StudentQuickSheet({
                 <span className="min-w-0 flex-1">
                   <b className="block type-body-strong text-ink-body">{belt.label}</b>
                   {beltDates ? <span className="mt-0.5 block truncate type-micro font-medium text-ink-muted">{beltDates}</span> : null}
+                  {promotionReason ? (
+                    <span className="mt-0.5 block type-micro font-medium leading-4 text-ink-subtle">{promotionReason}</span>
+                  ) : null}
                 </span>
-                {examDue ? (
-                  <StatusBadge tone="danger" className="h-5 shrink-0 px-2 py-0">
-                    وقت آزمون رسیده
+                {examEligibility ? (
+                  <StatusBadge tone={examEligibility.tone} className="h-5 shrink-0 px-2 py-0">
+                    {examEligibility.label}
                   </StatusBadge>
-                ) : examSoon ? (
-                  <StatusBadge tone="warning" className="h-5 shrink-0 px-2 py-0">
-                    نزدیک آزمون
+                ) : promotionSummary?.label ? (
+                  <StatusBadge tone={promotionSummary.tone ?? "neutral"} className="h-5 shrink-0 px-2 py-0">
+                    {promotionSummary.label}
                   </StatusBadge>
                 ) : null}
               </div>

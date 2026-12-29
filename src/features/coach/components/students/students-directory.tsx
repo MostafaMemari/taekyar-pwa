@@ -17,6 +17,7 @@ import { LoadMoreSentinel } from "@/features/coach/components/load-more-sentinel
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useAgeCategories } from "@/features/coach/hooks/use-age-categories";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
+import { useBeltTransitions } from "@/features/coach/hooks/use-belt-transitions";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { useStudentStats } from "@/features/coach/hooks/use-student-stats";
 import { useStudentsFeed } from "@/features/coach/hooks/use-students";
@@ -54,13 +55,14 @@ export function StudentsDirectory() {
   const { data: stats } = useStudentStats();
   const { data: ageCategories } = useAgeCategories();
   const { data: exams } = useBeltExams();
+  const { data: transitions } = useBeltTransitions();
   const { data: clubsData } = useClubs();
   const clubs = clubsData?.clubs ?? [];
   const examLabel = filters.exam ? (exams?.find((item) => item.id === filters.exam)?.name ?? "آزمون") : null;
   const examChipLabel = examLabel ? toPersianDigits(examLabel) : null;
   const selectedClubs = filters.club.map((id) => ({ id, label: clubs.find((item) => item.id === id)?.name ?? "باشگاه" }));
 
-  const examRecord = filters.exam ? exams?.find((item) => item.id === filters.exam) : null;
+  const examRecord = filters.exam ? (exams?.find((item) => item.id === filters.exam) ?? null) : null;
   const insuranceLine = filters.ins.length > 0 ? `بیمه: ${filters.ins.map((status) => INSURANCE_META[status].label).join(" و ")}` : null;
   const copyContext = examRecord
     ? {
@@ -193,6 +195,9 @@ export function StudentsDirectory() {
                 students={students}
                 ageCategories={ageCategories ?? []}
                 expiringDays={stats?.expiringDays ?? 30}
+                exam={examRecord}
+                exams={exams ?? []}
+                transitions={transitions}
                 hasFilters={isDirty}
                 onClear={clearFilters}
               />
@@ -227,6 +232,8 @@ export function StudentsDirectory() {
           query={feedQuery}
           title={copyContext?.title ?? "کپی اسامی هنرجویان"}
           headerLines={copyContext?.headerLines ?? []}
+          exam={examRecord}
+          transitions={transitions}
         />
 
         <SortStudentsSheet

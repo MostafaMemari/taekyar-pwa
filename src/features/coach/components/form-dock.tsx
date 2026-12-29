@@ -8,16 +8,24 @@ export function FormDock({
   submitLabel,
   icon: Icon,
   pending = false,
+  disabled = false,
 }: {
   cancelHref: string;
   submitLabel: string;
   icon?: LucideIcon;
   pending?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <ActionDock>
       <div className="flex items-center gap-2 rounded-(--ui-card-radius) border border-[var(--card-line)] bg-card/95 p-2 shadow-[var(--card-shadow)] backdrop-blur">
-        <Button type="submit" variant="brand" className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong" loading={pending}>
+        <Button
+          type="submit"
+          variant="brand"
+          className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong"
+          loading={pending}
+          disabled={disabled}
+        >
           {Icon ? <Icon data-icon="inline-start" aria-hidden="true" /> : null}
           {pending ? "در حال ذخیره..." : submitLabel}
         </Button>

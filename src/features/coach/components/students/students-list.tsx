@@ -4,7 +4,7 @@ import { SearchX, Users } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RouteEmpty } from "@/features/coach/components/route-empty";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
+import type { AgeCategoryRecord, BeltExamRecord, BeltTransitionRecord, StudentRecord } from "@/features/coach/types";
 import { StudentQuickSheet } from "./student-quick-sheet";
 import { StudentsListItem } from "./students-list-item";
 
@@ -12,12 +12,18 @@ export function StudentsList({
   students,
   ageCategories,
   expiringDays,
+  exam,
+  exams,
+  transitions,
   hasFilters,
   onClear,
 }: {
   students: StudentRecord[];
   ageCategories: AgeCategoryRecord[];
   expiringDays: number;
+  exam: BeltExamRecord | null;
+  exams?: BeltExamRecord[];
+  transitions?: BeltTransitionRecord[];
   hasFilters: boolean;
   onClear: () => void;
 }) {
@@ -56,6 +62,8 @@ export function StudentsList({
             student={student}
             ageCategories={ageCategories}
             expiringDays={expiringDays}
+            exam={exam}
+            transitions={transitions}
             onSelect={(item) => {
               setSelectedId(item.id);
               setQuickOpen(true);
@@ -70,6 +78,9 @@ export function StudentsList({
         student={selected}
         ageCategories={ageCategories}
         expiringDays={expiringDays}
+        exam={exam}
+        exams={exams}
+        transitions={transitions}
       />
     </>
   );

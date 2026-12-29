@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PersonAvatar } from "@/features/coach/components/person-avatar";
 import { StatusBadge } from "@/features/coach/components/status-badge";
+import { evaluateExamEligibility } from "@/features/coach/lib/belt-transitions";
 import {
   AGE_CATEGORY_LABELS,
   ageCategoryOf,
@@ -12,7 +13,7 @@ import {
   INSURANCE_META,
   insuranceStatusOf,
 } from "@/features/coach/lib/students-options";
-import type { AgeCategoryRecord, StudentRecord } from "@/features/coach/types";
+import type { AgeCategoryRecord, BeltExamRecord, BeltTransitionRecord, StudentRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 import { imageUrlOf } from "@/lib/images";
 import { toJalaliDate } from "@/lib/jalali";
@@ -22,11 +23,15 @@ export function StudentsListItem({
   student,
   ageCategories,
   expiringDays,
+  exam,
+  transitions,
   onSelect,
 }: {
   student: StudentRecord;
   ageCategories: AgeCategoryRecord[];
   expiringDays: number;
+  exam: BeltExamRecord | null;
+  transitions?: BeltTransitionRecord[];
   onSelect: (student: StudentRecord) => void;
 }) {
   const insurance = insuranceStatusOf(student.sportsInsuranceDate, expiringDays);
@@ -46,6 +51,15 @@ export function StudentsListItem({
   const beltName = student.currentBelt?.belt.name;
   const beltKey = beltName ? beltKeyOf(beltName) : null;
   const belt = beltKey ? getStudentBeltMeta(beltKey) : null;
+  const examEligibility =
+    exam && transitions
+      ? evaluateExamEligibility({
+          transitions,
+          exam,
+          currentBelt: student.currentBelt,
+          birthDate: student.birthDate,
+        })
+      : null;
 
   return (
     <Button
@@ -68,6 +82,11 @@ export function StudentsListItem({
           <b className="block truncate type-body-strong text-ink-body">{student.fullName}</b>
 
           <span className="mt-1.5 flex min-w-0 flex-wrap items-center gap-1.5">
+            {examEligibility ? (
+              <StatusBadge tone={examEligibility.tone} className="shrink-0 gap-0.5 px-1.5 py-[2px] [&>svg]:size-2.5!">
+                {examEligibility.label}
+              </StatusBadge>
+            ) : null}
             {ageCategory ? (
               <StatusBadge tone="neutral" className="shrink-0 gap-0.5 px-1.5 py-[2px] [&>svg]:size-2.5!">
                 {AGE_CATEGORY_LABELS[ageCategory]}
@@ -84,6 +103,9 @@ export function StudentsListItem({
               </StatusBadge>
             ) : null}
           </span>
+          {examEligibility?.reason ? (
+            <span className="mt-1 block type-micro font-medium leading-4 text-ink-subtle">{examEligibility.reason}</span>
+          ) : null}
         </span>
 
         {belt ? (

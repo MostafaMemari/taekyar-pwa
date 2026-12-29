@@ -409,7 +409,7 @@ COLOR | POOM | DAN
 | `ageCategory` | enum[] | خیر | یک یا چند رده سنی: `BLOSSOM`، `YOUTH`، `CADET`، `JUNIOR`، `YOUNG`، `SENIOR`، `ULTRA` |
 | `insurance` | enum[] | خیر | `valid`، `expiring`، `expired`، `none` |
 | `fee` | enum | خیر | `PAID` (دوره شهریه این ماه در یک عضویت فعال باشگاه دارای نرخ تسویه شده — با پرداخت کامل یا اعلام تسویه مربی) یا `OWED` (عضو فعال باشگاه دارای حق شهریه و بدون دوره تسویه شده برای این ماه؛ پرداخت ناقص هم `OWED` می شود)؛ بر اساس دوره شهریه (`FeePeriod`) اولین روز ماه جلالی جاری |
-| `beltExamId` | uuid | خیر | هنرجویان واجد شرایط آزمون کمربندی انتخاب شده (جنسیت، کمربند بعدی و موعد) |
+| `beltExamId` | uuid | خیر | هنرجویان هماهنگ با آزمون انتخاب شده: جنسیت مطابق آزمون، کمربند فعلی یکی از کمربندهای مبدا انتقال های فعال و دارای مدت به کمربندهای آزمون، و مدت هر شاخه تا `exam.eventDate` کامل شده باشد (`beltDate <= latestBeltDateForDuration(exam.eventDate, durationMonths)`). فیلتر سنی در سرور اعمال نمی شود؛ هنرجویان با سن نامتناسب هم در لیست می مانند تا فرانت وضعیت و دلیل را نشان دهد |
 | `clubId` | string[] | خیر | فیلتر باشگاه؛ هنرجوی عضو فعال یکی از این باشگاه ها |
 | `notInClubId` | uuid | خیر | هنرجوهایی که هیچ عضویتی (فعال یا غیرفعال) در این باشگاه ندارند؛ انتخابگر «افزودن هنرجو به باشگاه» با همین یک درخواست اعضای فعلی را کنار می گذارد |
 | `notInSessionId` | uuid | خیر | هنرجوهایی که در این کلاس ثبت نشده اند؛ انتخابگر «افزودن هنرجو به کلاس» با همین یک درخواست اعضای فعلی را کنار می گذارد |
@@ -1089,16 +1089,26 @@ COLOR | POOM | DAN
 }
 ```
 
-- فرم تخصیص کمربند (`/coach/students/[id]/belt`) باید `beltId` را از همین مسیر بگیرد.
-- این فرم فقط کمربند بعدی هنرجو را نشان می دهد و لیست 19تایی `BeltName` را نمایش نمی دهد.
-- زنجیره ارتقا در فرانت (`nextStudentBelt`): سفید → زرد → سبز → آبی → قرمز؛ قرمز → پوم 1 برای 15 سال و کمتر یا دان 1 برای بالای 15 سال؛ پوم و دان هر یک درجه بالاتر؛ پوم 4 به دان 4 تبدیل می شود و دان 10 پایان زنجیره است.
-- توجه: سید فعلی `nextBeltId` را به صورت خطی و متناوب بین پوم و دان پر می کند (مثلا دان 2 → پوم 3). به همین دلیل فرانت `nextBeltId` را مبنا نمی گیرد و مثل `nextStudentBelt` از کمربند فعلی و سن هنرجو استفاده می کند؛ لیست `GET /belt` فقط برای تبدیل نام کمربند به `beltId` خوانده می شود.
+- فرم تخصیص کمربند (`/coach/students/[id]/belt`) `beltId` را از همین مسیر (یا `toBelt.id` انتقال) می گیرد و فقط مسیرهای ارتقای معتبر همان کمربند را نشان می دهد، نه لیست 19تایی `BeltName` را.
+- مسیرهای ارتقا از جدول انتقال های فعال بک اند (`GET /belt/transitions`) می آیند. هر کمربند می تواند چند مسیر خروجی داشته باشد و فرم/پنل همه شاخه ها و شرایط هر شاخه (مدت تمرین، بازه سنی و نیاز به آزمون) را نمایش می دهند؛ اعتبارسنجی نهایی در `PATCH /student/:id/belt` انجام می شود.
+- `nextBeltId`/`level` قدیمی مبنای فرانت نیستند و منطق خطی `nextStudentBelt` حذف شده است.
+- مسیرهای قدیمی رنگ `WHITE→YELLOW`، `YELLOW→GREEN` و `GREEN→BLUE` در جدول انتقال تعریف نشده اند و رفتار قبلی شان حفظ شده است. انتقال `DAN_9→DAN_10` فعال است و شرط `120` ماه تمرین، حداقل `60` سال سن و آزمون فدراسیون را روی تاریخ رویداد آزمون اعمال می کند؛ سن و مدت هر دو باید در تاریخ آزمون برقرار باشند و اعتبارسنجی نهایی در `PATCH /student/:id/belt` انجام می شود. آزمون فقط وقتی به `DAN_10` متصل می شود که این انتقال معتبر وجود داشته باشد و هیچ آزمون ساختگی ساخته نمی شود.
 
-### 9.2 `GET /belt/:id`
+### 9.2 `GET /belt/transitions`
+
+لیست انتقال های فعال کمربند. فقط خواندنی و برای هر کاربر وارد شده مجاز است.
+
+پاسخ آرایه ای از انتقال های فعال است با `id`، `fromBeltId`، `toBeltId`، `durationMonths` (ممکن است `null` باشد)، `minAge`، `maxAge`، `maxAgeExclusive`، `requiresExam`، `isActive`، `createdAt`، `updatedAt` و روابط `fromBelt`/`toBelt` (شامل `id`، `name`، `level` و...). مرتب سازی: `createdAt asc, id asc`.
+
+- فرانت این پاسخ را با SWR کلید `["belt","transitions"]` می خواند و شرط سنی هر شاخه را روی تاریخ رویداد آزمون (نه امروز) و با تاریخ تولد هنرجو محاسبه می کند؛ هیچ API محاسبه per-student برای سن وجود ندارد.
+- تاریخ تولد خالی یا تاریخ دریافت کمربند نامعتبر، هنرجو را واجد شرایط نمی کند.
+- تمایز `requiresExam`: مسیرهای آزمون محور با `beltExamId` ثبت می شوند و مسیرهای بدون آزمون با `beltDate`.
+
+### 9.3 `GET /belt/:id`
 
 جزئیات یک کمربند.
 
-### 9.3 `GET /belt-exam`
+### 9.4 `GET /belt-exam`
 
 لیست آزمون های کمربند. هر کاربر وارد شده می تواند بخواند.
 
@@ -1109,11 +1119,11 @@ COLOR | POOM | DAN
 - **وضعیت فرانت:** داشبورد ۲۰ آزمون جدیدتر را با `sortBy=eventDate&sortDirection=desc` می خواند، آزمون های امروز به بعد را در فرانت نگه می دارد، صعودی مرتب می کند و سه مورد اول را نشان می دهد.
 - **محدودیت:** اگر بیش از ۲۰ آزمون آینده ثبت شود، نزدیک ترین آزمون ها ممکن است در صفحه اول نباشند.
 
-### 9.4 `GET /belt-exam/:id`
+### 9.5 `GET /belt-exam/:id`
 
 جزئیات آزمون همراه `belts`.
 
-### 9.5 مسیرهای ادمین
+### 9.6 مسیرهای ادمین
 
 | متد | مسیر | نقش |
 |---|---|---|
@@ -1130,7 +1140,7 @@ COLOR | POOM | DAN
 
 مربی از این مسیرها استفاده نمی کند.
 
-### 9.6 رده های وزنی (`/weight-class`)
+### 9.7 رده های وزنی (`/weight-class`)
 
 - `GET /weight-class` لیست صفحه بندی شده است؛ پارامترها: `page`، `take`، `ageCategoryId`، `gender`، `minOrder`، `maxOrder`، `sortBy` (`order`، `createdAt`، `updatedAt`) و `sortDirection`. هر کاربر وارد شده می تواند بخواند. `minWeightKg`/`maxWeightKg` به صورت رشته اعشاری می آیند و رده بدون سقف، `maxWeightKg: null` دارد.
 - `POST /weight-class/calculate` با `ageCategoryId`، `gender`، `weightKg` و `allowanceKg` اختیاری، رده وزنی متناسب را برمی گرداند (پایه محاسبه خودکار وزن).
@@ -1138,7 +1148,7 @@ COLOR | POOM | DAN
 - هر رده وزنی به یک رده سنی وصل است؛ حذف رده سنی، رده های وزنی آن را هم آبشاری پاک می کند.
 - **وضعیت فرانت:** صفحه `/admin/weight-classes` لیست را با `sortBy=order&take=100` می خواند، بر اساس رده سنی و جنسیت مرتب نشان می دهد و ثبت/ویرایش/حذف از همین مسیرهای ادمین انجام می شود. ابزار «رده وزنی مسابقه» در صفحه ابزارها (/coach/tools) همین `calculate` را صدا می زند و ابزار «رده سنی هنرجو» همان صفحه، تاریخ تولد را با تطبیق `startDate`/`endDate` رده های سنی محلی بررسی می کند.
 
-### 9.7 فدراسیون (`/federation`، فقط ادمین)
+### 9.8 فدراسیون (`/federation`، فقط ادمین)
 
 - `POST /federation/coach-students/import` با بدنه `coachId`، `coachSessionId` (مقدار کوکی `ASP.NET_SessionId` از ورود اساتید سایت فدراسیون؛ فقط خوانده می شود و ذخیره یا لاگ نمی شود)، `coachingDegree` (متن یکی از ۷ گزینه فرم فدراسیون: `درجه 1`، `درجه 2`، `درجه 3`، `ممتاز-ملی`، `بین المللی درجه 3`، `بین المللی درجه 2`، `بین المللی درجه 1`) و `province` اختیاری (کد استان فدراسیون `23..54` یا نام آن؛ پیش فرض: استان مربی در تایک یار). کدملی جستجوی فدراسیون از خود رکورد مربی (`coachId`) خوانده می شود و در بدنه نمی آید.
 - اگر import در همان درخواست کامل شود، پاسخ `201` است: `fetched`، `accepted`، `skipped`، `skippedReasons`، `pagination` (`totalRecords`/`totalPages`) و `import` (نتیجه ثبت گروهی: `created`، `updated`، `duplicates`). اگر جمع صفحات از آستانه اجرای همگام بک اند بیشتر باشد، پاسخ `202` است: `jobId`، `status: "running"`، `totalPages`، `totalRecords` و `statusUrl`. در این حالت ثبت هنرجوها در پس زمینه ادامه دارد و POST به معنی موفقیت نهایی نیست.
@@ -1155,12 +1165,12 @@ COLOR | POOM | DAN
 | صفحه | مسیر API | وضعیت داده فعلی |
 |---|---|---|
 | `/coach` داشبورد | `GET /class-session?page=1&take=100`، `GET /club`، `GET /student/stats`، `GET /attendance/coach/summary`، `GET /attendance/coach/absent-students?minAbsences=2`، `GET /student-coach-invitation/sent` و `GET /belt-exam` | وصل؛ کلاس های امروز، کاشی ها، درصد و نمودار حضور دو هفته، خط «غیبت ها» وقتی هنرجویی ۲ غیبت یا بیشتر در ۳۰ روز اخیر دارد، دعوت نامه های در انتظار و آزمون های نزدیک از سرور |
-| `/coach/students` | `GET /student` و `GET /student/stats` | وصل؛ فیلتر باشگاه، کمربند، رده سنی، بیمه و شهریه و مرتب سازی در URL و آمار کارت ها از `GET /student/stats`؛ آیکون «غیبت ها» در هدر به صفحه `/coach/students/absences` می رود |
+| `/coach/students` | `GET /student`، `GET /student/stats` و `GET /belt/transitions` | وصل؛ فیلتر باشگاه، کمربند، رده سنی، بیمه، شهریه و آزمون و مرتب سازی در URL و آمار کارت ها از `GET /student/stats`؛ در نمای آزمون، هنرجویان هماهنگ با کمربند و موعد (حتی با سن نامتناسب) می مانند و فرانت با `GET /belt/transitions` وضعیت و دلیل هر شاخه را نمایش می دهد؛ آیکون «غیبت ها» در هدر به صفحه `/coach/students/absences` می رود |
 | `/coach/students/absences` | `GET /attendance/coach/absent-students?minAbsences=&clubId=` (بخش 8.7) | وصل؛ بازه ۳۰ روز اخیر ثابت، فیلترها در URL با nuqs (سوییچ ۱+/۲+/۳+، چیپ باشگاه های فعال، چیپ وضعیت شهریه سمت کلاینت)، هر ردیف نام باشگاه و بج بدهکاری دارد و به پرونده هنرجو می رود |
 | `/coach/students/new` | `POST /student` | وصل؛ react-hook-form و zod، تبدیل تاریخ شمسی به میلادی؛ تاریخ بیمه در فرم ثبت وجود ندارد چون سرور آن را فقط از مسیر تمدید (بخش 4.10) ست می کند |
-| `/coach/students/[id]` | `GET /student/:id`، `GET /attendance/student/:id/summary`، `GET /attendance/student/:id?page=1&take=100`، `GET /club/by-student/:id`، `DELETE /student/:id`، `PATCH /student/:id/insurance` و `PATCH /student/:id/membership-year` (تمدید بدون بدنه) | وصل؛ کمربند، `nextBeltDate` و قد/وزن از همان `GET /student/:id` خوانده می شود و جستجوی لیست با کد ملی حذف شده (بخش 11.1)؛ خلاصه حضور و صفحه رکوردها دو کلید مستقل SWR دارند و با صفحه گزارش حضور مشترک اند؛ تمدید بیمه در پنل بیمه و تمدید شارژ در پنل مشخصات با SheetFrame تایید انجام می شود و غلط ۴۰۱ به صفحه ورود می رود |
+| `/coach/students/[id]` | `GET /student/:id`، `GET /belt/transitions`، `GET /attendance/student/:id/summary`، `GET /attendance/student/:id?page=1&take=100`، `GET /club/by-student/:id`، `DELETE /student/:id`، `PATCH /student/:id/insurance` و `PATCH /student/:id/membership-year` (تمدید بدون بدنه) | وصل؛ کمربند، `nextBeltDate` و قد/وزن از همان `GET /student/:id` خوانده می شود و مسیرهای ارتقا/آزمون پنل کمربند از `GET /belt/transitions` می آیند؛ جستجوی لیست با کد ملی حذف شده (بخش 11.1)؛ خلاصه حضور و صفحه رکوردها دو کلید مستقل SWR دارند و با صفحه گزارش حضور مشترک اند؛ تمدید بیمه در پنل بیمه و تمدید شارژ در پنل مشخصات با SheetFrame تایید انجام می شود و غلط ۴۰۱ به صفحه ورود می رود |
 | `/coach/students/[id]/edit` | `GET /student/:id` و `PATCH /student/:id` | وصل؛ مقادیر از پرونده واقعی پر می شود و در ویرایش فقط شماره تماس، تلفن ثابت و تاریخ انقضای عکس قابل ویرایش است چون `PATCH` بقیه فیلدها را نمی پذیرد |
-| `/coach/students/[id]/belt` | `GET /student/:id`، `GET /belt?page=1&take=100&sortBy=level&sortDirection=asc` و `PATCH /student/:id/belt` | وصل؛ کمربند بعدی از قاعده سنی `nextStudentBelt` و شناسه آن از لیست کمربندها؛ تاریخ شمسی به میلادی تبدیل می شود |
+| `/coach/students/[id]/belt` | `GET /student/:id`، `GET /belt?page=1&take=100&sortBy=level&sortDirection=asc`، `GET /belt/transitions`، `GET /belt-exam` و `PATCH /student/:id/belt` | وصل؛ مسیرها و شاخه ها از انتقال های فعال می آیند و شرایط هر مسیر (مدت، بازه سنی، آزمون) نمایش داده می شود؛ مسیر آزمون محور `beltExamId` و مسیر بدون آزمون/قدیمی `beltDate` می فرستد؛ تاریخ شمسی به میلادی تبدیل می شود |
 | `/coach/students/[id]/attendance` | `GET /attendance/student/:id/summary` و `GET /attendance/student/:id?page=1&take=100&status=` | وصل؛ خلاصه از `summary` و رکوردها از همان مسیر با `?status=` (فیلتر سمت سرور، هر وضعیت زنجیره صفحه خودش را دارد)، گروه بندی ماهانه |
 | `/coach/students/invite` | `POST /student-coach-invitation` | وصل؛ ارسال با کد ملی و فهرست دعوت نامه های اخیر از `GET /student-coach-invitation/sent` |
 | `/coach/invitations` | `GET /student-coach-invitation/sent` | وصل؛ آمار و ردیف ها از سرور |
@@ -1400,6 +1410,19 @@ Content-Type: application/json
 }
 ```
 
+برای مسیرهای نیازمند آزمون (`requiresExam: true`) به جای `beltDate`، شناسه آزمون برگزارشده فرستاده می شود:
+
+```json
+{
+  "beltId": "uuid",
+  "beltExamId": "uuid-exam"
+}
+```
+
+- مسیرهای بدون آزمون (`requiresExam: false`) فقط `beltDate` می پذیرند و سن/مدت را روی همان تاریخ اعتبارسنجی می کنند.
+- مسیرهای قدیمی رنگ (`WHITE→YELLOW`، `YELLOW→GREEN`، `GREEN→BLUE`) شرط سنی ندارند؛ موعد آن ها `current.beltDate + current.belt.durationMonth` است و باید `nextBeltDate <= today` باشد، `beltDate` ثبت شده هم نباید قبل از `nextBeltDate` یا `current.beltDate` باشد.
+- مسیر نیازمند آزمون، تاریخ دریافت کمربند را از `eventDate` آزمون می گیرد و سن/مدت را روی همان تاریخ بررسی می کند.
+
 ### 12.6 ارسال دعوت نامه
 
 ```http
@@ -1421,7 +1444,7 @@ Content-Type: application/json
 - [ ] ارسال همه درخواست ها با `credentials: "include"`، احراز هویت فقط با کوکی `ty_access` و هدر `X-CSRF-Token` از کوکی `ty_csrf` روی درخواست های تغییر وضعیت، و پیاده سازی صف refresh هنگام `401`
 - [ ] ساخت لایه سرویس برای هر ماژول: `auth`، `coach`، `student`، `club`، `class-session`، `attendance`، `invitation`، `belt`
 - [ ] استفاده از `meta.pager` برای صفحه بندی و نام گذاری `perPage`
-- [ ] گرفتن `beltId` از `GET /belt` برای فرم تخصیص کمربند
+- [ ] گرفتن `beltId` از `GET /belt` یا `toBelt.id` و مسیرهای ارتقا از `GET /belt/transitions` برای فرم تخصیص کمربند
 - [ ] استفاده از `GET /auth/profile` برای پروفایل مربی
 - [ ] استفاده از `GET /class-session?weekDay=` برای کلاس امروز
 - [ ] استفاده از `GET /attendance/class/:id/daily?date=` برای فرم حضور

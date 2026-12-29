@@ -3,6 +3,7 @@ import type {
   AgeCategoryRecord,
   AssignBeltInput,
   BeltRecord,
+  BeltTransitionRecord,
   CreateStudentInput,
   StudentDetailRecord,
   StudentMetricRecord,
@@ -81,6 +82,10 @@ export function assignStudentBelt(id: string, input: AssignBeltInput): Promise<v
 
 export function fetchBelts(): Promise<BeltRecord[]> {
   return authRequestWithMeta<BeltRecord[]>("belt?page=1&take=100&sortBy=level&sortDirection=asc").then(({ data }) => data);
+}
+
+export function fetchBeltTransitions(): Promise<BeltTransitionRecord[]> {
+  return authRequestWithMeta<BeltTransitionRecord[]>("belt/transitions").then(({ data }) => data);
 }
 
 export function deleteStudent(id: string): Promise<void> {

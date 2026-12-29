@@ -8,7 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { useExamStudents } from "@/features/coach/hooks/use-exam-students";
 import { membershipChargeOf } from "@/features/coach/lib/students-options";
-import type { StudentFeedQuery } from "@/features/coach/types";
+import type { BeltExamRecord, BeltTransitionRecord, StudentFeedQuery } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
 
 const COUNT_OPTIONS: (number | null)[] = [10, 25, 50, 100, null];
@@ -25,28 +25,35 @@ export function CopyNamesSheet({
   query,
   title,
   headerLines,
+  exam = null,
+  transitions,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   query: StudentFeedQuery;
   title: string;
   headerLines: string[];
+  exam?: BeltExamRecord | null;
+  transitions?: BeltTransitionRecord[];
 }) {
   const [limit, setLimit] = useState<number | null>(10);
   const [withCharge, setWithCharge] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const students = useExamStudents(query, limit, open);
+  const eligibilityFilter = exam && transitions ? { exam, transitions } : undefined;
+  const eligibilityReady = !exam || Boolean(transitions);
+  const students = useExamStudents(query, limit, open && eligibilityReady, eligibilityFilter);
+  const isLoading = !eligibilityReady || (students.isLoading && !students.data);
 
   const list = students.data ?? [];
   const text = [
     ...headerLines,
     `تعداد: ${toPersianDigits(String(list.length))} نفر`,
     "",
-    ...list.map((student, index) => {
+    ...list.map((student) => {
       const charge = membershipChargeOf(student.membershipYear);
       const suffix = withCharge && (charge === null || charge.due > 0) ? ` · ${chargeLabelOf(student.membershipYear)}` : "";
-      return `${toPersianDigits(String(index + 1))}. ${student.fullName}${suffix}`;
+      return `${student.fullName}${suffix}`;
     }),
   ].join("\n");
 
@@ -97,7 +104,7 @@ export function CopyNamesSheet({
         <p className="type-caption font-bold leading-5 text-danger">
           {students.error instanceof Error ? students.error.message : "خواندن فهرست انجام نشد"}
         </p>
-      ) : students.isLoading && !students.data ? (
+      ) : isLoading ? (
         <div className="flex flex-col gap-1.5 rounded-[var(--ui-control-radius)] bg-muted/60 p-3">
           {[0, 1, 2, 3].map((index) => (
             <Skeleton key={index} className="h-4 w-full" />
@@ -118,16 +125,16 @@ export function CopyNamesSheet({
         variant="brand"
         className="h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
         onClick={() => void copy()}
-        disabled={students.isLoading || !students.data || copied}
+        disabled={isLoading || !students.data || copied}
       >
-        {students.isLoading ? (
+        {isLoading ? (
           <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" />
         ) : copied ? (
           <Check data-icon="inline-start" aria-hidden="true" />
         ) : (
           <Copy data-icon="inline-start" aria-hidden="true" />
         )}
-        {copied ? "کپی شد" : students.isLoading ? "در حال آماده سازی..." : "کپی فهرست"}
+        {copied ? "کپی شد" : isLoading ? "در حال آماده سازی..." : "کپی فهرست"}
       </Button>
     </SheetFrame>
   );
