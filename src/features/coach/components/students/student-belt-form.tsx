@@ -33,17 +33,20 @@ import {
   evaluateBeltRoute,
   evaluatePromotionRoutes,
   evaluateTransition,
+  jalaliInputFromIsoDate,
+  legacyAssignmentDateError,
   PROMOTION_STATUS_META,
   promotionProgress,
   summarizePromotionStatuses,
   todayIsoDate,
+  todayJalaliInput,
   transitionReason,
 } from "@/features/coach/lib/belt-transitions";
 import { beltApiName, beltKeyOf } from "@/features/coach/lib/students-options";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
-import { toLatinDigits, toPersianDigits } from "@/lib/digits";
+import { toPersianDigits } from "@/lib/digits";
 import { imageUrlOf } from "@/lib/images";
-import { durationLabel, todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
+import { durationLabel, toGregorianDate, toJalaliDate } from "@/lib/jalali";
 import { beltDotStyle, getStudentBeltMeta } from "@/lib/student-belts";
 
 export function StudentBeltForm({ studentId }: { studentId: string }) {
@@ -53,7 +56,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
   const exams = useBeltExams();
   const transitions = useBeltTransitions();
   const assign = useAssignStudentBelt();
-  const [date, setDate] = useState(() => toLatinDigits(todayJalali()));
+  const [date, setDate] = useState(() => todayJalaliInput());
   const [examId, setExamId] = useState<string | null>(null);
   const [branchKey, setBranchKey] = useState<string | null>(null);
 
@@ -154,8 +157,13 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
   const isLegacyRoute = selectedRoute !== null && selectedTransition === null;
   const isMissingDuration = selectedTransition?.durationMonths === null;
   const needsExam = selectedTransition?.requiresExam === true;
-  const todayMs = new Date().setHours(0, 0, 0, 0);
-  const graduationDate = isLegacyRoute ? null : toGregorianDate(date);
+  const dateIso = toGregorianDate(date);
+  const legacyDateError = isLegacyRoute ? legacyAssignmentDateError(current, todayDate, dateIso) : null;
+  const legacyMinDate =
+    isLegacyRoute && selectedRouteStatus?.eligibleDate && selectedRouteStatus.eligibleDate <= todayDate
+      ? jalaliInputFromIsoDate(selectedRouteStatus.eligibleDate)
+      : "";
+  const graduationDate = isLegacyRoute ? null : dateIso;
   const manualEvaluation =
     selectedRoute && !needsExam && !isLegacyRoute && !isMissingDuration
       ? evaluateBeltRoute(selectedRoute, {
@@ -164,7 +172,16 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
           onDate: graduationDate,
         })
       : null;
-  const manualReason = manualEvaluation?.reason ?? null;
+  const manualFutureDate = Boolean(selectedRoute && !needsExam && !isLegacyRoute && !isMissingDuration && dateIso && dateIso > todayDate);
+  const manualReason = isLegacyRoute
+    ? legacyDateError
+    : selectedRoute && !needsExam && !isMissingDuration
+      ? !dateIso
+        ? "تاریخ دریافت کمربند الزامی است"
+        : manualFutureDate
+          ? "تاریخ دریافت کمربند نمی تواند در آینده باشد"
+          : (manualEvaluation?.reason ?? null)
+      : null;
 
   const examCandidates =
     needsExam && selectedTransition
@@ -175,8 +192,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
   const eligibleExams = examCandidates
     .filter((exam) => {
       if (!selectedTransition) return false;
-      const eventMs = new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime();
-      if (eventMs > todayMs) return false;
+      if (exam.eventDate.slice(0, 10) > todayDate) return false;
       return evaluateTransition(selectedTransition, {
         beltDate: current?.beltDate ?? null,
         birthDate: profile.birthDate,
@@ -191,11 +207,11 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
   const selectedExamId = eligibleExams.some((exam) => exam.value === examId) ? examId : null;
   const upcomingExam =
     [...examCandidates]
-      .filter((exam) => new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime() > todayMs)
+      .filter((exam) => exam.eventDate.slice(0, 10) > todayDate)
       .sort((a, b) => a.eventDate.localeCompare(b.eventDate))[0] ?? null;
   const latestHeldExam =
     [...examCandidates]
-      .filter((exam) => new Date(`${exam.eventDate.slice(0, 10)}T00:00:00`).getTime() <= todayMs)
+      .filter((exam) => exam.eventDate.slice(0, 10) <= todayDate)
       .sort((a, b) => b.eventDate.localeCompare(a.eventDate))[0] ?? null;
   const referenceExam = upcomingExam ?? latestHeldExam;
   const referenceExamEvaluation =
@@ -208,11 +224,11 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
       : null;
   const referenceExamReason =
     referenceExamEvaluation && selectedRoute ? transitionReason(referenceExamEvaluation, selectedRoute.targetLabel) : null;
+  const hasValidManualDate = isLegacyRoute
+    ? Boolean(dateIso) && legacyDateError === null
+    : Boolean(dateIso) && !manualFutureDate && manualEvaluation?.evaluation.eligible === true;
   const canSubmit = Boolean(
-    selectedRoute &&
-      targetBeltId &&
-      !isMissingDuration &&
-      (needsExam ? selectedExamId !== null : isLegacyRoute || manualEvaluation?.evaluation.eligible),
+    selectedRoute && targetBeltId && !isMissingDuration && (needsExam ? selectedExamId !== null : hasValidManualDate),
   );
   const examsLoading = exams.isLoading && !exams.data;
 
@@ -354,9 +370,9 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
         if (!selectedExamId) return;
         await assign.trigger({ id: studentId, beltId: targetBeltId, beltExamId: selectedExamId });
       } else {
-        const beltDate = toGregorianDate(date);
-        if (!beltDate) return;
-        await assign.trigger({ id: studentId, beltId: targetBeltId, beltDate });
+        if (!dateIso || dateIso > todayDate) return;
+        if (isLegacyRoute && legacyAssignmentDateError(current, todayDate, dateIso)) return;
+        await assign.trigger({ id: studentId, beltId: targetBeltId, beltDate: dateIso });
       }
       toast.success("کمربند ثبت شد");
       router.push(`/coach/students/${studentId}`);
@@ -544,9 +560,10 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                   title="تاریخ دریافت کمربند"
                   value={date}
                   onChange={setDate}
-                  defaultValue={toLatinDigits(todayJalali())}
+                  defaultValue={todayJalaliInput()}
                   fromYear={1390}
-                  toYear={1405}
+                  from={legacyMinDate || undefined}
+                  to={todayJalaliInput()}
                 />
               </AuthField>
             )}

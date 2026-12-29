@@ -156,7 +156,7 @@ export function DatePicker({
   onChange,
   defaultValue,
   fromYear = 1350,
-  toYear = 1406,
+  toYear,
   from,
   to,
   embedded,
@@ -177,7 +177,7 @@ export function DatePicker({
   const floor = parseJalali(from ?? "");
   const limit = parseJalali(to ?? "");
   const yearMin = floor ? Math.max(fromYear, floor.year) : fromYear;
-  const yearMax = limit ? Math.min(toYear, limit.year) : toYear;
+  const yearMax = limit ? (toYear === undefined ? limit.year : Math.min(toYear, limit.year)) : (toYear ?? todayJalali().year + 1);
 
   const capDay = (year: number, month: number, day: number) => {
     let capped = Math.min(day, jalaaliMonthLength(year, month));

@@ -1,9 +1,9 @@
 import type { StudentBeltKey } from "@/lib/student-belts";
 
 const LEGACY_ROUTE_DESCRIPTIONS: Partial<Record<StudentBeltKey, string>> = {
-  yellow: "حداقل ۳ ماه تمرین پس از کمربند قبلی",
-  green: "حداقل ۴ ماه تمرین، آزمون فنی",
-  blue: "حداقل ۶ ماه تمرین پس از کمربند قبلی",
+  yellow: "حداقل ۲ ماه تمرین پس از کمربند قبلی",
+  green: "حداقل ۳ ماه تمرین پس از کمربند قبلی",
+  blue: "حداقل ۴ ماه تمرین پس از کمربند قبلی",
 };
 
 export function legacyBeltAssignDescription(belt: StudentBeltKey) {

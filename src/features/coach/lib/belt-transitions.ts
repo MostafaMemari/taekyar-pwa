@@ -1,7 +1,7 @@
 import { jalaaliMonthLength, toGregorian, toJalaali } from "jalaali-js";
 import type { BeltExamRecord, BeltTransitionRecord, Gender, StudentBeltAssignment } from "@/features/coach/types";
-import { toLatinDigits, toPersianDigits } from "@/lib/digits";
-import { todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
+import { toPersianDigits } from "@/lib/digits";
+import { toJalaliDate } from "@/lib/jalali";
 import { getStudentBeltMeta, legacyStudentBeltTarget, type StudentBeltKey } from "@/lib/student-belts";
 import { legacyBeltAssignDescription } from "./student-form-options";
 import { beltKeyOf } from "./students-options";
@@ -116,8 +116,31 @@ export const PROMOTION_STATUS_META: Record<PromotionStatus, { label: string; ton
   legacy_waiting: { label: "در انتظار موعد", tone: "neutral" },
 };
 
-export function todayIsoDate() {
-  return toGregorianDate(toLatinDigits(todayJalali())) ?? "";
+const TEHRAN_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Tehran",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export function todayIsoDate(now = new Date()) {
+  const parts = TEHRAN_DATE_FORMATTER.formatToParts(now);
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  const day = parts.find((part) => part.type === "day")?.value ?? "";
+  return `${year}-${month}-${day}`;
+}
+
+export function jalaliInputFromIsoDate(isoDate: string | null | undefined) {
+  const date = parseDatePart(isoDate);
+  if (!date) return "";
+
+  const jalali = toJalaali(date.y, date.m, date.d);
+  return `${jalali.jy}/${String(jalali.jm).padStart(2, "0")}/${String(jalali.jd).padStart(2, "0")}`;
+}
+
+export function todayJalaliInput(now = new Date()) {
+  return jalaliInputFromIsoDate(todayIsoDate(now));
 }
 
 function parseDatePart(value: string | null | undefined): CalendarDate | null {
@@ -359,29 +382,79 @@ function statusFromEvaluation(evaluation: TransitionEvaluation): PromotionStatus
   return "eligible";
 }
 
+function legacyDueDate(currentBelt: Pick<StudentBeltAssignment, "belt" | "beltDate"> | null | undefined) {
+  const beltDate = parseDatePart(currentBelt?.beltDate);
+  const durationMonth = currentBelt?.belt.durationMonth;
+  if (!beltDate || typeof durationMonth !== "number" || !Number.isInteger(durationMonth) || durationMonth < 0) return null;
+
+  return toIsoDate(addJalaliMonths(beltDate, durationMonth));
+}
+
+export function legacyAssignmentDateError(
+  currentBelt: Pick<StudentBeltAssignment, "belt" | "beltDate"> | null | undefined,
+  today: string,
+  date: string | null | undefined,
+): string | null {
+  const todayDate = parseDatePart(today);
+  const beltDate = parseDatePart(currentBelt?.beltDate);
+  const dueDate = legacyDueDate(currentBelt);
+  const due = parseDatePart(dueDate);
+
+  if (!todayDate || !beltDate || !due) return "اطلاعات کمربند فعلی برای محاسبه موعد ارتقا کامل نیست";
+
+  const picked = parseDatePart(date);
+  if (!picked) return "تاریخ دریافت کمربند الزامی است";
+
+  const pickedDay = toDayNumber(picked);
+  const todayDay = toDayNumber(todayDate);
+  if (pickedDay > todayDay) return "تاریخ نمی تواند در آینده باشد";
+  if (todayDay < toDayNumber(due) || pickedDay < toDayNumber(due) || pickedDay < toDayNumber(beltDate)) {
+    return "زمان تخصیص کمربند بعدی این هنرجو هنوز فرا نرسیده است";
+  }
+
+  return null;
+}
+
 function evaluateLegacyRoute(
   route: BeltRoute,
-  currentBelt: Pick<StudentBeltAssignment, "nextBeltDate"> | null | undefined,
+  currentBelt: Pick<StudentBeltAssignment, "belt" | "beltDate"> | null | undefined,
   today: string,
 ): PromotionRouteStatus {
-  const storedNext = currentBelt?.nextBeltDate ?? null;
-  const nextDate = storedNext ? parseDatePart(storedNext) : null;
   const todayDate = parseDatePart(today);
-  const due = storedNext === null || Boolean(nextDate && todayDate && toDayNumber(nextDate) <= toDayNumber(todayDate));
+  const dueDate = legacyDueDate(currentBelt);
+  const due = parseDatePart(dueDate);
+  const dueReached = Boolean(due && todayDate && toDayNumber(todayDate) >= toDayNumber(due));
+
+  if (!todayDate || !due) {
+    return {
+      route,
+      status: "missing_data",
+      evaluation: null,
+      exam: null,
+      referenceDate: todayDate ? today : null,
+      ageEligible: true,
+      durationReached: false,
+      conditionsMet: false,
+      assignable: false,
+      open: false,
+      reason: due ? "تاریخ مرجع ارزیابی این مسیر نامعتبر است" : "اطلاعات کمربند فعلی برای محاسبه موعد ارتقا کامل نیست",
+      eligibleDate: dueDate,
+    };
+  }
 
   return {
     route,
-    status: due ? "eligible" : "legacy_waiting",
+    status: dueReached ? "eligible" : "legacy_waiting",
     evaluation: null,
     exam: null,
     referenceDate: today,
     ageEligible: true,
-    durationReached: due,
-    conditionsMet: due,
-    assignable: due,
-    open: due,
+    durationReached: dueReached,
+    conditionsMet: dueReached,
+    assignable: dueReached,
+    open: dueReached,
     reason: null,
-    eligibleDate: nextDate ? toIsoDate(nextDate) : null,
+    eligibleDate: dueDate,
   };
 }
 
@@ -592,7 +665,7 @@ export function evaluatePromotionRoutes({
   gender,
 }: {
   routes: BeltRoute[];
-  currentBelt: Pick<StudentBeltAssignment, "beltDate" | "nextBeltDate"> | null | undefined;
+  currentBelt: Pick<StudentBeltAssignment, "belt" | "beltDate"> | null | undefined;
   birthDate: string | null;
   today: string;
   exams?: BeltExamRecord[];

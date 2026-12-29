@@ -333,6 +333,7 @@ export type StudentBeltRecord = {
   id: string;
   name: string;
   level: number;
+  durationMonth: number;
 };
 
 export type StudentBeltAssignment = { beltDate: string; nextBeltDate: string | null; belt: StudentBeltRecord };
