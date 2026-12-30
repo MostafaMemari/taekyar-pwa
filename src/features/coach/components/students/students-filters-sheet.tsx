@@ -8,6 +8,7 @@ import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
 import { FilterSheetActions } from "@/features/coach/components/filter-sheet-actions";
 import { FilterSheetSection } from "@/features/coach/components/filter-sheet-section";
 import { useBeltExams } from "@/features/coach/hooks/use-belt-exams";
+import { todayIsoDate } from "@/features/coach/lib/belt-transitions";
 import {
   AGE_CATEGORY_LABELS,
   type AgeCategoryName,
@@ -77,7 +78,10 @@ export function StudentsFiltersSheet({
 }) {
   const [tab, setTab] = useState<FilterTab>("belt");
   const selectedBelts = belts.map(beltKeyOf);
-  const exams = [...(useBeltExams().data ?? [])].sort((a, b) => a.eventDate.localeCompare(b.eventDate));
+  const todayIso = todayIsoDate();
+  const exams = [...(useBeltExams().data ?? [])]
+    .filter((item) => item.registerDate.slice(0, 10) >= todayIso)
+    .sort((a, b) => a.eventDate.localeCompare(b.eventDate));
   const selectedExam = exam ? exams.find((item) => item.id === exam) : null;
   const examOptions = exams.map((item) => ({
     value: item.id,
