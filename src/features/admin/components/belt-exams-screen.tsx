@@ -63,7 +63,10 @@ export function BeltExamsScreen() {
   const inView = (exams ?? []).filter((exam) =>
     view === "held" ? exam.eventDate.slice(0, 10) < todayIso : exam.eventDate.slice(0, 10) >= todayIso,
   );
-  const list = inView;
+  const list = [...inView].sort((a, b) => {
+    const order = a.eventDate.slice(0, 10).localeCompare(b.eventDate.slice(0, 10));
+    return view === "held" ? -order : order;
+  });
 
   const openCreate = () => {
     setEditing(null);
