@@ -412,9 +412,6 @@ export function StudentQuickSheet({
                 <span className="min-w-0 flex-1">
                   <b className="block type-body-strong text-ink-body">{belt.label}</b>
                   {beltDates ? <span className="mt-0.5 block truncate type-micro font-medium text-ink-muted">{beltDates}</span> : null}
-                  {promotionReason ? (
-                    <span className="mt-0.5 block type-micro font-medium leading-4 text-ink-subtle">{promotionReason}</span>
-                  ) : null}
                 </span>
                 {examEligibility ? (
                   <StatusBadge tone={examEligibility.tone} className="h-5 shrink-0 px-2 py-0">
@@ -436,6 +433,8 @@ export function StudentQuickSheet({
             >
               مشاهده پرونده کامل
             </Button>
+
+            {promotionReason ? <p className="text-center type-caption leading-5 text-ink-subtle">{promotionReason}</p> : null}
           </div>
         )}
       </div>

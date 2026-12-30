@@ -33,6 +33,8 @@ const BELT_GROUP_HINTS: Record<string, string> = {
   dan: "کمربند مشکی",
 };
 
+const DAN_FILTER_MAX_RANK = 5;
+
 const FILTER_AGE_NAMES: AgeCategoryName[] = ["BLOSSOM", "YOUTH", "CADET", "JUNIOR", "YOUNG", "SENIOR"];
 
 type FilterTab = "belt" | "age" | "cover" | "club";
@@ -137,7 +139,11 @@ export function StudentsFiltersSheet({
           <div className="flex flex-col gap-5">
             <FilterSheetSection icon={<Award className="size-3.5" aria-hidden="true" />} title="کمربند">
               {STUDENT_BELT_GROUPS.map((beltGroup) => {
-                const groupKeys = beltGroup.options.map((option) => option.value);
+                const options =
+                  beltGroup.value === "dan"
+                    ? beltGroup.options.filter((option) => Number(option.value.replace("dan-", "")) <= DAN_FILTER_MAX_RANK)
+                    : beltGroup.options;
+                const groupKeys = options.map((option) => option.value);
                 const groupSelection = selectedBelts.filter((key) => groupKeys.includes(key));
 
                 return (
@@ -160,7 +166,7 @@ export function StudentsFiltersSheet({
                       className="grid w-full grid-cols-5"
                       aria-label={`فیلتر کمربند ${beltGroup.label}`}
                     >
-                      {beltGroup.options.map((option) => (
+                      {options.map((option) => (
                         <ToggleGroupItem
                           key={option.value}
                           value={option.value}

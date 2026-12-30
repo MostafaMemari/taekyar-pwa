@@ -1,6 +1,7 @@
 "use client";
 
-import { CalendarClock, CalendarDays, CalendarX2, Hourglass, MapPin, Medal, Trophy } from "lucide-react";
+import { CalendarClock, CalendarDays, CalendarX2, ChevronLeft, Hourglass, MapPin, Medal, Trophy } from "lucide-react";
+import Link from "next/link";
 import { useQueryStates } from "nuqs";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ function countdownTone(days: number): "danger" | "warning" | "neutral" {
 
 function ExamRowSkeleton() {
   return (
-    <div className="flex items-start gap-3">
+    <Card className="flex-row items-center gap-3 px-4 py-3" aria-hidden="true">
       <Skeleton className="size-14 shrink-0 rounded-(--ui-control-radius)" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-1.5">
@@ -52,11 +53,12 @@ function ExamRowSkeleton() {
         <Skeleton className="mt-2 h-3 w-3/5" />
         <Skeleton className="mt-2.5 h-2 w-full rounded-full" />
       </div>
-    </div>
+      <Skeleton className="size-4 shrink-0" />
+    </Card>
   );
 }
 
-function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; today: Date }) {
+function ExamRow({ exam, today }: { exam: BeltExamRecord; today: Date }) {
   const [day, ...month] = toJalaliDayMonth(exam.eventDate).split(" ");
   const eventDay = dayOf(exam.eventDate);
   const registerDay = dayOf(exam.registerDate);
@@ -69,14 +71,8 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
   const places = exam.eventPlaces.join(" · ");
   const countdownLabel = daysLeft === 0 ? "امروز" : daysLeft === 1 ? "فردا" : durationLabel(today, eventDay);
 
-  return (
-    <li
-      className={cn(
-        "relative flex items-center gap-3 px-4 py-3",
-        index > 0 && "border-t border-[var(--line-2)]",
-        eventNear && "bg-danger-soft/40",
-      )}
-    >
+  const rowContent = (
+    <>
       <span
         className={cn(
           "relative flex size-14 shrink-0 flex-col items-center justify-center rounded-(--ui-control-radius)",
@@ -142,6 +138,25 @@ function ExamRow({ exam, index, today }: { exam: BeltExamRecord; index: number; 
           />
         </div>
       </div>
+
+      {!held ? <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" /> : null}
+    </>
+  );
+
+  return (
+    <li>
+      <Card className={cn("gap-0 p-0", eventNear && "bg-danger-soft/40")}>
+        {held ? (
+          <div className="flex items-center gap-3 px-4 py-3">{rowContent}</div>
+        ) : (
+          <Link
+            href={`/coach/students?exam=${encodeURIComponent(exam.id)}`}
+            className="flex items-center gap-3 rounded-(--ui-card-radius) px-4 py-3 transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50 active:bg-muted/40"
+          >
+            {rowContent}
+          </Link>
+        )}
+      </Card>
     </li>
   );
 }
@@ -175,65 +190,63 @@ export function ExamsScreen() {
       </CoachBand>
 
       <CoachSheet className={`flex flex-col gap-3 ${PAGE_ENTER}`}>
-        <Card className="gap-0 p-0">
-          {error ? (
-            <ErrorState className="p-3" title="خواندن آزمون ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
-          ) : isLoading && !data ? (
-            <div className="flex flex-col gap-3 p-4">
-              <ExamRowSkeleton />
-              <ExamRowSkeleton />
-              <ExamRowSkeleton />
-            </div>
-          ) : all.length === 0 ? (
+        {error ? (
+          <ErrorState title="خواندن آزمون ها انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
+        ) : isLoading && !data ? (
+          <output className="flex flex-col gap-2.5" aria-label="در حال بارگذاری آزمون ها">
+            <ExamRowSkeleton />
+            <ExamRowSkeleton />
+            <ExamRowSkeleton />
+          </output>
+        ) : all.length === 0 ? (
+          <RouteEmpty
+            icon={Trophy}
+            title="آزمون فدراسیونی ثبت نشده است"
+            description="آزمون هایی که فدراسیون اعلام کند با شمارش معکوس اینجا می آیند"
+          />
+        ) : visible.length === 0 ? (
+          filters.status === "UPCOMING" ? (
             <RouteEmpty
-              icon={Trophy}
-              title="آزمون فدراسیونی ثبت نشده است"
-              description="آزمون هایی که فدراسیون اعلام کند با شمارش معکوس اینجا می آیند"
+              icon={CalendarClock}
+              title="آزمون پیش رو وجود ندارد"
+              description="همه آزمون های ثبت شده برگزار شده اند"
+              action={
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-9 rounded-(--ui-control-radius) tap-target"
+                  onClick={() => void setFilters({ status: "HELD" })}
+                >
+                  نمایش آزمون های برگزار شده
+                </Button>
+              }
             />
-          ) : visible.length === 0 ? (
-            filters.status === "UPCOMING" ? (
-              <RouteEmpty
-                icon={CalendarClock}
-                title="آزمون پیش رو وجود ندارد"
-                description="همه آزمون های ثبت شده برگزار شده اند"
-                action={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-9 rounded-(--ui-control-radius) tap-target"
-                    onClick={() => void setFilters({ status: "HELD" })}
-                  >
-                    نمایش آزمون های برگزار شده
-                  </Button>
-                }
-              />
-            ) : (
-              <RouteEmpty
-                icon={CalendarClock}
-                title="آزمون برگزار شده ای ثبت نشده"
-                description="آزمون های پیش رو در حالت برگزار نشده نمایش داده می شوند"
-                action={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-9 rounded-(--ui-control-radius) tap-target"
-                    onClick={() => void setFilters({ status: "UPCOMING" })}
-                  >
-                    نمایش آزمون های برگزار نشده
-                  </Button>
-                }
-              />
-            )
           ) : (
-            <ul>
-              {visible.map((exam, index) => (
-                <ExamRow key={exam.id} exam={exam} index={index} today={today} />
-              ))}
-            </ul>
-          )}
-        </Card>
+            <RouteEmpty
+              icon={CalendarClock}
+              title="آزمون برگزار شده ای ثبت نشده"
+              description="آزمون های پیش رو در حالت برگزار نشده نمایش داده می شوند"
+              action={
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-9 rounded-(--ui-control-radius) tap-target"
+                  onClick={() => void setFilters({ status: "UPCOMING" })}
+                >
+                  نمایش آزمون های برگزار نشده
+                </Button>
+              }
+            />
+          )
+        ) : (
+          <ul className="flex flex-col gap-2.5">
+            {visible.map((exam) => (
+              <ExamRow key={exam.id} exam={exam} today={today} />
+            ))}
+          </ul>
+        )}
 
         <ExamsFiltersSheet
           open={filtersOpen}

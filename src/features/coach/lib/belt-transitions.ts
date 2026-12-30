@@ -277,7 +277,7 @@ export function transitionReason(evaluation: TransitionEvaluation, targetLabel: 
   } else if (evaluation.ageBlock === "invalid_reference_date") {
     ageReason = "تاریخ مرجع ارزیابی این مسیر نامعتبر است";
   } else if (evaluation.ageBlock === "below_min") {
-    ageReason = `برای مسیر ${targetLabel} باید تا ${toPersianDigits(String(transition.minAge))} سالگی صبر کند`;
+    ageReason = `برای ${targetLabel} حداقل سن ${toPersianDigits(String(transition.minAge))} سال است`;
   } else if (evaluation.ageBlock === "above_max") {
     ageReason = `سن هنرجو برای مسیر ${targetLabel} از ${toPersianDigits(String(effectiveMaxAge(transition)))} سال بیشتر است`;
   }

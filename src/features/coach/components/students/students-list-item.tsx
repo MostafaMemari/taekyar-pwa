@@ -103,9 +103,6 @@ export function StudentsListItem({
               </StatusBadge>
             ) : null}
           </span>
-          {examEligibility?.reason ? (
-            <span className="mt-1 block type-micro font-medium leading-4 text-ink-subtle">{examEligibility.reason}</span>
-          ) : null}
         </span>
 
         {belt ? (
