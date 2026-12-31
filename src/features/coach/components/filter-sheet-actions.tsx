@@ -1,6 +1,5 @@
 "use client";
 
-import { LoadingDots } from "@/components/shared/loading-dots";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { toPersianDigits } from "@/lib/digits";
@@ -34,18 +33,10 @@ export function FilterSheetActions({
         type="button"
         variant="brand"
         className="h-11 flex-[2] rounded-(--ui-control-radius) type-caption font-bold"
+        loading={loading}
         onClick={onClose}
       >
-        {loading ? (
-          <>
-            <LoadingDots />
-            نمایش نتایج
-          </>
-        ) : resultCount === undefined ? (
-          "نمایش نتایج"
-        ) : (
-          `نمایش ${toPersianDigits(String(resultCount))} ${noun}`
-        )}
+        {resultCount === undefined ? "نمایش نتایج" : `نمایش ${toPersianDigits(String(resultCount))} ${noun}`}
       </Button>
     </SheetActions>
   );

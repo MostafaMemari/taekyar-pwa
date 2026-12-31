@@ -3,7 +3,6 @@
 import { Check, Copy, Wallet } from "lucide-react";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
-import { LoadingDots } from "@/components/shared/loading-dots";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -126,16 +125,11 @@ export function CopyNamesSheet({
         variant="brand"
         className="h-11 w-full rounded-(--ui-control-radius) type-body-strong font-bold"
         onClick={() => void copy()}
-        disabled={isLoading || !students.data || copied}
+        loading={isLoading}
+        disabled={!students.data || copied}
       >
-        {isLoading ? (
-          <LoadingDots />
-        ) : copied ? (
-          <Check data-icon="inline-start" aria-hidden="true" />
-        ) : (
-          <Copy data-icon="inline-start" aria-hidden="true" />
-        )}
-        {copied ? "کپی شد" : isLoading ? "در حال آماده سازی..." : "کپی فهرست"}
+        {copied ? <Check data-icon="inline-start" aria-hidden="true" /> : <Copy data-icon="inline-start" aria-hidden="true" />}
+        {copied ? "کپی شد" : "کپی فهرست"}
       </Button>
     </SheetFrame>
   );

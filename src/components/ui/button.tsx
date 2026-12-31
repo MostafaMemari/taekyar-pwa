@@ -55,12 +55,18 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={bare ? className : cn(buttonVariants({ variant, size, className }))}
+      className={bare ? className : cn(buttonVariants({ variant, size, className }), loading && "disabled:opacity-100")}
       disabled={disabled || loading}
       {...props}
     >
-      {children}
-      {loading ? <LoadingDots /> : null}
+      {loading ? (
+        <>
+          <span className="sr-only">{children}</span>
+          <LoadingDots />
+        </>
+      ) : (
+        children
+      )}
     </ButtonPrimitive>
   );
 }
