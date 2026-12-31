@@ -492,7 +492,7 @@ export function StudentMembershipsPanel({
         description={removeSession?.name ?? ""}
       >
         <p className="mt-3 rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
-          این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
+          این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعدا می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
         <AuthFormError message={leaveSession.error ? apiErrorMessage(leaveSession.error) : ""} />
         <SheetActions onSecondary={() => setRemoveSessionOpen(false)}>

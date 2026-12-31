@@ -83,7 +83,7 @@ export default async function WelcomePage() {
                 <LogIn className="size-5" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
-                <b className="block type-section text-ink">قبلاً ثبت نام کرده ام</b>
+                <b className="block type-section text-ink">قبلا ثبت نام کرده ام</b>
                 <span className="role-sub">ورود با شماره موبایل و کد تایید</span>
               </span>
               <ChevronLeft className="size-5 shrink-0 text-ink-subtle" aria-hidden="true" />

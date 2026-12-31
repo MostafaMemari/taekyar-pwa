@@ -14,7 +14,7 @@ export default function CoachSignupPage() {
         showHeader={false}
         footer={
           <>
-            قبلاً ثبت نام کرده اید؟
+            قبلا ثبت نام کرده اید؟
             <Link href="/login" className="ms-1 font-bold text-accent-ink">
               ورود
             </Link>

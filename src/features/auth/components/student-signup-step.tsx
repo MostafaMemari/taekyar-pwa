@@ -15,7 +15,7 @@ export type StudentSignupFormHandle = UseFormReturn<StudentSignupForm>;
 
 const loginFooter = (
   <>
-    قبلاً ثبت نام کرده اید؟
+    قبلا ثبت نام کرده اید؟
     <Link href="/login" className="ms-1 font-bold text-accent-ink">
       ورود
     </Link>

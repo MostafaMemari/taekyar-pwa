@@ -91,7 +91,7 @@ export function StudentSignupStepDocuments({ form, onBack, onSubmit, onSkip }: S
         </div>
 
         <Link href="/signup/mobile?role=student" onClick={onSkip} className="mt-3 block text-center type-caption font-bold text-ink-subtle">
-          رد کردن (بعداً تکمیل می کنم)
+          رد کردن (بعدا تکمیل می کنم)
         </Link>
       </form>
     </StudentSignupStep>

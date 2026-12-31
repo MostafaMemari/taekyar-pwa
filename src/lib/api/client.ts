@@ -47,7 +47,7 @@ function toApiError(error: unknown): ApiError {
   if (isTimeoutError(error)) return new ApiError("سرور به موقع پاسخ نداد. دوباره تلاش کنید");
   if (isNetworkError(error)) return new ApiError("ارتباط با سرور برقرار نشد. اتصال اینترنت یا آدرس سرور را بررسی کنید");
 
-  return new ApiError("خطای غیرمنتظره رخ داد. لطفاً دوباره تلاش کنید");
+  return new ApiError("خطای غیرمنتظره رخ داد. لطفا دوباره تلاش کنید");
 }
 
 export async function apiRequestWithMeta<T>(path: string, options: Options = {}): Promise<{ data: T; pager?: PagerMeta }> {
@@ -72,5 +72,5 @@ export async function apiRequest<T>(path: string, options: Options = {}): Promis
 }
 
 export function apiErrorMessage(error: unknown): string {
-  return error instanceof ApiError ? error.message : "خطای غیرمنتظره رخ داد. لطفاً دوباره تلاش کنید";
+  return error instanceof ApiError ? error.message : "خطای غیرمنتظره رخ داد. لطفا دوباره تلاش کنید";
 }

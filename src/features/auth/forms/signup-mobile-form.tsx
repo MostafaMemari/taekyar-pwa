@@ -54,7 +54,7 @@ export function SignupMobileForm() {
 
     const signup = readPendingSignup();
     if (!signup || signup.kind !== role) {
-      setError("اطلاعات ثبت نام پیدا نشد. لطفاً فرم ثبت نام را دوباره تکمیل کنید");
+      setError("اطلاعات ثبت نام پیدا نشد. لطفا فرم ثبت نام را دوباره تکمیل کنید");
       return;
     }
 
@@ -84,7 +84,7 @@ export function SignupMobileForm() {
       showHeader={false}
       footer={
         <>
-          قبلاً ثبت نام کرده اید؟
+          قبلا ثبت نام کرده اید؟
           <Link href="/login" className="ms-1 font-bold text-accent-ink">
             ورود
           </Link>

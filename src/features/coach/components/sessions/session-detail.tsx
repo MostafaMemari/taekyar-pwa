@@ -257,7 +257,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         description={removeSheet.target?.name ?? ""}
       >
         <p className="rounded-(--ui-control-radius) bg-danger-soft/60 p-3 type-body text-ink-muted">
-          این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعداً می توانید دوباره به همین کلاس اضافه اش کنید
+          این هنرجو از این کلاس حذف می شود و سابقه حضور و غیاب او در کلاس حفظ می شود. بعدا می توانید دوباره به همین کلاس اضافه اش کنید
         </p>
 
         {removeStudent.error ? <p className="pt-2 type-caption font-bold text-danger">{apiErrorMessage(removeStudent.error)}</p> : null}

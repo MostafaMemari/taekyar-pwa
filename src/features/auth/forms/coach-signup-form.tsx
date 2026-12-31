@@ -99,7 +99,7 @@ export function CoachSignupForm() {
               اختیاری
             </span>
           </div>
-          <AuthPageLead>همه اختیاری؛ بعداً از پروفایل تکمیل کنید</AuthPageLead>
+          <AuthPageLead>همه اختیاری؛ بعدا از پروفایل تکمیل کنید</AuthPageLead>
 
           <form className="mt-4 flex flex-1 flex-col" onSubmit={submit} noValidate>
             <div className="flex flex-col gap-4">
@@ -154,7 +154,7 @@ export function CoachSignupForm() {
               onClick={() => finish(form.getValues())}
               className="mt-3 block text-center type-caption font-bold text-ink-subtle"
             >
-              رد کردن (بعداً تکمیل می کنم)
+              رد کردن (بعدا تکمیل می کنم)
             </Link>
           </form>
         </div>
@@ -184,7 +184,7 @@ export function CoachSignupForm() {
             control={form.control as unknown as Control<StepOneForm>}
             errors={form.formState.errors}
             withBirthDate={false}
-            sampleName="محمدرضا یاری"
+            sampleName="علی احمدی"
             genderLabel="جنسیت"
             genderHint="نمایش باشگاه ها و هنرجویان به این بستگی دارد"
           />

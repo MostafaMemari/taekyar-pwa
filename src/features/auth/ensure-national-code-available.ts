@@ -6,7 +6,7 @@ export async function ensureNationalCodeAvailable(nationalCode: string, role: "C
   try {
     if ((await checkNationalCodeAvailability(nationalCode, role)).available) return true;
 
-    toast.error("این کد ملی قبلاً ثبت شده است", {
+    toast.error("این کد ملی قبلا ثبت شده است", {
       description: "وارد حساب کاربری خود شوید",
       action: { label: "ورود", onClick: onLogin },
     });
