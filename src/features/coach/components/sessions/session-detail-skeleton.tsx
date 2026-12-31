@@ -46,10 +46,7 @@ export function SessionDetailSkeleton() {
 
       <CoachSheet className="flex flex-col gap-4">
         <output className="flex flex-col gap-4" aria-label="در حال بارگذاری مشخصات کلاس">
-          <div className="grid grid-cols-2 gap-3">
-            <Skeleton className="h-11 rounded-[var(--ui-control-radius)]" />
-            <Skeleton className="h-11 rounded-[var(--ui-control-radius)]" />
-          </div>
+          <Skeleton className="h-11 rounded-[var(--ui-control-radius)]" />
 
           <section>
             <SectionHeading

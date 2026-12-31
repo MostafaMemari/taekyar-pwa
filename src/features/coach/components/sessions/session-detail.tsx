@@ -173,7 +173,14 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 options={statusFilterOptions({ active: activeCount, inactive: inactiveCount, all: rosterTotal })}
               />
 
-              {studentsFeed.isLoading && studentsFeed.members.length === 0 ? (
+              {studentsFeed.error ? (
+                <ErrorState
+                  className="mt-3"
+                  title="خواندن هنرجویان کلاس انجام نشد"
+                  message={apiErrorMessage(studentsFeed.error)}
+                  onRetry={() => void studentsFeed.mutate()}
+                />
+              ) : studentsFeed.isLoading && studentsFeed.members.length === 0 ? (
                 <StudentRosterSkeleton className="mt-3" />
               ) : (
                 <>
@@ -184,11 +191,12 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                         studentId: member.studentId,
                         name: member.name,
                         subline: `عضویت از ${toJalaliDate(member.joinedAt)}`,
-                        badge: (
-                          <StatusBadge tone={member.clubActive ? "success" : "neutral"} className="shrink-0">
-                            {member.clubActive ? "فعال" : "غیرفعال"}
-                          </StatusBadge>
-                        ),
+                        badge:
+                          rosterFilter === "all" ? (
+                            <StatusBadge tone={member.clubActive ? "success" : "neutral"}>
+                              {member.clubActive ? "فعال" : "غیرفعال"}
+                            </StatusBadge>
+                          ) : undefined,
                         href: `/coach/students/${member.studentId}`,
                         actions: [
                           {

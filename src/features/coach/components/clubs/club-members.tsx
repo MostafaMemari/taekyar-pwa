@@ -110,11 +110,10 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
                 name: member.student.fullName,
                 subline: `عضویت از ${toJalaliDate(member.joinedAt)}`,
                 href: `/coach/students/${member.studentId}?from=/coach/clubs/${clubId}`,
-                badge: (
-                  <StatusBadge tone={member.isActive ? "success" : "neutral"} className="shrink-0">
-                    {member.isActive ? "فعال" : "غیرفعال"}
-                  </StatusBadge>
-                ),
+                badge:
+                  rosterFilter === "all" ? (
+                    <StatusBadge tone={member.isActive ? "success" : "neutral"}>{member.isActive ? "فعال" : "غیرفعال"}</StatusBadge>
+                  ) : undefined,
                 actions: [
                   {
                     icon: member.isActive ? UserMinus : RotateCcw,
