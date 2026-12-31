@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardCheck, ClipboardList, EllipsisVertical, Plus, Trash2, Users } from "lucide-react";
+import { ClipboardCheck, EllipsisVertical, Plus, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -116,27 +116,16 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
       />
 
       <CoachSheet className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
-        <div className="grid grid-cols-2 gap-3">
-          <Button
-            variant="brand"
-            className="h-11 rounded-(--ui-control-radius) type-caption font-bold"
-            render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
-            nativeButton={false}
-            disabled={!sessionOperable}
-          >
-            <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
-            ثبت حضور و غیاب
-          </Button>
-          <Button
-            variant="outline"
-            className="h-11 rounded-(--ui-control-radius) type-caption font-bold"
-            render={<Link href={`/coach/sessions/${session.id}/report`} />}
-            nativeButton={false}
-          >
-            <ClipboardList data-icon="inline-start" aria-hidden="true" />
-            گزارش جلسه
-          </Button>
-        </div>
+        <Button
+          variant="brand"
+          className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+          render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
+          nativeButton={false}
+          disabled={!sessionOperable}
+        >
+          <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
+          ثبت حضور و غیاب
+        </Button>
 
         {!sessionOperable ? (
           <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 type-body text-ink-subtle">

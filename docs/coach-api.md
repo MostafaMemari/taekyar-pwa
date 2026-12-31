@@ -1181,13 +1181,12 @@ COLOR | POOM | DAN
 | `/coach/sessions` | `GET /class-session` | وصل؛ نام و وضعیت باشگاه و شمارش هنرجو از فیلدهای `club` و `studentsCount` همان پاسخ؛ فیلترها (وضعیت با پیش فرض «فعال»، باشگاه، روز برگزاری) در URL با nuqs و از دکمه کنار جستجو؛ ثبت و ویرایش کلاس با شیت `session-save-sheet` روی فهرست کلاس ها، داشبورد، صفحه باشگاه و جزئیات کلاس انجام می شود |
 | `/coach/sessions/[id]` | `GET /class-session/:id`، `GET /class-session/:id/students?page=&take=10&isActive=`، `POST /class-session/:id/students` و `DELETE /class-session/:id` | وصل؛ شمارنده ها از پاسخ جزئیات و roster فقط از مسیر صفحه بندی شده با دکمه «نمایش بیشتر» (بخش 7.3 و 7.7)؛ چیپ های فعال/غیرفعال/همه با `?isActive=` روی همان فید فیلتر می کنند؛ دکمه «افزودن» با شیت انتخاب هنرجو فقط `POST /class-session/:id/students` را می زند و عضویت باشگاه را سرور در همان تراکنش می سازد؛ «حذف کلاس» با SheetFrame تایید است و رد شدن ۴۰۰ (سابقه حضور و غیاب) داخل شیت می آید |
 | `/coach/sessions/[id]/attendance` | `GET /attendance/class/:id/daily?date=`، `GET /class-session/:id` و `PUT /attendance/class/:id` | وصل؛ ناوبری «جلسه قبل/جلسه بعد» فقط روی روزهای برگزاری فعلی کلاس حرکت می کند و «جلسه بعد» تا امروز قفل می شود؛ تاریخ باز یا انتخابی که روز کلاس نیست به نزدیک ترین جلسه قبل برمی گردد و وضعیت/توضیح هر هنرجو از رکورد همان تاریخ می آید؛ ذخیره با `note: null` برای توضیح پاک شده |
-| `/coach/sessions/[id]/report` | `GET /attendance/class/:id?date=` و `GET /class-session/:id` | وصل؛ تاریخ از `?date=` و آمار روی رکوردهای ذخیره شده همان تاریخ |
 | `/coach/profile` | `GET /auth/profile`، `GET /notifications/unread-count` و `POST /auth/logout` | وصل؛ اطلاعات، موبایل، کمربند و شمارنده اعلان از سرور |
 | `/coach/profile/edit` | `GET /auth/profile` و `PATCH /coach/:id` | وصل؛ react-hook-form و zod؛ تغییر جنسیت غیرفعال است چون با داشتن باشگاه یا هنرجو `400` می دهد |
 | `/coach/settings` | `GET /notifications/unread-count` | وصل؛ حالت نمایش و رنگ محلی است و فقط شمارنده اعلان از سرور خوانده می شود |
 | `/coach/settings/appearance` | — | فقط `localStorage` (`ty-theme`، `ty-accent`، `ty-preset`، `ty-font`، `ty-tabbar`)؛ بدون درخواست سرور |
-| `/coach/settings/security` | `GET /sessions?page=1&take=50&isActive=true/false`، `DELETE /sessions/:id`، `DELETE /sessions` | وصل؛ نشست فعلی از `sessionId` داخل access token و لغو همه نشست فعلی را هم باطل می کند (بخش 11.16) |
-| `/coach/notifications` | `GET /notifications?page=1&take=100&sortBy=sentAt&sortDirection=desc`، `PATCH /notifications/read-all`، `GET /notifications/unread-count` | وصل؛ فیلتر خوانده نشده و نوع در کلاینت اعمال می شود (بخش 11.15) |
+| `/coach/settings/security` | `GET /sessions?page=1&take=50&isActive=true/false`، `DELETE /sessions/:id`، `DELETE /sessions` | وصل؛ نشست فعلی از `sessionId` داخل access token و لغو همه نشست فعلی را هم باطل می کند (بخش 11.15) |
+| `/coach/notifications` | `GET /notifications?page=1&take=100&sortBy=sentAt&sortDirection=desc`، `PATCH /notifications/read-all`، `GET /notifications/unread-count` | وصل؛ فیلتر خوانده نشده و نوع در کلاینت اعمال می شود (بخش 11.14) |
 
 ---
 
@@ -1284,17 +1283,11 @@ COLOR | POOM | DAN
 
 مدل `BeltHistory` وجود دارد و در تخصیص کمربند پر می شود، ولی هیچ مسیر `GET` برای خواندن تاریخچه وجود ندارد.
 
-### 11.14 گزارش جلسه
-
-- `GET /class-session/:id` لیست هنرجوها را می دهد.
-- `GET /attendance/class/:id?date=` وضعیت یک تاریخ را می دهد.
-- مسیر تجمیعی برای «گزارش یک جلسه» با درصد حضور و خلاصه وضعیت ها وجود ندارد؛ باید در فرانت از پاسخ حضور محاسبه شود.
-
-### 11.15 اعلان ها
+### 11.14 اعلان ها
 
 ماژول `notification` وجود دارد و در پنل مربی وصل شده است: `GET /notifications?page=1&take=100&sortBy=sentAt&sortDirection=desc` صفحه اعلان ها را با `id`، `type`، `title`، `body`، `isRead`، `readAt`، `sentAt` و `createdAt` می دهد، `GET /notifications/unread-count` مقدار `{ unreadCount }` را برمی گرداند و `PATCH /notifications/read-all` همه را خوانده می کند. `QueryNotificationDto` مقدار `isRead` و `type` را از query به boolean/enum تبدیل نمی کند، بنابراین صفحه یک صفحه ۱۰۰ تایی می گیرد و فیلتر «خوانده نشده» و نوع را سمت کلاینت اعمال می کند؛ `shortcut` مربوطه در `notification-api.ts` ثبت شده است.
 
-### 11.16 نشست ها و دستگاه ها
+### 11.15 نشست ها و دستگاه ها
 
 - `GET /sessions?page=1&take=50&isActive=true|false` لیست نشست ها را با `ipAddress`، `userAgent`، `platform`، `expiresAt`، `lastUsedAt` و `revokedAt` می دهد. `DELETE /sessions/:id` یک نشست و `DELETE /sessions` با `{ confirm: true }` همه نشست ها را لغو می کند.
 - `QuerySessionDto` برای `isActive` مقدار پیش فرض ندارد و `@Transform` مقدار غایب را `false` می کند؛ در نتیجه درخواست بدون `isActive` فقط نشست های لغو شده را برمی گرداند. لایه فرانت هر دو حالت را می گیرد و نتیجه را ادغام می کند تا نشست فعلی و تاریخچه با هم دیده شوند. سرویس بک اند `exceptSessionId` را می پذیرد ولی کنترلر آن را پر نمی کند، پس «لغو همه نشست ها» نشست فعلی را هم باطل می کند و کاربر باید دوباره وارد شود.

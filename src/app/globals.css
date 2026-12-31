@@ -1316,7 +1316,7 @@ html[data-tabbar="off"] .coach-tabbar {
   display: grid;
   width: calc(100% - 2rem);
   max-width: calc(var(--app-max-width) - 2rem);
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border: var(--ui-nav-border-width) solid var(--ui-nav-border);
   border-radius: var(--ui-nav-radius);
   background: var(--ui-nav-bg);

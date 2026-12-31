@@ -35,7 +35,7 @@ export function DashboardTodayClasses() {
             variant="link"
             size="sm"
             className="h-9 type-caption font-bold text-accent-ink tap-target"
-            render={<Link href="/coach/sessions" />}
+            render={<Link href="/coach/clubs" />}
             nativeButton={false}
           >
             برنامه هفتگی

@@ -1,11 +1,5 @@
-import { SessionsDirectory } from "@/features/coach/components/sessions/sessions-directory";
-
-export const metadata = { title: "کلاس ها" };
+import { redirect } from "next/navigation";
 
 export default function CoachSessionsPage() {
-  return (
-    <main>
-      <SessionsDirectory />
-    </main>
-  );
+  redirect("/coach/clubs");
 }

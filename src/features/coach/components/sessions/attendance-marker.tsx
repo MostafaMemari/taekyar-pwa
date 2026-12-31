@@ -1,7 +1,6 @@
 "use client";
 
-import { CalendarDays, ClipboardList, Info, Users, Zap } from "lucide-react";
-import Link from "next/link";
+import { CalendarDays, Info, Users, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { parseAsString, useQueryState } from "nuqs";
 import { useEffect, useState } from "react";
@@ -57,7 +56,6 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
     try {
       await save.trigger({ sessionDate, items });
       toast.success(`حضور و غیاب جلسه ${toJalaliDate(sessionDate)} ثبت شد`);
-      router.push(`/coach/sessions/${sessionId}/report?date=${sessionDate}`);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) router.replace("/login");
     }
@@ -96,23 +94,7 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
   return (
     <>
       <div className={PAGE_ENTER}>
-        <CoachPageHeader
-          title="ثبت حضور و غیاب"
-          subtitle={clubName}
-          backHref={`/coach/sessions/${sessionId}`}
-          action={
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="گزارش جلسه"
-              className="size-10 rounded-(--ui-control-radius) text-ink-body tap-target"
-              render={<Link href={`/coach/sessions/${sessionId}/report?date=${shownDate}`} />}
-              nativeButton={false}
-            >
-              <ClipboardList aria-hidden="true" />
-            </Button>
-          }
-        />
+        <CoachPageHeader title="ثبت حضور و غیاب" subtitle={clubName} backHref={`/coach/sessions/${sessionId}`} />
       </div>
 
       <Card className="mt-4 gap-0 p-4">

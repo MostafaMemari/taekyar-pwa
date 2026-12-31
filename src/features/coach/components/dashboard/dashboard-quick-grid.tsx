@@ -30,7 +30,7 @@ export function DashboardQuickGrid() {
   const tiles: { label: string; icon: typeof Users; tone: TileTone; href?: string; fee?: true }[] = [
     { label: "هنرجویان", icon: Users, tone: "danger", href: "/coach/students" },
     { label: "باشگاه ها", icon: Landmark, tone: "brand", href: "/coach/clubs" },
-    { label: "کلاس ها", icon: CalendarDays, tone: "warning", href: "/coach/sessions" },
+    { label: "کلاس ها", icon: CalendarDays, tone: "warning", href: "/coach/clubs" },
     { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: "/coach/attendance" },
     { label: "ثبت شهریه", icon: Wallet, tone: "success", fee: true },
     { label: "غیبت ها", icon: UserX, tone: "info", href: "/coach/students/absences" },

@@ -22,7 +22,7 @@ export function todayWeekDay(): WeekDay {
 }
 
 export function weekDayLabels(days: WeekDay[]): string[] {
-  return days.map((day) => WEEK_DAY_META[day].label);
+  return WEEK_DAY_ORDER.filter((day) => days.includes(day)).map((day) => WEEK_DAY_META[day].label);
 }
 
 export function sessionIsToday(days: WeekDay[]) {

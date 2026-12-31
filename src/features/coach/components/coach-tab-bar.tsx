@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Landmark, LayoutDashboard, User, Users } from "lucide-react";
+import { Landmark, LayoutDashboard, User, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isCoachFormRoute } from "@/features/coach/lib/coach-form-routes";
@@ -10,7 +10,6 @@ const TABS = [
   { href: "/coach", label: "داشبورد", icon: LayoutDashboard },
   { href: "/coach/students", label: "هنرجویان", icon: Users },
   { href: "/coach/clubs", label: "باشگاه ها", icon: Landmark },
-  { href: "/coach/sessions", label: "کلاس ها", icon: CalendarDays },
   { href: "/coach/profile", label: "پروفایل", icon: User },
 ];
 
@@ -27,13 +26,11 @@ export function CoachTabBar() {
             ? pathname === "/coach" || pathname.startsWith("/coach/tools") || pathname.startsWith("/coach/exams")
             : tab.href === "/coach/students"
               ? pathname.startsWith("/coach/students") || pathname.startsWith("/coach/invitations")
-              : tab.href === "/coach/sessions"
-                ? pathname.startsWith("/coach/sessions") || pathname.startsWith("/coach/attendance")
-                : tab.href === "/coach/profile"
-                  ? pathname.startsWith("/coach/profile") ||
-                    pathname.startsWith("/coach/settings") ||
-                    pathname.startsWith("/coach/notifications")
-                  : pathname.startsWith(tab.href);
+              : tab.href === "/coach/clubs"
+                ? pathname.startsWith("/coach/clubs") || pathname.startsWith("/coach/sessions") || pathname.startsWith("/coach/attendance")
+                : pathname.startsWith("/coach/profile") ||
+                  pathname.startsWith("/coach/settings") ||
+                  pathname.startsWith("/coach/notifications");
 
         return (
           <Link

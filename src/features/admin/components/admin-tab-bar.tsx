@@ -12,7 +12,11 @@ export function AdminTabBar() {
 
   return (
     <nav className="coach-tabbar" aria-label="ناوبری مدیریت">
-      <Link href="/admin" aria-current={isCurrentPage ? "page" : undefined} className={cn("coach-tab col-start-3", inAdmin && "is-active")}>
+      <Link
+        href="/admin"
+        aria-current={isCurrentPage ? "page" : undefined}
+        className={cn("coach-tab col-span-2 col-start-2", inAdmin && "is-active")}
+      >
         <span className="coach-tab-ico">
           <ShieldCheck aria-hidden="true" />
         </span>
