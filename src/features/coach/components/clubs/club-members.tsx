@@ -85,22 +85,29 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
     }
   };
 
+  const filterChips = (
+    <StatusFilterChips
+      label="فیلتر هنرجویان باشگاه"
+      value={rosterFilter}
+      onChange={setRosterFilter}
+      options={statusFilterOptions({ active: activeCount, inactive: inactiveCount, all: totalCount })}
+    />
+  );
+
   return (
     <section>
       {feed.error ? (
         <ErrorState title="خواندن هنرجویان باشگاه انجام نشد" message={apiErrorMessage(feed.error)} onRetry={() => void feed.mutate()} />
       ) : feed.isLoading && members.length === 0 ? (
-        <StudentRosterSkeleton />
+        <>
+          {filterChips}
+          <StudentRosterSkeleton className="mt-3" />
+        </>
       ) : totalCount === 0 ? (
         <SectionEmpty icon={Users} title="هنوز هنرجویی به این باشگاه اضافه نشده" description="با دکمه افزودن هنرجو اولین عضو را ثبت کنید" />
       ) : (
         <>
-          <StatusFilterChips
-            label="فیلتر هنرجویان باشگاه"
-            value={rosterFilter}
-            onChange={setRosterFilter}
-            options={statusFilterOptions({ active: activeCount, inactive: inactiveCount, all: totalCount })}
-          />
+          {filterChips}
 
           {members.length > 0 ? (
             <StudentRoster

@@ -43,7 +43,18 @@ export function ClubDetailSkeleton({ tab }: { tab: "classes" | "members" }) {
             <Skeleton className="rounded-(--ui-tab-radius)" />
           </div>
 
-          {tab === "members" ? <StudentRosterSkeleton /> : <ClubClassesSkeleton />}
+          {tab === "members" ? (
+            <section aria-hidden="true">
+              <div className="flex w-fit gap-3">
+                <Skeleton className="h-8 w-[4.25rem] rounded-(--ui-badge-radius)" />
+                <Skeleton className="h-8 w-[4.75rem] rounded-(--ui-badge-radius)" />
+                <Skeleton className="h-8 w-[4.25rem] rounded-(--ui-badge-radius)" />
+              </div>
+              <StudentRosterSkeleton className="mt-3" />
+            </section>
+          ) : (
+            <ClubClassesSkeleton />
+          )}
         </output>
       </CoachSheet>
 
