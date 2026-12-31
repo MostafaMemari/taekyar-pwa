@@ -23,24 +23,22 @@ export function SessionDetailSkeleton() {
             >
               <ChevronRight aria-hidden="true" />
             </Button>
-            <Skeleton className="h-7 w-14 shrink-0 rounded-[var(--ui-badge-radius)] bg-white/15" />
+            <div className="min-w-0 flex-1">
+              <div className="flex min-w-0 items-center gap-2">
+                <Skeleton className="h-7 w-32 bg-white/25" />
+                <Skeleton className="h-5 w-14 shrink-0 rounded-full bg-white/15" />
+              </div>
+              <Skeleton className="mt-1 h-3.5 w-24 bg-white/15" />
+            </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <span className="size-11 rounded-full band-control" aria-hidden="true" />
             <span className="size-11 rounded-full band-control" aria-hidden="true" />
           </div>
         </div>
-
-        <div className="mt-4 flex items-center gap-3.5">
-          <Skeleton className="size-16 shrink-0 rounded-[var(--ui-card-radius)] bg-white/20" />
-          <div className="min-w-0 flex-1">
-            <Skeleton className="h-7 w-1/2 bg-white/25" />
-            <Skeleton className="mt-1 h-3.5 w-1/4 bg-white/15" />
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <Skeleton className="h-6 w-24 rounded-[var(--ui-badge-radius)] bg-white/15" />
-              <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
-            </div>
-          </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <Skeleton className="h-6 w-24 rounded-[var(--ui-badge-radius)] bg-white/15" />
+          <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
         </div>
       </CoachBand>
 

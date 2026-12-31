@@ -26,10 +26,12 @@ import { ClubDetailSkeleton } from "./club-detail-skeleton";
 import { ClubMembers } from "./club-members";
 import { ClubSaveSheet } from "./club-save-sheet";
 
-const CLUB_TABS = ["classes", "members"];
+type ClubTab = "classes" | "members";
+const CLUB_TABS: ClubTab[] = ["classes", "members"];
 
 export function ClubDetail({ clubId }: { clubId: string }) {
   const { data: club, error, mutate } = useClub(clubId);
+  const [tab, setTab] = useQueryState("tab", parseAsStringEnum(CLUB_TABS).withDefault("classes"));
 
   const readError = error;
 
@@ -54,12 +56,12 @@ export function ClubDetail({ clubId }: { clubId: string }) {
     );
   }
 
-  if (!club) return <ClubDetailSkeleton />;
+  if (!club) return <ClubDetailSkeleton tab={tab} />;
 
-  return <ClubDetailScreen club={club} />;
+  return <ClubDetailScreen club={club} tab={tab} onTabChange={(next) => void setTab(next)} />;
 }
 
-function ClubDetailScreen({ club }: { club: ClubRecord }) {
+function ClubDetailScreen({ club, tab, onTabChange }: { club: ClubRecord; tab: ClubTab; onTabChange: (tab: ClubTab) => void }) {
   const { data: sessionData, error: sessionError, isLoading: sessionsLoading, mutate: mutateSessions } = useSessions(club.id);
   const sessions = sessionData?.sessions ?? [];
 
@@ -67,7 +69,6 @@ function ClubDetailScreen({ club }: { club: ClubRecord }) {
   const [editOpen, setEditOpen] = useState(false);
   const [sessionOpen, setSessionOpen] = useState(false);
   const [addStudentsOpen, setAddStudentsOpen] = useState(false);
-  const [tab, setTab] = useQueryState("tab", parseAsStringEnum(CLUB_TABS).withDefault("classes"));
   const clubInactive = !club.isActive;
 
   return (
@@ -76,6 +77,7 @@ function ClubDetailScreen({ club }: { club: ClubRecord }) {
         className={PAGE_ENTER}
         club={club}
         studentCount={club.studentsCount}
+        classCount={club.sessionsCount}
         backHref="/coach/clubs"
         action={
           <Button
@@ -101,8 +103,8 @@ function ClubDetailScreen({ club }: { club: ClubRecord }) {
           aria-label="بخش های باشگاه"
           value={[tab]}
           onValueChange={(next) => {
-            const selected = next[0] as (typeof CLUB_TABS)[number] | undefined;
-            if (selected) void setTab(selected);
+            const selected = next[0] as ClubTab | undefined;
+            if (selected) onTabChange(selected);
           }}
           variant="segmented"
           spacing={1}

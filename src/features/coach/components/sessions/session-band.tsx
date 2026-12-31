@@ -1,6 +1,7 @@
 import { CalendarDays, Clock } from "lucide-react";
 import type { ReactNode } from "react";
-import { DetailBand } from "@/features/coach/components/detail-band";
+import { CoachBand } from "@/features/coach/components/coach-band";
+import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import type { WeekDay } from "@/features/coach/types";
@@ -29,16 +30,17 @@ export function SessionBand({
   className?: string;
 }) {
   return (
-    <DetailBand
-      className={className}
-      title={name}
-      icon={CalendarDays}
-      subtitle={clubName}
-      backHref={backHref}
-      chip={chip}
-      action={action}
-      meta={
-        meta ?? (
+    <CoachBand className={className}>
+      <CoachBandBar
+        backHref={backHref}
+        title={name}
+        subtitle={clubName}
+        chip={chip ? <span className="hero-chip shrink-0 band-control text-white">{chip}</span> : null}
+        action={action}
+      />
+
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {meta ?? (
           <>
             <span className="meta-glass">
               <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
@@ -49,8 +51,8 @@ export function SessionBand({
               <SessionTime start={start} end={end} />
             </span>
           </>
-        )
-      }
-    />
+        )}
+      </div>
+    </CoachBand>
   );
 }

@@ -4,39 +4,35 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
+import { StudentRosterSkeleton } from "@/features/coach/components/student-roster-skeleton";
 import { ClubClassesSkeleton } from "./club-classes-skeleton";
 
-export function ClubDetailSkeleton() {
+export function ClubDetailSkeleton({ tab }: { tab: "classes" | "members" }) {
   return (
     <main>
       <CoachBand>
         <div className="flex items-center justify-between gap-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="بازگشت"
-            className="size-11 shrink-0 band-control text-white"
-            render={<Link href="/coach/clubs" />}
-            nativeButton={false}
-          >
-            <ChevronRight aria-hidden="true" />
-          </Button>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="بازگشت"
+              className="size-11 shrink-0 band-control text-white"
+              render={<Link href="/coach/clubs" />}
+              nativeButton={false}
+            >
+              <ChevronRight aria-hidden="true" />
+            </Button>
+            <Skeleton className="h-7 w-36 bg-white/25" />
+          </div>
           <div className="flex shrink-0 items-center gap-2">
             <span className="size-11 rounded-full band-control" aria-hidden="true" />
             <span className="size-11 rounded-full band-control" aria-hidden="true" />
           </div>
         </div>
-
-        <div className="mt-4 flex items-center gap-3.5">
-          <Skeleton className="size-16 shrink-0 rounded-[var(--ui-card-radius)] bg-white/20" />
-          <div className="min-w-0 flex-1">
-            <Skeleton className="h-7 w-1/2 bg-white/25" />
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
-              <Skeleton className="h-6 w-16 rounded-[var(--ui-badge-radius)] bg-white/15" />
-              <Skeleton className="h-6 w-24 rounded-[var(--ui-badge-radius)] bg-white/15" />
-            </div>
-          </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
+          <Skeleton className="h-6 w-24 rounded-[var(--ui-badge-radius)] bg-white/15" />
         </div>
       </CoachBand>
 
@@ -47,15 +43,19 @@ export function ClubDetailSkeleton() {
             <Skeleton className="rounded-(--ui-tab-radius)" />
           </div>
 
-          <ClubClassesSkeleton />
+          {tab === "members" ? <StudentRosterSkeleton /> : <ClubClassesSkeleton />}
         </output>
       </CoachSheet>
 
       <div className="fab-dock">
-        <div className="pointer-events-auto grid w-full max-w-md grid-cols-2 gap-3 px-4">
-          <Skeleton className="h-12 rounded-full" />
-          <Skeleton className="h-12 rounded-full" />
-        </div>
+        {tab === "members" ? (
+          <Skeleton className="pointer-events-auto h-12 w-48 rounded-full" />
+        ) : (
+          <div className="pointer-events-auto grid w-full max-w-md grid-cols-2 gap-3 px-4">
+            <Skeleton className="h-12 rounded-full" />
+            <Skeleton className="h-12 rounded-full" />
+          </div>
+        )}
       </div>
     </main>
   );
