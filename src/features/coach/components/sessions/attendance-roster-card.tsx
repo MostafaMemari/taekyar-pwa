@@ -27,9 +27,9 @@ export function AttendanceRosterCard({
   const hasNote = Boolean(note?.trim());
 
   return (
-    <Card className="gap-0 p-3.5">
+    <Card className="gap-0 p-3">
       <div className="flex items-center gap-2.5">
-        <PersonAvatar name={name} className="size-9" fallbackClassName="text-[length:var(--text-caption)]" />
+        <PersonAvatar name={name} className="size-8" fallbackClassName="text-[length:var(--text-caption)]" />
         <b className="min-w-0 flex-1 truncate type-body-strong text-ink-body">{name}</b>
 
         {isGuest && onRemove ? (
@@ -38,7 +38,7 @@ export function AttendanceRosterCard({
             type="button"
             aria-label={`حذف ${name} از مهمان ها`}
             onClick={onRemove}
-            className="relative flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted transition-colors after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-danger-soft hover:text-danger"
+            className="relative flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-danger-soft hover:text-danger"
           >
             مهمان
             <X className="size-3" aria-hidden="true" />
@@ -52,7 +52,7 @@ export function AttendanceRosterCard({
             size="sm"
             aria-label={`نوشتن توضیح برای ${name}`}
             onClick={onNoteOpen}
-            className="relative h-7 shrink-0 gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-muted hover:text-ink-body"
+            className="relative h-8 shrink-0 gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-muted hover:text-ink-body"
           >
             <StickyNote data-icon="inline-start" aria-hidden="true" />
             توضیح

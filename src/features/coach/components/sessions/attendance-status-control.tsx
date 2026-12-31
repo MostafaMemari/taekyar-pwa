@@ -32,7 +32,7 @@ export function AttendanceStatusControl({
         if (selected) onChange(selected);
       }}
       spacing={1}
-      className="mt-3 flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1"
+      className="mt-2.5 flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1"
     >
       {STATUS_VALUES.map((status) => (
         <ToggleGroupItem
