@@ -181,10 +181,19 @@ export type MockState = {
   rates: FeeRateRecord[];
   putCalls: FeePutBody[];
   studentCalls: string[];
+  createStudentBodies: Record<string, unknown>[];
+  enrollPosts: { path: string; body: unknown }[];
 };
 
 export async function mockApi(page: Page) {
-  const state: MockState = { clubFee: null, rates: [], putCalls: [], studentCalls: [] };
+  const state: MockState = {
+    clubFee: null,
+    rates: [],
+    putCalls: [],
+    studentCalls: [],
+    createStudentBodies: [],
+    enrollPosts: [],
+  };
 
   await page.route("**/api/v1/**", async (route) => {
     const request = route.request();
@@ -207,6 +216,14 @@ export async function mockApi(page: Page) {
       };
       state.rates = [{ id: "r-1", clubId: "c-1", monthlyAmount: String(body.monthlyAmount), effectiveFrom: nowIso }];
       return reply(null);
+    }
+    if (method === "POST" && path === "student") {
+      state.createStudentBodies.push(request.postDataJSON() as Record<string, unknown>);
+      return reply({ message: "ok", student: { id: "st-new" } });
+    }
+    if (method === "POST" && (path === "class-session/s-1/students" || path === "club/c-1/students")) {
+      state.enrollPosts.push({ path, body: request.postDataJSON() });
+      return reply({ message: "ok" });
     }
     if (method === "GET" && path === "club") return reply([club, club2], pager(2, 100));
     if (method === "GET" && path === "club/c-1") return reply(club);

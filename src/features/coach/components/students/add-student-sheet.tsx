@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardList, Send } from "lucide-react";
+import { ClipboardList, Send, UserPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -8,22 +8,39 @@ import { cn } from "@/lib/utils";
 
 const ADD_OPTIONS = [
   {
+    key: "quick",
+    icon: UserPlus,
+    title: "ثبت سریع هنرجو",
+    description: "ثبت مشخصات پایه و عضویت در باشگاه و کلاس",
+    tile: "bg-brand-50 text-accent-ink",
+  },
+  {
+    key: "full",
     href: "/coach/students/new",
     icon: ClipboardList,
     title: "فرم ثبت هنرجوی جدید",
     description: "ثبت پروفایل کامل هنرجو",
-    tile: "bg-brand-50 text-accent-ink",
+    tile: "bg-info-soft text-info",
   },
   {
+    key: "invite",
     href: "/coach/students/invite",
     icon: Send,
     title: "دعوت با شماره تماس یا کد ملی",
     description: "ارسال دعوت نامه به هنرجو",
     tile: "bg-success-soft text-success",
   },
-];
+] as const;
 
-export function AddStudentSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function AddStudentSheet({
+  open,
+  onOpenChange,
+  onQuickCreate,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onQuickCreate?: () => void;
+}) {
   const router = useRouter();
 
   return (
@@ -31,11 +48,16 @@ export function AddStudentSheet({ open, onOpenChange }: { open: boolean; onOpenC
       <div className="flex flex-col gap-2">
         {ADD_OPTIONS.map((option) => (
           <Button
-            key={option.title}
+            key={option.key}
             type="button"
             variant="field"
             className="h-auto w-full justify-start gap-3 rounded-(--ui-control-radius) px-3 py-3 whitespace-normal"
             onClick={() => {
+              if (option.key === "quick") {
+                onOpenChange(false);
+                onQuickCreate?.();
+                return;
+              }
               onOpenChange(false);
               router.push(option.href);
             }}

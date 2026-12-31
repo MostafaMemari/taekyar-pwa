@@ -27,7 +27,7 @@ export function CoachTabBar() {
             : tab.href === "/coach/students"
               ? pathname.startsWith("/coach/students") || pathname.startsWith("/coach/invitations")
               : tab.href === "/coach/clubs"
-                ? pathname.startsWith("/coach/clubs") || pathname.startsWith("/coach/sessions") || pathname.startsWith("/coach/attendance")
+                ? pathname.startsWith("/coach/clubs") || pathname.startsWith("/coach/sessions")
                 : pathname.startsWith("/coach/profile") ||
                   pathname.startsWith("/coach/settings") ||
                   pathname.startsWith("/coach/notifications");

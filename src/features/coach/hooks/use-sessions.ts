@@ -18,8 +18,8 @@ const sessionKeys = {
   byStudent: (id: string) => ["session", "by-student", id] as const,
 };
 
-export function useSessions(clubId?: string) {
-  return useSWR(sessionKeys.list(clubId), () => fetchSessions(clubId), swrReadOptions);
+export function useSessions(clubId?: string, enabled = true) {
+  return useSWR(enabled ? sessionKeys.list(clubId) : null, () => fetchSessions(clubId), swrReadOptions);
 }
 
 export function useStudentSessions(studentId: string) {

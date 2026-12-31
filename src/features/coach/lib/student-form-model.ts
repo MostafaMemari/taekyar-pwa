@@ -48,6 +48,18 @@ export const studentFormSchema = z.object({
 
 export type StudentFormValues = z.infer<typeof studentFormSchema>;
 
+export const quickStudentFormSchema = studentFormSchema.pick({
+  fullName: true,
+  nationalCode: true,
+  birthDate: true,
+  belt: true,
+  beltDate: true,
+  clubId: true,
+  sessionId: true,
+});
+
+export type QuickStudentFormValues = z.infer<typeof quickStudentFormSchema>;
+
 export const studentEditFormSchema = studentFormSchema.extend({ belt: z.string(), beltDate: z.string() });
 
 export const emptyStudentForm: StudentFormValues = {
@@ -66,6 +78,20 @@ export const emptyStudentForm: StudentFormValues = {
   clubId: "",
   sessionId: "",
 };
+
+export const emptyQuickStudentForm: QuickStudentFormValues = {
+  fullName: "",
+  nationalCode: "",
+  birthDate: "",
+  belt: "",
+  beltDate: "",
+  clubId: "",
+  sessionId: "",
+};
+
+export function quickStudentFormToInput(values: QuickStudentFormValues): CreateStudentInput {
+  return studentFormToInput({ ...emptyStudentForm, ...values });
+}
 
 export function studentDetailToForm(student: StudentDetailRecord): StudentFormValues {
   const toDateInput = (iso: string | null) => (iso ? toLatinDigits(toJalaliDate(iso)) : "");

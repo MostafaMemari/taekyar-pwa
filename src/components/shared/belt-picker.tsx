@@ -36,6 +36,7 @@ type BeltPickerProps = {
   required?: boolean;
   optional?: boolean;
   columns?: 2 | 3;
+  compact?: boolean;
 };
 
 export function BeltPicker({
@@ -49,6 +50,7 @@ export function BeltPicker({
   required = true,
   optional,
   columns = 3,
+  compact = false,
 }: BeltPickerProps) {
   const [group, setGroup] = useState(() => {
     const match = groups?.find((item) => item.options.some((option) => option.value === value));
@@ -64,7 +66,7 @@ export function BeltPicker({
 
   return (
     <Field>
-      <FieldLabel className="text-ink-body">
+      <FieldLabel className={cn("text-ink-body", compact && "gap-1")}>
         <span className="type-body-strong">
           {label}
           {required && !optional ? <span className="text-accent-ink"> *</span> : null}
@@ -80,13 +82,13 @@ export function BeltPicker({
           }}
           variant="segmented"
           spacing={1}
-          className="flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1"
+          className={cn("flex w-full rounded-[var(--ui-control-radius)] bg-muted p-1", compact && "p-0.5")}
         >
           {groups.map((item) => (
             <ToggleGroupItem
               key={item.value}
               value={item.value}
-              className="h-10 flex-1 rounded-(--ui-control-radius) type-body-strong font-bold"
+              className={cn("h-10 flex-1 rounded-(--ui-control-radius) type-body-strong font-bold", compact && "h-8")}
             >
               {item.label}
             </ToggleGroupItem>
@@ -101,20 +103,27 @@ export function BeltPicker({
         onValueChange={(next) => onChange(next[0] ?? null)}
         variant="outline"
         spacing={2}
-        className={cn("grid w-full gap-2", gridColumns === 3 ? "grid-cols-3 [&>*:last-child:nth-child(3n+1)]:col-start-2" : "grid-cols-2")}
+        className={cn(
+          "grid w-full",
+          compact
+            ? "grid-cols-5 gap-1.5"
+            : cn("gap-2", gridColumns === 3 ? "grid-cols-3 [&>*:last-child:nth-child(3n+1)]:col-start-2" : "grid-cols-2"),
+        )}
       >
         {visibleOptions.map((option) => (
           <ToggleGroupItem
             key={option.value}
             value={option.value}
             className={cn(
-              "relative h-auto min-w-0 flex-col gap-1.5 rounded-(--ui-control-radius) border-border bg-field px-3 pt-7 pb-3 type-caption font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary",
-              option.wide && gridColumns === 2 ? "col-span-2" : null,
+              "relative h-auto min-w-0 flex-col rounded-(--ui-control-radius) border-border bg-field type-caption font-bold whitespace-normal aria-pressed:border-primary aria-pressed:bg-primary/5 aria-pressed:text-primary",
+              compact ? "gap-1 px-1.5 py-2" : cn("gap-1.5 px-3 pt-7 pb-3", option.wide && gridColumns === 2 ? "col-span-2" : null),
             )}
           >
-            <span className="absolute start-2 top-2 grid size-4 place-items-center rounded-full border border-border text-transparent group-aria-pressed/toggle:border-primary group-aria-pressed/toggle:bg-primary group-aria-pressed/toggle:text-primary-foreground">
-              <Check className="size-3" aria-hidden="true" />
-            </span>
+            {compact ? null : (
+              <span className="absolute start-2 top-2 grid size-4 place-items-center rounded-full border border-border text-transparent group-aria-pressed/toggle:border-primary group-aria-pressed/toggle:bg-primary group-aria-pressed/toggle:text-primary-foreground">
+                <Check className="size-3" aria-hidden="true" />
+              </span>
+            )}
             <BeltStrip
               color={option.color}
               bottomColor={option.bottomColor}
@@ -122,7 +131,7 @@ export function BeltPicker({
               knotColor={option.knotColor}
               stripes={option.stripes}
               stretch
-              className={cn("w-full", gridColumns === 3 ? "h-10" : "h-12")}
+              className={cn("w-full", compact ? "h-3.5" : gridColumns === 3 ? "h-10" : "h-12")}
             />
             <span className="w-full truncate">{option.label}</span>
           </ToggleGroupItem>

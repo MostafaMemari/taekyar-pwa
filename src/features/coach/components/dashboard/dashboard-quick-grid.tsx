@@ -1,11 +1,12 @@
 "use client";
 
-import { ClipboardCheck, Landmark, Medal, UserPlus, UserX, Wallet, Wrench } from "lucide-react";
+import { CalendarX2, Landmark, Medal, UserPlus, Wallet, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ClubSaveSheet } from "@/features/coach/components/clubs/club-save-sheet";
 import { FeePaymentSheet } from "@/features/coach/components/clubs/fee/fee-payment-sheet";
+import { QuickStudentSheet } from "@/features/coach/components/students/quick-student-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { currentFeeMonth } from "@/features/coach/lib/fee-api";
 import { cn } from "@/lib/utils";
@@ -23,12 +24,17 @@ const TILE_TONES: Record<TileTone, string> = {
 const TILE =
   "flex w-full cursor-pointer flex-col items-center gap-2 rounded-[var(--ui-card-radius)] border-[length:var(--ui-card-border-width)] border-[color:var(--ui-card-border)] bg-[var(--ui-card-bg)] py-3.5 shadow-[var(--ui-card-shadow)] transition-transform active:scale-[0.98]";
 
-const TILES: { label: string; icon: typeof UserPlus; tone: TileTone; href?: string; action?: "fee" | "club" }[] = [
-  { label: "ثبت هنرجو", icon: UserPlus, tone: "danger", href: "/coach/students/new" },
+const TILES: {
+  label: string;
+  icon: typeof UserPlus;
+  tone: TileTone;
+  href?: string;
+  action?: "fee" | "club" | "student";
+}[] = [
+  { label: "ثبت هنرجو", icon: UserPlus, tone: "danger", action: "student" },
   { label: "ثبت باشگاه", icon: Landmark, tone: "brand", action: "club" },
-  { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: "/coach/attendance" },
   { label: "ثبت شهریه", icon: Wallet, tone: "success", action: "fee" },
-  { label: "غیبت ها", icon: UserX, tone: "info", href: "/coach/students/absences" },
+  { label: "غیبتی ها", icon: CalendarX2, tone: "info", href: "/coach/students/absences" },
   { label: "آزمون فدراسیون", icon: Medal, tone: "brand", href: "/coach/exams" },
   { label: "ابزارها", icon: Wrench, tone: "info", href: "/coach/tools" },
 ];
@@ -37,6 +43,7 @@ export function DashboardQuickGrid() {
   const [payOpen, setPayOpen] = useState(false);
   const [clubsEnabled, setClubsEnabled] = useState(false);
   const [clubOpen, setClubOpen] = useState(false);
+  const [studentOpen, setStudentOpen] = useState(false);
   const { data: clubData } = useClubs(clubsEnabled);
 
   return (
@@ -68,6 +75,8 @@ export function DashboardQuickGrid() {
                     if (tile.action === "fee") {
                       setClubsEnabled(true);
                       setPayOpen(true);
+                    } else if (tile.action === "student") {
+                      setStudentOpen(true);
                     } else {
                       setClubOpen(true);
                     }
@@ -89,6 +98,7 @@ export function DashboardQuickGrid() {
         month={currentFeeMonth()}
       />
       <ClubSaveSheet open={clubOpen} onOpenChange={setClubOpen} />
+      <QuickStudentSheet open={studentOpen} onOpenChange={setStudentOpen} />
     </>
   );
 }

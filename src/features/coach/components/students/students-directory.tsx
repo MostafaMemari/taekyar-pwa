@@ -29,6 +29,7 @@ import { toJalaliDate } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
 import { AddStudentSheet } from "./add-student-sheet";
 import { CopyNamesSheet } from "./copy-names-sheet";
+import { QuickStudentSheet } from "./quick-student-sheet";
 import { SortStudentsSheet } from "./sort-students-sheet";
 import { StudentsActiveFilters } from "./students-active-filters";
 import { StudentsFiltersSheet } from "./students-filters-sheet";
@@ -41,6 +42,7 @@ export function StudentsDirectory() {
   const [filters, setFilters] = useQueryStates(studentFilterParsers);
   const [searchTerm, setSearchTerm] = useState(filters.q);
   const [addOpen, setAddOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
   const [sortOpen, setSortOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [copyOpen, setCopyOpen] = useState(false);
@@ -224,7 +226,8 @@ export function StudentsDirectory() {
           ) : null}
         </div>
 
-        <AddStudentSheet open={addOpen} onOpenChange={setAddOpen} />
+        <AddStudentSheet open={addOpen} onOpenChange={setAddOpen} onQuickCreate={() => setQuickOpen(true)} />
+        <QuickStudentSheet open={quickOpen} onOpenChange={setQuickOpen} />
 
         <CopyNamesSheet
           open={copyOpen}
