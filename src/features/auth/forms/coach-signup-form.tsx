@@ -28,7 +28,6 @@ const COACH_BELTS: readonly BeltOption[] = [
   { value: "DAN_7", label: "دان ۷", color: "#1F2937", knotColor: "#111827", stripes: 7 },
   { value: "DAN_8", label: "دان ۸", color: "#1F2937", knotColor: "#111827", stripes: 8 },
   { value: "DAN_9", label: "دان ۹", color: "#1F2937", knotColor: "#111827", stripes: 9 },
-  { value: "DAN_10", label: "دان ۱۰", color: "#1F2937", knotColor: "#111827", stripes: 10 },
 ];
 
 const defaultValues: CoachSignupValues = {
@@ -132,7 +131,8 @@ export function CoachSignupForm() {
                     value={field.value || null}
                     options={COACH_BELTS}
                     onChange={(value) => field.onChange(value ?? "")}
-                    hint="محدوده مجاز کمربند مربی از دان ۴ تا دان ۱۰ است؛ اگر در این محدوده نیستید، این بخش را خالی بگذارید"
+                    hintVariant="notice"
+                    hint="محدوده مجاز کمربند مربی از دان ۴ تا دان ۹ است؛ اگر در این محدوده نیستید، این بخش را خالی بگذارید"
                   />
                 )}
               />

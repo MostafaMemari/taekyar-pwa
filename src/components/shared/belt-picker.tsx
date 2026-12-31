@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useId, useState } from "react";
+import { InfoNotice } from "@/components/shared/info-notice";
 import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -32,6 +33,7 @@ type BeltPickerProps = {
   groups?: readonly BeltOptionGroup[];
   onChange: (value: string | null) => void;
   hint?: string;
+  hintVariant?: "description" | "notice";
   error?: string;
   required?: boolean;
   optional?: boolean;
@@ -46,6 +48,7 @@ export function BeltPicker({
   groups,
   onChange,
   hint,
+  hintVariant = "description",
   error,
   required = true,
   optional,
@@ -143,9 +146,15 @@ export function BeltPicker({
         </FieldError>
       ) : null}
       {hint ? (
-        <FieldDescription id={hintId} className="text-start type-caption text-ink-muted">
-          {hint}
-        </FieldDescription>
+        hintVariant === "notice" ? (
+          <InfoNotice id={hintId} className="text-start">
+            {hint}
+          </InfoNotice>
+        ) : (
+          <FieldDescription id={hintId} className="text-start type-caption text-ink-muted">
+            {hint}
+          </FieldDescription>
+        )
       ) : null}
     </Field>
   );

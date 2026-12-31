@@ -3,11 +3,11 @@
 import { Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AuthField } from "@/components/shared/auth-field";
+import { InfoNotice } from "@/components/shared/info-notice";
 import { MonthPicker } from "@/components/shared/month-picker";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ClubFeeSheet } from "@/features/coach/components/clubs/fee/club-fee-sheet";
-import { InfoNotice } from "@/features/coach/components/info-notice";
 import { clampFeeMonth, currentFeeMonth, feeMonthIndex, feeMonthOfValue, feeRateFloorMonth } from "@/features/coach/lib/fee-api";
 import type { FeeMonth } from "@/features/coach/types";
 
