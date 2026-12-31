@@ -50,7 +50,10 @@ export function SessionCard({
               <b className="truncate type-body-strong text-ink">{session.name}</b>
               {live ? (
                 <StatusBadge tone="success" className="shrink-0">
-                  <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                  <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
+                    <span className="absolute inset-0 rounded-full border border-success opacity-0 motion-safe:animate-[live-wave_1.8s_ease-out_infinite]" />
+                    <span className="size-1.5 rounded-full bg-success" />
+                  </span>
                   در حال برگزاری
                 </StatusBadge>
               ) : showStatus ? (

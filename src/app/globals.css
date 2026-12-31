@@ -96,6 +96,7 @@
   --color-success-soft: var(--st-green-soft);
   --color-warning: var(--st-amber);
   --color-warning-soft: var(--st-amber-soft);
+  --color-warning-bar: var(--st-amber-bar);
   --color-danger: var(--st-red);
   --color-danger-soft: var(--st-red-soft);
   --color-info: var(--st-sky);
@@ -237,6 +238,7 @@
   --ink-8: #e5e7eb;
   --st-green: #065f46;
   --st-amber: #92400e;
+  --st-amber-bar: #f59e0b;
   --st-orange: #f97316;
   --st-red: #b91c1c;
   --st-sky: #0369a1;
@@ -546,6 +548,7 @@ html[data-font="iranyekan"] {
   --ink-8: #3c4557;
   --st-green: #34d399;
   --st-amber: #fbbf24;
+  --st-amber-bar: #fbbf24;
   --st-red: #f87171;
   --st-sky: #38bdf8;
   --st-green-soft: color-mix(in srgb, var(--st-green) 14%, var(--surface));
@@ -1387,6 +1390,17 @@ html[data-tabbar="off"] .coach-tabbar {
   }
   50% {
     box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent);
+  }
+}
+
+@keyframes live-wave {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
   }
 }
 

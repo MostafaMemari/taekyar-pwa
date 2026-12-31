@@ -14,11 +14,19 @@ import type { AttendanceItem, AttendanceStatus, ClassAttendanceEntry } from "@/f
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
 import { useSheetTarget } from "@/lib/use-sheet-target";
+import { cn } from "@/lib/utils";
 import { AttendanceGuestSheet } from "./attendance-guest-sheet";
 import { AttendanceNoteSheet } from "./attendance-note-sheet";
 import { AttendanceRosterCard } from "./attendance-roster-card";
 
 const STATUS_ORDER: AttendanceStatus[] = ["PRESENT", "LATE", "ABSENT", "EXCUSED"];
+
+const STATUS_BAR_CLASS: Record<AttendanceStatus, string> = {
+  PRESENT: "bg-success",
+  LATE: "bg-warning-bar",
+  ABSENT: "bg-danger",
+  EXCUSED: "bg-info",
+};
 
 export function AttendanceForm({
   entries,
@@ -51,7 +59,12 @@ export function AttendanceForm({
   const total = allEntries.length;
   const reviewedCount = allEntries.filter((entry) => reviewed.has(entry.studentId)).length;
   const counts: Record<AttendanceStatus, number> = { PRESENT: 0, LATE: 0, ABSENT: 0, EXCUSED: 0 };
-  for (const entry of allEntries) counts[statusOf(entry)] += 1;
+  const reviewedCounts: Record<AttendanceStatus, number> = { PRESENT: 0, LATE: 0, ABSENT: 0, EXCUSED: 0 };
+  for (const entry of allEntries) {
+    const status = statusOf(entry);
+    counts[status] += 1;
+    if (reviewed.has(entry.studentId)) reviewedCounts[status] += 1;
+  }
 
   const changeStatus = (studentId: string, status: AttendanceStatus) => {
     setOverrides((current) => ({ ...current, [studentId]: status }));
@@ -130,10 +143,20 @@ export function AttendanceForm({
           </Button>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-          <span
-            className="block h-full w-full origin-right rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-transform duration-200"
-            style={{ transform: `scaleX(${total ? reviewedCount / total : 0})` }}
-          />
+          <div
+            className="flex h-full overflow-hidden rounded-full transition-[width] duration-200 motion-reduce:transition-none"
+            style={{ width: `${total ? (reviewedCount / total) * 100 : 0}%` }}
+          >
+            {STATUS_ORDER.map((status) =>
+              reviewedCounts[status] > 0 ? (
+                <span
+                  key={status}
+                  className={cn("h-full transition-[width] duration-200 motion-reduce:transition-none", STATUS_BAR_CLASS[status])}
+                  style={{ width: `${(reviewedCounts[status] / reviewedCount) * 100}%` }}
+                />
+              ) : null,
+            )}
+          </div>
         </div>
         <div className="mt-2.5 flex flex-wrap gap-1.5">
           {STATUS_ORDER.map((status) => (
