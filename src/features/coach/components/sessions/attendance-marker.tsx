@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Info, Users, Zap } from "lucide-react";
+import { Info } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { parseAsString, useQueryState } from "nuqs";
 import { useEffect, useState } from "react";
@@ -12,7 +12,6 @@ import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionTime } from "@/features/coach/components/sessions/session-time";
-import { StatusBadge } from "@/features/coach/components/status-badge";
 import { useClassAttendance, useClassAttendanceDates } from "@/features/coach/hooks/use-attendance";
 import { useSaveAttendance } from "@/features/coach/hooks/use-attendance-mutations";
 import { useSession } from "@/features/coach/hooks/use-sessions";
@@ -20,7 +19,6 @@ import { nextSessionDate, previousSessionDate, snapToSessionDate, WEEK_DAY_META,
 import type { AttendanceItem, WeekDay } from "@/features/coach/types";
 
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
-import { toPersianDigits } from "@/lib/digits";
 import { todayJalali, toGregorianDate, toJalaliDate } from "@/lib/jalali";
 import { AttendanceForm } from "./attendance-form";
 import { AttendanceFormSkeleton } from "./attendance-form-skeleton";
@@ -97,63 +95,61 @@ export function AttendanceMarker({ sessionId, initialDate = "" }: { sessionId: s
         <CoachPageHeader title="ثبت حضور و غیاب" subtitle={clubName} backHref={`/coach/sessions/${sessionId}`} />
       </div>
 
-      <Card className="mt-4 gap-0 p-4">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
-            <Zap className="size-[18px]" aria-hidden="true" />
+      <Card className="mt-4 gap-0 p-3.5">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+          <b className="type-body-strong text-ink">{session.data.name}</b>
+          <span className="text-ink-subtle" aria-hidden="true">
+            ·
           </span>
-          <div className="min-w-0 flex-1">
-            <b className="block truncate type-body-strong text-ink">{session.data.name}</b>
-            <p className="mt-0.5 truncate type-caption text-ink-subtle">
-              <SessionTime start={session.data.startTime} end={session.data.endTime} />
-            </p>
-          </div>
-          <StatusBadge tone="brand" className="shrink-0">
-            <Users aria-hidden="true" />
-            {toPersianDigits(String(total))} هنرجو
-          </StatusBadge>
+          <span className="whitespace-nowrap type-caption text-ink-subtle">
+            {WEEK_DAY_META[weekDayOfDate(shownDate)].label} · {toJalaliDate(shownDate)}
+          </span>
+          <span className="text-ink-subtle" aria-hidden="true">
+            ·
+          </span>
+          <SessionTime
+            start={session.data.startTime}
+            end={session.data.endTime}
+            className="whitespace-nowrap type-caption text-ink-subtle"
+          />
         </div>
 
-        <div className="mt-3 border-t border-[var(--line-2)] pt-3">
-          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
-            <span className="flex items-center gap-1.5 type-caption font-bold text-ink-subtle">
-              <CalendarDays className="size-3.5" aria-hidden="true" />
-              {WEEK_DAY_META[weekDayOfDate(shownDate)].label} · {toJalaliDate(shownDate)}
-            </span>
-            <div className="flex gap-1.5">
-              <Button
-                type="button"
-                variant="outline"
-                className="h-8 rounded-(--ui-control-radius) px-3 type-caption font-bold tap-target"
-                onClick={() => setDate(todayJalali())}
-              >
-                امروز
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                className="h-8 rounded-(--ui-control-radius) px-3 type-caption font-bold tap-target"
-                onClick={() => previousIso && setDate(toJalaliDate(previousIso))}
-              >
-                جلسه قبل
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                className="h-8 rounded-(--ui-control-radius) px-3 type-caption font-bold tap-target"
-                disabled={!hasUpcoming}
-                onClick={() => nextIso && setDate(toJalaliDate(nextIso))}
-              >
-                جلسه بعد
-              </Button>
-            </div>
-          </div>
+        <div className="mt-2 border-t border-[var(--line-2)] pt-2">
           <SessionMonthCalendar
             weekDays={weekDays}
             value={shownDate}
             capIso={todayIso}
             onChange={(iso) => setDate(toJalaliDate(iso))}
             recorded={recordedDates}
+            actions={
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-7 rounded-(--ui-control-radius) px-2 type-caption font-bold tap-target"
+                  onClick={() => setDate(todayJalali())}
+                >
+                  امروز
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-7 rounded-(--ui-control-radius) px-2 type-caption font-bold tap-target"
+                  onClick={() => previousIso && setDate(toJalaliDate(previousIso))}
+                >
+                  جلسه قبل
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-7 rounded-(--ui-control-radius) px-2 type-caption font-bold tap-target"
+                  disabled={!hasUpcoming}
+                  onClick={() => nextIso && setDate(toJalaliDate(nextIso))}
+                >
+                  جلسه بعد
+                </Button>
+              </>
+            }
           />
         </div>
       </Card>

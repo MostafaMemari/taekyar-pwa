@@ -111,37 +111,37 @@ export function AttendanceForm({
 
   return (
     <>
-      <div className="mt-3 flex items-center gap-3 rounded-(--ui-card-radius) border border-[var(--card-line)] bg-card px-4 py-3 shadow-[var(--card-shadow)]">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="type-caption text-ink-body">پیشرفت علامت گذاری</span>
-            <span className="type-caption font-bold text-ink-subtle">
+      <div className="mt-3 rounded-(--ui-card-radius) border border-[var(--card-line)] bg-card px-4 py-3 shadow-[var(--card-shadow)]">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <span className="truncate type-caption text-ink-body">پیشرفت علامت گذاری</span>
+            <span className="shrink-0 type-caption font-bold text-ink-subtle">
               {toPersianDigits(String(reviewedCount))} از {toPersianDigits(String(total))} هنرجو
             </span>
           </div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-            <span
-              className="block h-full w-full origin-right rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-transform duration-200"
-              style={{ transform: `scaleX(${total ? reviewedCount / total : 0})` }}
-            />
-          </div>
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {STATUS_ORDER.map((status) => (
-              <StatusBadge key={status} tone={ATTENDANCE_META[status].tone}>
-                {ATTENDANCE_META[status].label} <b className="tabular-nums">{toPersianDigits(String(counts[status]))}</b>
-              </StatusBadge>
-            ))}
-          </div>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-8 shrink-0 gap-1.5 rounded-(--ui-control-radius) px-2.5 type-caption font-bold tap-target"
+            onClick={markAllPresent}
+          >
+            <Check data-icon="inline-start" aria-hidden="true" />
+            همه حاضر
+          </Button>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-9 shrink-0 rounded-(--ui-control-radius) px-3 type-caption font-bold tap-target"
-          onClick={markAllPresent}
-        >
-          <Check data-icon="inline-start" aria-hidden="true" />
-          همه حاضر
-        </Button>
+        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+          <span
+            className="block h-full w-full origin-right rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-transform duration-200"
+            style={{ transform: `scaleX(${total ? reviewedCount / total : 0})` }}
+          />
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {STATUS_ORDER.map((status) => (
+            <StatusBadge key={status} tone={ATTENDANCE_META[status].tone}>
+              {ATTENDANCE_META[status].label} <b className="tabular-nums">{toPersianDigits(String(counts[status]))}</b>
+            </StatusBadge>
+          ))}
+        </div>
       </div>
 
       <section className="mt-4">
