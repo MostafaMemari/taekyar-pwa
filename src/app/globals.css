@@ -324,7 +324,7 @@
   --ui-button-radius: var(--radius);
   --ui-button-border: transparent;
   --ui-button-border-width: 1px;
-  --ui-brand-shadow: none;
+  --ui-brand-shadow: 0 0 #0000;
   --ui-brand-bg: linear-gradient(var(--ui-brand-from), var(--ui-brand-from));
   --ui-brand-ink: #ffffff;
   --ui-brand-hover: brightness(0.96);

@@ -98,7 +98,11 @@ export function VerifyOtpForm() {
           </div>
 
           {fromSignup ? (
-            <Link href="/" onClick={clearPendingSignup} className="mt-3 block text-center type-caption font-bold text-ink-subtle">
+            <Link
+              href="/"
+              onClick={clearPendingSignup}
+              className="mt-3 -mb-6 block pb-6 text-center type-caption font-bold text-ink-subtle"
+            >
               انصراف از ثبت نام
             </Link>
           ) : (

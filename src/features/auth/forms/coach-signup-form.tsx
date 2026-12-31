@@ -152,7 +152,7 @@ export function CoachSignupForm() {
             <Link
               href="/signup/mobile?role=coach"
               onClick={() => finish(form.getValues())}
-              className="mt-3 block text-center type-caption font-bold text-ink-subtle"
+              className="mt-3 -mb-6 block pb-6 text-center type-caption font-bold text-ink-subtle"
             >
               رد کردن (بعدا تکمیل می کنم)
             </Link>

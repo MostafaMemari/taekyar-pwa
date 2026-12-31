@@ -85,7 +85,7 @@ export function SignupMobileForm() {
       footer={
         <>
           قبلا ثبت نام کرده اید؟
-          <Link href="/login" className="ms-1 font-bold text-accent-ink">
+          <Link href="/login" className="inline-block -my-3.5 -ms-0.5 -me-1.5 px-1.5 py-3.5 font-bold text-accent-ink">
             ورود
           </Link>
         </>
@@ -150,7 +150,7 @@ export function SignupMobileForm() {
           </div>
         </div>
 
-        <Link href="/" onClick={clearPendingSignup} className="mt-3 block text-center type-caption font-bold text-ink-subtle">
+        <Link href="/" onClick={clearPendingSignup} className="mt-3 -mb-6 block pb-6 text-center type-caption font-bold text-ink-subtle">
           انصراف از ثبت نام
         </Link>
       </form>
