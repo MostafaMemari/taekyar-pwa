@@ -102,6 +102,7 @@ export function AddClassStudentsSheet({
             value={billingChoice}
             onValueChange={setBillingChoice}
             minMonth={rateWindow?.min ?? null}
+            feeClubId={clubId}
             loading={rates === undefined}
             onDone={() => setPicker(false)}
             onCancel={() => setPicker(false)}
@@ -128,6 +129,7 @@ export function AddClassStudentsSheet({
               onValueChange={setBillingChoice}
               onOpenRequest={() => setPicker(true)}
               minMonth={rateWindow?.min ?? null}
+              feeClubId={clubId}
               loading={rates === undefined}
               hint={rateWindow ? "شامل هنرجوهایی که تازه عضو باشگاه می شوند؛ اعضای فعال فعلی تغییری نمی کنند" : undefined}
             />

@@ -1,14 +1,17 @@
 "use client";
 
-import { Bell, type LucideIcon, MapPin, Palette, Pencil, Settings, ShieldCheck } from "lucide-react";
+import { Bell, type LucideIcon, MapPin, Palette, Pencil, Settings, ShieldCheck, UserRound } from "lucide-react";
+import Link from "next/link";
 import { Fragment } from "react";
-import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { LogoutButton } from "@/features/auth/components/logout-button";
+import { CoachBand } from "@/features/coach/components/coach-band";
+import { CoachBandBar } from "@/features/coach/components/coach-band-bar";
+import { CoachBeltChip } from "@/features/coach/components/coach-belt-chip";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
-import { DetailBand } from "@/features/coach/components/detail-band";
 import { ErrorState } from "@/features/coach/components/error-state";
 import { MenuLinkRow } from "@/features/coach/components/menu-link-row";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
@@ -16,7 +19,7 @@ import { CoachProfileSkeleton } from "@/features/coach/components/profile/coach-
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { useCoachProfile } from "@/features/coach/hooks/use-coach-profile";
 import { useUnreadNotifications } from "@/features/coach/hooks/use-unread-notifications";
-import { coachBeltLabel, GENDER_META } from "@/features/coach/lib/coach-data";
+import { GENDER_META } from "@/features/coach/lib/coach-data";
 import { beltKeyOf } from "@/features/coach/lib/students-options";
 import { apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
@@ -53,51 +56,50 @@ export function CoachProfile() {
   const belt = beltKey ? getStudentBeltMeta(beltKey) : null;
   const province = PROVINCES.find((option) => option.value === profile.province)?.label ?? profile.province;
   const infoRows = [
-    { label: "نام و نام خانوادگی", value: profile.fullName },
     { label: "کد ملی", value: toPersianDigits(profile.nationalCode), ltr: true },
     { label: "جنسیت", value: GENDER_META[profile.gender].label },
-    { label: "استان", value: province },
     { label: "تاریخ تولد", value: profile.birthDate ? toPersianDigits(toJalaliDate(profile.birthDate)) : "ثبت نشده", ltr: true },
     { label: "شماره موبایل", value: toPersianDigits(profile.mobile), ltr: true },
-    { label: "کمربند", value: "", belt: true },
   ];
 
   return (
     <main>
-      <DetailBand
-        className={PAGE_ENTER}
-        title={profile.fullName}
-        subtitle={toPersianDigits(profile.mobile)}
-        subtitleDir="ltr"
-        avatar={
+      <CoachBand className={PAGE_ENTER}>
+        <CoachBandBar
+          icon={UserRound}
+          title="پروفایل"
+          chip={<span className="inline-flex shrink-0 items-center band-control px-2.5 py-1 type-micro font-bold text-white">مربی</span>}
+          action={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="ویرایش پروفایل"
+              className="size-11 shrink-0 band-control text-white"
+              render={<Link href="/coach/profile/edit" />}
+              nativeButton={false}
+            >
+              <Pencil aria-hidden="true" />
+            </Button>
+          }
+        />
+
+        <div className="mt-4 flex items-center gap-3.5">
           <Avatar className="band-avatar size-16 shrink-0">
             {imageUrlOf(profile.imageKey) ? <AvatarImage src={imageUrlOf(profile.imageKey) ?? undefined} alt="عکس مربی" /> : null}
-            <AvatarFallback className="bg-transparent text-xl font-bold text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
+            <AvatarFallback className="bg-transparent type-heading text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
           </Avatar>
-        }
-        meta={
-          <>
-            {beltKey ? (
+          <div className="min-w-0 flex-1">
+            <h1 className="page-title truncate">{profile.fullName}</h1>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {belt && beltKey ? <CoachBeltChip belt={belt} label={belt.label} /> : <span className="meta-glass">بدون کمربند</span>}
               <span className="meta-glass">
-                {belt ? (
-                  <BeltStrip
-                    color={belt.color}
-                    bottomColor={belt.bottomColor}
-                    outline="rgba(255,255,255,0.32)"
-                    stripes={belt.stripeCount}
-                    className="w-9 shrink-0"
-                  />
-                ) : null}
-                {coachBeltLabel(beltKey)}
+                <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                {province}
               </span>
-            ) : null}
-            <span className="meta-glass">
-              <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-              {province}
-            </span>
-          </>
-        }
-      />
+            </div>
+          </div>
+        </div>
+      </CoachBand>
 
       <CoachSheet className={`flex flex-col gap-5 ${PAGE_ENTER}`}>
         <section>
@@ -111,18 +113,7 @@ export function CoachProfile() {
                 >
                   <dt className="type-caption text-ink-subtle">{row.label}</dt>
                   <dd className="flex items-center gap-1.5 type-caption font-bold text-ink" dir={row.ltr ? "ltr" : undefined}>
-                    {row.belt ? (
-                      belt && beltKey ? (
-                        <>
-                          <BeltStrip color={belt.color} stripes={belt.stripeCount} className="size-auto w-9" />
-                          <span>{coachBeltLabel(beltKey)}</span>
-                        </>
-                      ) : (
-                        <span>ثبت نشده</span>
-                      )
-                    ) : (
-                      row.value
-                    )}
+                    {row.value}
                   </dd>
                 </div>
               ))}

@@ -30,11 +30,14 @@ function owedMonthOf(debtor: DebtorRow): FeeMonth {
   return { year: Number(year), month: Number(month) };
 }
 
-function DebtorStat({ label, value }: { label: string; value: string }) {
+function DebtorStat({ label, value, unit }: { label: string; value: string; unit?: string }) {
   return (
-    <div className="rounded-[var(--ui-control-radius)] bg-muted px-3 py-2">
-      <span className="block type-micro text-ink-subtle">{label}</span>
-      <b className="mt-0.5 block type-body-strong tabular-nums text-ink-body">{value}</b>
+    <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+      <span className="min-w-0 truncate type-caption text-ink-subtle">{label}</span>
+      <b className="shrink-0 whitespace-nowrap type-body-strong tabular-nums text-ink-body">
+        {value}
+        {unit ? <span className="type-micro text-ink-subtle"> {unit}</span> : null}
+      </b>
     </div>
   );
 }
@@ -76,9 +79,12 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
       <Card className="flex flex-col gap-3 p-4">
         {(feeLoading || isLoading) && !summary ? (
           <div className="flex flex-col gap-3" aria-hidden="true">
-            <div className="grid grid-cols-3 gap-2">
+            <div className="flex flex-col gap-2.5 rounded-(--ui-control-radius) bg-muted p-3">
               {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-[52px] rounded-[var(--ui-control-radius)]" />
+                <div key={row} className="flex items-center justify-between gap-3">
+                  <Skeleton className="h-3 w-20" />
+                  <Skeleton className="h-3.5 w-28" />
+                </div>
               ))}
             </div>
             <div className="flex items-center gap-2 border-t border-[var(--line-2)] pt-3">
@@ -111,13 +117,16 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
           <ErrorState title="خواندن گزارش انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
         ) : summary ? (
           <>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="overflow-hidden rounded-(--ui-control-radius) bg-muted">
               <DebtorStat
                 label="شهریه ماهانه"
-                value={summary.monthlyAmount === null ? "—" : `${formatMoney(summary.monthlyAmount)} تومان`}
+                value={summary.monthlyAmount === null ? "—" : formatMoney(summary.monthlyAmount)}
+                unit={summary.monthlyAmount === null ? undefined : "تومان"}
               />
-              <DebtorStat label="بدهکار" value={`${toPersianDigits(String(summary.debtorCount))} نفر`} />
-              <DebtorStat label="بدهی کل" value={`${formatMoney(summary.totalDebt)} تومان`} />
+              <Separator />
+              <DebtorStat label="بدهکار" value={toPersianDigits(String(summary.debtorCount))} unit="نفر" />
+              <Separator />
+              <DebtorStat label="بدهی کل" value={formatMoney(summary.totalDebt)} unit="تومان" />
             </div>
 
             <div className="border-t border-[var(--line-2)] pt-3">

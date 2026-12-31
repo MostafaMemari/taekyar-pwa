@@ -101,6 +101,7 @@ export function StudentSessionEnrollForm({
           value={billingChoice}
           onValueChange={setBillingChoice}
           minMonth={rateWindow?.min ?? null}
+          feeClubId={clubId}
           loading={rates === undefined}
           onDone={() => onBillingMonthOpenChange?.(false)}
           onCancel={() => onBillingMonthOpenChange?.(false)}
@@ -208,6 +209,7 @@ export function StudentSessionEnrollForm({
           onValueChange={setBillingChoice}
           onOpenRequest={() => onBillingMonthOpenChange?.(true)}
           minMonth={rateWindow?.min ?? null}
+          feeClubId={clubId}
           loading={rates === undefined}
           hint={
             rateWindow

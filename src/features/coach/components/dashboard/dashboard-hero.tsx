@@ -3,10 +3,10 @@
 import { CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachBell } from "@/features/coach/components/coach-bell";
+import { CoachBeltChip } from "@/features/coach/components/coach-belt-chip";
 import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { useCoachProfile } from "@/features/coach/hooks/use-coach-profile";
 import { todayWeekDay, WEEK_DAY_META } from "@/features/coach/lib/coach-data";
@@ -40,30 +40,19 @@ export function DashboardHero() {
             <CoachAvatar name={profile?.fullName} imageKey={profile?.imageKey} />
           </Link>
           <div className="min-w-0">
-            <h1 className="min-w-0 truncate type-heading text-white">{profile?.fullName ?? ""}</h1>
+            <h1 className="page-title min-w-0 truncate text-white">{profile?.fullName ?? ""}</h1>
           </div>
         </div>
         <CoachBell />
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="band-control inline-flex items-center gap-1.5 px-2.5 py-1 type-caption tabular-nums text-white">
-          <CalendarDays className="size-3.5 shrink-0 text-white" aria-hidden="true" />
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="meta-glass tabular-nums">
+          <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
           {WEEK_DAY_META[todayWeekDay()].label} {toPersianDigits(toJalaliDate(now.toISOString()))}
         </span>
 
-        {belt ? (
-          <span className="band-control inline-flex items-center gap-2 py-1 pe-3 ps-2 type-caption text-white">
-            <BeltStrip
-              color={belt.color}
-              bottomColor={belt.bottomColor}
-              outline="rgba(255,255,255,0.32)"
-              stripes={belt.stripeCount}
-              className="w-9 shrink-0"
-            />
-            کمربند <b className="font-bold text-white">{belt.label}</b>
-          </span>
-        ) : null}
+        {belt ? <CoachBeltChip belt={belt} label={belt.label} /> : null}
       </div>
     </CoachBand>
   );

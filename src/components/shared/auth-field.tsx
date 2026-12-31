@@ -48,7 +48,7 @@ export function AuthField({ label, htmlFor, required, optional, hint, error, chi
         </FieldError>
       ) : null}
       {hint ? (
-        <FieldDescription id={hintId} className="text-start type-caption text-ink-muted">
+        <FieldDescription id={hintId} className="text-start type-caption text-balance text-ink-muted md:text-pretty">
           {hint}
         </FieldDescription>
       ) : null}

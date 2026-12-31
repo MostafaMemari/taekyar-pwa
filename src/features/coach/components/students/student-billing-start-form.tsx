@@ -59,6 +59,7 @@ export function StudentBillingStartForm({
           value={billingChoice}
           onValueChange={setBillingChoice}
           minMonth={rateWindow?.min ?? null}
+          feeClubId={clubId}
           maxMonth={maxMonth}
           loading={rates === undefined}
           onDone={() => onMonthOpenChange(false)}
@@ -75,6 +76,7 @@ export function StudentBillingStartForm({
         onValueChange={setBillingChoice}
         onOpenRequest={() => onMonthOpenChange(true)}
         minMonth={rateWindow?.min ?? null}
+        feeClubId={clubId}
         maxMonth={maxMonth}
         loading={rates === undefined}
         hint={rateWindow ? "دوره های پرداخت نشده قبل از این ماه حذف می شوند؛ دوره های دارای پرداخت و سوابق مالی حفظ می شوند" : undefined}

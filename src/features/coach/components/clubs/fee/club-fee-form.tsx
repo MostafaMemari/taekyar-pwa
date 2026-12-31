@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BillingMonthSelect } from "@/features/coach/components/billing-month-select";
 import { ErrorState } from "@/features/coach/components/error-state";
+import { InfoNotice } from "@/features/coach/components/info-notice";
 import { useClubFee } from "@/features/coach/hooks/use-fee";
 import { useSaveClubFee } from "@/features/coach/hooks/use-fee-mutations";
 import { currentFeeMonth, feeMonthLabel, feeMonthOfValue, feeRateFloorMonth, feeRateState } from "@/features/coach/lib/fee-api";
@@ -71,7 +72,8 @@ export function ClubFeeForm({
           <Skeleton className="h-3.5 w-32" />
           <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
         </div>
-        <Skeleton className="h-5 w-2/3" />
+        <Skeleton className="h-11 w-full rounded-(--ui-control-radius)" />
+        <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
         <Skeleton className="h-11 w-full rounded-(--ui-control-radius)" />
       </div>
     );
@@ -125,15 +127,15 @@ export function ClubFeeForm({
         onOpenRequest={onMonthOpenChange ? () => onMonthOpenChange(true) : undefined}
       />
       {fee ? (
-        <p className="type-body text-ink-subtle">
+        <InfoNotice>
           {feeRateState(fee) === "scheduled"
             ? `نرخ جدید از ${toJalaliDate(fee.effectiveFrom)} اعمال می شود`
             : feeRateState(fee) === "stale"
               ? "برای ماه جاری نرخی ثبت نشده است · نرخ جدید از ماه جاری اعمال می شود"
               : `نرخ فعلی از ${toJalaliDate(fee.effectiveFrom)} فعال است`}
-        </p>
+        </InfoNotice>
       ) : (
-        <p className="type-body text-ink-subtle">شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود</p>
+        <InfoNotice>شهریه برای این باشگاه تعیین نشده است · اولین نرخ از همین ماه اعمال می شود</InfoNotice>
       )}
       <AuthFormError message={save.error ? apiErrorMessage(save.error) : ""} />
       <Button

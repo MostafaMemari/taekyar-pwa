@@ -390,6 +390,7 @@ export function StudentMembershipsPanel({
               value={billingChoice}
               onValueChange={setBillingChoice}
               minMonth={rateWindow?.min ?? null}
+              feeClubId={billingClubId}
               loading={rates === undefined}
               onDone={() => setMonthOpen(false)}
               onCancel={() => setMonthOpen(false)}
@@ -410,6 +411,7 @@ export function StudentMembershipsPanel({
                   onValueChange={setBillingChoice}
                   onOpenRequest={() => setMonthOpen(true)}
                   minMonth={rateWindow?.min ?? null}
+                  feeClubId={billingClubId}
                   loading={rates === undefined}
                   hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
                 />
@@ -520,6 +522,7 @@ export function StudentMembershipsPanel({
               value={billingChoice}
               onValueChange={setBillingChoice}
               minMonth={rateWindow?.min ?? null}
+              feeClubId={billingClubId}
               loading={rates === undefined}
               onDone={() => setMonthOpen(false)}
               onCancel={() => setMonthOpen(false)}
@@ -535,6 +538,7 @@ export function StudentMembershipsPanel({
               onValueChange={setBillingChoice}
               onOpenRequest={() => setMonthOpen(true)}
               minMonth={rateWindow?.min ?? null}
+              feeClubId={billingClubId}
               loading={rates === undefined}
               hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
               className="mt-3"

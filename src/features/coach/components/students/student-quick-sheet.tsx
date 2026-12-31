@@ -103,8 +103,9 @@ export function StudentQuickSheet({
     setBillingMonthOpen(false);
     setCopied(false);
   });
+  const needsClubData = open && (view === "fee" || view === "billing" || view === "enroll");
   const { data: memberships, isLoading: clubsLoading } = useStudentClubs(view === "fee" || view === "billing" ? (student?.id ?? "") : "");
-  const { data: clubs } = useClubs();
+  const { data: clubs } = useClubs(needsClubData);
 
   const insurance = insuranceStatusOf(student?.sportsInsuranceDate ?? null, expiringDays);
   const insuranceMeta = INSURANCE_META[insurance];
@@ -161,7 +162,6 @@ export function StudentQuickSheet({
   ]
     .filter(Boolean)
     .join(" · ");
-  const promotionReason = examEligibility?.reason ?? promotionSummary?.reason ?? null;
 
   const actions = [
     { icon: Wallet, label: "ثبت شهریه", onClick: () => setView("fee") },
@@ -431,10 +431,8 @@ export function StudentQuickSheet({
               render={<Link href={`/coach/students/${student?.id ?? ""}`} />}
               nativeButton={false}
             >
-              مشاهده پرونده کامل
+              مشاهده کامل پرونده
             </Button>
-
-            {promotionReason ? <p className="text-center type-caption leading-5 text-ink-subtle">{promotionReason}</p> : null}
           </div>
         )}
       </div>

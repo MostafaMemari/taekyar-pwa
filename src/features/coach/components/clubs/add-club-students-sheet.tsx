@@ -98,6 +98,7 @@ export function AddClubStudentsSheet({
             value={billingChoice}
             onValueChange={setBillingChoice}
             minMonth={rateWindow?.min ?? null}
+            feeClubId={clubId}
             loading={rates === undefined}
             onDone={() => setPicker(false)}
             onCancel={() => setPicker(false)}
@@ -124,6 +125,7 @@ export function AddClubStudentsSheet({
               onValueChange={setBillingChoice}
               onOpenRequest={() => setPicker(true)}
               minMonth={rateWindow?.min ?? null}
+              feeClubId={clubId}
               loading={rates === undefined}
               hint={rateWindow ? "بدهی عضویت از این ماه حساب می شود" : undefined}
             />

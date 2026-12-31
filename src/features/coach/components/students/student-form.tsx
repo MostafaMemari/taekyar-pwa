@@ -109,6 +109,7 @@ export function StudentForm({
                 value={billingChoice}
                 onValueChange={setBillingChoice}
                 minMonth={rateWindow?.min ?? null}
+                feeClubId={enrollClubId}
                 loading={rates === undefined}
                 hint={rateWindow ? "بدون انتخاب، بدهی از ماه جاری محاسبه می شود" : undefined}
               />
