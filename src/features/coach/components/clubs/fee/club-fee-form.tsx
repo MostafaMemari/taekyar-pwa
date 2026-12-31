@@ -65,15 +65,14 @@ export function ClubFeeForm({
     return (
       <div className="flex flex-col gap-3" aria-hidden="true">
         <div className="flex flex-col gap-2">
-          <Skeleton className="h-3.5 w-28" />
-          <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+          <Skeleton className="h-5.5 w-40" />
+          <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
         </div>
         <div className="flex flex-col gap-2">
-          <Skeleton className="h-3.5 w-32" />
-          <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+          <Skeleton className="h-5.5 w-32" />
+          <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
         </div>
         <Skeleton className="h-11 w-full rounded-(--ui-control-radius)" />
-        <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
         <Skeleton className="h-11 w-full rounded-(--ui-control-radius)" />
       </div>
     );

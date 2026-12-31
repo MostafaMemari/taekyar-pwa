@@ -224,7 +224,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                     />
                   ) : null}
                   {studentsFeed.isValidating && studentsFeed.hasMore ? (
-                    <Skeleton className="mt-2.5 h-16 w-full rounded-[var(--ui-control-radius)]" />
+                    <Skeleton className="mt-2.5 h-18 w-full rounded-(--ui-control-radius)" />
                   ) : null}
 
                   <LoadMoreSentinel

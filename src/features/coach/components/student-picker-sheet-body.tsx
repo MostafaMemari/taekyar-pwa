@@ -71,7 +71,7 @@ export function StudentPickerSheetBody({
         {isLoading ? (
           <div className="flex flex-col gap-2">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-14 w-full rounded-[var(--ui-control-radius)]" />
+              <Skeleton key={row} className="h-14 w-full rounded-(--ui-control-radius)" />
             ))}
           </div>
         ) : errorMessage ? (
@@ -92,7 +92,7 @@ export function StudentPickerSheetBody({
               />
             ))}
 
-            {isLoadingMore && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
+            {isLoadingMore && hasMore ? <Skeleton className="h-14 w-full rounded-(--ui-control-radius)" /> : null}
             {onLoadMore ? <LoadMoreSentinel disabled={!hasMore || isLoadingMore || Boolean(errorMessage)} onLoadMore={onLoadMore} /> : null}
           </div>
         )}

@@ -67,7 +67,7 @@ export function BillingMonthSelect({
     <>
       {loading ? (
         <AuthField label={label} hint={hint} className={className}>
-          <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+          <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
         </AuthField>
       ) : !min ? (
         <AuthField label={label} className={className}>

@@ -72,8 +72,8 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
             <Fragment key={row}>
               {row > 0 ? <Separator /> : null}
               <div className="py-2.5" aria-hidden="true">
-                <Skeleton className="h-3.5 w-1/3" />
-                <Skeleton className="mt-1.5 h-3 w-2/3" />
+                <Skeleton className="h-5.5 w-1/3" />
+                <Skeleton className="mt-0.5 h-4.5 w-2/3" />
               </div>
             </Fragment>
           ))}
@@ -146,7 +146,7 @@ export function FeePaymentsCard({ clubId, month }: { clubId: string; month: FeeM
             );
           })}
 
-          {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
+          {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-(--ui-control-radius)" /> : null}
           <LoadMoreSentinel
             disabled={!hasMore || isValidating || Boolean(error)}
             onLoadMore={() => void setSize((current) => current + 1)}

@@ -118,9 +118,9 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
     return (
       <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
         <CoachPageHeader title="تخصیص کمربند" backHref={`/coach/students/${studentId}`} />
-        <Skeleton className="mt-4 h-24 rounded-[var(--ui-card-radius)]" />
-        <Skeleton className="mt-4 h-40 rounded-[var(--ui-card-radius)]" />
-        <Skeleton className="mt-4 h-52 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-19 rounded-(--ui-card-radius)" />
+        <Skeleton className="mt-3 h-40 rounded-(--ui-card-radius)" />
+        <Skeleton className="mt-3 h-11 rounded-(--ui-control-radius)" />
       </main>
     );
   }
@@ -236,9 +236,9 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
     return (
       <main className="min-h-dvh px-4 pb-44 pt-[max(1rem,env(safe-area-inset-top))]">
         <CoachPageHeader title="تخصیص کمربند" backHref={`/coach/students/${studentId}`} />
-        <Skeleton className="mt-4 h-24 rounded-[var(--ui-card-radius)]" />
-        <Skeleton className="mt-4 h-40 rounded-[var(--ui-card-radius)]" />
-        <Skeleton className="mt-4 h-52 rounded-[var(--ui-card-radius)]" />
+        <Skeleton className="mt-4 h-19 rounded-(--ui-card-radius)" />
+        <Skeleton className="mt-3 h-40 rounded-(--ui-card-radius)" />
+        <Skeleton className="mt-3 h-11 rounded-(--ui-control-radius)" />
       </main>
     );
   }
@@ -519,7 +519,7 @@ export function StudentBeltForm({ studentId }: { studentId: string }) {
                 hint="آزمون برگزار شده ای که هنرجو در آن این کمربند را گرفته است"
               >
                 {examsLoading ? (
-                  <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+                  <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
                 ) : eligibleExams.length > 0 ? (
                   <AuthSelect
                     id="beltExamId"

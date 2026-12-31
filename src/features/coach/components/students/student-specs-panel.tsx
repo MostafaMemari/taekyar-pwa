@@ -94,7 +94,7 @@ function StudentWeightClassRow({ student }: { student: StudentDetailRecord }) {
   let value: ReactNode = NOT_SET;
   if (ready) {
     if (error) value = <span className="text-ink-subtle">در دسترس نیست</span>;
-    else if (!suggestion) value = <Skeleton className="h-4 w-20" />;
+    else if (!suggestion) value = <Skeleton className="h-5.5 w-20" />;
     else value = suggestion.weightClass.label;
   }
 

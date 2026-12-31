@@ -106,9 +106,9 @@ export function CopyNamesSheet({
           {students.error instanceof Error ? students.error.message : "خواندن فهرست انجام نشد"}
         </p>
       ) : isLoading ? (
-        <div className="flex flex-col gap-1.5 rounded-[var(--ui-control-radius)] bg-muted/60 p-3">
+        <div className="flex flex-col gap-1 rounded-(--ui-control-radius) bg-muted/60 p-3" aria-hidden="true">
           {[0, 1, 2, 3].map((index) => (
-            <Skeleton key={index} className="h-4 w-full" />
+            <Skeleton key={index} className="h-4.5 w-full" />
           ))}
         </div>
       ) : (

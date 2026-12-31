@@ -124,7 +124,7 @@ export function StudentMetricsPanel({ studentId, studentName }: { studentId: str
             aria-label="در حال بارگذاری اندازه گیری ها"
           >
             <Skeleton className="h-6 w-40" />
-            <Skeleton className="h-44 w-full rounded-[var(--ui-control-radius)]" />
+            <Skeleton className="h-44 w-full rounded-(--ui-control-radius)" />
           </output>
         ) : trend ? (
           <ChartContainer config={chartConfig} className="mx-auto mt-3 h-44 w-full">

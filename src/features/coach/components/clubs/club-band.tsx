@@ -28,11 +28,11 @@ export function ClubBand({
       <div className="mt-3 flex flex-wrap gap-1.5">
         <span className="meta-glass">
           <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
-          {classCount === undefined ? <Skeleton className="h-3 w-5 bg-white/25" /> : toPersianDigits(String(classCount))} کلاس
+          {classCount === undefined ? <Skeleton className="h-4 w-5 bg-white/25" /> : toPersianDigits(String(classCount))} کلاس
         </span>
         <span className="meta-glass">
           <Users className="size-3.5 shrink-0" aria-hidden="true" />
-          {studentCount === undefined ? <Skeleton className="h-3 w-7 bg-white/25" /> : toPersianDigits(String(studentCount))} هنرجو
+          {studentCount === undefined ? <Skeleton className="h-4 w-7 bg-white/25" /> : toPersianDigits(String(studentCount))} هنرجو
         </span>
       </div>
     </CoachBand>

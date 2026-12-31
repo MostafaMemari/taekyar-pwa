@@ -79,23 +79,35 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
       <Card className="flex flex-col gap-3 p-4">
         {(feeLoading || isLoading) && !summary ? (
           <div className="flex flex-col gap-3" aria-hidden="true">
-            <div className="flex flex-col gap-2.5 rounded-(--ui-control-radius) bg-muted p-3">
+            <div className="overflow-hidden rounded-(--ui-control-radius) bg-muted">
               {[0, 1, 2].map((row) => (
-                <div key={row} className="flex items-center justify-between gap-3">
-                  <Skeleton className="h-3 w-20" />
-                  <Skeleton className="h-3.5 w-28" />
-                </div>
+                <Fragment key={row}>
+                  {row > 0 ? <Separator /> : null}
+                  <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+                    <Skeleton className="h-4.5 w-20" />
+                    <Skeleton className="h-5.5 w-28" />
+                  </div>
+                </Fragment>
               ))}
             </div>
-            <div className="flex items-center gap-2 border-t border-[var(--line-2)] pt-3">
-              <Skeleton className="size-11 shrink-0 rounded-(--ui-control-radius)" />
-              <Skeleton className="h-11 min-w-0 flex-1 rounded-(--ui-control-radius)" />
+            <div className="border-t border-[var(--line-2)] pt-3">
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-11 min-w-0 flex-1 rounded-(--ui-control-radius)" />
+                <Skeleton className="size-11 shrink-0 rounded-(--ui-control-radius)" />
+              </div>
             </div>
-            <div className="flex flex-col gap-2.5 border-t border-[var(--line-2)] pt-3">
+            <div className="border-t border-[var(--line-2)] pt-1">
               {[0, 1].map((row) => (
-                <div key={row} className="flex flex-col gap-1.5">
-                  <Skeleton className="h-3.5 w-1/2" />
-                  <Skeleton className="h-3 w-2/3" />
+                <div key={row} className="border-b border-[var(--line-2)] py-2.5 last:border-b-0">
+                  <div className="flex items-center gap-2">
+                    <Skeleton className="h-5.5 w-1/3 flex-1" />
+                    <Skeleton className="h-5.5 w-16 shrink-0" />
+                  </div>
+                  <div className="mt-1.5 flex items-center justify-between gap-2">
+                    <Skeleton className="h-4.5 w-1/2" />
+                    <Skeleton className="h-9 w-24 shrink-0 rounded-(--ui-control-radius)" />
+                  </div>
+                  <Skeleton className="mt-1 h-4.5 w-2/3" />
                 </div>
               ))}
             </div>
@@ -199,7 +211,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                   </Fragment>
                 ))}
 
-                {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-[var(--ui-control-radius)]" /> : null}
+                {isValidating && hasMore ? <Skeleton className="h-14 w-full rounded-(--ui-control-radius)" /> : null}
                 <LoadMoreSentinel
                   disabled={!hasMore || isValidating || Boolean(error)}
                   onLoadMore={() => void setSize((current) => current + 1)}

@@ -96,7 +96,7 @@ export function StudentsDirectory() {
           icon={Users}
           chip={
             <span className="inline-flex shrink-0 items-center gap-1.5 band-control px-2.5 py-1 type-micro font-bold text-white tabular-nums">
-              {total === undefined ? <Skeleton className="h-2.5 w-5 bg-white/30" /> : <span>{toPersianDigits(String(total))}</span>}
+              {total === undefined ? <Skeleton className="h-4 w-5 bg-white/30" /> : <span>{toPersianDigits(String(total))}</span>}
               <span>هنرجو</span>
             </span>
           }
@@ -204,7 +204,7 @@ export function StudentsDirectory() {
                 onClear={clearFilters}
               />
 
-              {isValidating && hasMore ? <Skeleton className="mt-2.5 h-16 w-full rounded-[var(--ui-control-radius)]" /> : null}
+              {isValidating && hasMore ? <Skeleton className="mt-2.5 h-18 w-full rounded-(--ui-control-radius)" /> : null}
 
               {error && students.length > 0 ? (
                 <Button

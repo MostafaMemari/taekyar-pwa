@@ -195,10 +195,16 @@ export function FeePaymentForm({
           <ErrorState title="خواندن شهریه باشگاه انجام نشد" message={apiErrorMessage(feeError)} onRetry={() => void mutateFee()} />
         ) : (
           <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال خواندن شهریه باشگاه">
-            <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
-            <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
-            <Skeleton className="h-5 w-2/3" />
-            <Skeleton className="h-11 w-full rounded-[var(--ui-control-radius)]" />
+            <div className="flex flex-col gap-2">
+              <Skeleton className="h-5.5 w-16" />
+              <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <Skeleton className="h-5.5 w-20" />
+              <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
+            </div>
+            <Skeleton className="h-4.5 w-2/3" />
+            <Skeleton className="h-11 w-full rounded-(--ui-control-radius)" />
           </output>
         )}
       </div>
@@ -262,9 +268,15 @@ export function FeePaymentForm({
             ) : null}
             {membershipPending ? (
               <output className="flex flex-col gap-3" aria-busy="true" aria-label="در حال خواندن عضویت هنرجو">
-                <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
-                <Skeleton className="h-5 w-2/3" />
-                <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+                <div className="flex flex-col gap-2">
+                  <Skeleton className="h-5.5 w-24" />
+                  <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
+                </div>
+                <Skeleton className="h-4.5 w-2/3" />
+                <div className="flex flex-col gap-2">
+                  <Skeleton className="h-5.5 w-28" />
+                  <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
+                </div>
                 <Skeleton className="h-9 w-full rounded-(--ui-tab-radius)" />
               </output>
             ) : membershipFailed ? (
@@ -323,7 +335,7 @@ export function FeePaymentForm({
                 ) : rates ? (
                   <p className="type-caption text-ink-subtle">برای این ماه نرخ شهریه ثبت نشده است</p>
                 ) : ratesLoading ? (
-                  <Skeleton className="h-5 w-3/4" />
+                  <Skeleton className="h-4.5 w-3/4" />
                 ) : null}
                 <AuthField label="مبلغ پرداخت (تومان)" htmlFor="feePaymentAmount" required>
                   <AuthInput

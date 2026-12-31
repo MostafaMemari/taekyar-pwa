@@ -115,9 +115,9 @@ export function StudentSessionEnrollForm({
       <div key="enroll-clubs" className="mt-3 flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200 ease-out">
         <div className={LIST_CLASS}>
           {!clubs || !data ? (
-            <div className="flex flex-col gap-2 p-2.5">
+            <div className="flex flex-col gap-2 p-2.5" aria-hidden="true">
               {[0, 1, 2].map((row) => (
-                <Skeleton key={row} className="h-11 w-full rounded-[var(--ui-badge-radius)]" />
+                <Skeleton key={row} className="h-15.5 w-full rounded-(--ui-control-radius)" />
               ))}
             </div>
           ) : clubRecords.length === 0 ? (
@@ -161,9 +161,9 @@ export function StudentSessionEnrollForm({
     >
       <div className={LIST_CLASS}>
         {!clubs || !data || joined === undefined ? (
-          <div className="flex flex-col gap-2 p-2.5">
+          <div className="flex flex-col gap-2 p-2.5" aria-hidden="true">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-11 w-full rounded-[var(--ui-badge-radius)]" />
+              <Skeleton key={row} className="h-15.5 w-full rounded-(--ui-control-radius)" />
             ))}
           </div>
         ) : clubSessions.length === 0 ? (

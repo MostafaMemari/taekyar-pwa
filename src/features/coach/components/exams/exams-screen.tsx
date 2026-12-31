@@ -43,17 +43,24 @@ function countdownTone(days: number): "danger" | "warning" | "neutral" {
 
 function ExamRowSkeleton() {
   return (
-    <Card className="flex-row items-center gap-3 px-4 py-3" aria-hidden="true">
-      <Skeleton className="size-14 shrink-0 rounded-(--ui-control-radius)" />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-1.5">
-          <Skeleton className="h-4 w-2/3" />
-          <Skeleton className="h-5 w-16 shrink-0 rounded-full" />
+    <Card className="gap-0 p-0" aria-hidden="true">
+      <div className="flex items-center gap-3 px-4 py-3">
+        <Skeleton className="size-14 shrink-0 rounded-(--ui-control-radius)" />
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div>
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5">
+                <Skeleton className="h-5.5 w-2/3" />
+                <Skeleton className="h-4 w-12 shrink-0" />
+              </div>
+              <Skeleton className="h-6 w-16 shrink-0 rounded-(--ui-badge-radius)" />
+            </div>
+            <Skeleton className="mt-1.5 h-4.5 w-3/5" />
+          </div>
+          <Skeleton className="h-2 w-full rounded-full" />
         </div>
-        <Skeleton className="mt-2 h-3 w-3/5" />
-        <Skeleton className="mt-2.5 h-2 w-full rounded-full" />
+        <Skeleton className="size-4 shrink-0" />
       </div>
-      <Skeleton className="size-4 shrink-0" />
     </Card>
   );
 }

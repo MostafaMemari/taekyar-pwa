@@ -92,21 +92,22 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
               >
                 <ChevronRight aria-hidden="true" />
               </Button>
-              <Skeleton className="h-7 w-20 shrink-0 rounded-[var(--ui-badge-radius)] bg-white/15" />
+              <Skeleton className="h-6.5 w-36 shrink-0 rounded-(--ui-badge-radius) bg-white/15" />
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="size-11 rounded-full band-control" aria-hidden="true" />
-              <span className="size-11 rounded-full band-control" aria-hidden="true" />
+              <span className="size-11 band-control" aria-hidden="true" />
+              <span className="size-11 band-control" aria-hidden="true" />
             </div>
           </div>
 
           <div className="mt-4 flex items-center gap-3.5">
             <Skeleton className="size-16 shrink-0 rounded-full bg-white/20" />
             <div className="min-w-0 flex-1">
-              <Skeleton className="h-7 w-1/2 bg-white/25" />
+              <Skeleton className="h-7.5 w-1/2 bg-white/25" />
               <div className="mt-2 flex flex-wrap gap-1.5">
-                <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
-                <Skeleton className="h-6 w-20 rounded-[var(--ui-badge-radius)] bg-white/15" />
+                <Skeleton className="h-6.5 w-16 rounded-(--ui-badge-radius) bg-white/15" />
+                <Skeleton className="h-6.5 w-20 rounded-(--ui-badge-radius) bg-white/15" />
+                <Skeleton className="h-6.5 w-28 rounded-(--ui-badge-radius) bg-white/15" />
               </div>
             </div>
           </div>
@@ -116,26 +117,35 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
           <output className="flex flex-col gap-3" aria-label="در حال بارگذاری گزارش حضور و غیاب">
             <Card className="gap-0 p-4">
               <div className="flex flex-col gap-2.5">
-                <Skeleton className="h-3 w-16" />
-                <Skeleton className="h-8 w-24" />
-                <Skeleton className="mt-1 h-2 w-full rounded-full" />
-                <div className="mt-1 flex flex-wrap gap-3">
+                <div className="flex flex-col gap-1">
+                  <Skeleton className="h-4 w-16" />
+                  <Skeleton className="h-9 w-24" />
+                </div>
+                <Skeleton className="h-2 w-full rounded-full" />
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   {[0, 1, 2, 3].map((item) => (
-                    <Skeleton key={item} className="h-3 w-12" />
+                    <div key={item} className="flex items-center gap-1.5">
+                      <Skeleton className="size-1.5 rounded-full" />
+                      <Skeleton className="h-4.5 w-10" />
+                    </div>
                   ))}
                 </div>
               </div>
-              <Skeleton className="mx-auto mt-3 h-3 w-2/3" />
+              <div className="mt-3 border-t border-[var(--line-2)] pt-2.5">
+                <Skeleton className="mx-auto h-4.5 w-2/3" />
+              </div>
             </Card>
 
-            <div className="flex flex-wrap gap-2" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map((item) => (
-                <Skeleton key={item} className="h-8 w-12 rounded-[var(--ui-badge-radius)]" />
-              ))}
+            <div className="flex w-full flex-wrap gap-3" aria-hidden="true">
+              <Skeleton className="h-8 w-[2.75rem] rounded-(--ui-badge-radius)" />
+              <Skeleton className="h-8 w-[4.75rem] rounded-(--ui-badge-radius)" />
+              <Skeleton className="h-8 w-[3.5rem] rounded-(--ui-badge-radius)" />
+              <Skeleton className="h-8 w-[3.5rem] rounded-(--ui-badge-radius)" />
+              <Skeleton className="h-8 w-[3.5rem] rounded-(--ui-badge-radius)" />
             </div>
 
             <div className="flex flex-col gap-2.5">
-              <Skeleton className="mb-2 mt-1 h-3 w-20" />
+              <Skeleton className="mb-2 mt-1 h-4.5 w-20" />
               {[0, 1, 2].map((row) => (
                 <StudentAttendanceRecordSkeleton key={row} />
               ))}
@@ -200,7 +210,7 @@ export function StudentAttendanceReport({ studentId }: { studentId: string }) {
 
         {feed.isLoading ? (
           <div className="flex flex-col gap-2.5">
-            <Skeleton className="mb-2 mt-1 h-3 w-20" />
+            <Skeleton className="mb-2 mt-1 h-4.5 w-20" />
             {[0, 1, 2].map((row) => (
               <StudentAttendanceRecordSkeleton key={row} />
             ))}

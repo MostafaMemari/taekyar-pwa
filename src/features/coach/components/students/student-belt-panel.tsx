@@ -119,9 +119,9 @@ export function StudentBeltPanel({
 
         {isLoadingRoutes ? (
           <div className="mt-4 border-t border-[var(--line-2)] pt-3">
-            <Skeleton className="h-4 w-36" />
+            <Skeleton className="h-5.5 w-36" />
             <Skeleton className="mt-2 h-2 w-full rounded-full" />
-            <Skeleton className="mt-2 h-3 w-48" />
+            <Skeleton className="mt-2 h-4.5 w-48" />
           </div>
         ) : routesError ? (
           <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line-2)] pt-3">

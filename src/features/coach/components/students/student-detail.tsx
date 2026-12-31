@@ -89,7 +89,7 @@ export function StudentDetail({ studentId }: { studentId: string }) {
     );
   }
 
-  if (!student.data) return <StudentDetailSkeleton />;
+  if (!student.data) return <StudentDetailSkeleton tab={tab} />;
 
   const profile = student.data;
   const belt = profile.currentBelt ? beltKeyOf(profile.currentBelt.belt.name) : null;

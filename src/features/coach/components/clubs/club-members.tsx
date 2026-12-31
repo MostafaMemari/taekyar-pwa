@@ -150,7 +150,7 @@ export function ClubMembers({ clubId, activeCount, inactiveCount }: { clubId: st
             />
           ) : null}
 
-          {feed.isValidating && feed.hasMore ? <Skeleton className="mt-2.5 h-16 w-full rounded-[var(--ui-control-radius)]" /> : null}
+          {feed.isValidating && feed.hasMore ? <Skeleton className="mt-2.5 h-18 w-full rounded-(--ui-control-radius)" /> : null}
 
           <LoadMoreSentinel
             disabled={!feed.hasMore || feed.isValidating || Boolean(feed.error)}

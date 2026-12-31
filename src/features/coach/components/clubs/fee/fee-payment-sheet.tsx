@@ -101,7 +101,7 @@ export function FeePaymentSheet({
         {clubs === undefined ? (
           <output className="mt-3 flex flex-col gap-2" aria-busy="true" aria-label="در حال بارگذاری باشگاه ها">
             {[0, 1, 2].map((row) => (
-              <Skeleton key={row} className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+              <Skeleton key={row} className="h-12 w-full rounded-(--ui-control-radius)" />
             ))}
           </output>
         ) : (

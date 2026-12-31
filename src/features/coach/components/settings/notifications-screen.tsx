@@ -174,16 +174,16 @@ export function NotificationsScreen() {
           <div className="mt-4 flex flex-col gap-2.5">
             {[0, 1, 2].map((index) => (
               <Card key={index} className="flex-row items-start gap-3 px-3.5 py-3.5" aria-hidden="true">
-                <Skeleton className="size-9 shrink-0 rounded-[var(--ui-control-radius)]" />
+                <Skeleton className="size-9 shrink-0 rounded-(--ui-control-radius)" />
                 <div className="min-w-0 flex-1 pe-2">
                   <div className="flex items-center gap-2">
-                    <Skeleton className="h-3.5 w-1/2" />
+                    <Skeleton className="h-5.5 w-1/2" />
                     <Skeleton className="size-2 shrink-0 rounded-full" />
                   </div>
-                  <Skeleton className="mt-1.5 h-3 w-full" />
-                  <Skeleton className="mt-1.5 h-2.5 w-20" />
+                  <Skeleton className="mt-1 h-5.5 w-full" />
+                  <Skeleton className="mt-1.5 h-4.5 w-20" />
                 </div>
-                <Skeleton className="size-8 shrink-0 rounded-[var(--ui-badge-radius)]" />
+                <Skeleton className="size-8 shrink-0 rounded-(--ui-badge-radius)" />
               </Card>
             ))}
           </div>

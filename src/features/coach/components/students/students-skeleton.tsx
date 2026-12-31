@@ -8,14 +8,14 @@ function StudentRowSkeleton() {
       <div className="min-w-0 flex-1">
         <Skeleton className="h-5.5 w-32" />
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <Skeleton className="h-5.5 w-14 rounded-[var(--ui-badge-radius)]" />
-          <Skeleton className="h-5.5 w-24 rounded-[var(--ui-badge-radius)]" />
-          <Skeleton className="h-5.5 w-16 rounded-[var(--ui-badge-radius)]" />
+          <Skeleton className="h-5.5 w-14 rounded-(--ui-badge-radius)" />
+          <Skeleton className="h-5.5 w-24 rounded-(--ui-badge-radius)" />
+          <Skeleton className="h-5.5 w-16 rounded-(--ui-badge-radius)" />
         </div>
       </div>
       <div className="flex w-14 shrink-0 flex-col items-center gap-1">
-        <Skeleton className="h-4 w-12 rounded-[var(--ui-badge-radius)]" />
-        <Skeleton className="h-4 w-8" />
+        <Skeleton className="h-3.5 w-12" />
+        <Skeleton className="h-4.5 w-8" />
       </div>
       <Skeleton className="size-4 shrink-0" />
     </Card>

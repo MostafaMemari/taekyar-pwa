@@ -94,8 +94,8 @@ export function CoachProfileForm() {
           <div className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
             {isLoading && !profile ? (
               <>
-                <Skeleton className="h-64 rounded-[var(--ui-card-radius)]" />
-                <Skeleton className="h-52 rounded-[var(--ui-card-radius)]" />
+                <Skeleton className="h-40 rounded-(--ui-card-radius)" />
+                <Skeleton className="h-64 rounded-(--ui-card-radius)" />
               </>
             ) : (
               <>

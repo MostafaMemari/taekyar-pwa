@@ -35,12 +35,15 @@ export function StudentFeePanel({
       <div className="flex flex-col gap-4" aria-hidden="true">
         {[0, 1].map((row) => (
           <section key={row}>
-            <Skeleton className="mb-2 h-5 w-24" />
+            <Skeleton className="mb-3 h-5.5 w-24" />
             <Card className="gap-0 px-4 py-1">
               {[0, 1, 2].map((index) => (
                 <div key={index} className="py-2.5">
-                  <Skeleton className="h-3.5 w-1/2" />
-                  <Skeleton className="mt-1.5 h-3 w-2/3" />
+                  <div className="flex items-center gap-1.5">
+                    <Skeleton className="h-5.5 w-24" />
+                    <Skeleton className="h-6 w-12 shrink-0 rounded-(--ui-badge-radius)" />
+                  </div>
+                  <Skeleton className="mt-0.5 h-4.5 w-2/3" />
                 </div>
               ))}
             </Card>
@@ -94,8 +97,11 @@ function StudentFeeClubSection({ studentId, clubId, clubName }: { studentId: str
         <Card className="gap-0 px-4 py-1" aria-hidden="true">
           {[0, 1, 2].map((index) => (
             <div key={index} className="py-2.5">
-              <Skeleton className="h-3.5 w-1/2" />
-              <Skeleton className="mt-1.5 h-3 w-2/3" />
+              <div className="flex items-center gap-1.5">
+                <Skeleton className="h-5.5 w-24" />
+                <Skeleton className="h-6 w-12 shrink-0 rounded-(--ui-badge-radius)" />
+              </div>
+              <Skeleton className="mt-0.5 h-4.5 w-2/3" />
             </div>
           ))}
         </Card>

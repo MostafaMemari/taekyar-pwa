@@ -64,7 +64,7 @@ export function ClubCard({
               </span>
               <span className="flex items-center gap-1 rounded-(--ui-badge-radius) bg-muted px-2 py-0.5 type-micro tabular-nums text-ink-body">
                 <Users className="size-3" aria-hidden="true" />
-                {club.studentsCount === undefined ? <Skeleton className="h-2.5 w-5" /> : toPersianDigits(String(club.studentsCount))}
+                {club.studentsCount === undefined ? <Skeleton className="h-4 w-5" /> : toPersianDigits(String(club.studentsCount))}
                 <span>هنرجو</span>
               </span>
             </span>

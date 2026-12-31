@@ -21,7 +21,10 @@ export function AgeCategoryTool() {
   return (
     <div className="flex flex-col gap-3 px-4 py-3">
       {isLoading && !categories ? (
-        <Skeleton className="h-12 w-full rounded-[var(--ui-control-radius)]" />
+        <div className="flex flex-col gap-2" aria-hidden="true">
+          <Skeleton className="h-5.5 w-32" />
+          <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
+        </div>
       ) : error ? (
         <ErrorState title="خواندن رده های سنی انجام نشد" message={apiErrorMessage(error)} onRetry={() => void mutate()} />
       ) : (
