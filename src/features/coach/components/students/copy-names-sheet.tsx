@@ -62,7 +62,7 @@ export function CopyNamesSheet({
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      toast.success("اسامی کپی شد");
+      toast.success("اسامی کپی شد", { id: crypto.randomUUID() });
       setTimeout(() => {
         setCopied(false);
         onOpenChange(false);

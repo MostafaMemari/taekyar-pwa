@@ -33,7 +33,7 @@ function NationalCodeRow({ nationalCode }: { nationalCode: string }) {
     try {
       await navigator.clipboard.writeText(nationalCode);
       setCopied(true);
-      toast.success("کد ملی کپی شد");
+      toast.success("کد ملی کپی شد", { id: crypto.randomUUID() });
       setTimeout(() => setCopied(false), 1500);
     } catch {}
   };
