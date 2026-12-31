@@ -1404,6 +1404,18 @@ html[data-tabbar="off"] .coach-tabbar {
   }
 }
 
+@keyframes save-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.5);
+  }
+}
+
 .bar-fill {
   position: relative;
   overflow: hidden;

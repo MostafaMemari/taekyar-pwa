@@ -218,11 +218,27 @@ export function AttendanceForm({
           variant="brand"
           className="h-12 w-full rounded-(--ui-control-radius) type-body-strong disabled:opacity-100"
           onClick={save}
-          disabled={total === 0}
-          loading={pending}
+          disabled={total === 0 || pending}
+          aria-busy={pending}
         >
-          <Check data-icon="inline-start" aria-hidden="true" />
-          {pending ? "در حال ذخیره..." : `ذخیره حضور و غیاب (${toPersianDigits(String(total))})`}
+          {pending ? (
+            <>
+              <span className="sr-only">در حال ذخیره حضور و غیاب</span>
+              <span aria-hidden="true" className="flex items-center justify-center gap-1.5">
+                <span className="size-3 rounded-full bg-current motion-safe:animate-[save-dot_1.2s_ease-in-out_infinite]" />
+                <span
+                  className="size-3 rounded-full bg-current motion-safe:animate-[save-dot_1.2s_ease-in-out_infinite]"
+                  style={{ animationDelay: "-0.6s" }}
+                />
+                <span className="size-3 rounded-full bg-current motion-safe:animate-[save-dot_1.2s_ease-in-out_infinite]" />
+              </span>
+            </>
+          ) : (
+            <>
+              <Check data-icon="inline-start" aria-hidden="true" />
+              {`ذخیره حضور و غیاب (${toPersianDigits(String(total))})`}
+            </>
+          )}
         </Button>
       </ActionDock>
 
