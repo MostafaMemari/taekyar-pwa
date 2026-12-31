@@ -3,6 +3,7 @@
 import { Check, UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
+import { LoadingDots } from "@/components/shared/loading-dots";
 import { Button } from "@/components/ui/button";
 import { ActionDock } from "@/features/coach/components/action-dock";
 import { SectionHeading } from "@/features/coach/components/section-heading";
@@ -224,20 +225,10 @@ export function AttendanceForm({
           {pending ? (
             <>
               <span className="sr-only">در حال ذخیره حضور و غیاب</span>
-              <span aria-hidden="true" className="flex items-center justify-center gap-1.5">
-                <span className="size-3 rounded-full bg-current motion-safe:animate-[save-dot_1.2s_ease-in-out_infinite]" />
-                <span
-                  className="size-3 rounded-full bg-current motion-safe:animate-[save-dot_1.2s_ease-in-out_infinite]"
-                  style={{ animationDelay: "-0.6s" }}
-                />
-                <span className="size-3 rounded-full bg-current motion-safe:animate-[save-dot_1.2s_ease-in-out_infinite]" />
-              </span>
+              <LoadingDots className="gap-1.5 [--loading-dot:0.75rem]" />
             </>
           ) : (
-            <>
-              <Check data-icon="inline-start" aria-hidden="true" />
-              {`ذخیره حضور و غیاب (${toPersianDigits(String(total))})`}
-            </>
+            `ذخیره حضور و غیاب (${toPersianDigits(String(total))})`
           )}
         </Button>
       </ActionDock>

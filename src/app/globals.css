@@ -1404,7 +1404,7 @@ html[data-tabbar="off"] .coach-tabbar {
   }
 }
 
-@keyframes save-dot {
+@keyframes loading-dot {
   0%,
   100% {
     opacity: 1;

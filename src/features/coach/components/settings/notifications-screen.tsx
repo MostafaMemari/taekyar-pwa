@@ -1,9 +1,10 @@
 "use client";
 
-import { Bell, Camera, Check, Info, Loader2, type LucideIcon, Medal, ShieldCheck, Trophy } from "lucide-react";
+import { Bell, Camera, Check, Info, type LucideIcon, Medal, ShieldCheck, Trophy } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
+import { LoadingDots } from "@/components/shared/loading-dots";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -129,7 +130,7 @@ export function NotificationsScreen() {
               onClick={() => void markAllRead()}
               disabled={!unreadCount || markAll.isMutating}
             >
-              {markAll.isMutating ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
+              {markAll.isMutating ? <LoadingDots /> : <Check aria-hidden="true" />}
             </Button>
           }
         />

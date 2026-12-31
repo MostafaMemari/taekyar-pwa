@@ -1,8 +1,9 @@
 "use client";
 
-import { Check, Copy, Loader2, Wallet } from "lucide-react";
+import { Check, Copy, Wallet } from "lucide-react";
 import { useState } from "react";
 import { toast } from "@/components/ding-toaster";
+import { LoadingDots } from "@/components/shared/loading-dots";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -128,7 +129,7 @@ export function CopyNamesSheet({
         disabled={isLoading || !students.data || copied}
       >
         {isLoading ? (
-          <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" />
+          <LoadingDots />
         ) : copied ? (
           <Check data-icon="inline-start" aria-hidden="true" />
         ) : (

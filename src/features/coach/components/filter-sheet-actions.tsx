@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { LoadingDots } from "@/components/shared/loading-dots";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { toPersianDigits } from "@/lib/digits";
@@ -38,7 +38,7 @@ export function FilterSheetActions({
       >
         {loading ? (
           <>
-            <Loader2 data-icon="inline-start" className="animate-spin" aria-hidden="true" />
+            <LoadingDots />
             نمایش نتایج
           </>
         ) : resultCount === undefined ? (

@@ -1,8 +1,9 @@
 "use client";
 
-import { Award, CalendarRange, Globe, Loader2, LogOut, Scale, ShieldCheck, Trophy } from "lucide-react";
+import { Award, CalendarRange, Globe, LogOut, Scale, ShieldCheck, Trophy } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { LoadingDots } from "@/components/shared/loading-dots";
 import { Button } from "@/components/ui/button";
 import { AdminMenuCard } from "@/features/admin/components/admin-menu-card";
 import { logoutSession } from "@/features/auth/api";
@@ -76,7 +77,7 @@ export function AdminHome() {
               onClick={signOut}
               className="size-11 shrink-0 band-control text-white"
             >
-              {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <LogOut aria-hidden="true" />}
+              {pending ? <LoadingDots /> : <LogOut aria-hidden="true" />}
             </Button>
           }
         />

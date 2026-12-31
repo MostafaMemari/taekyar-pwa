@@ -1,7 +1,8 @@
 "use client";
 
-import { Camera, Loader2, Plus } from "lucide-react";
+import { Camera, Plus } from "lucide-react";
 import { useRef } from "react";
+import { LoadingDots } from "@/components/shared/loading-dots";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -40,7 +41,7 @@ export function PhotoPicker({ label, hint, optional = false, imageSrc, pending =
           )}
         </span>
         <span className="absolute -bottom-0.5 -end-0.5 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground ring-2 ring-background">
-          {pending ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
+          {pending ? <LoadingDots className="gap-0.5 [--loading-dot:0.3125rem]" /> : <Plus className="size-3.5" aria-hidden="true" />}
         </span>
       </Button>
       {onSelectFile ? (

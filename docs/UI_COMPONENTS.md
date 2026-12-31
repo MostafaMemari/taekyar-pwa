@@ -133,7 +133,7 @@ type ComponentProps = {
 ### نمونه مشخصات: `Button`
 - واریانت ها: `default`, `brand`, `outline`, `field`, `secondary`, `ghost`, `destructive`, `link`.
 - اندازه ها: `default`, `cta`, `xs`, `sm`, `lg`, `icon`, `icon-xs`, `icon-sm`, `icon-lg`.
-- حالت `loading`: اسپینر در انتهای خط، دکمه غیرفعال، برچسب «در حال ...».
+- حالت `loading`: لودر سه نقطه‌ای `LoadingDots` در انتهای خط، دکمه غیرفعال، برچسب «در حال ...».
 - `brand` تنها CTA اصلی است؛ در هر نما حداکثر یک CTA brand.
 - کنتراست `--ui-brand-ink` روی `--ui-brand-bg` در همه اکسنت ها AA است؛ مشکل قبلی `text-white` بسته شد.
 - بدهی باز: بعضی دکمه های فرم `rounded-(--ui-control-radius)` را تحمیل می کنند (T5 در `docs/UI_DEBT_BACKLOG.md`).
