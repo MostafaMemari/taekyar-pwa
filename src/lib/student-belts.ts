@@ -51,6 +51,10 @@ export const STUDENT_BELT_GROUPS: BeltOptionGroup[] = [
   { value: "dan", label: "دان", columns: 3, options: DAN_BELTS },
 ];
 
+export const STUDENT_CREATE_BELT_GROUPS: BeltOptionGroup[] = STUDENT_BELT_GROUPS.map((group) =>
+  group.value === "dan" ? { ...group, options: group.options.filter((option) => /^dan-[1-6]$/.test(option.value)) } : group,
+);
+
 export const COLOR_BELT_KEYS: ColorBeltKey[] = ["white", "yellow", "green", "blue", "red"];
 
 const BELT_META: Record<string, StudentBeltMeta> = Object.fromEntries(

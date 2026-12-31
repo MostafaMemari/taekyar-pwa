@@ -10,7 +10,7 @@ import { BeltStrip } from "@/components/shared/taekyar-mark";
 import { FormSection } from "@/features/coach/components/form-section";
 import type { StudentFormValues } from "@/features/coach/lib/student-form-model";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
-import { getStudentBeltMeta, STUDENT_BELT_GROUPS, type StudentBeltKey } from "@/lib/student-belts";
+import { getStudentBeltMeta, STUDENT_CREATE_BELT_GROUPS, type StudentBeltKey } from "@/lib/student-belts";
 
 type FieldsProps = {
   control: Control<StudentFormValues>;
@@ -33,7 +33,7 @@ export function StudentSportsFields({ control, errors, mode }: FieldsProps) {
               <BeltPicker
                 label="کمربند فعلی"
                 value={field.value || null}
-                groups={STUDENT_BELT_GROUPS}
+                groups={STUDENT_CREATE_BELT_GROUPS}
                 onChange={(value) => field.onChange(value ?? "")}
                 error={errors.belt?.message}
                 hint="کمربند و تاریخ دریافت آن فقط هنگام ثبت اولیه تعیین می شود"

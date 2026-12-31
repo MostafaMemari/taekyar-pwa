@@ -30,14 +30,10 @@ import {
 } from "@/features/coach/lib/student-form-model";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { digitsOnly, toPersianDigits } from "@/lib/digits";
-import { STUDENT_BELT_GROUPS } from "@/lib/student-belts";
+import { STUDENT_CREATE_BELT_GROUPS } from "@/lib/student-belts";
 import { useSheetView } from "@/lib/use-sheet-view";
 
 type PickerView = "birth" | "belt" | null;
-
-const QUICK_BELT_GROUPS = STUDENT_BELT_GROUPS.map((group) =>
-  group.value === "dan" ? { ...group, options: group.options.filter((option) => /^dan-[1-5]$/.test(option.value)) } : group,
-);
 
 export function QuickStudentSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const router = useRouter();
@@ -199,7 +195,7 @@ export function QuickStudentSheet({ open, onOpenChange }: { open: boolean; onOpe
                   compact
                   label="کمربند فعلی"
                   value={field.value || null}
-                  groups={QUICK_BELT_GROUPS}
+                  groups={STUDENT_CREATE_BELT_GROUPS}
                   onChange={(value) => field.onChange(value ?? "")}
                   error={errors.belt?.message}
                 />

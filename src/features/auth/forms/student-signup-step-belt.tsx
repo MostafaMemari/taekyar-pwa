@@ -6,7 +6,7 @@ import { BeltPicker } from "@/components/shared/belt-picker";
 import { DatePicker } from "@/components/shared/date-picker";
 import { Button } from "@/components/ui/button";
 import { type StudentSignupFormHandle, StudentSignupStep } from "@/features/auth/components/student-signup-step";
-import { STUDENT_BELT_GROUPS } from "@/lib/student-belts";
+import { STUDENT_CREATE_BELT_GROUPS } from "@/lib/student-belts";
 
 type StudentSignupStepBeltProps = {
   form: StudentSignupFormHandle;
@@ -35,7 +35,7 @@ export function StudentSignupStepBelt({ form, onBack, onNext }: StudentSignupSte
               <BeltPicker
                 label="کمربند فعلی"
                 value={field.value || null}
-                groups={STUDENT_BELT_GROUPS}
+                groups={STUDENT_CREATE_BELT_GROUPS}
                 onChange={(value) => field.onChange(value ?? "")}
                 error={errors.belt?.message}
               />
