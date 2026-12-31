@@ -56,7 +56,7 @@ function readAccent(): AccentId {
 
 function readFont(): FontId {
   const value = document.documentElement.getAttribute("data-font") as FontId | null;
-  return value && FONTS.some((option) => option.id === value) ? value : "vazirmatn";
+  return value && FONTS.some((option) => option.id === value) ? value : "dastkhat";
 }
 
 function readPreset(): DesignPresetId {
@@ -73,7 +73,7 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
   mode: "system",
   resolvedMode: "light",
   accent: "crimson",
-  font: "vazirmatn",
+  font: "dastkhat",
   preset: DEFAULT_DESIGN_PRESET_ID,
   tabBar: true,
   setMode: (mode) => {

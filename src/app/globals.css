@@ -5,41 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/vazirmatn/Vazirmatn-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/vazirmatn/Vazirmatn-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/vazirmatn/Vazirmatn-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/vazirmatn/Vazirmatn-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Vazirmatn";
-  src: url("/fonts/vazirmatn/Vazirmatn-ExtraBold.woff2") format("woff2");
-  font-weight: 800;
+  font-family: "Dastkhat";
+  src:
+    url("/fonts/dastkhat/Dastkhat-Variable.woff2?v=1.220") format("woff2-variations"),
+    url("/fonts/dastkhat/Dastkhat-Variable.woff2?v=1.220") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -244,7 +214,7 @@
 }
 
 :root {
-  --app-font: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --app-font: "Dastkhat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
   --canvas: #f7f8fa;
   --app-outer-bg: #ffffff;

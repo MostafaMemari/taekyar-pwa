@@ -54,10 +54,10 @@
 
 | مورد | مقدار | محل |
 |---|---|---|
-| فونت پیش فرض | `Vazirmatn` | `--app-font`، `globals.css:247` |
-| فونت جایگزین | `IRANYekan` | `public/fonts/iranyekan/`، `FONTS` در `theme.ts:183` |
-| بارگذاری | `@font-face` با `font-display: swap` | `globals.css:7-66` |
-| وزن ها | 400 / 500 / 600 / 700 / 800 (بدون 900) | `public/fonts/vazirmatn/` |
+| فونت پیش فرض | `Dastkhat` | `--app-font`، `globals.css:217` |
+| فونت جایگزین | `IRANYekan` | `public/fonts/iranyekan/`، `FONTS` در `theme.ts:179` |
+| بارگذاری | `@font-face` با `font-display: swap` | `globals.css:7-24` |
+| وزن ها | 100 تا 900 (فونت متغیر؛ وزن های مصرفی 400 / 500 / 700 / 800) | `public/fonts/dastkhat/` |
 | مقیاس | ۱۰ نقش توکنی روی ۹ اندازه متمایز | `@theme`، `globals.css:149-180` |
 | نقش ها | `.type-*` در `@layer components` | `globals.css:184-244` |
 | اعداد | `tabular-nums` در جدول ها و آمار | `type-numeric` و کلاس موردی |

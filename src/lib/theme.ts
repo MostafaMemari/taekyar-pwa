@@ -177,7 +177,7 @@ export function validateDesignPresets(): DesignPresetValidationIssue[] {
 }
 
 export const FONTS = [
-  { id: "vazirmatn", label: "وزیرمتن", family: "Vazirmatn" },
+  { id: "dastkhat", label: "دستخط", family: "Dastkhat" },
   { id: "iranyekan", label: "ایران یکان", family: "IRANYekan" },
 ] as const;
 
@@ -245,14 +245,14 @@ export function applyAccent(accent: AccentId) {
 }
 
 export function applyFont(font: FontId) {
-  if (font === "vazirmatn") {
+  if (font === "dastkhat") {
     document.documentElement.removeAttribute("data-font");
   } else {
     document.documentElement.setAttribute("data-font", font);
   }
 
   try {
-    if (font === "vazirmatn") localStorage.removeItem(STORAGE_KEYS.font);
+    if (font === "dastkhat") localStorage.removeItem(STORAGE_KEYS.font);
     else localStorage.setItem(STORAGE_KEYS.font, font);
   } catch {}
 }

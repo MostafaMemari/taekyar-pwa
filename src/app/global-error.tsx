@@ -6,16 +6,9 @@ import { Button } from "@/components/ui/button";
 
 const GLOBAL_ERROR_CSS = `
   @font-face {
-    font-family: "Vazirmatn";
-    src: url("/fonts/vazirmatn/Vazirmatn-Regular.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Vazirmatn";
-    src: url("/fonts/vazirmatn/Vazirmatn-Bold.woff2") format("woff2");
-    font-weight: 700;
+    font-family: "Dastkhat";
+    src: url("/fonts/dastkhat/Dastkhat-Variable.woff2?v=1.220") format("woff2");
+    font-weight: 100 900;
     font-style: normal;
     font-display: swap;
   }
@@ -36,7 +29,7 @@ const GLOBAL_ERROR_CSS = `
     padding: 24px;
     background: var(--ge-bg);
     color: var(--ge-ink);
-    font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
+    font-family: "Dastkhat", Tahoma, system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     .tekyar-global-error {
