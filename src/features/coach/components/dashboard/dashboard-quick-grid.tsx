@@ -1,9 +1,10 @@
 "use client";
 
-import { CalendarDays, ClipboardCheck, Landmark, Medal, User, Users, UserX, Wallet, Wrench } from "lucide-react";
+import { ClipboardCheck, Landmark, Medal, UserPlus, UserX, Wallet, Wrench } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { ClubSaveSheet } from "@/features/coach/components/clubs/club-save-sheet";
 import { FeePaymentSheet } from "@/features/coach/components/clubs/fee/fee-payment-sheet";
 import { useClubs } from "@/features/coach/hooks/use-clubs";
 import { currentFeeMonth } from "@/features/coach/lib/fee-api";
@@ -22,27 +23,26 @@ const TILE_TONES: Record<TileTone, string> = {
 const TILE =
   "flex w-full cursor-pointer flex-col items-center gap-2 rounded-[var(--ui-card-radius)] border-[length:var(--ui-card-border-width)] border-[color:var(--ui-card-border)] bg-[var(--ui-card-bg)] py-3.5 shadow-[var(--ui-card-shadow)] transition-transform active:scale-[0.98]";
 
+const TILES: { label: string; icon: typeof UserPlus; tone: TileTone; href?: string; action?: "fee" | "club" }[] = [
+  { label: "ثبت هنرجو", icon: UserPlus, tone: "danger", href: "/coach/students/new" },
+  { label: "ثبت باشگاه", icon: Landmark, tone: "brand", action: "club" },
+  { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: "/coach/attendance" },
+  { label: "ثبت شهریه", icon: Wallet, tone: "success", action: "fee" },
+  { label: "غیبت ها", icon: UserX, tone: "info", href: "/coach/students/absences" },
+  { label: "آزمون فدراسیون", icon: Medal, tone: "brand", href: "/coach/exams" },
+  { label: "ابزارها", icon: Wrench, tone: "info", href: "/coach/tools" },
+];
+
 export function DashboardQuickGrid() {
   const [payOpen, setPayOpen] = useState(false);
   const [clubsEnabled, setClubsEnabled] = useState(false);
+  const [clubOpen, setClubOpen] = useState(false);
   const { data: clubData } = useClubs(clubsEnabled);
-
-  const tiles: { label: string; icon: typeof Users; tone: TileTone; href?: string; fee?: true }[] = [
-    { label: "هنرجویان", icon: Users, tone: "danger", href: "/coach/students" },
-    { label: "باشگاه ها", icon: Landmark, tone: "brand", href: "/coach/clubs" },
-    { label: "کلاس ها", icon: CalendarDays, tone: "warning", href: "/coach/clubs" },
-    { label: "حضور و غیاب", icon: ClipboardCheck, tone: "info", href: "/coach/attendance" },
-    { label: "ثبت شهریه", icon: Wallet, tone: "success", fee: true },
-    { label: "غیبت ها", icon: UserX, tone: "info", href: "/coach/students/absences" },
-    { label: "آزمون فدراسیون", icon: Medal, tone: "brand", href: "/coach/exams" },
-    { label: "ابزارها", icon: Wrench, tone: "info", href: "/coach/tools" },
-    { label: "پروفایل", icon: User, tone: "warning", href: "/coach/profile" },
-  ];
 
   return (
     <>
       <ul className="grid grid-cols-3 gap-2.5">
-        {tiles.map((tile) => {
+        {TILES.map((tile) => {
           const tileBody = (
             <>
               <span className={cn("grid size-12 place-items-center rounded-[var(--ui-control-radius)]", TILE_TONES[tile.tone])}>
@@ -62,10 +62,15 @@ export function DashboardQuickGrid() {
                 <Button
                   bare
                   type="button"
+                  aria-haspopup="dialog"
                   className={TILE}
                   onClick={() => {
-                    setClubsEnabled(true);
-                    setPayOpen(true);
+                    if (tile.action === "fee") {
+                      setClubsEnabled(true);
+                      setPayOpen(true);
+                    } else {
+                      setClubOpen(true);
+                    }
                   }}
                 >
                   {tileBody}
@@ -83,6 +88,7 @@ export function DashboardQuickGrid() {
         clubs={clubData?.clubs}
         month={currentFeeMonth()}
       />
+      <ClubSaveSheet open={clubOpen} onOpenChange={setClubOpen} />
     </>
   );
 }
