@@ -9,6 +9,7 @@ import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ActionDock } from "@/features/coach/components/action-dock";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -116,18 +117,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         }
       />
 
-      <CoachSheet className={`flex flex-col gap-4 ${PAGE_ENTER}`}>
-        <Button
-          variant="brand"
-          className="h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
-          render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
-          nativeButton={false}
-          disabled={!sessionOperable}
-        >
-          <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
-          ثبت حضور و غیاب
-        </Button>
-
+      <CoachSheet className={`flex flex-col gap-4 pb-44 ${PAGE_ENTER}`}>
         {!sessionOperable ? (
           <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 type-body text-ink-subtle">
             این کلاس غیرفعال است و امکان ثبت حضور و غیاب یا افزودن هنرجو وجود ندارد
@@ -240,6 +230,19 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
           )}
         </section>
       </CoachSheet>
+
+      <ActionDock>
+        <Button
+          variant="brand"
+          className="h-12 w-full rounded-(--ui-control-radius) type-body-strong"
+          render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
+          nativeButton={false}
+          disabled={!sessionOperable}
+        >
+          <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
+          ثبت حضور و غیاب
+        </Button>
+      </ActionDock>
 
       <SessionDetailActions session={session} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} onEdit={() => setEditOpen(true)} />
 

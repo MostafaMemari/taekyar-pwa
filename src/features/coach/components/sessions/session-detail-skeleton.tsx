@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ActionDock } from "@/features/coach/components/action-dock";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SectionHeading } from "@/features/coach/components/section-heading";
@@ -37,10 +38,8 @@ export function SessionDetailSkeleton() {
         </div>
       </CoachBand>
 
-      <CoachSheet className="flex flex-col gap-4">
+      <CoachSheet className="flex flex-col gap-4 pb-44">
         <output className="flex flex-col gap-4" aria-label="در حال بارگذاری مشخصات کلاس">
-          <Skeleton className="h-11 rounded-(--ui-control-radius)" />
-
           <section>
             <SectionHeading
               title="هنرجویان کلاس"
@@ -60,6 +59,10 @@ export function SessionDetailSkeleton() {
           </section>
         </output>
       </CoachSheet>
+
+      <ActionDock>
+        <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
+      </ActionDock>
     </main>
   );
 }

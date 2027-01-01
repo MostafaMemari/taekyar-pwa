@@ -72,6 +72,8 @@ test("inactive class roster does not point at the disabled add button", async ({
   const add = page.getByRole("button", { name: "افزودن", exact: true });
   await add.waitFor();
   check(await add.isDisabled(), "inactive class disables the add button");
+  const attendance = page.getByRole("button", { name: "ثبت حضور و غیاب" });
+  check(await attendance.isDisabled(), "inactive class disables the attendance button");
   check(!(await page.locator("body").innerText()).includes("با دکمه افزودن"), "empty roster does not coach toward the disabled button");
 });
 
@@ -141,6 +143,14 @@ test("session detail band shows compact class details with clean weekday separat
   check(!sheetText.includes("باشگاه تست"), "sheet does not repeat the club name");
   check(!sheetText.includes("شنبه · دوشنبه"), "sheet does not repeat the weekdays");
   check(!sheetText.includes("۱۷:۰۰ تا ۱۸:۳۰"), "sheet does not repeat the time");
+
+  const attendance = page.getByRole("button", { name: "ثبت حضور و غیاب" });
+  const attendanceBox = await boxOf(attendance);
+  check(attendanceBox.y > 600, "attendance primary action sits in the bottom dock", attendanceBox);
+  check(
+    (await page.locator(".coach-sheet").getByRole("button", { name: "ثبت حضور و غیاب" }).count()) === 0,
+    "attendance primary action is no longer at the top of the sheet",
+  );
 });
 
 test("install toast stays at the top and keeps its dismiss cooldown", async ({ page }) => {
