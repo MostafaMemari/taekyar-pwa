@@ -51,6 +51,8 @@ export function StudentMembershipRenew({
             type="button"
             variant="outline"
             className="mt-3 h-11 w-full rounded-(--ui-control-radius) type-caption font-bold"
+            aria-haspopup="dialog"
+            aria-expanded={open}
             onClick={() => {
               setOpen(true);
               setRenewed(false);

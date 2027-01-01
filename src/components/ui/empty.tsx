@@ -1,3 +1,4 @@
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
@@ -34,8 +35,11 @@ function EmptyMedia({ className, variant = "default", ...props }: React.Componen
   return <div data-slot="empty-icon" data-variant={variant} className={cn(emptyMediaVariants({ variant, className }))} {...props} />;
 }
 
-function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="empty-title" className={cn("font-heading type-section", className)} {...props} />;
+function EmptyTitle({ as = "div", className, ...props }: React.ComponentProps<"div"> & { as?: "div" | "h1" }) {
+  return useRender({
+    defaultTagName: as,
+    props: { "data-slot": "empty-title", className: cn("font-heading type-section", className), ...props },
+  });
 }
 
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {

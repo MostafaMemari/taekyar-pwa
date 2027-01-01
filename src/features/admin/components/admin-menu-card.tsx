@@ -44,8 +44,15 @@ export function AdminMenuCard({
     );
   }
 
+  // The button variant is only used for entries that open a sheet (federation import/sync); navigations pass href.
   return (
-    <Button bare type="button" onClick={onClick} className="block w-full text-start transition duration-150 active:scale-[0.995]">
+    <Button
+      bare
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onClick}
+      className="block w-full text-start transition duration-150 active:scale-[0.995]"
+    >
       {content}
     </Button>
   );

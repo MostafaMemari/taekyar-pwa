@@ -178,6 +178,8 @@ export function AttendanceForm({
                 variant="outline"
                 size="sm"
                 className="h-7 gap-1 rounded-(--ui-control-radius) px-2.5 type-caption font-bold tap-target"
+                aria-haspopup="dialog"
+                aria-expanded={guestOpen}
                 onClick={() => setGuestOpen(true)}
               >
                 <UserPlus data-icon="inline-start" aria-hidden="true" />

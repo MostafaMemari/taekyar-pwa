@@ -84,6 +84,7 @@ function BeltRow({ belt, onSelect }: { belt: BeltRecord; onSelect: (belt: BeltRe
     <Button
       bare
       type="button"
+      aria-haspopup="dialog"
       onClick={() => onSelect(belt)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >

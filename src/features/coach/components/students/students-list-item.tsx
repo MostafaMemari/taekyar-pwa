@@ -65,6 +65,7 @@ export function StudentsListItem({
     <Button
       bare
       type="button"
+      aria-haspopup="dialog"
       onClick={() => onSelect(student)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >

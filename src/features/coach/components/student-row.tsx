@@ -74,6 +74,7 @@ export function StudentRow({
                 tone === "danger" ? "hover:bg-danger-soft hover:text-danger" : "hover:bg-muted hover:text-ink-body",
               )}
               aria-label={label}
+              aria-haspopup="dialog"
               onClick={onClick}
             >
               <Icon className="size-4" aria-hidden="true" />

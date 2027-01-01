@@ -13,7 +13,9 @@ export default function OfflinePage() {
           <EmptyMedia variant="icon" className="size-12 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
             <WifiOff className="size-6" aria-hidden="true" />
           </EmptyMedia>
-          <EmptyTitle className="text-ink">اتصال اینترنت قطع است</EmptyTitle>
+          <EmptyTitle as="h1" className="text-ink">
+            اتصال اینترنت قطع است
+          </EmptyTitle>
           <EmptyDescription className="text-ink-subtle">
             برای استفاده از تک یار به اینترنت نیاز دارید. اتصال خود را بررسی کنید و دوباره تلاش کنید
           </EmptyDescription>

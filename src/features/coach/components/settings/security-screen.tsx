@@ -113,6 +113,7 @@ function SessionCard({ session, current, onRevoke }: { session: AccountSession; 
           variant="outline"
           size="sm"
           className="h-8 shrink-0 rounded-(--ui-control-radius) border-danger/30 type-caption font-bold text-danger hover:bg-danger-soft hover:text-danger tap-target"
+          aria-haspopup="dialog"
           onClick={onRevoke}
         >
           خروج از نشست
@@ -254,6 +255,8 @@ export function SecurityScreen() {
               <Button
                 variant="destructive"
                 className="mt-3 h-11 w-full rounded-(--ui-control-radius) bg-danger type-caption font-bold text-white hover:bg-danger/90"
+                aria-haspopup="dialog"
+                aria-expanded={revokeAllOpen}
                 onClick={openRevokeAll}
                 disabled={sessions.length === 0}
               >

@@ -100,14 +100,28 @@ export function ClubCard({
 
       {club ? (
         <CardFooter className="gap-1.5 px-2 py-2">
-          <Button bare type="button" className={FOOTER_ACTION} onClick={() => onAddSession(club)} disabled={!club.isActive}>
+          <Button
+            bare
+            type="button"
+            aria-haspopup="dialog"
+            className={FOOTER_ACTION}
+            onClick={() => onAddSession(club)}
+            disabled={!club.isActive}
+          >
             <span className={`${FOOTER_ICON} bg-brand-50 text-accent-ink`}>
               <CalendarPlus className="size-5" aria-hidden="true" />
             </span>
             <span className="type-caption font-bold text-ink">کلاس جدید</span>
           </Button>
 
-          <Button bare type="button" className={FOOTER_ACTION} onClick={() => onAddStudent(club)} disabled={!club.isActive}>
+          <Button
+            bare
+            type="button"
+            aria-haspopup="dialog"
+            className={FOOTER_ACTION}
+            onClick={() => onAddStudent(club)}
+            disabled={!club.isActive}
+          >
             <span className={`${FOOTER_ICON} bg-warning-soft text-warning`}>
               <UserPlus className="size-5" aria-hidden="true" />
             </span>
@@ -121,7 +135,7 @@ export function ClubCard({
             <span className="type-caption font-bold text-ink">شهریه</span>
           </Button>
 
-          <Button bare type="button" className={FOOTER_ACTION} onClick={() => onEdit(club)}>
+          <Button bare type="button" aria-haspopup="dialog" className={FOOTER_ACTION} onClick={() => onEdit(club)}>
             <span className={`${FOOTER_ICON} bg-info-soft text-info`}>
               <Pencil className="size-5" aria-hidden="true" />
             </span>

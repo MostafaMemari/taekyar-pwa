@@ -28,6 +28,8 @@ export function LogoutButton() {
       <Button
         type="button"
         variant="ghost"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         onClick={() => setOpen(true)}
         className="h-12 w-full justify-start gap-3 rounded-none bg-clip-border px-4 type-body-strong font-bold text-destructive hover:bg-danger-soft hover:text-danger"
       >

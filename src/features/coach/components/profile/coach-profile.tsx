@@ -89,7 +89,7 @@ export function CoachProfile() {
             <AvatarFallback className="bg-transparent type-heading text-white">{profile.fullName.slice(0, 1)}</AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
-            <h1 className="page-title truncate">{profile.fullName}</h1>
+            <h2 className="page-title truncate">{profile.fullName}</h2>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {belt && beltKey ? <CoachBeltChip belt={belt} label={belt.label} /> : <span className="meta-glass">بدون کمربند</span>}
               <span className="meta-glass">

@@ -5,6 +5,7 @@ export default function NotFound() {
     <main className="app-frame flex items-center justify-center px-5">
       <NotFoundScreen
         className="w-full"
+        pageHeading
         title="صفحه پیدا نشد"
         description="آدرسی که باز کرده اید در تک یار وجود ندارد. ممکن است نشانی عوض شده یا پیوند ناقص باشد"
         backHref="/"

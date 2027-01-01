@@ -115,6 +115,8 @@ export function StudentDetail({ studentId }: { studentId: string }) {
             variant="ghost"
             size="icon"
             aria-label="عملیات بیشتر"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
             className="size-11 band-control text-white"
             onClick={() => setMenuOpen(true)}
           >

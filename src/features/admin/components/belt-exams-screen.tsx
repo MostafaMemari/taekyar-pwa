@@ -159,6 +159,7 @@ function BeltExamRow({ exam, todayIso, onSelect }: { exam: BeltExamRecord; today
     <Button
       bare
       type="button"
+      aria-haspopup="dialog"
       onClick={() => onSelect(exam)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >

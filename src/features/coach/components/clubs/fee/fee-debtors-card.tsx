@@ -196,6 +196,7 @@ export function FeeDebtorsCard({ clubId, month }: { clubId: string; month: FeeMo
                           variant="outline"
                           size="sm"
                           className="h-9 shrink-0 gap-1 rounded-(--ui-control-radius) px-2.5 type-caption font-bold tap-target"
+                          aria-haspopup="dialog"
                           onClick={() => {
                             paySheet.openWith(debtor);
                           }}

@@ -84,6 +84,8 @@ function ClubDetailScreen({ club, tab, onTabChange }: { club: ClubRecord; tab: C
             variant="ghost"
             size="icon"
             aria-label="عملیات بیشتر"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
             className="size-11 band-control text-white"
             onClick={() => setMenuOpen(true)}
           >
@@ -141,6 +143,8 @@ function ClubDetailScreen({ club, tab, onTabChange }: { club: ClubRecord; tab: C
             <Button
               type="button"
               variant="brand"
+              aria-haspopup="dialog"
+              aria-expanded={sessionOpen}
               className="h-12 gap-2 rounded-full type-body-strong active:scale-95"
               onClick={() => setSessionOpen(true)}
               disabled={clubInactive}
@@ -163,6 +167,7 @@ function ClubDetailScreen({ club, tab, onTabChange }: { club: ClubRecord; tab: C
             type="button"
             variant="brand"
             aria-haspopup="dialog"
+            aria-expanded={addStudentsOpen}
             className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong active:scale-95"
             onClick={() => setAddStudentsOpen(true)}
             disabled={clubInactive}

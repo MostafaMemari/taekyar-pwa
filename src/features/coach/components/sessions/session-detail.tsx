@@ -107,6 +107,8 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
             variant="ghost"
             size="icon"
             aria-label="عملیات بیشتر"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
             className="size-11 band-control text-white"
             onClick={() => setMenuOpen(true)}
           >
@@ -147,6 +149,8 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
                 <Button
                   type="button"
                   variant="outline"
+                  aria-haspopup="dialog"
+                  aria-expanded={addOpen}
                   className="h-8 rounded-(--ui-control-radius) px-2.5 type-caption font-bold tap-target"
                   onClick={() => setAddOpen(true)}
                   disabled={!sessionOperable}

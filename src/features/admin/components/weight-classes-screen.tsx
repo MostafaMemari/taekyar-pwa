@@ -207,6 +207,7 @@ function WeightClassRow({ entry, onSelect }: { entry: WeightClassRecord; onSelec
     <Button
       bare
       type="button"
+      aria-haspopup="dialog"
       onClick={() => onSelect(entry)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >

@@ -11,6 +11,7 @@ import { JALALI_MONTHS, toGregorianDate } from "@/lib/jalali";
 import { cn } from "@/lib/utils";
 
 type MonthView = { jy: number; jm: number };
+const RECORDED = "حضور و غیاب ثبت شده";
 
 function monthOfIso(isoDate: string): MonthView | null {
   const [gy, gm, gd] = isoDate.slice(0, 10).split("-").map(Number);
@@ -125,12 +126,17 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
             );
           }
 
+          const date = `${WEEK_DAY_META[weekDayOfDate(iso)].label} ${toPersianDigits(`${day} ${JALALI_MONTHS[viewed.jm - 1]} ${viewed.jy}`)}`;
+          // An unloaded list of recorded dates is not "not recorded", so the state waits for it.
+          const label = recorded === undefined ? date : `${date}، ${recordedSet.has(iso) ? RECORDED : "حضور و غیاب ثبت نشده"}`;
+
           return (
             <Button
               bare
               key={day}
               type="button"
               aria-pressed={selected}
+              aria-label={label}
               onClick={() => onChange(iso)}
               className={cn(
                 "relative mx-auto grid size-8 place-items-center rounded-(--ui-control-radius) type-caption font-bold tabular-nums transition-colors tap-target",
@@ -153,7 +159,7 @@ export function SessionMonthCalendar({ weekDays, value, capIso, onChange, record
       {recorded && recorded.length > 0 ? (
         <p className="mt-1.5 flex items-center justify-center gap-1.5 type-micro text-ink-subtle">
           <span className="size-1.5 rounded-full bg-ink-body" aria-hidden="true" />
-          حضور و غیاب ثبت شده
+          {RECORDED}
         </p>
       ) : null}
     </div>

@@ -84,6 +84,7 @@ function AgeCategoryRow({ category, onSelect }: { category: AgeCategoryRecord; o
     <Button
       bare
       type="button"
+      aria-haspopup="dialog"
       onClick={() => onSelect(category)}
       className="block w-full text-start transition duration-150 active:scale-[0.995]"
     >

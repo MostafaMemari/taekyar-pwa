@@ -51,6 +51,7 @@ export function AttendanceRosterCard({
             variant="ghost"
             size="sm"
             aria-label={`نوشتن توضیح برای ${name}`}
+            aria-haspopup="dialog"
             onClick={onNoteOpen}
             className="relative h-8 shrink-0 gap-1 rounded-full bg-muted px-2.5 type-caption font-bold text-ink-muted after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-muted hover:text-ink-body"
           >
@@ -66,6 +67,7 @@ export function AttendanceRosterCard({
         <Button
           type="button"
           variant="ghost"
+          aria-haspopup="dialog"
           onClick={onNoteOpen}
           className="mt-2 flex h-auto w-full items-start justify-start gap-1.5 whitespace-normal rounded-(--ui-control-radius) bg-info-soft/50 px-2.5 py-1.5 text-start type-caption font-bold text-info hover:bg-info-soft hover:text-info"
         >

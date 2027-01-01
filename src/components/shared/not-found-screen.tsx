@@ -11,12 +11,15 @@ export function NotFoundScreen({
   description,
   backHref,
   backLabel,
+  pageHeading = false,
   className,
 }: {
   title: string;
   description: string;
   backHref: string;
   backLabel: string;
+  // Only the route-level 404 is a whole page; a detail route embeds this screen under its own h1.
+  pageHeading?: boolean;
   className?: string;
 }) {
   return (
@@ -25,7 +28,9 @@ export function NotFoundScreen({
         <EmptyMedia variant="icon" className="size-12 rounded-[var(--ui-control-radius)] bg-brand-50 text-accent-ink">
           <SearchX className="size-6" aria-hidden="true" />
         </EmptyMedia>
-        <EmptyTitle className="text-ink">{title}</EmptyTitle>
+        <EmptyTitle as={pageHeading ? "h1" : "div"} className="text-ink">
+          {title}
+        </EmptyTitle>
         <EmptyDescription className="text-ink-subtle">{description}</EmptyDescription>
       </EmptyHeader>
 
