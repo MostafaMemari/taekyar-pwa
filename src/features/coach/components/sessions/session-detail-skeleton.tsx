@@ -30,6 +30,11 @@ export function SessionDetailSkeleton() {
             <span className="size-11 band-control" aria-hidden="true" />
           </div>
         </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <Skeleton className="h-6.5 w-32 rounded-(--ui-badge-radius) bg-white/15" />
+          <Skeleton className="h-6.5 w-40 rounded-(--ui-badge-radius) bg-white/15" />
+          <Skeleton className="h-6.5 w-24 rounded-(--ui-badge-radius) bg-white/15" />
+        </div>
       </CoachBand>
 
       <CoachSheet className="flex flex-col gap-4">

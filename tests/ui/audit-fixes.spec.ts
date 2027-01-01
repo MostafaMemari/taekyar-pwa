@@ -123,7 +123,7 @@ test("attendance weekday labels omit ZWNJ", async ({ page }) => {
   check(!text.includes("\u200c"), "weekday is rendered with a regular space, not ZWNJ", text);
 });
 
-test("session detail band keeps only the class name", async ({ page }) => {
+test("session detail band shows compact class details with clean weekday separators", async ({ page }) => {
   await seedRole(page, "COACH");
   await mockApi(page);
   await page.goto("/coach/sessions/s-1", { waitUntil: "networkidle" });
@@ -131,15 +131,16 @@ test("session detail band keeps only the class name", async ({ page }) => {
   const band = page.locator("header.coach-band");
   await band.getByRole("heading", { name: "کلاس تست" }).waitFor();
   const bandText = await band.innerText();
-  check(!bandText.includes("باشگاه تست"), "band drops the club subtitle");
-  check(!bandText.includes("فعال"), "band drops the status chip");
-  check(!bandText.includes("شنبه"), "band drops the weekdays");
-  check(!bandText.includes("۱۷:۰۰"), "band drops the time");
+  check(bandText.includes("باشگاه تست"), "band includes the club name");
+  check(bandText.includes("شنبه · دوشنبه"), "weekdays join with a middle dot");
+  check(!bandText.includes("شنبه و دوشنبه"), "weekdays do not repeat the conjunction");
+  check(bandText.includes("۱۷:۰۰ تا ۱۸:۳۰"), "band includes the time");
+  check(!bandText.includes("فعال"), "band omits the status chip");
 
-  const pageText = await page.locator("main").innerText();
-  check(pageText.includes("باشگاه تست"), "club name moves into the sheet");
-  check(pageText.includes("شنبه و دوشنبه"), "weekdays move into the sheet");
-  check(pageText.includes("۱۷:۰۰ تا ۱۸:۳۰"), "time moves into the sheet");
+  const sheetText = await page.locator(".coach-sheet").innerText();
+  check(!sheetText.includes("باشگاه تست"), "sheet does not repeat the club name");
+  check(!sheetText.includes("شنبه · دوشنبه"), "sheet does not repeat the weekdays");
+  check(!sheetText.includes("۱۷:۰۰ تا ۱۸:۳۰"), "sheet does not repeat the time");
 });
 
 test("install toast stays at the top and keeps its dismiss cooldown", async ({ page }) => {
