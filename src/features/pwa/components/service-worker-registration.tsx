@@ -61,8 +61,7 @@ export function ServiceWorkerRegistration() {
 
       try {
         window.localStorage.setItem(ACTIVATED_KEY, String(Date.now()));
-      } catch {
-      }
+      } catch {}
 
       window.location.reload();
     };
@@ -83,7 +82,7 @@ export function ServiceWorkerRegistration() {
       notified = true;
       toast.info("نسخه جدید تک یار آماده است", {
         id: UPDATE_TOAST_ID,
-        description: "برای دریافت تغییرات، برنامه را به روزرسانی کنید",
+        description: "برای دریافت تغییرات",
         duration: 0,
         action: {
           label: "به روزرسانی",
@@ -97,8 +96,7 @@ export function ServiceWorkerRegistration() {
             try {
               const value: DismissedUpdate = { hash: hash ?? "", at: Date.now() };
               window.localStorage.setItem(DISMISSED_KEY, JSON.stringify(value));
-            } catch {
-            }
+            } catch {}
 
             notified = false;
             buildHashPromise = null;
