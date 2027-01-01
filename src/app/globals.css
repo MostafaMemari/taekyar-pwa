@@ -1377,6 +1377,11 @@ html[data-tabbar="off"] .coach-tabbar {
   translate: 0 -50%;
 }
 
+/* The title glyphs sit about a pixel above the icon's optical center in the pill. */
+.tst-viewport .tst-slot .tst .tst-copy {
+  translate: 0 1px;
+}
+
 /* The library drains its action-toast timer toward the reading direction; keep the bar filling left to right. */
 .tst-viewport .tst-slot .tst .tst-timer {
   transform-origin: left;
