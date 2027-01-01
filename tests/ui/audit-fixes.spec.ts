@@ -88,7 +88,7 @@ test("class cards under a club omit the repeated club name", async ({ page }) =>
   check(!cardText.includes("باشگاه تست"), "class card does not repeat the club name");
   check(cardText.includes("فعال"), "class card keeps its active status");
   check(cardText.includes("شنبه · دوشنبه"), "class weekdays sit together as compact meta");
-  check(cardText.includes("۰ هنرجو"), "class member count sits in the same meta line");
+  check(cardText.includes("۲۶ هنرجو"), "class member count sits in the same meta line");
 });
 
 test("club detail opens on the members tab placed on the right", async ({ page }) => {
@@ -118,7 +118,27 @@ test("club directory session rows share the compact meta layout", async ({ page 
   await link.waitFor();
   const rowText = await link.innerText();
   check(rowText.includes("شنبه · دوشنبه"), "session row weekdays sit together as compact meta");
-  check(rowText.includes("۰ هنرجو"), "session row member count sits in the same meta line");
+  check(rowText.includes("۲۶ هنرجو"), "session row member count sits in the same meta line");
+});
+
+test("club member counts include inactive memberships in the card and band", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await page.goto("/coach/clubs", { waitUntil: "networkidle" });
+
+  const clubLink = page.getByRole("link", { name: "جزئیات باشگاه تست" });
+  await clubLink.waitFor();
+  const clubCardText = (await clubLink.innerText()).replace(/\s+/g, " ");
+  check(clubCardText.includes("۲۶ هنرجو"), "club card counts active and inactive members together", clubCardText);
+
+  const classLink = page.getByRole("link", { name: "جزئیات کلاس تست" });
+  const classText = (await classLink.innerText()).replace(/\s+/g, " ");
+  check(classText.includes("۲۶ هنرجو"), "class row count matches the club total", classText);
+
+  await page.goto("/coach/clubs/c-1", { waitUntil: "networkidle" });
+  const bandStudentChip = page.locator("span.meta-glass", { hasText: "هنرجو" });
+  await bandStudentChip.waitFor();
+  check((await bandStudentChip.innerText()).includes("۲۶"), "club band counts active and inactive members together");
 });
 
 test("club card footer actions stay compact", async ({ page }) => {

@@ -14,6 +14,7 @@ import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
 import { useClub } from "@/features/coach/hooks/use-clubs";
 import { useSessions } from "@/features/coach/hooks/use-sessions";
+import { totalClubStudents } from "@/features/coach/lib/club-counts";
 import type { ClubRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
@@ -77,7 +78,7 @@ function ClubDetailScreen({ club, tab, onTabChange }: { club: ClubRecord; tab: C
       <ClubBand
         className={PAGE_ENTER}
         club={club}
-        studentCount={club.studentsCount}
+        studentCount={totalClubStudents(club)}
         classCount={club.sessionsCount}
         backHref="/coach/clubs"
         action={

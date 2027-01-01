@@ -9,6 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SessionRow } from "@/features/coach/components/sessions/session-row";
 import { StatusBadge } from "@/features/coach/components/status-badge";
+import { totalClubStudents } from "@/features/coach/lib/club-counts";
 import { GENDER_META } from "@/features/coach/lib/coach-data";
 import type { ClassSessionRecord, ClubRecord } from "@/features/coach/types";
 import { toPersianDigits } from "@/lib/digits";
@@ -34,6 +35,8 @@ export function ClubCard({
   onEdit: (club: ClubRecord) => void;
   onAddStudent: (club: ClubRecord) => void;
 }) {
+  const totalStudents = club ? totalClubStudents(club) : undefined;
+
   return (
     <Card className="gap-0 p-0">
       {club ? (
@@ -64,7 +67,7 @@ export function ClubCard({
               </span>
               <span className="flex items-center gap-1 rounded-(--ui-badge-radius) bg-muted px-2 py-0.5 type-micro tabular-nums text-ink-body">
                 <Users className="size-3" aria-hidden="true" />
-                {club.studentsCount === undefined ? <Skeleton className="h-4 w-5" /> : toPersianDigits(String(club.studentsCount))}
+                {totalStudents === undefined ? <Skeleton className="h-4 w-5" /> : toPersianDigits(String(totalStudents))}
                 <span>هنرجو</span>
               </span>
             </span>

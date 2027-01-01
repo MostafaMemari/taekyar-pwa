@@ -70,13 +70,13 @@ export const club = {
   imageKey: null,
   address: null,
   isActive: true,
-  studentsCount: 12,
+  studentsCount: 25,
   sessionsCount: 1,
-  inactiveStudentsCount: 0,
+  inactiveStudentsCount: 1,
   createdAt: nowIso,
   updatedAt: nowIso,
 };
-const club2 = { ...club, id: "c-2", name: "باشگاه دوم", studentsCount: 3, sessionsCount: 0 };
+const club2 = { ...club, id: "c-2", name: "باشگاه دوم", studentsCount: 3, sessionsCount: 0, inactiveStudentsCount: 0 };
 const session = {
   id: "s-1",
   clubId: "c-1",
@@ -85,9 +85,9 @@ const session = {
   startTime: "17:00",
   endTime: "18:30",
   isActive: true,
-  studentsCount: 0,
-  activeStudentsCount: 0,
-  inactiveStudentsCount: 0,
+  studentsCount: 26,
+  activeStudentsCount: 25,
+  inactiveStudentsCount: 1,
   createdAt: nowIso,
   updatedAt: nowIso,
   club: { id: "c-1", name: "باشگاه تست", gender: "MALE", isActive: true },
