@@ -8,6 +8,7 @@ const UPDATE_TOAST_ID = "pwa-update";
 const DISMISSED_KEY = "ty_sw_update_dismissed";
 const ACTIVATED_KEY = "ty_sw_activated";
 const COOLDOWN_MS = 24 * 60 * 60 * 1000;
+const UPDATE_TOAST_DURATION_MS = 10_000;
 
 type DismissedUpdate = {
   hash: string;
@@ -82,8 +83,8 @@ export function ServiceWorkerRegistration() {
       notified = true;
       toast.info("نسخه جدید تک یار آماده است", {
         id: UPDATE_TOAST_ID,
-        description: "برای دریافت تغییرات",
-        duration: 0,
+        description: "برای دریافت تغییرات، به روزرسانی کنید",
+        duration: UPDATE_TOAST_DURATION_MS,
         action: {
           label: "به روزرسانی",
           onClick: () => {
@@ -118,7 +119,7 @@ export function ServiceWorkerRegistration() {
         toast.info("نسخه جدید تک یار منتشر شد", {
           id: UPDATE_TOAST_ID,
           description: "برای استفاده از نسخه جدید، صفحه را تازه کنید",
-          duration: 0,
+          duration: UPDATE_TOAST_DURATION_MS,
           action: {
             label: "بارگذاری مجدد",
             onClick: () => {
