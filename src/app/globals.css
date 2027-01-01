@@ -1370,10 +1370,10 @@ html[data-tabbar="off"] .coach-tabbar {
   color-scheme: dark;
 }
 
-/* The icon keeps a fixed 44px box while the pill grows taller and its corner radius passes 22px, so track both to stay centered in the rounded end. */
+/* The icon keeps a fixed 44px box while the pill grows taller and its corner radius passes 22px, so track the radius and sit a few pixels right of center for breathing room from the copy. */
 .tst-viewport .tst-slot .tst .tst-icon {
   top: 50%;
-  inset-inline-start: calc(var(--r, calc(var(--tst-size) / 2)) - var(--tst-size) / 2 - 1px);
+  inset-inline-start: calc(var(--r, calc(var(--tst-size) / 2)) - var(--tst-size) / 2 - 4px);
   translate: 0 -50%;
 }
 

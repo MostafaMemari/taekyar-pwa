@@ -26,7 +26,7 @@ export function InstallAppPrompt() {
     recordPromptShown();
     toast.info("تک یار را روی دستگاه نصب کنید", {
       id: INSTALL_TOAST_ID,
-      description: "دسترسی سریع تر و اجرای برنامه در حالت تمام صفحه",
+      description: "دسترسی سریع تر و حالت تمام صفحه",
       duration: AUTO_PROMPT_DURATION_MS,
       action: {
         label: "نصب",
