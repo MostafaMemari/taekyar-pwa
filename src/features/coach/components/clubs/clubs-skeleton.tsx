@@ -8,15 +8,12 @@ function SessionRowSkeleton() {
       <Skeleton className="h-14 w-14 shrink-0 rounded-(--ui-control-radius)" />
       <div className="min-w-0 flex-1">
         <Skeleton className="h-5.5 w-2/5" />
-        <div className="mt-1 flex gap-1.5">
-          <Skeleton className="h-6 w-12 rounded-(--ui-badge-radius)" />
-          <Skeleton className="h-6 w-12 rounded-(--ui-badge-radius)" />
+        <div className="mt-1 flex items-center gap-2">
+          <Skeleton className="h-4.5 w-24" />
+          <Skeleton className="h-4.5 w-12" />
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-1.5">
-        <Skeleton className="h-4 w-12" />
-        <Skeleton className="size-4 shrink-0" />
-      </div>
+      <Skeleton className="size-4 shrink-0" />
     </div>
   );
 }
@@ -42,10 +39,10 @@ function ClubCardSkeleton() {
       <Separator />
       <SessionRowSkeleton />
 
-      <CardFooter className="gap-1.5 px-2 py-2">
+      <CardFooter className="gap-1 px-1.5 py-1.5">
         {[0, 1, 2, 3].map((index) => (
-          <div key={index} className="flex min-w-0 flex-1 flex-col items-center gap-1.5 px-1 py-2">
-            <Skeleton className="size-10 rounded-(--ui-control-radius)" />
+          <div key={index} className="flex min-w-0 flex-1 flex-col items-center gap-1 px-1 py-1.5">
+            <Skeleton className="size-8 rounded-(--ui-control-radius)" />
             <Skeleton className="h-4.5 w-12" />
           </div>
         ))}

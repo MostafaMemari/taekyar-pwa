@@ -28,10 +28,11 @@ import { ClubSaveSheet } from "./club-save-sheet";
 
 type ClubTab = "classes" | "members";
 const CLUB_TABS: ClubTab[] = ["classes", "members"];
+const DEFAULT_CLUB_TAB: ClubTab = "members";
 
 export function ClubDetail({ clubId }: { clubId: string }) {
   const { data: club, error, mutate } = useClub(clubId);
-  const [tab, setTab] = useQueryState("tab", parseAsStringEnum(CLUB_TABS).withDefault("classes"));
+  const [tab, setTab] = useQueryState("tab", parseAsStringEnum(CLUB_TABS).withDefault(DEFAULT_CLUB_TAB));
 
   const readError = error;
 
@@ -112,11 +113,11 @@ function ClubDetailScreen({ club, tab, onTabChange }: { club: ClubRecord; tab: C
           spacing={1}
           className="w-full bg-muted p-1"
         >
-          <ToggleGroupItem value="classes" className="h-9 flex-1 type-caption font-bold">
-            کلاس های باشگاه
-          </ToggleGroupItem>
           <ToggleGroupItem value="members" className="h-9 flex-1 type-caption font-bold">
             هنرجویان باشگاه
+          </ToggleGroupItem>
+          <ToggleGroupItem value="classes" className="h-9 flex-1 type-caption font-bold">
+            کلاس های باشگاه
           </ToggleGroupItem>
         </ToggleGroup>
 

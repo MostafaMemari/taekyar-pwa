@@ -15,9 +15,9 @@ import { toPersianDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 
 const FOOTER_ACTION =
-  "flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-(--ui-control-radius) px-1 py-2 text-center outline-none transition-[background-color,transform] hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none";
+  "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-(--ui-control-radius) px-1 py-1.5 text-center outline-none transition-[background-color,transform] hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none";
 
-const FOOTER_ICON = "grid size-10 place-items-center rounded-(--ui-control-radius) shadow-(--ui-control-shadow)";
+const FOOTER_ICON = "grid size-8 place-items-center rounded-(--ui-control-radius) shadow-(--ui-control-shadow)";
 
 export function ClubCard({
   club,
@@ -99,7 +99,7 @@ export function ClubCard({
       )}
 
       {club ? (
-        <CardFooter className="gap-1.5 px-2 py-2">
+        <CardFooter className="gap-1 px-1.5 py-1.5">
           <Button
             bare
             type="button"
@@ -109,9 +109,9 @@ export function ClubCard({
             disabled={!club.isActive}
           >
             <span className={`${FOOTER_ICON} bg-brand-50 text-accent-ink`}>
-              <CalendarPlus className="size-5" aria-hidden="true" />
+              <CalendarPlus className="size-4" aria-hidden="true" />
             </span>
-            <span className="type-caption font-bold text-ink">کلاس جدید</span>
+            <span className="type-micro font-bold text-ink-body">کلاس جدید</span>
           </Button>
 
           <Button
@@ -123,23 +123,23 @@ export function ClubCard({
             disabled={!club.isActive}
           >
             <span className={`${FOOTER_ICON} bg-warning-soft text-warning`}>
-              <UserPlus className="size-5" aria-hidden="true" />
+              <UserPlus className="size-4" aria-hidden="true" />
             </span>
-            <span className="type-caption font-bold text-ink">افزودن هنرجو</span>
+            <span className="type-micro font-bold text-ink-body">افزودن هنرجو</span>
           </Button>
 
           <Button bare className={FOOTER_ACTION} render={<Link href={`/coach/clubs/${club.id}/fee`} />} nativeButton={false}>
             <span className={`${FOOTER_ICON} bg-success-soft text-success`}>
-              <Wallet className="size-5" aria-hidden="true" />
+              <Wallet className="size-4" aria-hidden="true" />
             </span>
-            <span className="type-caption font-bold text-ink">شهریه</span>
+            <span className="type-micro font-bold text-ink-body">شهریه</span>
           </Button>
 
           <Button bare type="button" aria-haspopup="dialog" className={FOOTER_ACTION} onClick={() => onEdit(club)}>
             <span className={`${FOOTER_ICON} bg-info-soft text-info`}>
-              <Pencil className="size-5" aria-hidden="true" />
+              <Pencil className="size-4" aria-hidden="true" />
             </span>
-            <span className="type-caption font-bold text-ink">ویرایش</span>
+            <span className="type-micro font-bold text-ink-body">ویرایش</span>
           </Button>
         </CardFooter>
       ) : null}

@@ -170,14 +170,14 @@ const COACH_OPENERS: [string, [string | RegExp, boolean][]][] = [
     ],
   ],
   [
-    "/coach/clubs/c-1",
+    "/coach/clubs/c-1?tab=classes",
     [
       ["عملیات بیشتر", true],
       ["کلاس جدید", true],
     ],
   ],
   [
-    "/coach/clubs/c-1?tab=members",
+    "/coach/clubs/c-1",
     [
       ["عملیات بیشتر", true],
       ["افزودن هنرجو به باشگاه", true],

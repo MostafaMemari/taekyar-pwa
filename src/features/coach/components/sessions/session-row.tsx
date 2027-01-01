@@ -34,22 +34,16 @@ export function SessionRow({ session, memberCount }: { session: ClassSessionReco
             </StatusBadge>
           )}
         </span>
-        <span className="mt-1 flex flex-wrap gap-1.5">
-          {weekDayLabels(session.weekDays).map((label) => (
-            <span key={label} className="rounded-[var(--ui-badge-radius)] bg-muted px-2 py-1 type-micro text-ink-muted">
-              {label}
-            </span>
-          ))}
+        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 type-caption text-ink-subtle">
+          <span>{weekDayLabels(session.weekDays).join(" · ")}</span>
+          <span className="flex items-center gap-1 type-micro tabular-nums text-ink-muted">
+            <Users className="size-3 shrink-0" aria-hidden="true" />
+            {memberCount === undefined ? "—" : toPersianDigits(String(memberCount))} هنرجو
+          </span>
         </span>
       </span>
 
-      <span className="flex shrink-0 items-center gap-1.5">
-        <span className="flex items-center gap-1 type-micro tabular-nums text-ink-subtle">
-          <Users className="size-3" aria-hidden="true" />
-          {memberCount === undefined ? "—" : toPersianDigits(String(memberCount))} هنرجو
-        </span>
-        <ChevronLeft className="size-4 text-ink-subtle" aria-hidden="true" />
-      </span>
+      <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
     </Link>
   );
 }

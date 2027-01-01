@@ -80,7 +80,7 @@ test("inactive class roster does not point at the disabled add button", async ({
 test("class cards under a club omit the repeated club name", async ({ page }) => {
   await seedRole(page, "COACH");
   await mockApi(page);
-  await page.goto("/coach/clubs/c-1", { waitUntil: "networkidle" });
+  await page.goto("/coach/clubs/c-1?tab=classes", { waitUntil: "networkidle" });
 
   const link = page.getByRole("link", { name: "جزئیات کلاس تست" });
   await link.waitFor();
@@ -89,6 +89,48 @@ test("class cards under a club omit the repeated club name", async ({ page }) =>
   check(cardText.includes("فعال"), "class card keeps its active status");
   check(cardText.includes("شنبه · دوشنبه"), "class weekdays sit together as compact meta");
   check(cardText.includes("۰ هنرجو"), "class member count sits in the same meta line");
+});
+
+test("club detail opens on the members tab placed on the right", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await page.goto("/coach/clubs/c-1", { waitUntil: "networkidle" });
+
+  const membersTab = page.getByRole("button", { name: "هنرجویان باشگاه" });
+  const classesTab = page.getByRole("button", { name: "کلاس های باشگاه" });
+  await membersTab.waitFor();
+  check((await membersTab.getAttribute("aria-pressed")) === "true", "members tab is active by default");
+  check((await classesTab.getAttribute("aria-pressed")) === "false", "classes tab is inactive by default");
+
+  const membersBox = await boxOf(membersTab);
+  const classesBox = await boxOf(classesTab);
+  check(membersBox.x > classesBox.x, "members tab sits to the right of classes tab", { membersBox, classesBox });
+
+  await page.getByRole("button", { name: "افزودن هنرجو به باشگاه" }).waitFor();
+});
+
+test("club directory session rows share the compact meta layout", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await page.goto("/coach/clubs", { waitUntil: "networkidle" });
+
+  const link = page.getByRole("link", { name: "جزئیات کلاس تست" });
+  await link.waitFor();
+  const rowText = await link.innerText();
+  check(rowText.includes("شنبه · دوشنبه"), "session row weekdays sit together as compact meta");
+  check(rowText.includes("۰ هنرجو"), "session row member count sits in the same meta line");
+});
+
+test("club card footer actions stay compact", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await page.goto("/coach/clubs", { waitUntil: "networkidle" });
+
+  const action = page.getByRole("button", { name: "کلاس جدید", exact: true }).first();
+  await action.waitFor();
+  const actionBox = await boxOf(action);
+  check(actionBox.height >= 44, "footer action keeps a comfortable tap target", actionBox);
+  check(actionBox.height <= 72, "footer action stays compact", actionBox);
 });
 
 test("complete profile puts cancel on the right and save on the left", async ({ page }) => {
