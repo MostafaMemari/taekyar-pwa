@@ -158,7 +158,7 @@ test("session detail band shows compact class details with clean weekday separat
   );
 });
 
-test("install toast stays at the top and keeps its dismiss cooldown", async ({ page }) => {
+test("install toast stays at the top without a later button", async ({ page }) => {
   await seedRole(page, "COACH");
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "install", { configurable: true, value: async () => {} });
@@ -166,19 +166,15 @@ test("install toast stays at the top and keeps its dismiss cooldown", async ({ p
   await mockApi(page);
   await page.goto("/coach/clubs", { waitUntil: "networkidle" });
 
-  await page.locator(".tst").waitFor();
+  const toast = page.locator(".tst");
+  await toast.waitFor();
   await page.waitForFunction(() => document.querySelector(".tst")?.hasAttribute("data-settled") === true, undefined, {
     timeout: 5000,
   });
 
-  const toastBox = await boxOf(page.locator(".tst"));
+  const toastBox = await boxOf(toast);
   check(toastBox.y <= 24, "install toast stays in its original top position", toastBox);
-
-  await page.getByRole("button", { name: "بعدا", exact: true }).click();
-  await page.waitForFunction(() => !document.querySelector(".tst"), undefined, { timeout: 5000 });
-  const dismissed = await page.evaluate(() => {
-    const raw = window.localStorage.getItem("ty_install_prompt");
-    return raw ? (JSON.parse(raw) as { dismissedAt?: number }) : null;
-  });
-  check(typeof dismissed?.dismissedAt === "number", "بعدا records the dismiss cooldown", dismissed);
+  check((await toast.locator(".tst-timer").count()) === 1, "install toast shows its countdown bar");
+  check((await toast.getByRole("button", { name: "نصب", exact: true }).count()) === 1, "install action remains");
+  check((await toast.getByRole("button", { name: "بعدا", exact: true }).count()) === 0, "install toast has no later button");
 });

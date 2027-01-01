@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { toast } from "@/components/ding-toaster";
 import { useInstallApp } from "@/features/pwa/hooks/use-install-app";
-import { canAutoPrompt, isStandalone, recordPromptDismissed, recordPromptShown } from "@/features/pwa/lib/install-state";
+import { canAutoPrompt, isStandalone, recordPromptShown } from "@/features/pwa/lib/install-state";
 
 const INSTALL_TOAST_ID = "pwa-install";
 const AUTO_PROMPT_DURATION_MS = 10_000;
@@ -32,12 +32,6 @@ export function InstallAppPrompt() {
         label: "نصب",
         onClick: () => {
           void install();
-        },
-      },
-      secondary: {
-        label: "بعدا",
-        onClick: () => {
-          recordPromptDismissed();
         },
       },
     });
