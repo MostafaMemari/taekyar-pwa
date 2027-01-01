@@ -178,3 +178,67 @@ test("install toast stays at the top without a later button", async ({ page }) =
   check((await toast.getByRole("button", { name: "نصب", exact: true }).count()) === 1, "install action remains");
   check((await toast.getByRole("button", { name: "بعدا", exact: true }).count()) === 0, "install toast has no later button");
 });
+
+test("closing the install toast hides it for a day", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "install", { configurable: true, value: async () => {} });
+  });
+  await mockApi(page);
+  await page.goto("/coach/clubs", { waitUntil: "networkidle" });
+
+  const toast = page.locator(".tst");
+  await toast.waitFor();
+  await page.waitForFunction(() => document.querySelector(".tst")?.hasAttribute("data-settled") === true, undefined, {
+    timeout: 5000,
+  });
+
+  await page.evaluate(() => {
+    window.localStorage.setItem("ty_install_prompt", JSON.stringify({ shownAt: Date.now() - 25 * 60 * 60 * 1000 }));
+  });
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector(".tst"), undefined, { timeout: 5000 });
+
+  const shownAt = await page.evaluate(() => {
+    const raw = window.localStorage.getItem("ty_install_prompt");
+    return raw ? (JSON.parse(raw) as { shownAt?: number }).shownAt : undefined;
+  });
+  check(typeof shownAt === "number" && Date.now() - shownAt < 5000, "closing install toast starts its daily cooldown", shownAt);
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForTimeout(500);
+  check((await page.locator(".tst").count()) === 0, "install toast stays hidden after it was closed");
+});
+
+test("closing the update toast hides it for a day", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await page.goto("/coach/clubs", { waitUntil: "networkidle" });
+
+  await page.evaluate(() => {
+    window.localStorage.removeItem("ty_sw_update_shown");
+    window.dispatchEvent(new StorageEvent("storage", { key: "ty_sw_activated", newValue: String(Date.now()) }));
+  });
+
+  const toast = page.locator(".tst");
+  await toast.waitFor();
+  await page.waitForFunction(() => document.querySelector(".tst")?.hasAttribute("data-settled") === true, undefined, {
+    timeout: 5000,
+  });
+
+  await page.evaluate(() => {
+    window.localStorage.setItem("ty_sw_update_shown", String(Date.now() - 25 * 60 * 60 * 1000));
+  });
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector(".tst"), undefined, { timeout: 5000 });
+
+  const shownAt = await page.evaluate(() => Number(window.localStorage.getItem("ty_sw_update_shown")));
+  check(Number.isFinite(shownAt) && Date.now() - shownAt < 5000, "closing update toast starts its daily cooldown", shownAt);
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.evaluate(() => {
+    window.dispatchEvent(new StorageEvent("storage", { key: "ty_sw_activated", newValue: String(Date.now()) }));
+  });
+  await page.waitForTimeout(500);
+  check((await page.locator(".tst").count()) === 0, "update toast stays hidden after it was closed");
+});

@@ -35,6 +35,18 @@ export function InstallAppPrompt() {
         },
       },
     });
+
+    let stopWatchingToast: (() => void) | null = null;
+    stopWatchingToast = toast.subscribe(() => {
+      if (toast.getState().toasts.some((item) => item.id === INSTALL_TOAST_ID)) return;
+      stopWatchingToast?.();
+      stopWatchingToast = null;
+      recordPromptShown();
+    });
+
+    return () => {
+      stopWatchingToast?.();
+    };
   }, [canInstall, install, pathname]);
 
   useEffect(() => {
