@@ -37,7 +37,7 @@ export function SessionCard({
         <div className="flex items-center gap-3">
           <span
             className={cn(
-              "grid w-14 shrink-0 place-items-center rounded-[var(--ui-control-radius)] px-1 py-2.5",
+              "grid w-14 shrink-0 place-items-center rounded-[var(--ui-control-radius)] px-1 py-2",
               live ? "bg-success-soft text-success" : session.isActive ? "bg-brand-50 text-accent-ink" : "bg-muted text-ink-subtle",
             )}
           >
@@ -69,24 +69,19 @@ export function SessionCard({
                 <span className="truncate">{clubName}</span>
               </p>
             ) : null}
+            {showDetails ? (
+              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 type-caption text-ink-subtle">
+                <span>{weekDayLabels(session.weekDays).join(" · ")}</span>
+                <span className="flex items-center gap-1 type-micro tabular-nums text-ink-muted">
+                  <Users className="size-3 shrink-0" aria-hidden="true" />
+                  {memberCount === undefined ? "—" : toPersianDigits(String(memberCount))} هنرجو
+                </span>
+              </div>
+            ) : null}
           </div>
 
           <ChevronLeft className="size-4 shrink-0 text-ink-subtle" aria-hidden="true" />
         </div>
-
-        {showDetails ? (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            {weekDayLabels(session.weekDays).map((label) => (
-              <span key={label} className="rounded-[var(--ui-badge-radius)] bg-muted px-2 py-1 type-micro text-ink-muted">
-                {label}
-              </span>
-            ))}
-            <span className="ms-auto flex items-center gap-1 rounded-[var(--ui-badge-radius)] bg-brand-50 px-2 py-1 type-micro tabular-nums text-accent-ink">
-              <Users className="size-3" aria-hidden="true" />
-              {memberCount === undefined ? "—" : toPersianDigits(String(memberCount))} هنرجو
-            </span>
-          </div>
-        ) : null}
       </Link>
 
       <div className="border-t border-[var(--line-2)] bg-[var(--surface-2)]">

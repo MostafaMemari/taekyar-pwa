@@ -84,7 +84,11 @@ test("class cards under a club omit the repeated club name", async ({ page }) =>
 
   const link = page.getByRole("link", { name: "جزئیات کلاس تست" });
   await link.waitFor();
-  check(!(await link.innerText()).includes("باشگاه تست"), "class card does not repeat the club name");
+  const cardText = await link.innerText();
+  check(!cardText.includes("باشگاه تست"), "class card does not repeat the club name");
+  check(cardText.includes("فعال"), "class card keeps its active status");
+  check(cardText.includes("شنبه · دوشنبه"), "class weekdays sit together as compact meta");
+  check(cardText.includes("۰ هنرجو"), "class member count sits in the same meta line");
 });
 
 test("complete profile puts cancel on the right and save on the left", async ({ page }) => {
