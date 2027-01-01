@@ -1,0 +1,168 @@
+import { type Page, test } from "@playwright/test";
+import { boxOf, check, mockApi } from "../sheets/fixtures";
+
+test.use({ timezoneId: "Asia/Tehran" });
+
+const now = new Date().toISOString();
+const coachProfile = {
+  id: "coach-1",
+  userId: "coach-1",
+  fullName: "مصطفی تستی",
+  nationalCode: "0012345678",
+  gender: "MALE",
+  province: "تهران",
+  birthDate: null,
+  imageKey: null,
+  belt: null,
+  mobile: "09121234567",
+  createdAt: now,
+  updatedAt: now,
+};
+
+const inactiveSession = {
+  id: "s-1",
+  clubId: "c-1",
+  name: "کلاس تست",
+  weekDays: ["SATURDAY", "MONDAY"],
+  startTime: "17:00",
+  endTime: "18:30",
+  isActive: false,
+  studentsCount: 0,
+  activeStudentsCount: 0,
+  inactiveStudentsCount: 0,
+  createdAt: now,
+  updatedAt: now,
+  club: { id: "c-1", name: "باشگاه تست", gender: "MALE", isActive: true },
+};
+
+async function seedRole(page: Page, role: "COACH" | "STUDENT") {
+  await page.addInitScript((role) => {
+    window.localStorage.setItem("taekyar.auth.session", JSON.stringify({ userId: `${role.toLowerCase()}-1`, role, sessionId: "sess-1" }));
+  }, role);
+}
+
+async function reply(page: Page, path: string, data: unknown, meta?: unknown) {
+  await page.route(
+    (url) => url.pathname === `/api/v1/${path}`,
+    (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, statusCode: 200, message: "ok", data, ...(meta ? { meta } : {}) }),
+      }),
+  );
+}
+
+test("dashboard absences tile uses the corrected label", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await reply(page, "auth/profile", coachProfile);
+  await page.goto("/coach", { waitUntil: "networkidle" });
+
+  await page.getByRole("link", { name: "غیبت ها", exact: true }).waitFor();
+  check(!(await page.locator("body").innerText()).includes("غیبتی ها"), "dashboard no longer says غیبتی ها");
+});
+
+test("inactive class roster does not point at the disabled add button", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await reply(page, "class-session/s-1", inactiveSession);
+  await page.goto("/coach/sessions/s-1", { waitUntil: "networkidle" });
+
+  const add = page.getByRole("button", { name: "افزودن", exact: true });
+  await add.waitFor();
+  check(await add.isDisabled(), "inactive class disables the add button");
+  check(!(await page.locator("body").innerText()).includes("با دکمه افزودن"), "empty roster does not coach toward the disabled button");
+});
+
+test("class cards under a club omit the repeated club name", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await page.goto("/coach/clubs/c-1", { waitUntil: "networkidle" });
+
+  const link = page.getByRole("link", { name: "جزئیات کلاس تست" });
+  await link.waitFor();
+  check(!(await link.innerText()).includes("باشگاه تست"), "class card does not repeat the club name");
+});
+
+test("complete profile puts cancel on the right and save on the left", async ({ page }) => {
+  await seedRole(page, "STUDENT");
+  await page.goto("/complete-profile", { waitUntil: "networkidle" });
+
+  const cancel = page.getByRole("button", { name: "انصراف", exact: true });
+  const save = page.getByRole("button", { name: "ذخیره اطلاعات", exact: true });
+  await save.waitFor();
+  const cancelBox = await boxOf(cancel);
+  const saveBox = await boxOf(save);
+  check(cancelBox.x > saveBox.x, "cancel sits on the right of the primary action in RTL", { cancelBox, saveBox });
+});
+
+test("attendance weekday labels omit ZWNJ", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await reply(
+    page,
+    "attendance/student/st-1",
+    [
+      {
+        id: "att-1",
+        studentId: "st-1",
+        sessionDate: "2027-01-05T12:00:00.000Z",
+        status: "PRESENT",
+        note: null,
+        classSession: { id: "s-1", name: "کلاس تست", club: { id: "c-1", name: "باشگاه تست" } },
+      },
+    ],
+    { pager: { page: 1, perPage: 100, total: 1, totalPages: 1 } },
+  );
+  await page.goto("/coach/students/st-1", { waitUntil: "networkidle" });
+
+  const dayLine = page.getByText(/باشگاه تست · سه شنبه [۰-۹]+ دی/);
+  await dayLine.waitFor();
+  const text = await dayLine.innerText();
+  check(!text.includes("\u200c"), "weekday is rendered with a regular space, not ZWNJ", text);
+});
+
+test("session detail band keeps only the class name", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await mockApi(page);
+  await page.goto("/coach/sessions/s-1", { waitUntil: "networkidle" });
+
+  const band = page.locator("header.coach-band");
+  await band.getByRole("heading", { name: "کلاس تست" }).waitFor();
+  const bandText = await band.innerText();
+  check(!bandText.includes("باشگاه تست"), "band drops the club subtitle");
+  check(!bandText.includes("فعال"), "band drops the status chip");
+  check(!bandText.includes("شنبه"), "band drops the weekdays");
+  check(!bandText.includes("۱۷:۰۰"), "band drops the time");
+
+  const pageText = await page.locator("main").innerText();
+  check(pageText.includes("باشگاه تست"), "club name moves into the sheet");
+  check(pageText.includes("شنبه و دوشنبه"), "weekdays move into the sheet");
+  check(pageText.includes("۱۷:۰۰ تا ۱۸:۳۰"), "time moves into the sheet");
+});
+
+test("install toast stays at the top and keeps its dismiss cooldown", async ({ page }) => {
+  await seedRole(page, "COACH");
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "install", { configurable: true, value: async () => {} });
+  });
+  await mockApi(page);
+  await page.goto("/coach/clubs", { waitUntil: "networkidle" });
+
+  await page.locator(".tst").waitFor();
+  await page.waitForFunction(() => document.querySelector(".tst")?.hasAttribute("data-settled") === true, undefined, {
+    timeout: 5000,
+  });
+
+  const toastBox = await boxOf(page.locator(".tst"));
+  check(toastBox.y <= 24, "install toast stays in its original top position", toastBox);
+
+  await page.getByRole("button", { name: "بعدا", exact: true }).click();
+  await page.waitForFunction(() => !document.querySelector(".tst"), undefined, { timeout: 5000 });
+  const dismissed = await page.evaluate(() => {
+    const raw = window.localStorage.getItem("ty_install_prompt");
+    return raw ? (JSON.parse(raw) as { dismissedAt?: number }) : null;
+  });
+  check(typeof dismissed?.dismissedAt === "number", "بعدا records the dismiss cooldown", dismissed);
+});

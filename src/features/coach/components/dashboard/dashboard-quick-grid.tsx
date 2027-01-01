@@ -34,7 +34,7 @@ const TILES: {
   { label: "ثبت هنرجو", icon: UserPlus, tone: "danger", action: "student" },
   { label: "ثبت باشگاه", icon: Landmark, tone: "brand", action: "club" },
   { label: "ثبت شهریه", icon: Wallet, tone: "success", action: "fee" },
-  { label: "غیبتی ها", icon: CalendarX2, tone: "info", href: "/coach/students/absences" },
+  { label: "غیبت ها", icon: CalendarX2, tone: "info", href: "/coach/students/absences" },
   { label: "آزمون فدراسیون", icon: Medal, tone: "brand", href: "/coach/exams" },
   { label: "ابزارها", icon: Wrench, tone: "info", href: "/coach/tools" },
 ];

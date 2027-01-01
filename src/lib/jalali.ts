@@ -37,7 +37,7 @@ export function toJalaliDateTime(isoDate: string): string {
 
 export function toJalaliDay(isoDate: string): string {
   const date = new Date(isoDate);
-  return Number.isNaN(date.getTime()) ? "" : jalaliDayFormatter.format(date);
+  return Number.isNaN(date.getTime()) ? "" : jalaliDayFormatter.format(date).replace(/\u200c/g, " ");
 }
 
 export function toJalaliMonth(isoDate: string): string {

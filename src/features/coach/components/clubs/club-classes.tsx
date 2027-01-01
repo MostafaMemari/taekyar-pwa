@@ -41,6 +41,7 @@ export function ClubClasses({ clubName, sessions, clubActive }: { clubName: stri
               key={session.id}
               session={session}
               clubName={clubName}
+              showClub={false}
               memberCount={session.studentsCount}
               canAttend={session.isActive && clubActive}
             />

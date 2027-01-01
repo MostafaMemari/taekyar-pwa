@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardCheck, EllipsisVertical, Plus, Trash2, Users } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Clock, EllipsisVertical, Landmark, Plus, Trash2, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -18,12 +18,14 @@ import { PAGE_ENTER } from "@/features/coach/components/page-enter";
 import { SectionEmpty } from "@/features/coach/components/section-empty";
 import { SectionHeading } from "@/features/coach/components/section-heading";
 import { SessionSaveSheet } from "@/features/coach/components/sessions/session-save-sheet";
+import { SessionTime } from "@/features/coach/components/sessions/session-time";
 import { StatusBadge } from "@/features/coach/components/status-badge";
 import { type StatusFilter, StatusFilterChips, statusFilterOptions } from "@/features/coach/components/status-filter-chips";
 import { StudentRoster } from "@/features/coach/components/student-roster";
 import { StudentRosterSkeleton } from "@/features/coach/components/student-roster-skeleton";
 import { useRemoveSessionStudent } from "@/features/coach/hooks/use-session-mutations";
 import { useSession, useSessionStudentsFeed } from "@/features/coach/hooks/use-sessions";
+import { weekDayLabels } from "@/features/coach/lib/coach-data";
 import type { ClassSessionRecord } from "@/features/coach/types";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
 import { toPersianDigits } from "@/lib/digits";
@@ -96,12 +98,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
       <SessionBand
         className={PAGE_ENTER}
         name={session.name}
-        clubName={clubName}
-        weekDays={session.weekDays}
-        start={session.startTime}
-        end={session.endTime}
         backHref="/coach/sessions"
-        chip={session.isActive ? "فعال" : "غیرفعال"}
         action={
           <Button
             variant="ghost"
@@ -128,6 +125,21 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
           <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
           ثبت حضور و غیاب
         </Button>
+
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 type-caption text-ink-subtle">
+          <span className="inline-flex min-w-0 items-center gap-1">
+            <Landmark className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{clubName}</span>
+          </span>
+          <span className="inline-flex min-w-0 items-center gap-1">
+            <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{weekDayLabels(session.weekDays).join(" و ")}</span>
+          </span>
+          <span className="inline-flex min-w-0 items-center gap-1">
+            <Clock className="size-3.5 shrink-0" aria-hidden="true" />
+            <SessionTime start={session.startTime} end={session.endTime} />
+          </span>
+        </div>
 
         {!sessionOperable ? (
           <p className="rounded-[var(--ui-control-radius)] bg-muted/60 p-3 type-body text-ink-subtle">
@@ -166,7 +178,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
             <SectionEmpty
               icon={Users}
               title="هنوز هنرجویی در این کلاس ثبت نشده است"
-              description="با دکمه افزودن، هنرجو را به کلاس اضافه کنید"
+              description={sessionOperable ? "با دکمه افزودن، هنرجو را به کلاس اضافه کنید" : undefined}
             />
           ) : (
             <>

@@ -221,20 +221,20 @@ export function CompleteProfileForm() {
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur">
           <div className="mx-auto flex w-full max-w-md items-center gap-3">
             <Button
-              type="submit"
-              variant="brand"
-              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
-              loading={isSubmitting}
-            >
-              <span>{isSubmitting ? "در حال ذخیره..." : "ذخیره اطلاعات"}</span>
-            </Button>
-            <Button
               variant="outline"
               className="h-11 flex-1 rounded-(--ui-control-radius)"
               render={<Link href="/student" />}
               nativeButton={false}
             >
               انصراف
+            </Button>
+            <Button
+              type="submit"
+              variant="brand"
+              className="h-11 flex-[2] rounded-(--ui-control-radius) type-body-strong font-bold"
+              loading={isSubmitting}
+            >
+              <span>{isSubmitting ? "در حال ذخیره..." : "ذخیره اطلاعات"}</span>
             </Button>
           </div>
         </div>

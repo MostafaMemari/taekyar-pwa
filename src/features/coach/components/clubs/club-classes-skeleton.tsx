@@ -11,8 +11,8 @@ export function ClubClassesSkeleton() {
       </div>
 
       <output className="mt-3 flex flex-col gap-2.5" aria-label="در حال بارگذاری کلاس های باشگاه">
-        <SessionCardSkeleton />
-        <SessionCardSkeleton />
+        <SessionCardSkeleton showClub={false} />
+        <SessionCardSkeleton showClub={false} />
       </output>
     </section>
   );

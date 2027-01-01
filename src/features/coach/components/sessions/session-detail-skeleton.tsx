@@ -23,22 +23,12 @@ export function SessionDetailSkeleton() {
             >
               <ChevronRight aria-hidden="true" />
             </Button>
-            <div className="min-w-0 flex-1">
-              <div className="flex min-w-0 items-center gap-2">
-                <Skeleton className="h-7.5 w-32 bg-white/25" />
-                <Skeleton className="h-6.5 w-14 shrink-0 rounded-(--ui-badge-radius) bg-white/15" />
-              </div>
-              <Skeleton className="mt-1 h-4.5 w-24 bg-white/15" />
-            </div>
+            <Skeleton className="h-7.5 w-32 bg-white/25" />
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <span className="size-11 band-control" aria-hidden="true" />
             <span className="size-11 band-control" aria-hidden="true" />
           </div>
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <Skeleton className="h-6.5 w-24 rounded-(--ui-badge-radius) bg-white/15" />
-          <Skeleton className="h-6.5 w-20 rounded-(--ui-badge-radius) bg-white/15" />
         </div>
       </CoachBand>
 
