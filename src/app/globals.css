@@ -1370,6 +1370,18 @@ html[data-tabbar="off"] .coach-tabbar {
   color-scheme: dark;
 }
 
+/* The library drains its action-toast timer toward the reading direction; keep the bar filling left to right. */
+.tst-viewport .tst-slot .tst .tst-timer {
+  transform-origin: left;
+  animation-name: tst-timer-fill;
+}
+
+@keyframes tst-timer-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes hero-art-in {
   from {
     opacity: 0;
