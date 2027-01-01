@@ -9,7 +9,6 @@ import { NotFoundScreen } from "@/components/shared/not-found-screen";
 import { SheetActions } from "@/components/shared/sheet-actions";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ActionDock } from "@/features/coach/components/action-dock";
 import { CoachPageHeader } from "@/features/coach/components/coach-page-header";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SheetFrame } from "@/features/coach/components/coach-sheet-frame";
@@ -231,10 +230,10 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
         </section>
       </CoachSheet>
 
-      <ActionDock>
+      <div className="fab-dock">
         <Button
           variant="brand"
-          className="h-12 w-full rounded-(--ui-control-radius) type-body-strong"
+          className="pointer-events-auto h-12 gap-2 rounded-full px-5 type-body-strong font-bold active:scale-95"
           render={<Link href={`/coach/sessions/${session.id}/attendance`} />}
           nativeButton={false}
           disabled={!sessionOperable}
@@ -242,7 +241,7 @@ function SessionDetailScreen({ session }: { session: ClassSessionRecord }) {
           <ClipboardCheck data-icon="inline-start" aria-hidden="true" />
           ثبت حضور و غیاب
         </Button>
-      </ActionDock>
+      </div>
 
       <SessionDetailActions session={session} menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} onEdit={() => setEditOpen(true)} />
 

@@ -2,7 +2,6 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ActionDock } from "@/features/coach/components/action-dock";
 import { CoachBand } from "@/features/coach/components/coach-band";
 import { CoachSheet } from "@/features/coach/components/coach-sheet";
 import { SectionHeading } from "@/features/coach/components/section-heading";
@@ -60,9 +59,9 @@ export function SessionDetailSkeleton() {
         </output>
       </CoachSheet>
 
-      <ActionDock>
-        <Skeleton className="h-12 w-full rounded-(--ui-control-radius)" />
-      </ActionDock>
+      <div className="fab-dock">
+        <Skeleton className="pointer-events-auto h-12 w-48 rounded-full" />
+      </div>
     </main>
   );
 }

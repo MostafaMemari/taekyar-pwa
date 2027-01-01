@@ -148,6 +148,11 @@ test("session detail band shows compact class details with clean weekday separat
   const attendanceBox = await boxOf(attendance);
   check(attendanceBox.y > 600, "attendance primary action sits in the bottom dock", attendanceBox);
   check(
+    ((await attendance.getAttribute("class")) ?? "").includes("rounded-full"),
+    "attendance primary action uses the shared pill FAB style",
+  );
+  check((await page.locator(".fab-dock").getByRole("button", { name: "ثبت حضور و غیاب" }).count()) === 1, "FAB dock hosts it");
+  check(
     (await page.locator(".coach-sheet").getByRole("button", { name: "ثبت حضور و غیاب" }).count()) === 0,
     "attendance primary action is no longer at the top of the sheet",
   );
